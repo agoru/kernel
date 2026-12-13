@@ -1,0 +1,105 @@
+# The checks of this repository: on every push to its default branch, on every proposed change, and by hand.
+#
+# checks: the exact computations that the article cites (checks/run.py); every check ends in `ALL True`.
+# lean: the Lean built and audited (lean/check.sh: every file built, every constant audited, the gate of the kernel
+#   folders; its last line is `ALL GOOD`), and Palomar's mechanical check of the entry of lean/: `lake comparator`
+#   judges the Challenge lean/palomar/Challenge.lean against the Solution under lean/palomar/comparator.json, in Lean's
+#   kernel, NanoDa and con-ron. The workflow Palomar preflight runs Palomar's own pipeline, by hand.
+
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: The exact computations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Every exact computation (checks/run.py)
+        run: |
+          python3 checks/run.py 2>&1 | tee "$RUNNER_TEMP/checks.txt"
+          last=$(grep -v '^[[:space:]]*$' "$RUNNER_TEMP/checks.txt" | tail -n 1)
+          [ "$(echo $last)" = "ALL True" ]
+
+  lean:
+    name: Lean build, audits and the Palomar comparator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: elan, with the toolchain of lean/lean-toolchain installed as its default
+        # elan-init names the default toolchain and installs it on the first call of `lean`. That call is made here, so
+        # that elan's download messages stay in this step and out of the output of the first file that lean/check.sh
+        # compiles, whose every line the gate reads.
+        run: |
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain "$(cat lean/lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: The Lean built and audited, and the gate of the kernel folders (lean/check.sh)
+        run: |
+          bash lean/check.sh "$RUNNER_TEMP/check" 2>&1 | tee "$RUNNER_TEMP/check.txt"
+          last=$(grep -v '^[[:space:]]*$' "$RUNNER_TEMP/check.txt" | tail -n 1)
+          [ "$(echo $last)" = "ALL GOOD" ]
+      - name: bubblewrap, which lake comparator uses to sandbox the build it judges
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, which bwrap needs
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: lake comparator on the entry of lean/ (Lean's kernel, NanoDa and con-ron)
+        # The configuration of palomar/comparator.json, with the NanoDa and con-ron kernels of the toolchain registered
+        # as Palomar's configuration registers them. The Challenge states each theorem of the configuration with
+        # `sorry`, by design: one warning each, and a warning of `sorry` anywhere else fails the step.
+        working-directory: lean
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+          prefix = subprocess.run(["lean", "--print-prefix"], capture_output=True, text=True, check=True).stdout.strip()
+          entry = Path("palomar")
+          config = {k: v for k, v in json.loads((entry / "comparator.json").read_text()).items() if k != "enable_nanoda"}
+          config["external_kernels"] = {"nanoda": [f"{prefix}/bin/nanoda_bin"],
+                                        "con-ron": [f"{prefix}/bin/con-ron", "--jobs=2"]}
+          path = Path(os.environ["RUNNER_TEMP"]) / "comparator.json"
+          path.write_text(json.dumps(config, indent=2))
+          proc = subprocess.run(["lake", "comparator", "--config", str(path)], text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          print(proc.stdout)
+          challenge = entry / (config["challenge_module"].replace(".", "/") + ".lean")
+          short = {n.rsplit(".", 1)[-1] for n in config["theorem_names"]}
+          stated = {k for k, line in enumerate(challenge.read_text().splitlines(), 1)
+                    if (m := re.match(r"^\s*theorem\s+(\S+)", line)) and m.group(1) in short}
+          sorry = re.compile(r"warning: (?:\S*/)?([^/\s:]+\.lean):(\d+):\d+: declaration uses [`']sorry[`']")
+          stray = [f"{f}:{l}" for f, l in sorry.findall(proc.stdout) if not (f == challenge.name and int(l) in stated)]
+          for s in stray:
+              print(f"{s}: declaration uses sorry, and is not a statement of comparator.json")
+          if len(stated) != len(short):
+              print(f"the Challenge states {len(stated)} of the {len(short)} theorems of comparator.json")
+          sys.exit(proc.returncode or (1 if stray or len(stated) != len(short) else 0))
+          PYTHON

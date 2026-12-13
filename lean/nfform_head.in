@@ -1,0 +1,57 @@
+module
+
+prelude
+public import NF3Steps
+
+/-!
+# The normal form of the centre tie, at every count: the one-step part of NF3 that the article cites
+
+Not kernel. `lean/steps/` holds exactly the one-step theorems that `lean/bridge/` imports or that the article cites,
+with the one-step theorems and definitions they use; here `nf_spelled` (Theorem `thm:nf`) and what it uses of the part
+of `NF3` that the kernel leaves out. Each rests on a least predicate classed `ONESTEP` by
+`lean/axioms/AuditDeep.lean`: the right comb and the chain, built one act at a time.
+
+**The statement.** `nf_spelled`: every word written from the three legs (`Spelled`) is tied by the centre tie to a
+word in normal form (`NF`): `k` steps of the centre `[y x [y x [... C]]]` followed by a chain `C`, a right comb of
+legs at which no clause reads (`Ok` of `NF3`).
+
+**The proof.** Every induction is the application of a generated relation, with no recursor and no case split on words:
+- `comb_of_spelled` (`NF3Steps`): every written word is tied to a right comb of legs;
+- `nf_all`: every right comb is tied to a normal form, by putting its pairs in front one at a time (`prepend`);
+- `prepend`: a pair in front of `delta^k C` passes through the `k` steps of the centre (`pass_ex` of `NF3`), then
+  meets the chain `C` (`base_all`, from `base4_all` and `base3_all` over the cases `base4_*`, `base3_*` of `NF3`);
+- `chain_leg`, `chain_step`, `nf_chain`, `nf_delta`: the clauses of `Chain` and `NF` as theorems; `Reach`: a word tied
+  to a normal form, in continuation form.
+
+That two normal forms are never tied is a fact of the free model; as a theorem it would deny, so it is not stated.
+
+Under `prelude`, no inductive type, no recursor, no axiom. Imported by nothing in `lean/ternary/` or
+`lean/letters/`, whose files import only files of their own folder (`lean/check.sh` checks it).
+-/
+
+@[expose] public section
+
+namespace Tristar3
+
+/-- `w` reaches a normal form under the centre tie -/
+def Reach (x y z w : Word) : Prop := ∀ (R : Prop), (∀ (v : Word), NF x y z v → TTie x y z w v → R) → R
+
+section
+
+variable {x y z : Word}
+
+theorem chain_leg {l : Word} (h : Leg x y z l) : Chain x y z l l := fun _ hl _ => hl l h
+
+theorem chain_step {W e c d : Word} (h : Chain x y z W e) (f : Ok x y z c d) (g : Ok x y z d e) :
+    Chain x y z (Word.tri c d W) c := fun Q hl hs => hs W e c d (h Q hl hs) f g
+
+theorem nf_chain {C c : Word} (h : Chain x y z C c) : NF x y z C := fun _ hc _ => hc C c h
+
+theorem nf_delta {u : Word} (h : NF x y z u) : NF x y z (Word.tri y x u) := fun Q hc hd => hd u (h Q hc hd)
+
+end
+
+section
+
+variable {x y z : Word}
+

@@ -1,0 +1,32 @@
+name = "kernel"
+defaultTargets = ["Ternary", "Letters", "Steps", "Bridge"]
+
+# The kernel folders: each file starts with `prelude` and imports only files of its own folder.
+[[lean_lib]]
+name = "Ternary"
+srcDir = "ternary"
+roots = ["Tri3", "NF3", "Move3", "Pairs3", "Cube3", "Flat3", "Twelve3", "Levels3"]
+
+[[lean_lib]]
+name = "Letters"
+srcDir = "letters"
+roots = ["Letters3", "Centre3", "Return3", "Turn3", "Norm3", "Read3", "Rung3", "Shell4", "Nest3"]
+
+# The one-step reading of the words that the bridge needs; its files may import `ternary/`.
+[[lean_lib]]
+name = "Steps"
+srcDir = "steps"
+roots = ["NF3Steps", "Move3Steps", "Pairs3Steps", "NF3FormSteps"]
+
+# The bridge: the free model, read with Lean's core library.
+[[lean_lib]]
+name = "Bridge"
+srcDir = "bridge"
+roots = ["Free3", "Insert3", "Count3", "Central3", "OddPart", "Starred3", "Strings16", "Read16", "Rho3", "String3"]
+
+# The Palomar entry: the Challenge states the twelve selected theorems with `sorry`, the Solution proves them from
+# the library.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Challenge", "Solution"]

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use these sources, please cite the article by the DOI 10.5281/zenodo.25063756, which covers all its versions."
+type: software
+title: "Formal sources of \"A self-similar ternary kernel: presenting the odd part of the dual braid monoid of three strands\""
+abstract: "The formalization of the article in Lean 4, with no axiom, its Palomar entry, and the exact computations that the article cites."
+repository-code: "https://github.com/agoru/kernel"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25063756"
+    description: "The DOI of all versions of the article, which resolves to the latest one"
+version: "1.0.1"
+date-released: "2026-12-10"
+authors:
+  - family-names: Russo
+    given-names: Agostino
+    orcid: "https://orcid.org/0009-0004-5240-9403"
+# the code: Apache-2.0 (LICENSE); the documentation: CC-BY-4.0 (LICENSE-docs.txt)
+license: Apache-2.0
+keywords:
+  - dual braid monoid
+  - Garside monoid
+  - ternary semigroup
+  - semiheap
+  - positive presentation
+  - formal verification
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "A self-similar ternary kernel: presenting the odd part of the dual braid monoid of three strands"
+  authors:
+    - family-names: Russo
+      given-names: Agostino
+      orcid: "https://orcid.org/0009-0004-5240-9403"
+  year: 2026
+  status: preprint
+  doi: "10.5281/zenodo.25063756"

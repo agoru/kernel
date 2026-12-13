@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Tristar3.Bridge.kernel",
+    "Tristar3.Bridge.odd",
+    "Tristar3.Bridge.onto",
+    "Tristar3.meet_xz",
+    "Tristar3.meet_xy",
+    "Tristar3.meet_yz",
+    "Tristar3.turn_x",
+    "Tristar3.turn_y",
+    "Tristar3.turn_z",
+    "Tristar3.lap_central_x",
+    "Tristar3.lap_central_y",
+    "Tristar3.lap_central_z"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,4 @@
+# the build of the Lake project, the work folders of its checks, and the caches of Python
+.lake/
+__pycache__/
+*.pyc
