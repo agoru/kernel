@@ -1,0 +1,165 @@
+\section{Models and further computations}\label{app:models}
+
+This appendix gives the data of the models that the text names, and two computations that Part~I cites but does not
+build on: the size of the derivations that reach a level, and the cancellation along the merge, step by step.
+
+\subsection{The data of three models}
+
+The three models of \cref{sec:core-posits} and \cref{prop:copypremise}(5) are groups holding the six clauses, so the
+prelude (\cref{thm:presentations}(4)), a word read as the product of its letters (for permutations the composite, the
+first applied first); their data are in \texttt{tests/models.py}.
+\emph{Thirteen points}: \(x=(0\,3\,12\,11\,2\,4)(1\,5\,10)(6\,7)(8\,9)\), \(y=t\,x\,t\), \(z=s\,x\,s\),
+\(s=(1\,8)(2\,7)(3\,4)(6\,12)(10\,11)\), \(t=x^3s\,x^3\); with \(w=xxyxyz\), \(w^{13}x\tie x^{79}\) holds while its images
+under \(s_5\) are apart, and \(x\,(zyxyxx)^{13}\), \(x^{79}\) are apart while their images are congruent.
+\emph{An \(L\) of order four} in \(\mathrm{GL}(8,\mathbb F_{17})\): \(x=8J\,\mathrm{diag}(S,S^{-1})\),
+\(J=\mathrm{diag}(1,-1)\), \(S\) of order three, \(y\), \(z\) its conjugates by a block matrix \(\rho\), \(\rho^2\); \(L\)
+is the scalar \(4\) and \(s_5\) the exchange of the blocks, so the push and the pull hold; with \(K=(17^7-1)/8\),
+\(w^{2K}x\tie x^7\) holds across lengths differing by \(2\) modulo \(4\), as does its image, while read backwards it
+becomes \(x\,(zyxyxx)^{2K}=-x^7\).
+\emph{In \(\mathrm{SL}(3,\mathbb F_{19})\)}: \(x=2P_1+14P_2+17P_3\), \(P_i\) the projections on the orthogonal lines
+\((1,7,7)\), \((14,-1,-1)\), \((0,1,-1)\), \(y=\sigma_{12}\,x\,\sigma_{12}\), \(z=\sigma_{23}\,y\,\sigma_{23}\); the
+letters are symmetric, so the mirror holds; \((xy)^4x\tie x\) holds while its images under \(s_5\) differ by \(L^2\), \(L\)
+of order three, and the images of \(yyyyy\) and \(xyxyxyx\) are congruent while the words are apart.
+
+\subsection{Finite models of the prelude}\label{sec:lawmodels}
+
+\begin{remark}[models that keep the letters apart]\label{rem:lawmodels}
+\(S_5\) and \(\mathrm{PGL}(2,7)\) of \cref{tab:apartmodels} hold the prelude (\cref{thm:presentations}(4)) with the
+letters apart and of order six, \(S_5\) read at the cubes being \(S_3\); the pairs they identify that \(S_3\) keeps apart
+have no collapse form. Among the triples of permutations of five points that hold the clauses with the letters apart, the law reads two
+relations, those of \(S_3\) and \(S_5\). Of the \(81\) pairs of
+shapes \(aab\), \(aba\), \(abb\) across the two orientations, \(S_3\) keeps \(54\) apart, all but the three of
+\(\mathrm{PGL}(2,7)\) with a collapse form.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+model, letters apart & congruences it holds that \(S_3\) or both others keep apart\\
+\midrule
+\(S_3\): \(x=(2\,3)\), \(y=(1\,3)\), \(z=(1\,2)\); read on the letters, the heap \(u\,c^{-1}w\) & every word congruent to its value; a doubled letter
+a neutral; letters of order two\\
+\(S_5\): \(x=(1\,2\,3)(4\,5)\), \(y=(1\,2\,4)(3\,5)\), \(z=(1\,2\,5)(3\,4)\) & \(\tri{x}{x}{x}\tie\tri{y}{z}{\tri{y}{z}{y}}\)
+and \(x^5\tie yyzyy\): no collapse form. No string of two or four letters is a neutral\\
+\(\mathrm{PGL}(2,7)\): \(x\colon t\mapsto t/(2t+3)\), \(y\colon t\mapsto(t+2)/3\), \(z\colon t\mapsto(t+3)/(3t)\) &
+\(xyx\tie zyz\) and its two relabellings: no collapse form\\
+\bottomrule
+\end{tabular}
+\caption{Models of the prelude with the three letters apart, the operation the product of its places.}\label{tab:apartmodels}
+\end{table}
+
+\subsection{The size of the derivations that reach a level}\label{sec:boundedsize}
+
+\begin{metatheorem}[every level in few steps, and in no bounded number]\label{prop:onestep}\leavevmode
+Let \(R\) be a finite set of rules, each true in \(\mathrm{Q}_6\) at every instance, a substitution at written terms
+counting as a rule with no variable, and let \(n_a(w)\) be the number of occurrences of \(a\) in \(w\).
+\begin{enumerate}
+\item There is a bound \(C(R,k)\le2^{ck}\), with \(c\) depending on \(R\), such that every \(u\tie v\) derived from \(R\) in at most \(k\) applications
+  has \(\lvert n_a(u)-n_a(v)\rvert\le C(R,k)\) at each letter. The clause \(y^m(x^m)^3x\tie(x^m)^3z^mx\) changes \(n_y\) by
+  \(m\), so it needs at least \(\log_2(m)/c\) applications, and no finite set of rules and substitutions true in
+  \(\mathrm{Q}_6\) gives the law at every level by closed derivations of bounded size.
+\item Over the eleven rules there are three \emph{substitution maps}, derivations whose hypotheses are the clauses at
+  \((X,Y,Z)\) in front of and behind every word (S1), with \(X\,x^6\tie x^6X\), \(Y\,y^6\tie y^6Y\), \(Z\,z^6\tie z^6Z\);
+  they give the same at \((X^k,Y^k,Z^k)\), \(k=3,5\), and at \((X\,x^6,Y\,y^6,Z\,z^6)\), each by a bounded number of
+  steps. They reach each written odd level \(m\) from \(1\) in at most \(5\log_5m+5\) applications: by steps of six below
+  \(29\), and from \(29\) through \(m=5q+6d\), \(0\le d\le4\), \(d\equiv m\pmod5\), so that \(q\) is odd and at most \(m/5\), in
+  at most \(1+d\) applications more than at \(q\), by induction (checked to \(m=1{,}000{,}001\)).
+  Unfolded, the closed derivation at the level \(m\) has a size polynomial in \(m\).
+\item Over the cube law (\cref{sec:cubelawapp}), no finite set of rules true in its model \(\Z_9\) gives the nesting
+  with every word in the middle by closed derivations of bounded size.
+\item Over the eleven rules, the clause at the level \(m\) in front of every word, \(b^m(a^m)^3w\tie(a^m)^3c^mw\), has a
+  derivation which, written as a tree down to the rules, has \(16415\,m-15520\) applications of the rules, at each odd
+  \(m\) from \(3\) to \(21\) and each of the six clauses. Each is a chain (\decl{LinearLevels.lvl*}, with the passes
+  \decl{pass2\_*}), the count taken with every theorem unfolded at each use. Written out at every odd \(m\), their one
+  plan gives trees of size linear in \(m\) (\cref{prob:leastmodel}(3)); written as a tree, such a derivation has size at least \(m\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) A derivation of at most \(k\) applications has one of finitely many shapes, the rule at each node. Terms are free
+terms of one ternary operation, so the conditions that each premise is the conclusion of the node above it, equations
+between terms with variables, have a most general solution when they have one \cite{Robinson1965}, of at most
+\(2^{ck}\) letters. Read there, the shape is a derivation with variables of a congruence \(s\tie t\), and each
+derivation of that shape concludes an instance \(\sigma(s)\tie\sigma(t)\). As the rules hold in \(\mathrm{Q}_6\), so does
+\(s\tie t\) at every substitution, and congruent words have equal lengths (\cref{rem:count}); a word of length one or
+three put for one variable shows that each variable occurs equally often in \(s\) and in \(t\). So
+\(n_a(\sigma(s))-n_a(\sigma(t))=n_a(s)-n_a(t)\), counted on the letters written in \(s\) and \(t\). (2) Each use is a
+step of rewriting at its place in a string of the tokens \(X\), \(Y\), \(Z\), \(x^6\), \(y^6\), \(z^6\), placed by compatibility and the nesting, behind a word by (S1) at \(4\) of the \(9\) passes of \(k=3\) and \(12\) of
+the \(25\) of \(k=5\), and each step is checked. At the level \(1\) each commutation is one string written two ways. An application at the level \(q\) uses clauses of the level \(q\) at up to \(25\) places, so
+the closed derivation grows by a bounded factor at each application. (3) As in (1), infinitely many instances at
+middle words \(\tri{x}{x}{\tri{x}{x}{\cdots}}\) are instances of one most general conclusion, true in \(\Z_9\) at every
+element. Such a middle word has no two disjoint equal subterms longer than a letter, so its unbounded part is one
+variable \(V\), occurring once, with a power of \(2\) as its coefficient in \(\Z_9\). The two sides of the nesting differ
+by three times the middle, which reaches \(1\) as \(V\) ranges over \(\Z_9\), where the difference is \(3\). (4) Write
+\(m=2k+1\), so \((a^m)^3=a^{6k}a^3\). Each step applies a lemma of bounded size at the head of a word or under a pair of
+letters put in front of both sides, so its tree does not grow with the word it is applied to. The \(k\) sixth powers \(a^6\) are
+taken, one at a time in front of one \(b\), to sixth powers \(b^6\) (a sixth power crossing a letter, and those shared,
+\decl{CubeClosings.lapx\_*}, \decl{lap\_*}). Then \(k\) pairs \(b\,b\) put in front give \(b^{6k}\,b^m\,a^3w\). The \(m\)
+letters \(b\) cross the one cube \(a^3\), the first by the clause and the others two at a time,
+\(b\,b\,a^3u\,w\tie a^3c\,c\,u\,w\) (\decl{pass2\_*}), with pairs \(b\,b\) in front. Last, the powers \(b^6\) become powers
+\(a^6\) again at the head, one at a time. Each stage has a number of steps linear in \(k\). A tree changes each count by at most its number of exchanges, each changing it by at most one, while the clause changes \(n_b\) by \(m\).
+\end{proof}
+
+\subsection{Cancellation along the merge, step by step}\label{sec:mergepull}
+
+\begin{remark}[the merge cancelled]\label{rem:mergeabout}
+The cancellation along the merge, \(\mu(u)\tie\mu(v)\) giving \(u\tie v\) in \(\M\), is a metatheorem: with the
+congruence of the prelude total and that of \(\M\) initial, every rule of both laws and the premise hold while \(x\tie y\)
+fails in \(\M\). The steps read as two round trips: the normal forms of \cref{prop:mergecycle}, one step of which is a
+set of derived rules, and a finite transducer of \(27\) states that reads the cube law back into the law of \(\M\)
+(\cref{prop:sheets}). The first reads the uniqueness of the normal form of \(\mathrm{Q}_6\), the second the cancellation of
+\(\M\) along \(\lap\) \cite{BKL1998}. The cancellation along the merge and that of \(\M\) along a doubled letter reduce to
+each other: that of \(\M\) along a doubled letter follows from that along the merge by \cref{cor:merge} and
+\cref{prop:mergecycle}(4), and the converse is \cref{prop:sheets}(4),(5). So two splits remain, each a property of an initial model: the \emph{merge's split} and the
+\emph{length split} (\cref{rem:twolengths}). Every other step is derived at each word.
+\end{remark}
+
+\begin{metatheorem}[the merge cancelled over the full round trip, step by step]\label{prop:mergecycle}
+Let \(\mu(a)=\tri{a}{a}{\rho(a)}\).
+\begin{enumerate}
+\item The thirteen rules of \(\M\) are theorems at the merged substitution (\cref{cor:merge}).
+\item Each word of \(\M\) is congruent to its normal word \(\cen^kc\) by moves of \(\M\), each of three clause steps; a
+  schema.
+\item \(\mu(yx)=yy\,xxx\,z\tie yyy\,xxx\), by one clause step.
+\item A common merged pair cancels in front of and behind any two words. Over the prelude these are the two
+  cancellations; over the cube law they are derived rules.
+\item For a chain \(c\), \(\mu(\cen^kc)\) is congruent to the normal form \(\pi_k(\mu(c))\,C_k\) of
+  \cref{thm:lawclasses}(2): a string with no run of three equal letters, followed by \(C_k\), the product of cubes equal
+  to \((yyy\,xxx)^k\); a schema.
+\item Two different normal forms of \(\mathrm{Q}_6\) are not congruent, a property of the initial model.
+\item The merge is a uniform code of length three.
+\end{enumerate}
+Each step but (6) is a derivation at each word or a reading of strings, so the round trip reads one separation, (6) at
+the merge's image, which along the code is \(\M\)'s own.
+\end{metatheorem}
+
+\begin{proof}[Sketch]
+(2) Each move \(\cen\,a\to\rho(a)\,\cen\) of the proof of \cref{thm:mergeinj} is three clause steps. (3) Apply
+\(y\,xxx\tie xxx\,z\) at the third letter. (4), (6) \Cref{thm:lawclasses}(2). (5) Carry the cubes of \(\mu(\cen^k)\) to
+the back.
+\end{proof}
+
+A reading of the cube law (\cref{sec:cubelawapp}) into the law of \(\M\) is a finite transducer: at each \emph{state} and
+letter, a next state and an \emph{output}, a positive word of \(\M\). One state does not suffice, since \(L\) would read as
+a central element of \(\M\) with cube \(\cen^{3(1+6k)}\), while its centre is generated by \(\lap\)
+\cite{BKL1998}.
+
+\begin{metatheorem}[the cube law read back into the law of \(\M\) through 27 states]\label{prop:sheets}\leavevmode
+\begin{enumerate}
+\item There is a reading with \(27\) states, each letter moving them one to one, and \(81\) outputs of odd length. The
+  letters act through a non-split extension of \(\mathbb{F}_3^4\) by \(S_3\times\Z_3\).
+\item Each cube clause and each congruence of sixth powers, read from each state, ends at one state with congruent
+  outputs: \(243\) of \(243\).
+\item \(\mu(a)\), read from the base state, returns there and reads \(a\,\cen^3\).
+\item The cancellations of the cube law read as the \emph{cancellation along \(\lap\)}, one Horn rule at the centre of
+  \(\M\), equivalent with \(\M\)'s rules to the cancellation along each doubled letter.
+\item At each written derivation from \(\mu(u)\) to \(\mu(v)\), the reading gives one from \(\cen^{3n}u\) to
+  \(\cen^{3m}v\), and with the cancellation along \(\lap\) it gives \(u\tie v\); at every word at once, these are
+  metatheorems.\looseness=-1
+\end{enumerate}
+\end{metatheorem}
+
+So the round trip closes up to \(\lap\) with no rule added, and closes exactly when the cancellation along the centre of
+\(\M\), of the kind of the cube law's (PB), is added.

@@ -1,0 +1,23 @@
+/-! The tie's rules from the meet, the glue and the pull in front. -/
+namespace Rules
+variable {Word : Type} {tri : Word → Word → Word → Word} {K : Word → Word → Prop}
+theorem refl (meet : ∀ a b c : Word, K a c → K b c → K a b)
+    (glue : ∀ a b c d e : Word, K (tri (tri a b c) d e) (tri a b (tri c d e)))
+    (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v) (w : Word) : K w w :=
+  pullF (tri w w w) w w w (meet _ _ _ (glue w w w w w) (glue w w w w w))
+theorem symm (meet : ∀ a b c : Word, K a c → K b c → K a b)
+    (glue : ∀ a b c d e : Word, K (tri (tri a b c) d e) (tri a b (tri c d e)))
+    (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v) {a b : Word} (h : K a b) : K b a :=
+  meet b a b (refl meet glue pullF b) h
+theorem trans (meet : ∀ a b c : Word, K a c → K b c → K a b)
+    (glue : ∀ a b c d e : Word, K (tri (tri a b c) d e) (tri a b (tri c d e)))
+    (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v) {a b c : Word} (h1 : K a b) (h2 : K b c) :
+    K a c :=
+  meet a c b h1 (symm meet glue pullF h2)
+theorem mid (meet : ∀ a b c : Word, K a c → K b c → K a b)
+    (glue : ∀ a b c d e : Word, K (tri (tri a b c) d e) (tri a b (tri c d e)))
+    (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v)
+    (nest : ∀ a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e)) (a b c d e : Word) :
+    K (tri a (tri b c d) e) (tri a b (tri c d e)) :=
+  trans meet glue pullF (symm meet glue pullF (nest a b c d e)) (glue a b c d e)
+end Rules

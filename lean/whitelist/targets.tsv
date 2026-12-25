@@ -1,0 +1,4 @@
+# The targets: statements in collapse form, each with the declaration that is to prove it. Three fields separated by
+# tabs: folder/module, the declaration, and its statement as the whitelist prints it (the premises beyond the lines,
+# each a tie of no two letters, then the conclusion, a tie of two letters: `P1, P2 ⊢ K a b`). A gated collapse rule of
+# that name with that statement proves the target (TARGET).

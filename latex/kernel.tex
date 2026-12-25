@@ -1,0 +1,87 @@
+% License: CC BY 4.0.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nosort]{cleveref}
+\hypersetup{pdftitle={A self-similar ternary kernel: the laws of three letters under one ternary product},pdfauthor={Agostino Russo}}
+\input{macros}
+
+\emergencystretch=2em
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+\title[A self-similar ternary kernel]{A self-similar ternary kernel:\\the laws of three letters under one ternary product}
+\subjclass[2020]{Primary 20M05; Secondary 20N10, 20N15, 20F36, 20F05, 57K10, 68V20}
+\keywords{ternary semigroup, semiheap, quasivariety, dual braid monoid, Garside monoid, positive presentation, formalized mathematics}
+
+\author{Agostino Russo}
+\address{Independent researcher}
+\urladdr{https://orcid.org/0009-0004-5240-9403}
+
+\thanks{DOI (all versions): \url{https://doi.org/10.5281/zenodo.25063756}.}
+\thanks{Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).}
+
+\date{21 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\emph{To my brother Simone.}
+\end{center}
+\clearpage
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/intro}
+\part*{Part I. What the rules derive}
+\input{sections/prelude}
+\input{sections/lawdef}
+\input{sections/general}
+\input{sections/law}
+\input{sections/selfsim}
+\input{sections/three}
+\input{sections/core}
+\input{sections/dualbraid}
+\part*{Part II. Where the rules stop}
+\input{sections/carries}
+\input{sections/closings}
+\input{sections/tetra}
+\input{sections/group}
+\addtocontents{toc}{\protect\medskip}
+\input{sections/problems}
+
+\appendix
+\crefalias{section}{appendix}
+\part*{Appendices}
+\input{sections/formal}
+\input{sections/neighbours}
+\input{sections/models}
+\input{sections/groupmore}
+\input{sections/problemsdata}
+
+\input{sections/code}
+
+\input{sections/aitools}
+
+\bibliographystyle{amsplain}
+% amsplain sets volume numbers in bold; the references are set in the text face throughout
+\begingroup\renewcommand{\textbf}[1]{#1}
+\bibliography{references}
+\endgroup
+
+\end{document}

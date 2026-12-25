@@ -1,0 +1,20 @@
+MODULES Places1 Places2 Places3 Places4 Places5 Places6 Places7 Places8
+p13 ([u x u] ~ [v x v] gives u ~ v, u and v letters, x a letter or three letters): 90 instances; 63 with a chain; 9 with a model of the lines where the hypothesis holds and the conclusion fails (3 on 8 points, 6 on 14 points); 18 open
+p123 ([u u u] ~ [v v v] gives u ~ v, u and v letters or words of three letters): 354 instances; 66 with a chain; 192 with a model of the lines where the hypothesis holds and the conclusion fails (33 on 7 points, 6 on 8 points, 33 on 9 points, 120 on 11 points); 96 open
+conditionals written: Places1 24, Places2 18, Places3 24, Places4 14, Places5 14, Places6 15, Places7 16, Places8 4
+p13, a model on 8 points: p13_FT_B p13_FB_T p13_BT_F
+p13, a model on 14 points: p13_FT_FBT p13_FT_TBF p13_FB_FTB p13_FB_BTF p13_BT_BFT p13_BT_TFB
+p13, open: p13_FT_FTB p13_FT_BFB p13_FT_BFT p13_FT_BTF p13_FT_BTB p13_FT_TFB p13_FB_FBT p13_FB_BFT p13_FB_TFB
+    p13_FB_TFT p13_FB_TBF p13_FB_TBT p13_BT_FBF p13_BT_FBT p13_BT_FTF p13_BT_FTB p13_BT_BTF p13_BT_TBF
+p123, open: p123_FFB_FBT p123_FFB_FTB p123_FFB_BFT p123_FFB_BTF p123_FFB_TFB p123_FFT_FBT p123_FFT_FTB p123_FFT_BFT
+    p123_FFT_TFB p123_FFT_TBF p123_FBF_FBT p123_FBF_FTB p123_FBF_BFT p123_FBF_BTF p123_FBF_TFB p123_FBF_TBF
+    p123_FBB_FBT p123_FBB_FTB p123_FBB_BTF p123_FBB_TFB p123_FBB_TBF p123_FBT_FTF p123_FBT_FTT p123_FBT_BFB
+    p123_FBT_BBF p123_FBT_BBT p123_FBT_BTB p123_FBT_BTT p123_FBT_TFF p123_FBT_TFT p123_FBT_TBB p123_FBT_TBT
+    p123_FBT_TTF p123_FTF_FTB p123_FTF_BFT p123_FTF_BTF p123_FTF_TFB p123_FTF_TBF p123_FTB_FTT p123_FTB_BFF
+    p123_FTB_BFB p123_FTB_BBF p123_FTB_BTB p123_FTB_BTT p123_FTB_TFT p123_FTB_TBB p123_FTB_TBT p123_FTB_TTF
+    p123_FTB_TTB p123_FTT_BFT p123_FTT_BTF p123_FTT_TBF p123_BFF_BFT p123_BFF_BTF p123_BFF_TFB p123_BFF_TBF
+    p123_BFB_BFT p123_BFB_BTF p123_BFB_TFB p123_BFB_TBF p123_BFT_BBF p123_BFT_BBT p123_BFT_BTB p123_BFT_BTT
+    p123_BFT_TFF p123_BFT_TFT p123_BFT_TBB p123_BFT_TBT p123_BFT_TTB p123_BBF_BTF p123_BBF_TBF p123_BBT_BTF
+    p123_BBT_TFB p123_BBT_TBF p123_BTF_BTB p123_BTF_BTT p123_BTF_TFF p123_BTF_TFT p123_BTF_TBT p123_BTF_TTF
+    p123_BTF_TTB p123_BTB_TFB p123_BTB_TBF p123_BTT_TFB p123_TFF_TFB p123_TFF_TBF p123_TFB_TFT p123_TFB_TBB
+    p123_TFB_TBT p123_TFB_TTF p123_TFB_TTB p123_TFT_TBF p123_TBF_TBB p123_TBF_TBT p123_TBF_TTF p123_TBF_TTB

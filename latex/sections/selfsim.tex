@@ -1,0 +1,263 @@
+\section{Self-similarity and the three levels}\label{sec:selfsim}
+
+The fifth powers of the letters form a level, so every theorem holds there by one application of (M2), and again at
+the level reached; \emph{every level} is the schema of these steps (\cref{prop:onestep}). This section gives the levels
+reached from inside, why the exponent is three (\cref{sec:kthree}), the TriStar (\cref{sec:core}) and the dual braid
+monoid (\cref{sec:dualbraid}).
+
+\subsection{The scale maps}
+
+Recall that \(s_m\) is the substitution \(a\mapsto a^m\) of the letters (\cref{sec:cubelaw}).
+
+\begin{metatheorem}[the scale maps on \(\mathrm{Q}_6\)]\label{prop:scale}\leavevmode
+\begin{enumerate}
+\item At every odd \(m\), \(s_m\) carries the relations of \(\mathrm{Q}_6\) to relations
+  (\cref{thm:quandlemonoids}(5)). Applied to a congruence taken as a premise, at \(m=3\) and \(m=9\), it is not a derived
+  rule: \(S_5\) (\cref{tab:apartmodels}) identifies \(\tri{x}{x}{x}\) with \(\tri{y}{z}{\tri{y}{z}{y}}\), and \(x\) with \(xxxyxxz\), but keeps
+  their images under \(s_3\) and \(s_9\) apart. The internal form of \(s_m\) is a step, one closed proof at each written
+  \(m\): at \(m=3\) by \cref{cor:levels}, from \(m\) to \(m+6\) by \cref{prop:lapback}(1), and at \(m=5\) by \cref{prop:levelmap}(1). Every odd
+  \(m\) is reached in \(O(\log m)\) such steps, but by no closed derivations of bounded size (\cref{prop:onestep}).
+\item At \(m\equiv1,5\pmod6\), \(s_m\) is one to one on \(\mathrm{Q}_6\) (\cref{thm:quandlemonoids}(5)). At
+  \(m\equiv5\), in the group of \(\mathrm{Q}_6\) and modulo \(L\), it is the inverse on each letter, which is an
+  automorphism. At \(m=1+6j\), \(s_m(w)=w\,L^{j|w|}\). At written \(j\), and for words \(u\), \(v\) of equal length
+  \(n\), \(s_m(u)\tie s_m(v)\) gives \(u\tie v\) by a derivation; this is a schema. Indeed, each letter \(a^m\) is
+  \(a\,a^{6j}\), \(a^6\tie x^6=L\) at every letter (\cref{cor:square}), and \(L\) commutes with every word
+  (\cref{sec:signature}). So \(s_m(u)\tie u\,L^{jn}\) and \(s_m(v)\tie v\,L^{jn}\), and (D\('\)) along \(xx\), used
+  \(3jn\) times, takes off \(L^{jn}\) behind.
+\item At \(m\equiv3\pmod6\), \(s_m(u)=s_m(v)\) exactly when the heap identifies \(u\) and \(v\)
+  (\cref{thm:quandlemonoids}(4),(5) at \(k=d=3\)). So \(s_3\) and \(s_9\) fold: they identify the images of the nine
+  classes of length \(2\), three by three. The map \(s_2\) breaks each relation \(b\,a^3=a^3\,\tau_a(b)\) with \(b\ne a\)
+  (\cref{thm:quandlemonoids}(5)).
+\end{enumerate}
+\end{metatheorem}
+
+\subsection{The cycle, the residues, height and shadows}\label{sec:cycle}
+
+The square of the letter of a host turns the slots of the host round; this is the cycle. The load length of a level
+modulo six is its residue, and the power of \(L\) is its height. Scaling composes levels. A shadow is a congruence of the
+heap that the letters keep apart. The statements are read in the model \(\Lambda\) of the pairs \((g,n)\), with \(g\in
+G_0\), \(n\) odd and positive, and \(\lambda(g)\equiv n\pmod6\), under the product of three (\cref{prop:closingletters}).
+The elements of odd length of \(\mathrm{Q}_6\) embed in \(\Lambda\) (\cref{lem:roots}(1)), and \(\mathrm{Q}_6\) embeds in
+its group \(G\).
+
+\begin{definition}[the cycle of a host, and the residue and the height of a level (cycle, residue, height, scaling)]\label{def:cycle}
+At a level the three loads have one length \(n\), its \emph{load length}, because \(X^6\tie Y^6\tie Z^6\)
+(\cref{cor:square}) and congruent words have one length (\cref{rem:count}). Like the length of every word, \(n\) is odd.
+A level is \emph{constant} when its three loads are congruent.
+\begin{enumerate}
+\item The \emph{cycle of a host} of the tree of \cref{lem:roots}(5) turns the three slots of the host round by the
+  square of its letter. At the host \(\langle g_a\rangle\), \(a^2\) carries the slot \(g_a^k\langle g_a^3\rangle\) to the
+  slot \(g_a^{k+2}\langle g_a^3\rangle\), with \(k\) taken modulo three. Three steps make the \emph{full cycle},
+  \(a^6=L\), which is central. A step changes the length by two, and the full cycle raises the power of \(L\) by one. No
+  sense of the cycle is forced. The automorphism \(a\mapsto a^{-1}\) of \(G_0\), which is reading backwards followed by
+  the inverse, exchanges the two senses, and no inner automorphism does so (\cref{prop:shell}(4)).
+\item The \emph{residue} of a non-constant level of load length \(n\) is \(n\) modulo six. Since \(n\) is odd, the
+  residue is \(1\), \(3\) or \(5\), and there is no other case. A constant level has no residue, because the pairs it
+  identifies, those of one length, are the same at every \(n\) (\cref{prop:closingletters}(4)). The residues of the
+  letters, of the cubes and of the fifth powers are those of \(s_1\), \(s_3\) and \(s_5\), and a statement made at one
+  of them is made at that scale map. A level applies one load length \(n\) at its three letters, and so at the three
+  hosts of the TriStar \(S_3\) at once. This follows from the six clauses, by the first sentence of this definition, and
+  is not assumed. The residues are labels. Scaling multiplies the load length and the sixth-power step adds six, so no
+  substitution forced by the rules takes every level of load length \(n\) to one of load length \(n+2\). The cubing takes
+  the letters, of load length \(1\), to the cubes, of load length \(3\), and so changes the residue.
+\item Write \(m=m_0+6h\) with \(m_0\) one of \(1\), \(3\), \(5\). The \emph{height} of \(s_m\) is \(h\), and \(s_m(w)\tie
+  s_{m_0}(w)\,L^{h|w|}\) (\cref{prop:lapback}(1), \cref{cor:levels}(2)). The sixth-power step (M3), which is the step
+  between levels that keeps the residue, raises the height by one.
+\item \emph{Scaling} is the composite \(f\circ g\) of two levels, with \(g\) read at \(f\). On the residues of the scale
+  maps it is the product modulo six: \(s_5\circ s_5=s_1\), and \(s_3\circ s_m=s_3\) modulo \(L\) at each written odd
+  \(m\) (\cref{cor:levels}(2)). Under scaling, the residues form the monoid of \(1\), \(5\) and \(3\), in which \(3\) is
+  absorbing. The scaling by \(s_3\) is the \emph{cubing}. The tower of cubes is the cubing repeated
+  (\cref{cor:levels}(1)), and its levels \(s_{3^j}\), \(j\ge1\), have residue \(3\) and lie at the heights
+  \((3^{j-1}-1)/2\).
+\end{enumerate}
+\end{definition}
+
+The \emph{kernel congruence} of a level \(f\) is the set of pairs of strings \(u\), \(v\) of \(\mathrm{Q}_6\) with
+\(f(u)=f(v)\) in \(\Lambda\), that is, the congruences of \(\mathrm{Q}_6\) that \(f\) gives at odd length. By
+\cref{prop:closingletters}(4), it is fixed by the residue, and at a constant level it identifies the pairs of one length.
+
+\begin{metatheorem}[the cycle and the rotation]\label{prop:views}\leavevmode
+\begin{enumerate}
+\item The load \(a^m\) of a scale map turns the slots of the host \(\langle g_a\rangle\) by \(m\) places modulo three. It
+  turns them by one place at residue \(1\) and by one place back at residue \(5\). At residue \(3\) it turns them by
+  none, since \(a^3=\tau_a\) lies in the stabilizer of the leg from that host to the TriStar \(S_3\). Each step of the
+  cycle moves it by two places.
+\item The \emph{rotation} \(r\colon x\mapsto y\mapsto z\mapsto x\) of the letters turns the three legs of a TriStar
+  about its centre. The turn \(R'=x^3z^3\) realizes it, with \(b\,R'\tie R'\,r(b)\) in front of every word by two cube
+  clauses, and the turn \(R=x^3y^3\) realizes it in the opposite sense, with \(b\,R\tie R\,r^{-1}(b)\)
+  (\cref{prop:cubeclauses}(3)). So \(R'^{-1}bR'=r(b)=RbR^{-1}\) in \(G\). The half twists of the TriStar itself
+  (\cref{prop:helices}) exchange the two turns, \(R'=a^{-9}R\,a^9=a^{-3}R\,a^3\) at each letter \(a\), and so does each
+  transposition of the letters. The turn of a TriStar is therefore the class \(\{R,R'\}\), and neither member is forced.
+  \(R^3\tie x^{18}=L^3\) and \(R'^3\tie L^3\) (\cref{cor:turns}): the rotation closes at \(L\) per step, and the cycle at
+  \(L\) per three steps. Modulo \(L\), each turn lies in the stabilizer \(S_3\) of the TriStar \(S_3\); it fixes that
+  TriStar and no host, and it permutes the three legs cyclically. The rotation commutes with every scale map, and it
+  keeps the load length of every level and its kernel congruence. No congruence changes under the rotation; what it
+  moves are statements that name a typing, such as the statement that a word is self-dual in the typing of \(y\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) \(g_a^m\) carries the slot \(g_a^k\langle g_a^3\rangle\) to \(g_a^{k+m}\langle g_a^3\rangle\), and \(g_a^3\) is the
+transposition \(\tau_a\) of \(S_3\), which fixes the leg \(\langle g_a^3\rangle\) (\cref{lem:roots}(5)). (2) The clause
+at \(x\) gives \(b\,x^3\tie x^3\,\tau_x(b)\), and the clause at \(z\) gives \(\tau_x(b)\,z^3\tie z^3\,\tau_z\tau_x(b)\),
+each in front of every word; and \(\tau_z\tau_x\) is \(r\). At \(R\), the same two steps give \(\tau_y\tau_x=r^{-1}\). By
+\cref{cor:turns}, \((x^3y^3)^3\tie x^{18}\), and its relabelling that keeps \(x\) gives the same for \(x^3z^3\). Three
+uses of the clause at \(x\) give \(y^3x^3\tie x^3z^3\), so \(R\,x^3=x^3\,y^3x^3\tie x^3\,x^3z^3=x^3R'\); that is,
+\(R'=x^{-3}R\,x^3\) in \(G\), and its relabellings give the other letters. Modulo \(L\), \(R\) is \(\tau_x\tau_y\), which
+has order three in \(S_3\), and \(S_3\) acts faithfully on the three legs of its TriStar. An element of the stabilizer of
+a host, a conjugate of \(\langle g_a\rangle\), has an image in \(S_3\) of order at most two, so \(R\) fixes no host. The
+relabellings act as \(S_3\) on the letters. The one subgroup of order three of this \(S_3\) is generated by \(r\), and
+also by \(r^{-1}\), and each transposition exchanges these two. A relabelling keeps the prelude
+(\cref{thm:presentations}(1)), so it is an automorphism of \(\mathrm{Q}_6\) that keeps the length, carries \(\tau_a\) to
+\(\tau_{r(a)}\) and commutes with \(s_m\). It therefore keeps the kernel congruence of every level, which
+\cref{prop:closingletters}(4) reads off the residue.
+\end{proof}
+
+\begin{metatheorem}[the 3+1 cycle of a TriStar: its half twists and its turn]\label{prop:helices}
+Let \(gS_3\) be a TriStar of the tree of \cref{lem:roots}(5), and let \(\hat S\) be the elements of the group of
+\(\mathrm{Q}_6\) that lie over its stabilizer, read in the pairs \((h,n)\) of \(G_0\times\mathbb Z\) with
+\(n\equiv\lambda(h)\pmod 6\), where \(n\) is the length.
+\begin{enumerate}
+\item Over a transposition, the elements of \(\hat S\) are the conjugates by \(g\) of \(a^3L^j\), \(j\) an integer, whose
+  squares are \(L^{2j+1}\). Over a \(3\)-cycle, they are the conjugates by \(g\) of \(R\,L^j\) or of \(R'L^j\), with
+  \(R=x^3y^3\) and \(R'=x^3z^3\), whose cubes are \(L^{3j+3}\).
+\item Take one element over each transposition and one over a \(3\)-cycle, and let them close at one power \(L^k\),
+  \(k\) positive, each by its order modulo \(L\): the square of each of the first three and the cube of the last, as in
+  the relation \(u^2=v^3\) of the trefoil group. This happens exactly when \(k=3n\) with \(n\) odd. The elements are then
+  the conjugates by \(g\) of \(a^{9n}\), \(a=x,y,z\), and of \(R\,L^{n-1}\) or \(R'L^{n-1}\); these are the images under
+  \(s_n\) of \(x^9\), \(y^9\), \(z^9\) and of \(R\) or \(R'\). So at every TriStar and every such \(n\) they are three
+  \emph{half twists}, one on each leg, together with the turn class \(\{R,R'\}\) of its centre, unique up to the
+  relabellings. Each half twist exchanges \(R\) and \(R'\) (\cref{prop:views}(2)). The four, closing at \(L^{3n}\), form
+  the \emph{3+1 cycle} of the TriStar. At \(n=1\) this is the trefoil relation \(d\,d\tie R\,R\,R\tie x^{18}\) of
+  \cref{sec:dualbraid}, with \(d=x^3y^3x^3=z^9\).
+\item Conjugation by \(R\) turns the three half twists round as it turns the letters, \(R\,a^9R^{-1}=r(a)^9\). As a
+  group, \(x^9\), \(y^9\), \(z^9\) and \(R\) generate \(\hat S\) at the TriStar \(S_3\); as a monoid, they give neither
+  \(L\) nor \(a^3\).
+\item The half twist \(a^9=a^3L\) is the load of \(s_9\), of residue \(3\) at height one. Like \(a^3\), it turns no slot
+  of the host \(\langle g_a\rangle\) and fixes the leg from that host to the TriStar, and the two differ by height alone.
+  The plain cubes close at the same power, \((a^3)^6=L^3=R^3\), but by six steps and not by their order.
+\item No single element of the group turns both the slots of a host and the legs of a TriStar. Two elements do: the
+  letter of a host, and the turn. Their product, a screw such as \(x\,R\), fixes no TriStar and no host, and it moves
+  along an axis of the tree by two legs at each step. It therefore has infinite order in \(G_0\), where \(L\) is
+  \(1\), and no power of it is a power of \(L\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The stabilizer \(S_3\) of the TriStar \(S_3\) is generated by the images of the cubes. So the elements of the group
+over it are generated by the cubes and \(L\), which generates the kernel of the map to \(G_0\). Over \(\tau_a\) they are
+therefore the \(a^3L^j\), and over the two \(3\)-cycles the \(R\,L^j\) and \(R'L^j\). Moreover \((a^3)^2=a^6=L\),
+\(R^3\tie L^3\) and \(R'^3\tie L^3\) (\cref{cor:turns}), and \(L\) is central. Conjugation by \(g\) carries all of this
+to \(gS_3\). (2) The equations \(2j+1=3j'+3=k\) hold exactly when \(k\) is odd and a multiple of three, with \(k=3n\),
+\(j=(3n-1)/2\) and \(j'=n-1\). Then \(a^3L^{(3n-1)/2}=a^{9n}\), and \(s_n(R)=x^{3n}y^{3n}=R\,L^{n-1}\) at odd \(n\),
+since \(a^{3n}=a^3L^{(n-1)/2}\). A relabelling permutes the letters and the cubes and keeps \(\hat S\) at the TriStar
+\(S_3\), and a transposition of the letters carries \(R\) to a word equal to \(R'\) (\cref{cor:turns}). Three uses of the
+clause at \(x\) give \(y^3x^3\tie x^3z^3\), so \(d\tie x^6z^3\tie z^9\) (\cref{cor:square}). (3) \(b\,R\tie
+R\,r^{-1}(b)\) in front of every word (\cref{prop:views}(2)), so \(R\,b\,R^{-1}= r(b)\) in the group, and
+\(R\,a^9R^{-1}=r(a)^9\). From \(R\,x^3=z^9\) we get \(x^3=R^{-1}z^9\), and likewise \(y^3\) and \(z^3\); and
+\(L=x^9(x^3)^{-1}\). (4) \(a^9=a^3a^6=a^3L=s_9(a)\), since \(9=3+6\). Modulo \(L\), both are \(\tau_a\), which turns no
+slot of \(\langle g_a\rangle\) and fixes the leg \(\langle g_a^3\rangle\) (\cref{prop:views}(1)). (5) An element that
+fixes two vertices of a tree fixes the path between them \cite{Serre1980}. An element that turns the legs of a TriStar
+fixes that TriStar, and one that turns the slots of a host fixes that host. So an element doing both fixes the first
+leg of the path from the host, which is one of its slots, and therefore does not turn the slots. The screw is computed
+in \(G_0\) acting on \(T\) (\texttt{cycle.py}).
+\end{proof}
+
+\noindent The closings of (2) are chains at the letters at \(n=1\), \(3\) and \(5\) (\decl{Helices.helix*}), as is
+\((a^9)^2\tie a^{18}\tie R^3\) in front of every word (\decl{HostBonds.turn\_*}); at each larger odd \(n\) they are open.
+
+\begin{proposition}[the cubes against the turn]\label{prop:cubeturns}
+Over \(\mathcal K_{11}\), at word variables \(a\), \(w\):
+\begin{enumerate}
+\item At each relabelling \(p\), \(q\), \(r\) of the three letters, the cube of a letter reverses the turn of the two
+  others, \(r^3p^3q^3\,a\,w\tie q^3p^3r^3\,a\,w\), and so does its half twist, \(r^9p^3q^3\,a\,w\tie q^3p^3r^9\,a\,w\).
+\item At any two letters \(p\ne q\), the level \(s_3\) keeps the turn up to \(L^2\), \(p^9q^9\,w\tie p^3q^3p^{12}\,w\).
+  At each letter \(r\), \(p\) and \(q\) among them, the images under \(s_3\) of the turn \(p^3q^3\) followed by the step
+  \(r^2\) of a cycle (\cref{def:cycle}(1)) and preceded by it are congruent, \(p^9q^9r^6\,w\tie r^6p^9q^9\,w\).
+\item At any two letters \(q\ne r\), \(q^{15}a\,w\tie q^3r^{12}a\,w\) and \(q^{25}a\,w\tie q\,r^{24}a\,w\).
+\end{enumerate}
+Each is a chain, and every family is stated at each member of its permutation family (\decl{CubeTurns.rev\_*},
+\decl{revd\_*}, \decl{keep\_*}, \decl{comm\_*}, \decl{sc35\_*}, \decl{sc55\_*}).
+\end{proposition}
+
+\begin{definition}[a congruence of the heap that the letters keep apart (shadow)]\label{def:shadow}
+A \emph{shadow} is a congruence \(u\tie v\) of two strings, taken in front of every word when they have even length,
+such that its image at the cubes, \(s_3(u)\tie s_3(v)\), is derived and \(u\ne v\) in \(\mathrm{Q}_6\). The two strings
+have one length and one product of the \(\tau_a\) in \(S_3\), and the congruence itself is not derived. By
+\cref{prop:closingletters}(4), it holds at every non-constant level of residue \(3\) and at no level of the two other
+residues, which are one to one. It is thus seen at the cubes and not at the letters. The cubing makes it
+(\cref{cor:levels}(2)), and neither the height, which keeps the residue, nor the rotation undoes it
+(\cref{prop:views}(2)). The derivation of \(s_3(u)\tie s_3(v)\), where it is written, is a theorem; that \(u\) and \(v\)
+are apart is a metatheorem. The constant levels identify every pair of one length, \(x\tie y\) among them. The
+definition keeps to the non-constant levels, where the heap is the one kernel congruence other than that of
+\(\mathrm{Q}_6\); this restriction is a convention, an identification.
+\end{definition}
+
+For example, \(xx\tie yy\) is a shadow: \(s_3(xx)=x^6\tie y^6=s_3(yy)\) (\cref{cor:square}), while \(g_x^2\ne g_y^2\) in
+\(G_0\), as the normal form of the amalgam shows. Two further shadows are the fold of \cref{sec:core-act}, \(b\,a\tie
+a\,\tau_a(b)\) at each pair of letters, whose image at the cubes is the cube clause applied three times, and the braid
+relation \(xyx\tie yxy\), which is a theorem at the cubes (\cref{sec:mergeinj}) and fails at the letters. Two
+strings of different lengths form no shadow, because no non-constant level identifies them. That the two sides of a
+shadow are apart is read in the kernel congruence of the letters, which is that of \(\mathrm{Q}_6\), and this is not
+itself a shadow. At the lengths \(3\) and \(5\), the shadows are \(108\) and \(7{,}038\) pairs of classes of
+\(\mathrm{Q}_6\).
+
+\subsection{The level map}\label{sec:levelmap}
+
+At a substitution, \cref{prop:scale}(1) takes in the kernel the form of the \emph{level map} \(s_5\),
+\(a\mapsto a^5\). Modulo \(L\) it is \(a\mapsto a^{-1}\), an automorphism, and on the residues it is \(m\mapsto-m\)
+modulo six, which reverses the cycle (\cref{def:cycle}(1)).
+
+\begin{derivedrule}[the law at the fifth powers holds in the law (the level map)]\label{prop:levelmap}\leavevmode
+\begin{enumerate}
+\item At any substitution \((X,Y,Z)\), each cube clause at \((X^5,Y^5,Z^5)\) holds in the prelude at \((X,Y,Z)\). The
+  clause \(b^5a^{15}\tie a^{15}\tau_a(b)^5\) is obtained by passing each letter of \(b^5\) across the five cubes of
+  \(a^{15}\), by (S2). The rest follows there. The core holds at every substitution, so the nestings and the
+  cancellations of \cref{thm:prelude}(1) at \((X^5,Y^5,Z^5)\) are its instances. The clauses behind are flips (S1), or
+  \(25\) steps behind the term with the sixth-power relation. And \(X^{30}\tie Y^{30}\) is five steps of the sixth-power
+  relation. Each clause is proved at any three words, so it holds again at \((X^{25},Y^{25},Z^{25})\) with no derivation
+  written.
+\item The twist of each clause of (1) is that clause at the twisted substitution, because \(s_5\) acts letter by letter
+  and so commutes with the twelve maps of the letters.
+\end{enumerate}
+\end{derivedrule}
+
+\noindent So every theorem of the kernel holds at \((X^5,Y^5,Z^5)\) by one application of (M2). The twists are the
+symmetry of the law itself, (M1): the twist of a theorem is that theorem at the twisted substitution, by one
+application. Both statements are schemas. Over the cube law, the nesting at \(a^5\) and the cancellation along a doubled
+\(a^5\) are needed as well, and they hold (\cref{rem:cubelaw}(1)). At the letters, the clauses are chains:
+
+\begin{theorem}[the clauses at the cubes and at the fifth powers of the letters]\label{thm:cubesfifths}
+At \((x^3,y^3,z^3)\) and at \((x^5,y^5,z^5)\), each of the six cube clauses holds in front of every word and behind every
+word: \(b^m(a^m)^3w\tie(a^m)^3\tau_a(b)^mw\) and \(w\,b^m(a^m)^3\tie w\,(a^m)^3\tau_a(b)^m\) at every word \(w\), for
+\(m=3\) and \(m=5\), each letter \(a\) and each other letter \(b\).
+\end{theorem}
+
+\begin{proof}
+Each letter of \(b^m\) passes across the \(m\) cubes of \(a^{3m}\) by (S2), and each crossing turns it by \(\tau_a\), an
+odd number of times in all. Behind every word, the clauses are the flips (S1). Each is a chain
+(\decl{Spine.Kernel.colour\_F\_yx}, \decl{Spine.Kernel.colour\_B\_yx}, \decl{Spine.Kernel.lv5F\_yx},
+\decl{Spine.Kernel.lv5B\_yx} and their kin, \cref{app:formal}).
+\end{proof}
+
+\begin{metatheorem}[\(L\)'s step both ways]\label{prop:lapback}\leavevmode
+\begin{enumerate}
+\item At a level, the law at \((X^m,Y^m,Z^m)\) and the law at \((X^{m+6},Y^{m+6},Z^{m+6})\) give each other at each
+  written \(m\). Forward, this is (M3): \(X^6\) commutes with \(X^m\), \(Y^m\), \(Z^m\) in front of every word, because
+  \(X^6\tie Y^6\tie Z^6\) there (\cref{cor:square}). Backward, each \(L\) is taken to one end and cancelled; this is (M3)
+  read backwards.
+\item So the levels are periodic in the length, with period six and three seeds: the lengths \(1\), \(3\) and \(5\), one
+  in each residue (\cref{def:cycle}), each closed in the kernel. \(x^9\) is \(x^3\) behind one factor \(L\), and
+  \(x^{27}\) is \(x^3\) behind four. The level \(a\mapsto a^7\) is one application of the step, which takes the level
+  \(m\) to \(7m\) at \(a\mapsto a\,x^6\).
+\item The clause behind and the sixth-power relation of the kernel hold at \((x^7,y^7,z^7)\) and
+  \((x^{49},y^{49},z^{49})\), each as an instance of the theorem stated at a variable substitution with its rules as
+  hypotheses.
+\end{enumerate}
+\end{metatheorem}
+
+\noindent A theorem stated at a variable substitution, with its rules as hypotheses, holds at every level by
+instantiation alone; this is a schema, and (3) gives two of its written members.
+Three substitution maps reach each written odd level \(m\) from the level \(1\) in \(O(\log m)\) applications
+(\cref{prop:onestep}). No finite set of rules true in \(\mathrm{Q}_6\), however, gives the law at every level by closed
+derivations of bounded size (\cref{prop:onestep}).

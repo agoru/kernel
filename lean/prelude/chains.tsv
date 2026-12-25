@@ -1,0 +1,540 @@
+t0001	[T T [F F F]]	[T F [F F B]]	
+t0002	[T T [B B B]]	[T B [B B F]]	
+t0003	[T F [T T T]]	[T T [T T B]]	
+t0004	[T F [B B B]]	[T B [B B T]]	
+t0005	[T B [T T T]]	[T T [T T F]]	
+t0006	[T B [F F F]]	[T F [F F T]]	
+t0007	[F F [F F [F F F]]]	[T T [T T [T T F]]]	
+t0008	[F F [F F [F F F]]]	[B B [B B [B B F]]]	
+t0009	[T T [T T [T T T]]]	[T F [F F [F F F]]]	
+t0010	[T T [T T [T T T]]]	[T B [B B [B B B]]]	
+t0011	[[[w1 F F] F F] F F]	[[[w1 T T] T T] T T]	w1
+t0012	[[[w1 F F] F F] F F]	[[[w1 B B] B B] B B]	w1
+t0013	[T T [T T [T T w1]]]	[F F [F F [F F w1]]]	w1
+t0014	[T T [T T [T T w1]]]	[B B [B B [B B w1]]]	w1
+t0015	[T T [T T [T T F]]]	[T T [T B [T T T]]]	
+t0016	[T T [T T [T T F]]]	[F F [F F [F F F]]]	
+t0017	[T T [T T [T T F]]]	[B B [B T [B B B]]]	
+t0018	[T T [T T [T T B]]]	[T T [T F [T T T]]]	
+t0019	[T T [T T [T F F]]]	[T T [B B [T T T]]]	
+t0020	[T T [T T F]]	[T B [T T T]]	
+t0021	[T T [T T [F F F]]]	[T T [T F [F F B]]]	
+t0022	[T T [T T B]]	[T F [T T T]]	
+t0023	[T T [T T [B B B]]]	[T T [T B [B B F]]]	
+t0024	[T T [T T [B B B]]]	[T T [B B [B F F]]]	
+t0025	[T T [T F T]]	[B T [T T T]]	
+t0026	[T T [T F [T F F]]]	[B T [T T [T F F]]]	
+t0027	[T T [T F F]]	[B B [T T T]]	
+t0028	[T T [T F [F F T]]]	[F F [F B [B B T]]]	
+t0029	[T T [T F [F F F]]]	[F F [F B [B B F]]]	
+t0030	[T T [T B [F F F]]]	[F B [B B [T T T]]]	
+t0031	[T T [T B [B B B]]]	[T T [B B [B F B]]]	
+t0032	[T T [T B [B B B]]]	[F T [T T [B B B]]]	
+t0033	[T T [F T [T T B]]]	[T T [F F [T T T]]]	
+t0034	[T T [F T [F F F]]]	[T T [F F [F F B]]]	
+t0035	[T T [F T [B B B]]]	[T T [F B [B B F]]]	
+t0036	[T T [B T [T T B]]]	[T T [B F [T T T]]]	
+t0037	[T T [B T [F F F]]]	[T T [B F [F F B]]]	
+t0038	[T T [B T [B B B]]]	[T T [B B [B B F]]]	
+t0039	[T T [B B B]]	[B B [B F F]]	
+t0040	[T F [T T [T T B]]]	[T F [T F [T T T]]]	
+t0041	[T F [T T [B B B]]]	[T F [T B [B B F]]]	
+t0042	[T F [T T [B B B]]]	[T B [B B [T F F]]]	
+t0043	[T F [F T [T T B]]]	[T F [F F [T T T]]]	
+t0044	[T F [F F T]]	[T B [F F F]]	
+t0045	[T F [F F [F F F]]]	[T B [B B [B B B]]]	
+t0046	[T B [T T [T T B]]]	[T B [T F [T T T]]]	
+t0047	[T B [F T [T T B]]]	[T B [F F [T T T]]]	
+t0048	[F T [T T B]]	[F F [T T T]]	
+t0049	[F T [F T [T T B]]]	[F T [F F [T T T]]]	
+t0050	[F T [F F F]]	[F F [F F B]]	
+t0051	[F T [B B B]]	[F B [B B F]]	
+t0052	[F F [T T [T T B]]]	[F F [T F [T T T]]]	
+t0053	[F F [T T [T B F]]]	[F F [F B [T T T]]]	
+t0054	[F F [T T [B B B]]]	[F B [B B [T F F]]]	
+t0055	[F F [F T [T T B]]]	[F F [F F [T T T]]]	
+t0056	[F F [B T [T T B]]]	[F F [B F [T T T]]]	
+t0057	[F F [B B B]]	[F B [B B T]]	
+t0058	[B T [T T [T T B]]]	[B T [T F [T T T]]]	
+t0059	[B T [T T B]]	[B F [T T T]]	
+t0060	[B T [F T [T T B]]]	[B T [F F [T T T]]]	
+t0061	[B T [F F F]]	[B F [F F B]]	
+t0062	[B T [B B B]]	[B B [B B F]]	
+t0063	[T F [F F w1]]	[F F [F B w1]]	w1
+t0064	[T B [B B w1]]	[B B [B F w1]]	w1
+t0065	[F T [T T w1]]	[T T [T B w1]]	w1
+t0066	[F B [B B w1]]	[B B [B T w1]]	w1
+t0067	[B T [T T w1]]	[T T [T F w1]]	w1
+t0068	[B F [F F w1]]	[F F [F T w1]]	w1
+t0069	[[w1 w2 w3] w4 w5]	[w1 [w2 w3 w4] w5]	w1 w2 w3 w4 w5
+t0070	[[w1 w2 T] w3 w4]	[w1 [w2 T w3] w4]	w1 w2 w3 w4
+t0071	[[w1 w2 F] w3 w4]	[w1 [w2 F w3] w4]	w1 w2 w3 w4
+t0072	[[w1 w2 B] w3 w4]	[w1 [w2 B w3] w4]	w1 w2 w3 w4
+t0073	[w1 [w2 T w3] w4]	[w1 w2 [T w3 w4]]	w1 w2 w3 w4
+t0074	[w1 [w2 F w3] w4]	[w1 w2 [F w3 w4]]	w1 w2 w3 w4
+t0075	[w1 [w2 B w3] w4]	[w1 w2 [B w3 w4]]	w1 w2 w3 w4
+t0076	[T T [T T [T T [T F F]]]]	[T F [T T [T T [T T F]]]]	
+t0077	[T T [T T [T T F]]]	[F T [T T [T T T]]]	
+t0078	[T T [T T [T T [F F F]]]]	[T T [T F [F F [B B B]]]]	
+t0079	[T T [T T [T T [F F F]]]]	[F T [T T [T T [T F F]]]]	
+t0080	[T T [T F [F F [F F F]]]]	[T T [T B [B B [B B B]]]]	
+t0081	[T T [F T [T T [T T T]]]]	[T T [B B [B B [B B F]]]]	
+t0082	[T T [F F [F F [F F F]]]]	[T T [B B [B B [B B F]]]]	
+t0083	[T F [T T [T T [T T F]]]]	[T F [F F [F F [F F F]]]]	
+t0084	[F T [T T [T T T]]]	[F F [F F [F F F]]]	
+t0085	[F T [T T [T T T]]]	[B B [B B [B B F]]]	
+t0086	[[[[w1 T [T T T]] [T T T] [T T T]] T T] T T]	[[[[w1 [T T T] [T T T]] [T T T] T] T T] T T]	w1
+t0087	[[[[w1 T [T T T]] [T T T] [T T T]] F F] F F]	[[[[w1 [T T T] [T T T]] [T T T] T] F F] F F]	w1
+t0088	[[[[w1 T [T T T]] [T T T] [T T T]] B B] B B]	[[[[w1 [T T T] [T T T]] [T T T] T] B B] B B]	w1
+t0089	[[[[w1 T [T T T]] [T T T] [T T T]] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 [T T T] [T T T]] [T T T] T] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0090	[[[[w1 T [T T T]] [T T T] [T T T]] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 [T T T] [T T T]] [T T T] T] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0091	[[[[w1 T [T T T]] [T T T] [T T T]] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 [T T T] [T T T]] [T T T] T] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0092	[[[[w1 F [F F F]] [F F F] [F F F]] T T] T T]	[[[[w1 [F F F] [F F F]] [F F F] F] T T] T T]	w1
+t0093	[[[[w1 F [F F F]] [F F F] [F F F]] F F] F F]	[[[[w1 [F F F] [F F F]] [F F F] F] F F] F F]	w1
+t0094	[[[[w1 F [F F F]] [F F F] [F F F]] B B] B B]	[[[[w1 [F F F] [F F F]] [F F F] F] B B] B B]	w1
+t0095	[[[[w1 F [F F F]] [F F F] [F F F]] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 [F F F] [F F F]] [F F F] F] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0096	[[[[w1 F [F F F]] [F F F] [F F F]] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 [F F F] [F F F]] [F F F] F] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0097	[[[[w1 F [F F F]] [F F F] [F F F]] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 [F F F] [F F F]] [F F F] F] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0098	[[[[w1 B [B B B]] [B B B] [B B B]] T T] T T]	[[[[w1 [B B B] [B B B]] [B B B] B] T T] T T]	w1
+t0099	[[[[w1 B [B B B]] [B B B] [B B B]] F F] F F]	[[[[w1 [B B B] [B B B]] [B B B] B] F F] F F]	w1
+t0100	[[[[w1 B [B B B]] [B B B] [B B B]] B B] B B]	[[[[w1 [B B B] [B B B]] [B B B] B] B B] B B]	w1
+t0101	[[[[w1 B [B B B]] [B B B] [B B B]] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 [B B B] [B B B]] [B B B] B] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0102	[[[[w1 B [B B B]] [B B B] [B B B]] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 [B B B] [B B B]] [B B B] B] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0103	[[[[w1 B [B B B]] [B B B] [B B B]] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 [B B B] [B B B]] [B B B] B] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0104	[[[[w1 [T T T] T] T T] T T] T T]	[[[[w1 T T] T [T T T]] T T] T T]	w1
+t0105	[[[[w1 [T T T] T] T T] F F] F F]	[[[[w1 T T] T [T T T]] F F] F F]	w1
+t0106	[[[[w1 [T T T] T] T T] B B] B B]	[[[[w1 T T] T [T T T]] B B] B B]	w1
+t0107	[[[[w1 [T T T] T] T T] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 T T] T [T T T]] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0108	[[[[w1 [T T T] T] T T] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 T T] T [T T T]] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0109	[[[[w1 [T T T] T] T T] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 T T] T [T T T]] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0110	[[[[w1 [F F F] F] F F] T T] T T]	[[[[w1 F F] F [F F F]] T T] T T]	w1
+t0111	[[[[w1 [F F F] F] F F] F F] F F]	[[[[w1 F F] F [F F F]] F F] F F]	w1
+t0112	[[[[w1 [F F F] F] F F] B B] B B]	[[[[w1 F F] F [F F F]] B B] B B]	w1
+t0113	[[[[w1 [F F F] F] F F] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 F F] F [F F F]] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0114	[[[[w1 [F F F] F] F F] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 F F] F [F F F]] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0115	[[[[w1 [F F F] F] F F] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 F F] F [F F F]] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0116	[[[[w1 [B B B] B] B B] T T] T T]	[[[[w1 B B] B [B B B]] T T] T T]	w1
+t0117	[[[[w1 [B B B] B] B B] F F] F F]	[[[[w1 B B] B [B B B]] F F] F F]	w1
+t0118	[[[[w1 [B B B] B] B B] B B] B B]	[[[[w1 B B] B [B B B]] B B] B B]	w1
+t0119	[[[[w1 [B B B] B] B B] [T T T] [T T T]] [T T T] [T T T]]	[[[[w1 B B] B [B B B]] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0120	[[[[w1 [B B B] B] B B] [F F F] [F F F]] [F F F] [F F F]]	[[[[w1 B B] B [B B B]] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0121	[[[[w1 [B B B] B] B B] [B B B] [B B B]] [B B B] [B B B]]	[[[[w1 B B] B [B B B]] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0122	[T T [T T [T [T T T] [[T T T] [T T T] w1]]]]	[T T [T T [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0123	[F F [F F [T [T T T] [[T T T] [T T T] w1]]]]	[F F [F F [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0124	[B B [B B [T [T T T] [[T T T] [T T T] w1]]]]	[B B [B B [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0125	[[T T T] [T T T] [[T T T] [T T T] [T [T T T] [[T T T] [T T T] w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0126	[[F F F] [F F F] [[F F F] [F F F] [T [T T T] [[T T T] [T T T] w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0127	[[B B B] [B B B] [[B B B] [B B B] [T [T T T] [[T T T] [T T T] w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [[T T T] [T T T] [[T T T] T w1]]]]	w1
+t0128	[T T [T T [F [F F F] [[F F F] [F F F] w1]]]]	[T T [T T [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0129	[F F [F F [F [F F F] [[F F F] [F F F] w1]]]]	[F F [F F [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0130	[B B [B B [F [F F F] [[F F F] [F F F] w1]]]]	[B B [B B [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0131	[[T T T] [T T T] [[T T T] [T T T] [F [F F F] [[F F F] [F F F] w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0132	[[F F F] [F F F] [[F F F] [F F F] [F [F F F] [[F F F] [F F F] w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0133	[[B B B] [B B B] [[B B B] [B B B] [F [F F F] [[F F F] [F F F] w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [[F F F] [F F F] [[F F F] F w1]]]]	w1
+t0134	[T T [T T [B [B B B] [[B B B] [B B B] w1]]]]	[T T [T T [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0135	[F F [F F [B [B B B] [[B B B] [B B B] w1]]]]	[F F [F F [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0136	[B B [B B [B [B B B] [[B B B] [B B B] w1]]]]	[B B [B B [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0137	[[T T T] [T T T] [[T T T] [T T T] [B [B B B] [[B B B] [B B B] w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0138	[[F F F] [F F F] [[F F F] [F F F] [B [B B B] [[B B B] [B B B] w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0139	[[B B B] [B B B] [[B B B] [B B B] [B [B B B] [[B B B] [B B B] w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] [[B B B] B w1]]]]	w1
+t0140	[T T [T T [[T T T] T [T T w1]]]]	[T T [T T [T T [T [T T T] w1]]]]	w1
+t0141	[F F [F F [[T T T] T [T T w1]]]]	[F F [F F [T T [T [T T T] w1]]]]	w1
+t0142	[B B [B B [[T T T] T [T T w1]]]]	[B B [B B [T T [T [T T T] w1]]]]	w1
+t0143	[[T T T] [T T T] [[T T T] [T T T] [[T T T] T [T T w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [T T [T [T T T] w1]]]]	w1
+t0144	[[F F F] [F F F] [[F F F] [F F F] [[T T T] T [T T w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [T T [T [T T T] w1]]]]	w1
+t0145	[[B B B] [B B B] [[B B B] [B B B] [[T T T] T [T T w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [T T [T [T T T] w1]]]]	w1
+t0146	[T T [T T [[F F F] F [F F w1]]]]	[T T [T T [F F [F [F F F] w1]]]]	w1
+t0147	[F F [F F [[F F F] F [F F w1]]]]	[F F [F F [F F [F [F F F] w1]]]]	w1
+t0148	[B B [B B [[F F F] F [F F w1]]]]	[B B [B B [F F [F [F F F] w1]]]]	w1
+t0149	[[T T T] [T T T] [[T T T] [T T T] [[F F F] F [F F w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [F F [F [F F F] w1]]]]	w1
+t0150	[[F F F] [F F F] [[F F F] [F F F] [[F F F] F [F F w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [F F [F [F F F] w1]]]]	w1
+t0151	[[B B B] [B B B] [[B B B] [B B B] [[F F F] F [F F w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [F F [F [F F F] w1]]]]	w1
+t0152	[T T [T T [[B B B] B [B B w1]]]]	[T T [T T [B B [B [B B B] w1]]]]	w1
+t0153	[F F [F F [[B B B] B [B B w1]]]]	[F F [F F [B B [B [B B B] w1]]]]	w1
+t0154	[B B [B B [[B B B] B [B B w1]]]]	[B B [B B [B B [B [B B B] w1]]]]	w1
+t0155	[[T T T] [T T T] [[T T T] [T T T] [[B B B] B [B B w1]]]]	[[T T T] [T T T] [[T T T] [T T T] [B B [B [B B B] w1]]]]	w1
+t0156	[[F F F] [F F F] [[F F F] [F F F] [[B B B] B [B B w1]]]]	[[F F F] [F F F] [[F F F] [F F F] [B B [B [B B B] w1]]]]	w1
+t0157	[[B B B] [B B B] [[B B B] [B B B] [[B B B] B [B B w1]]]]	[[B B B] [B B B] [[B B B] [B B B] [B B [B [B B B] w1]]]]	w1
+t0158	[T T [T T [[T T T] [T T T] [T T T]]]]	[T T [T [T T T] [[T T T] [T T T] T]]]	
+t0159	[F F [F T [[T T T] [T T T] [T T T]]]]	[F F [F [T T T] [[T T T] [T T T] T]]]	
+t0160	[B B [B T [[T T T] [T T T] [T T T]]]]	[B B [B [T T T] [[T T T] [T T T] T]]]	
+t0161	[[T T T] [T T T] [[T T T] T [[T T T] [T T T] [T T T]]]]	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] T]]]	
+t0162	[[F F F] [F F F] [[F F F] T [[T T T] [T T T] [T T T]]]]	[[F F F] [F F F] [[F F F] [T T T] [[T T T] [T T T] T]]]	
+t0163	[[B B B] [B B B] [[B B B] T [[T T T] [T T T] [T T T]]]]	[[B B B] [B B B] [[B B B] [T T T] [[T T T] [T T T] T]]]	
+t0164	[T T [T F [[F F F] [F F F] [F F F]]]]	[T T [T [F F F] [[F F F] [F F F] F]]]	
+t0165	[F F [F F [[F F F] [F F F] [F F F]]]]	[F F [F [F F F] [[F F F] [F F F] F]]]	
+t0166	[B B [B F [[F F F] [F F F] [F F F]]]]	[B B [B [F F F] [[F F F] [F F F] F]]]	
+t0167	[[T T T] [T T T] [[T T T] F [[F F F] [F F F] [F F F]]]]	[[T T T] [T T T] [[T T T] [F F F] [[F F F] [F F F] F]]]	
+t0168	[[F F F] [F F F] [[F F F] F [[F F F] [F F F] [F F F]]]]	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] F]]]	
+t0169	[[B B B] [B B B] [[B B B] F [[F F F] [F F F] [F F F]]]]	[[B B B] [B B B] [[B B B] [F F F] [[F F F] [F F F] F]]]	
+t0170	[T T [T B [[B B B] [B B B] [B B B]]]]	[T T [T [B B B] [[B B B] [B B B] B]]]	
+t0171	[F F [F B [[B B B] [B B B] [B B B]]]]	[F F [F [B B B] [[B B B] [B B B] B]]]	
+t0172	[B B [B B [[B B B] [B B B] [B B B]]]]	[B B [B [B B B] [[B B B] [B B B] B]]]	
+t0173	[[T T T] [T T T] [[T T T] B [[B B B] [B B B] [B B B]]]]	[[T T T] [T T T] [[T T T] [B B B] [[B B B] [B B B] B]]]	
+t0174	[[F F F] [F F F] [[F F F] B [[B B B] [B B B] [B B B]]]]	[[F F F] [F F F] [[F F F] [B B B] [[B B B] [B B B] B]]]	
+t0175	[[B B B] [B B B] [[B B B] B [[B B B] [B B B] [B B B]]]]	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] B]]]	
+t0176	[T T [T [T T T] [T T T]]]	[T T [T T [T T [T T T]]]]	
+t0177	[F F [F [T T T] [T T T]]]	[F F [F T [T T [T T T]]]]	
+t0178	[B B [B [T T T] [T T T]]]	[B B [B T [T T [T T T]]]]	
+t0179	[[T T T] [T T T] [[T T T] [T T T] [T T T]]]	[[T T T] [T T T] [[T T T] T [T T [T T T]]]]	
+t0180	[[F F F] [F F F] [[F F F] [T T T] [T T T]]]	[[F F F] [F F F] [[F F F] T [T T [T T T]]]]	
+t0181	[[B B B] [B B B] [[B B B] [T T T] [T T T]]]	[[B B B] [B B B] [[B B B] T [T T [T T T]]]]	
+t0182	[T T [T [F F F] [F F F]]]	[T T [T F [F F [F F F]]]]	
+t0183	[F F [F [F F F] [F F F]]]	[F F [F F [F F [F F F]]]]	
+t0184	[B B [B [F F F] [F F F]]]	[B B [B F [F F [F F F]]]]	
+t0185	[[T T T] [T T T] [[T T T] [F F F] [F F F]]]	[[T T T] [T T T] [[T T T] F [F F [F F F]]]]	
+t0186	[[F F F] [F F F] [[F F F] [F F F] [F F F]]]	[[F F F] [F F F] [[F F F] F [F F [F F F]]]]	
+t0187	[[B B B] [B B B] [[B B B] [F F F] [F F F]]]	[[B B B] [B B B] [[B B B] F [F F [F F F]]]]	
+t0188	[T T [T [B B B] [B B B]]]	[T T [T B [B B [B B B]]]]	
+t0189	[F F [F [B B B] [B B B]]]	[F F [F B [B B [B B B]]]]	
+t0190	[B B [B [B B B] [B B B]]]	[B B [B B [B B [B B B]]]]	
+t0191	[[T T T] [T T T] [[T T T] [B B B] [B B B]]]	[[T T T] [T T T] [[T T T] B [B B [B B B]]]]	
+t0192	[[F F F] [F F F] [[F F F] [B B B] [B B B]]]	[[F F F] [F F F] [[F F F] B [B B [B B B]]]]	
+t0193	[[B B B] [B B B] [[B B B] [B B B] [B B B]]]	[[B B B] [B B B] [[B B B] B [B B [B B B]]]]	
+t0194	[[w1 T [T T T]] [T T T] [T T T]]	[[w1 [T T T] [T T T]] [T T T] T]	w1
+t0195	[[w1 F [F F F]] [F F F] [F F F]]	[[w1 [F F F] [F F F]] [F F F] F]	w1
+t0196	[[w1 B [B B B]] [B B B] [B B B]]	[[w1 [B B B] [B B B]] [B B B] B]	w1
+t0197	[[w1 [T T T] T] T T]	[[w1 T T] T [T T T]]	w1
+t0198	[[w1 [F F F] F] F F]	[[w1 F F] F [F F F]]	w1
+t0199	[[w1 [B B B] B] B B]	[[w1 B B] B [B B B]]	w1
+t0200	[T [T T T] [[T T T] [T T T] w1]]	[[T T T] [T T T] [[T T T] T w1]]	w1
+t0201	[F [F F F] [[F F F] [F F F] w1]]	[[F F F] [F F F] [[F F F] F w1]]	w1
+t0202	[B [B B B] [[B B B] [B B B] w1]]	[[B B B] [B B B] [[B B B] B w1]]	w1
+t0203	[[T T T] T [T T w1]]	[T T [T [T T T] w1]]	w1
+t0204	[[F F F] F [F F w1]]	[F F [F [F F F] w1]]	w1
+t0205	[[B B B] B [B B w1]]	[B B [B [B B B] w1]]	w1
+t0206	[T T [T F [F F w1]]]	[F F [F B [B B w1]]]	w1
+t0207	[T T [T B [B B w1]]]	[B B [B F [F F w1]]]	w1
+t0208	[F F [F T [T T w1]]]	[T T [T B [B B w1]]]	w1
+t0209	[F F [F B [B B w1]]]	[B B [B T [T T w1]]]	w1
+t0210	[B B [B T [T T w1]]]	[T T [T F [F F w1]]]	w1
+t0211	[B B [B F [F F w1]]]	[F F [F T [T T w1]]]	w1
+t0212	[T T [T F [F F w1]]]	[B B [B T [T T w1]]]	w1
+t0213	[T T [T B [B B w1]]]	[F F [F T [T T w1]]]	w1
+t0214	[F F [F T [T T w1]]]	[B B [B F [F F w1]]]	w1
+t0215	[F F [F B [B B w1]]]	[T T [T F [F F w1]]]	w1
+t0216	[B B [B T [T T w1]]]	[F F [F B [B B w1]]]	w1
+t0217	[B B [B F [F F w1]]]	[T T [T B [B B w1]]]	w1
+t0218	[[T T T] [F F F] [[F F F] [F F F] w1]]	[[F F F] [F F F] [[F F F] [B B B] w1]]	w1
+t0219	[[T T T] [B B B] [[B B B] [B B B] w1]]	[[B B B] [B B B] [[B B B] [F F F] w1]]	w1
+t0220	[[F F F] [T T T] [[T T T] [T T T] w1]]	[[T T T] [T T T] [[T T T] [B B B] w1]]	w1
+t0221	[[F F F] [B B B] [[B B B] [B B B] w1]]	[[B B B] [B B B] [[B B B] [T T T] w1]]	w1
+t0222	[[B B B] [T T T] [[T T T] [T T T] w1]]	[[T T T] [T T T] [[T T T] [F F F] w1]]	w1
+t0223	[[B B B] [F F F] [[F F F] [F F F] w1]]	[[F F F] [F F F] [[F F F] [T T T] w1]]	w1
+t0224	[[T T T] [F F F] [[F F F] [F F F] w1]]	[[B B B] [B B B] [[B B B] [T T T] w1]]	w1
+t0225	[[T T T] [B B B] [[B B B] [B B B] w1]]	[[F F F] [F F F] [[F F F] [T T T] w1]]	w1
+t0226	[[F F F] [T T T] [[T T T] [T T T] w1]]	[[B B B] [B B B] [[B B B] [F F F] w1]]	w1
+t0227	[[F F F] [B B B] [[B B B] [B B B] w1]]	[[T T T] [T T T] [[T T T] [F F F] w1]]	w1
+t0228	[[B B B] [T T T] [[T T T] [T T T] w1]]	[[F F F] [F F F] [[F F F] [B B B] w1]]	w1
+t0229	[[B B B] [F F F] [[F F F] [F F F] w1]]	[[T T T] [T T T] [[T T T] [B B B] w1]]	w1
+t0230	[w1 [T T T] [T T T]]	[w1 [F F F] [F F F]]	w1
+t0231	[w1 [T T T] [T T T]]	[w1 [B B B] [B B B]]	w1
+t0232	[w1 [T T T] [F F F]]	[w1 [F F F] [B B B]]	w1
+t0233	[w1 [T T T] [F F F]]	[w1 [B B B] [T T T]]	w1
+t0234	[w1 [T T T] [B B B]]	[w1 [B B B] [F F F]]	w1
+t0235	[w1 [F F F] [T T T]]	[w1 [T T T] [B B B]]	w1
+t0236	[w1 [F F F] [T T T]]	[w1 [B B B] [F F F]]	w1
+t0237	[w1 [F F F] [F F F]]	[w1 [B B B] [B B B]]	w1
+t0238	[w1 [F F F] [B B B]]	[w1 [B B B] [T T T]]	w1
+t0239	[[T T T] [T T T] w1]	[[F F F] [F F F] w1]	w1
+t0240	[[T T T] [T T T] w1]	[[B B B] [B B B] w1]	w1
+t0241	[[T T T] [F F F] w1]	[[F F F] [B B B] w1]	w1
+t0242	[[T T T] [F F F] w1]	[[B B B] [T T T] w1]	w1
+t0243	[[T T T] [B B B] w1]	[[B B B] [F F F] w1]	w1
+t0244	[[F F F] [T T T] w1]	[[T T T] [B B B] w1]	w1
+t0245	[[F F F] [T T T] w1]	[[B B B] [F F F] w1]	w1
+t0246	[[F F F] [F F F] w1]	[[B B B] [B B B] w1]	w1
+t0247	[[F F F] [B B B] w1]	[[B B B] [T T T] w1]	w1
+t0248	[w1 [[T T T] [T T T] [B B B]] [[T T T] [T T T] [B B B]]]	[w1 [[F F F] [F F F] [T T T]] [[F F F] [F F F] [T T T]]]	w1
+t0249	[w1 [[T T T] [T T T] [B B B]] [[T T T] [T T T] [B B B]]]	[w1 [[B B B] [B B B] [F F F]] [[B B B] [B B B] [F F F]]]	w1
+t0250	[w1 [[T T T] [T T T] [B B B]] [[F F F] [F F F] [T T T]]]	[w1 [[F F F] [F F F] [T T T]] [[B B B] [B B B] [F F F]]]	w1
+t0251	[w1 [[T T T] [T T T] [B B B]] [[F F F] [F F F] [T T T]]]	[w1 [[B B B] [B B B] [F F F]] [[T T T] [T T T] [B B B]]]	w1
+t0252	[w1 [[T T T] [T T T] [B B B]] [[B B B] [B B B] [F F F]]]	[w1 [[B B B] [B B B] [F F F]] [[F F F] [F F F] [T T T]]]	w1
+t0253	[w1 [[F F F] [F F F] [T T T]] [[T T T] [T T T] [B B B]]]	[w1 [[T T T] [T T T] [B B B]] [[B B B] [B B B] [F F F]]]	w1
+t0254	[w1 [[F F F] [F F F] [T T T]] [[T T T] [T T T] [B B B]]]	[w1 [[B B B] [B B B] [F F F]] [[F F F] [F F F] [T T T]]]	w1
+t0255	[w1 [[F F F] [F F F] [T T T]] [[F F F] [F F F] [T T T]]]	[w1 [[B B B] [B B B] [F F F]] [[B B B] [B B B] [F F F]]]	w1
+t0256	[w1 [[F F F] [F F F] [T T T]] [[B B B] [B B B] [F F F]]]	[w1 [[B B B] [B B B] [F F F]] [[T T T] [T T T] [B B B]]]	w1
+t0257	[[[T T T] [T T T] [B B B]] [[T T T] [T T T] [B B B]] w1]	[[[F F F] [F F F] [T T T]] [[F F F] [F F F] [T T T]] w1]	w1
+t0258	[[[T T T] [T T T] [B B B]] [[T T T] [T T T] [B B B]] w1]	[[[B B B] [B B B] [F F F]] [[B B B] [B B B] [F F F]] w1]	w1
+t0259	[[[T T T] [T T T] [B B B]] [[F F F] [F F F] [T T T]] w1]	[[[F F F] [F F F] [T T T]] [[B B B] [B B B] [F F F]] w1]	w1
+t0260	[[[T T T] [T T T] [B B B]] [[F F F] [F F F] [T T T]] w1]	[[[B B B] [B B B] [F F F]] [[T T T] [T T T] [B B B]] w1]	w1
+t0261	[[[T T T] [T T T] [B B B]] [[B B B] [B B B] [F F F]] w1]	[[[B B B] [B B B] [F F F]] [[F F F] [F F F] [T T T]] w1]	w1
+t0262	[[[F F F] [F F F] [T T T]] [[T T T] [T T T] [B B B]] w1]	[[[T T T] [T T T] [B B B]] [[B B B] [B B B] [F F F]] w1]	w1
+t0263	[[[F F F] [F F F] [T T T]] [[T T T] [T T T] [B B B]] w1]	[[[B B B] [B B B] [F F F]] [[F F F] [F F F] [T T T]] w1]	w1
+t0264	[[[F F F] [F F F] [T T T]] [[F F F] [F F F] [T T T]] w1]	[[[B B B] [B B B] [F F F]] [[B B B] [B B B] [F F F]] w1]	w1
+t0265	[[[F F F] [F F F] [T T T]] [[B B B] [B B B] [F F F]] w1]	[[[B B B] [B B B] [F F F]] [[T T T] [T T T] [B B B]] w1]	w1
+t0266	[w1 [[T T T] [T T T] [F F F]] [[T T T] [T T T] [F F F]]]	[w1 [[B B B] [B B B] [T T T]] [[B B B] [B B B] [T T T]]]	w1
+t0267	[w1 [[T T T] [T T T] [F F F]] [[T T T] [T T T] [F F F]]]	[w1 [[F F F] [F F F] [B B B]] [[F F F] [F F F] [B B B]]]	w1
+t0268	[w1 [[T T T] [T T T] [F F F]] [[B B B] [B B B] [T T T]]]	[w1 [[B B B] [B B B] [T T T]] [[F F F] [F F F] [B B B]]]	w1
+t0269	[w1 [[T T T] [T T T] [F F F]] [[B B B] [B B B] [T T T]]]	[w1 [[F F F] [F F F] [B B B]] [[T T T] [T T T] [F F F]]]	w1
+t0270	[w1 [[T T T] [T T T] [F F F]] [[F F F] [F F F] [B B B]]]	[w1 [[F F F] [F F F] [B B B]] [[B B B] [B B B] [T T T]]]	w1
+t0271	[w1 [[B B B] [B B B] [T T T]] [[T T T] [T T T] [F F F]]]	[w1 [[T T T] [T T T] [F F F]] [[F F F] [F F F] [B B B]]]	w1
+t0272	[w1 [[B B B] [B B B] [T T T]] [[T T T] [T T T] [F F F]]]	[w1 [[F F F] [F F F] [B B B]] [[B B B] [B B B] [T T T]]]	w1
+t0273	[w1 [[B B B] [B B B] [T T T]] [[B B B] [B B B] [T T T]]]	[w1 [[F F F] [F F F] [B B B]] [[F F F] [F F F] [B B B]]]	w1
+t0274	[w1 [[B B B] [B B B] [T T T]] [[F F F] [F F F] [B B B]]]	[w1 [[F F F] [F F F] [B B B]] [[T T T] [T T T] [F F F]]]	w1
+t0275	[[[T T T] [T T T] [F F F]] [[T T T] [T T T] [F F F]] w1]	[[[B B B] [B B B] [T T T]] [[B B B] [B B B] [T T T]] w1]	w1
+t0276	[[[T T T] [T T T] [F F F]] [[T T T] [T T T] [F F F]] w1]	[[[F F F] [F F F] [B B B]] [[F F F] [F F F] [B B B]] w1]	w1
+t0277	[[[T T T] [T T T] [F F F]] [[B B B] [B B B] [T T T]] w1]	[[[B B B] [B B B] [T T T]] [[F F F] [F F F] [B B B]] w1]	w1
+t0278	[[[T T T] [T T T] [F F F]] [[B B B] [B B B] [T T T]] w1]	[[[F F F] [F F F] [B B B]] [[T T T] [T T T] [F F F]] w1]	w1
+t0279	[[[T T T] [T T T] [F F F]] [[F F F] [F F F] [B B B]] w1]	[[[F F F] [F F F] [B B B]] [[B B B] [B B B] [T T T]] w1]	w1
+t0280	[[[B B B] [B B B] [T T T]] [[T T T] [T T T] [F F F]] w1]	[[[T T T] [T T T] [F F F]] [[F F F] [F F F] [B B B]] w1]	w1
+t0281	[[[B B B] [B B B] [T T T]] [[T T T] [T T T] [F F F]] w1]	[[[F F F] [F F F] [B B B]] [[B B B] [B B B] [T T T]] w1]	w1
+t0282	[[[B B B] [B B B] [T T T]] [[B B B] [B B B] [T T T]] w1]	[[[F F F] [F F F] [B B B]] [[F F F] [F F F] [B B B]] w1]	w1
+t0283	[[[B B B] [B B B] [T T T]] [[F F F] [F F F] [B B B]] w1]	[[[F F F] [F F F] [B B B]] [[T T T] [T T T] [F F F]] w1]	w1
+t0284	[T T [T B [B B F]]]	[T B [B F [F F T]]]	
+t0285	[F T [T B [B B F]]]	[F B [B F [F F T]]]	
+t0286	[B T [T B [B B F]]]	[B B [B F [F F T]]]	
+t0287	[T F [F T [T T B]]]	[T T [T B [B B F]]]	
+t0288	[F F [F T [T T B]]]	[F T [T B [B B F]]]	
+t0289	[B F [F T [T T B]]]	[B T [T B [B B F]]]	
+t0290	[T F [F T [T T B]]]	[T B [B F [F F T]]]	
+t0291	[F F [F T [T T B]]]	[F B [B F [F F T]]]	
+t0292	[B F [F T [T T B]]]	[B B [B F [F F T]]]	
+t0293	[T T [B B [B F T]]]	[B B [F F [F T T]]]	
+t0294	[T T [B B [B F F]]]	[B B [F F [F T F]]]	
+t0295	[T T [B B [B F B]]]	[B B [F F [F T B]]]	
+t0296	[F F [T T [T B T]]]	[T T [B B [B F T]]]	
+t0297	[F F [T T [T B F]]]	[T T [B B [B F F]]]	
+t0298	[F F [T T [T B B]]]	[T T [B B [B F B]]]	
+t0299	[F F [T T [T B T]]]	[B B [F F [F T T]]]	
+t0300	[F F [T T [T B F]]]	[B B [F F [F T F]]]	
+t0301	[F F [T T [T B B]]]	[B B [F F [F T B]]]	
+t0302	[T T [T F [F F B]]]	[T F [F B [B B T]]]	
+t0303	[F T [T F [F F B]]]	[F F [F B [B B T]]]	
+t0304	[B T [T F [F F B]]]	[B F [F B [B B T]]]	
+t0305	[T B [B T [T T F]]]	[T T [T F [F F B]]]	
+t0306	[F B [B T [T T F]]]	[F T [T F [F F B]]]	
+t0307	[B B [B T [T T F]]]	[B T [T F [F F B]]]	
+t0308	[T B [B T [T T F]]]	[T F [F B [B B T]]]	
+t0309	[F B [B T [T T F]]]	[F F [F B [B B T]]]	
+t0310	[B B [B T [T T F]]]	[B F [F B [B B T]]]	
+t0311	[T T [F F [F B T]]]	[F F [B B [B T T]]]	
+t0312	[T T [F F [F B F]]]	[F F [B B [B T F]]]	
+t0313	[T T [F F [F B B]]]	[F F [B B [B T B]]]	
+t0314	[B B [T T [T F T]]]	[T T [F F [F B T]]]	
+t0315	[B B [T T [T F F]]]	[T T [F F [F B F]]]	
+t0316	[B B [T T [T F B]]]	[T T [F F [F B B]]]	
+t0317	[B B [T T [T F T]]]	[F F [B B [B T T]]]	
+t0318	[B B [T T [T F F]]]	[F F [B B [B T F]]]	
+t0319	[B B [T T [T F B]]]	[F F [B B [B T B]]]	
+t0320	[[w1 T F] F F]	[[w1 F F] F B]	w1
+t0321	[[w1 T B] B B]	[[w1 B B] B F]	w1
+t0322	[[w1 F T] T T]	[[w1 T T] T B]	w1
+t0323	[[w1 F B] B B]	[[w1 B B] B T]	w1
+t0324	[[w1 B T] T T]	[[w1 T T] T F]	w1
+t0325	[[w1 B F] F F]	[[w1 F F] F T]	w1
+t0326	[[[w1 T T] T T] T T]	[[[w1 F F] F F] F F]	w1
+t0327	[F F [F F [F F w1]]]	[B B [B B [B B w1]]]	w1
+t0328	[F F [T T [T B w1]]]	[T T [B B [B F w1]]]	w1
+t0329	[[w1 w2 [w3 w3 w3]] w4 w5]	[w1 [w2 [w3 w3 w3] w4] w5]	w1 w2 w3 w4 w5
+t0330	[w1 [w2 [w3 w3 w3] w4] w5]	[w1 w2 [[w3 w3 w3] w4 w5]]	w1 w2 w3 w4 w5
+t0331	[F [[T T T] [T T T] [T T T]] w1]	[[[T T T] [T T T] [T T T]] B w1]	w1
+t0332	[B [[T T T] [T T T] [T T T]] w1]	[[[T T T] [T T T] [T T T]] F w1]	w1
+t0333	[[T w1 w2] w3 T]	[T [w1 w2 w3] T]	w1 w2 w3
+t0334	[T [w1 w2 w3] T]	[T w1 [w2 w3 T]]	w1 w2 w3
+t0335	[F [T T T] w1]	[[T T T] B w1]	w1
+t0336	[B [T T T] w1]	[[T T T] F w1]	w1
+t0337	[[w1 F F] F T]	[[w1 B F] F F]	w1
+t0338	[[w1 T T] T B]	[[w1 F T] T T]	w1
+t0339	[[w1 B B] B F]	[[w1 T B] B B]	w1
+t0340	[T T [T T [T T F]]]	[B B [B B [B B F]]]	
+t0341	[T T [T T [B F F]]]	[T F [T T [T F F]]]	
+t0342	[T T [T F [F F T]]]	[F T [T T [F F F]]]	
+t0343	[T T [T F [F F F]]]	[B F [F F [B B B]]]	
+t0344	[T T [T B F]]	[F T [T T F]]	
+t0345	[T T [T B B]]	[F T [T T B]]	
+t0346	[T T [T B B]]	[F F [T T T]]	
+t0347	[T T [T B [B F F]]]	[F T [T T [B F F]]]	
+t0348	[T T [T B [B F F]]]	[F F [T T [T F F]]]	
+t0349	[T T [T B [B B F]]]	[F F [T T [T B F]]]	
+t0350	[T T [F F [F F F]]]	[T F [F F [B F F]]]	
+t0351	[F F [F T [T T T]]]	[B F [F F [T T T]]]	
+t0352	[F F [F T [T T F]]]	[F F [F B [T T T]]]	
+t0353	[F F [F T [T T B]]]	[B F [F F [T T B]]]	
+t0354	[B F [T T T]]	[B T [T T B]]	
+t0355	[B B [F F F]]	[B F [F F T]]	
+t0356	[B B [B B [B B B]]]	[B T [T T [T T T]]]	
+t0357	[B B [B B [B B B]]]	[B F [F F [F F F]]]	
+t0358	[B B [B B [B B w1]]]	[T T [T T [T T w1]]]	w1
+t0359	[B B [B B [B B w1]]]	[F F [F F [F F w1]]]	w1
+t0360	[T T [T T [T T F]]]	[F B [B B [B B B]]]	
+t0361	[T T [T T [T T B]]]	[F F [F T [F F F]]]	
+t0362	[T T [T T [T T B]]]	[B B [B B [B B B]]]	
+t0363	[T T [T F B]]	[B F [T T T]]	
+t0364	[T T [T F [B F F]]]	[B F [T T [T F F]]]	
+t0365	[F F [F T [T T F]]]	[B F [F F [T T F]]]	
+t0366	[F F [F T [F F F]]]	[B F [F F [F F F]]]	
+t0367	[F F [F T B]]	[B T [F F F]]	
+t0368	[F F [F T B]]	[B F [F F B]]	
+t0369	[F F [T T T]]	[F T [T T B]]	
+t0370	[F B [T T T]]	[F T [T T F]]	
+t0371	[F B [F F F]]	[F F [F F T]]	
+t0372	[F F [F F [F F F]]]	[F T [T T [T T T]]]	
+t0373	[F F [F F [F F w1]]]	[T T [T T [T T w1]]]	w1
+t0374	[T T [T T [B B F]]]	[T F [T T [T B F]]]	
+t0375	[T T [T T [B B B]]]	[T F [T T [T B B]]]	
+t0376	[T T [T T [B B B]]]	[F F [T T [T B F]]]	
+t0377	[T T [T T [B B B]]]	[F F [F T [T T F]]]	
+t0378	[T T [T T [B B B]]]	[B F [F F [T T F]]]	
+t0379	[T T [T B T]]	[F T [T T T]]	
+t0380	[T T [T B F]]	[F B [T T T]]	
+t0381	[T T [T B [B B T]]]	[F F [T T [T B T]]]	
+t0382	[T T [T B [B B T]]]	[F F [F T [T T T]]]	
+t0383	[T T [T B [B B B]]]	[F F [T T [T B B]]]	
+t0384	[T T [T B [B B B]]]	[F F [F T [T T B]]]	
+t0385	[T T [T B [B B B]]]	[B F [F F [T T B]]]	
+t0386	[F T [T T [B B B]]]	[B F [F F [T T B]]]	
+t0387	[F F [T T [T T F]]]	[F F [T B [T T T]]]	
+t0388	[F F [T T [T F T]]]	[F F [B T [T T T]]]	
+t0389	[F F [F T [T F F]]]	[B F [F F [T F F]]]	
+t0390	[w1 [w2 w3 w4] w5]	[w1 w2 [w3 w4 w5]]	w1 w2 w3 w4 w5
+t0391	[T [T w1 w2] w3]	[T T [w1 w2 w3]]	w1 w2 w3
+t0392	[w1 [w2 w3 T] T]	[w1 w2 [w3 T T]]	w1 w2 w3
+t0393	[[w1 w2 w3] T T]	[w1 [w2 w3 T] T]	w1 w2 w3
+t0394	[[T w1 w2] w3 w4]	[T w1 [w2 w3 w4]]	w1 w2 w3 w4
+t0395	[T [T [w1 w2 w3] w4] w5]	[T T [[w1 w2 w3] w4 w5]]	w1 w2 w3 w4 w5
+t0396	[T T [[w1 w2 w3] w4 w5]]	[T T [w1 w2 [w3 w4 w5]]]	w1 w2 w3 w4 w5
+t0397	[[w1 w2 w3] w4 w5]	[w1 w2 [w3 w4 w5]]	w1 w2 w3 w4 w5
+t0398	[T [T w1 [w2 w3 w4]] w5]	[T T [w1 [w2 w3 w4] w5]]	w1 w2 w3 w4 w5
+t0399	[T [T [T w1 w2] w3] w4]	[T T [[T w1 w2] w3 w4]]	w1 w2 w3 w4
+t0400	[[T w1 w2] w3 w4]	[T [w1 w2 w3] w4]	w1 w2 w3 w4
+t0401	[[[T w1 w2] w3 w4] T T]	[T w1 [w2 [w3 w4 T] T]]	w1 w2 w3 w4
+t0402	[T T [[T T T] w1 w2]]	[[T T T] T [T w1 w2]]	w1 w2
+t0403	[F F [[F F F] w1 w2]]	[[F F F] F [F w1 w2]]	w1 w2
+t0404	[B B [[B B B] w1 w2]]	[[B B B] B [B w1 w2]]	w1 w2
+t0405	[[T T T] [T T T] [T w1 w2]]	[T [T T T] [[T T T] w1 w2]]	w1 w2
+t0406	[[T T T] [T T T] [F w1 w2]]	[F [T T T] [[T T T] w1 w2]]	w1 w2
+t0407	[[T T T] [T T T] [B w1 w2]]	[B [T T T] [[T T T] w1 w2]]	w1 w2
+t0408	[[T T T] [T T T] [[F F F] w1 w2]]	[[F F F] [T T T] [[T T T] w1 w2]]	w1 w2
+t0409	[[T T T] [T T T] [[B B B] w1 w2]]	[[B B B] [T T T] [[T T T] w1 w2]]	w1 w2
+t0410	[[F F F] [F F F] [T w1 w2]]	[T [F F F] [[F F F] w1 w2]]	w1 w2
+t0411	[[F F F] [F F F] [F w1 w2]]	[F [F F F] [[F F F] w1 w2]]	w1 w2
+t0412	[[F F F] [F F F] [B w1 w2]]	[B [F F F] [[F F F] w1 w2]]	w1 w2
+t0413	[[F F F] [F F F] [[T T T] w1 w2]]	[[T T T] [F F F] [[F F F] w1 w2]]	w1 w2
+t0414	[[F F F] [F F F] [[B B B] w1 w2]]	[[B B B] [F F F] [[F F F] w1 w2]]	w1 w2
+t0415	[[B B B] [B B B] [T w1 w2]]	[T [B B B] [[B B B] w1 w2]]	w1 w2
+t0416	[[B B B] [B B B] [F w1 w2]]	[F [B B B] [[B B B] w1 w2]]	w1 w2
+t0417	[[B B B] [B B B] [B w1 w2]]	[B [B B B] [[B B B] w1 w2]]	w1 w2
+t0418	[[B B B] [B B B] [[T T T] w1 w2]]	[[T T T] [B B B] [[B B B] w1 w2]]	w1 w2
+t0419	[[B B B] [B B B] [[F F F] w1 w2]]	[[F F F] [B B B] [[B B B] w1 w2]]	w1 w2
+t0420	[[[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]]]	[T T [T T [T T [T T [T T [T T [T T [T T [T T [T T [T T [T T [T T T]]]]]]]]]]]]]	
+t0421	[[T T T] [T T T] [T T T]]	[T T [T T [T T [T T T]]]]	
+t0422	[[T T w1] T T]	[T T [w1 T T]]	w1
+t0423	[[w1 F w2] T w3]	[w1 F [w2 T w3]]	w1 w2 w3
+t0424	[[w1 T [F F F]] [F F F] [F F F]]	[[w1 [F F F] [F F F]] [F F F] B]	w1
+t0425	[[w1 T [B B B]] [B B B] [B B B]]	[[w1 [B B B] [B B B]] [B B B] F]	w1
+t0426	[[w1 F [T T T]] [T T T] [T T T]]	[[w1 [T T T] [T T T]] [T T T] B]	w1
+t0427	[[w1 F [B B B]] [B B B] [B B B]]	[[w1 [B B B] [B B B]] [B B B] T]	w1
+t0428	[[w1 B [T T T]] [T T T] [T T T]]	[[w1 [T T T] [T T T]] [T T T] F]	w1
+t0429	[[w1 B [F F F]] [F F F] [F F F]]	[[w1 [F F F] [F F F]] [F F F] T]	w1
+t0430	[[w1 [T T T] F] F F]	[[w1 F F] F [B B B]]	w1
+t0431	[[w1 [T T T] B] B B]	[[w1 B B] B [F F F]]	w1
+t0432	[[w1 [T T T] [F F F]] [F F F] [F F F]]	[[w1 [F F F] [F F F]] [F F F] [B B B]]	w1
+t0433	[[w1 [T T T] [B B B]] [B B B] [B B B]]	[[w1 [B B B] [B B B]] [B B B] [F F F]]	w1
+t0434	[[w1 [F F F] T] T T]	[[w1 T T] T [B B B]]	w1
+t0435	[[w1 [F F F] B] B B]	[[w1 B B] B [T T T]]	w1
+t0436	[[w1 [F F F] [T T T]] [T T T] [T T T]]	[[w1 [T T T] [T T T]] [T T T] [B B B]]	w1
+t0437	[[w1 [F F F] [B B B]] [B B B] [B B B]]	[[w1 [B B B] [B B B]] [B B B] [T T T]]	w1
+t0438	[[w1 [B B B] T] T T]	[[w1 T T] T [F F F]]	w1
+t0439	[[w1 [B B B] F] F F]	[[w1 F F] F [T T T]]	w1
+t0440	[[w1 [B B B] [T T T]] [T T T] [T T T]]	[[w1 [T T T] [T T T]] [T T T] [F F F]]	w1
+t0441	[[w1 [B B B] [F F F]] [F F F] [F F F]]	[[w1 [F F F] [F F F]] [F F F] [T T T]]	w1
+t0442	[[[w1 T T] T T] T T]	[[[w1 B B] B B] B B]	w1
+t0443	[[[w1 B B] B B] B B]	[[[w1 T T] T T] T T]	w1
+t0444	[[[w1 B B] B B] B B]	[[[w1 F F] F F] F F]	w1
+t0445	[[[w1 [T T T] [T T T]] [T T T] [T T T]] [T T T] [T T T]]	[[[w1 [F F F] [F F F]] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0446	[[[w1 [T T T] [T T T]] [T T T] [T T T]] [T T T] [T T T]]	[[[w1 [B B B] [B B B]] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0447	[[[w1 [F F F] [F F F]] [F F F] [F F F]] [F F F] [F F F]]	[[[w1 [T T T] [T T T]] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0448	[[[w1 [F F F] [F F F]] [F F F] [F F F]] [F F F] [F F F]]	[[[w1 [B B B] [B B B]] [B B B] [B B B]] [B B B] [B B B]]	w1
+t0449	[[[w1 [B B B] [B B B]] [B B B] [B B B]] [B B B] [B B B]]	[[[w1 [T T T] [T T T]] [T T T] [T T T]] [T T T] [T T T]]	w1
+t0450	[[[w1 [B B B] [B B B]] [B B B] [B B B]] [B B B] [B B B]]	[[[w1 [F F F] [F F F]] [F F F] [F F F]] [F F F] [F F F]]	w1
+t0451	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] w1]]]	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] w1]]]	w1
+t0452	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] w1]]]	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] w1]]]	w1
+t0453	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] w1]]]	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] w1]]]	w1
+t0454	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] w1]]]	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] w1]]]	w1
+t0455	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] w1]]]	[[T T T] [T T T] [[T T T] [T T T] [[T T T] [T T T] w1]]]	w1
+t0456	[[B B B] [B B B] [[B B B] [B B B] [[B B B] [B B B] w1]]]	[[F F F] [F F F] [[F F F] [F F F] [[F F F] [F F F] w1]]]	w1
+t0457	[[w1 w2 [w3 w4 w5]] w6 w7]	[w1 [w2 [w3 w4 w5] w6] w7]	w1 w2 w3 w4 w5 w6 w7
+t0458	[w1 [w2 [w3 w4 w5] w6] w7]	[w1 w2 [[w3 w4 w5] w6 w7]]	w1 w2 w3 w4 w5 w6 w7
+t0459	[w1 [T T T] T]	[w1 T [T T T]]	w1
+t0460	[w1 [F F F] F]	[w1 F [F F F]]	w1
+t0461	[w1 [B B B] B]	[w1 B [B B B]]	w1
+t0462	[w1 [[T T T] [T T T] [T T T]] T]	[w1 T [[T T T] [T T T] [T T T]]]	w1
+t0463	[w1 [[T T T] [T T T] [T T T]] F]	[w1 B [[T T T] [T T T] [T T T]]]	w1
+t0464	[w1 [[T T T] [T T T] [T T T]] B]	[w1 F [[T T T] [T T T] [T T T]]]	w1
+t0465	[w1 [[T T T] [T T T] [T T T]] [T T T]]	[w1 [T T T] [[T T T] [T T T] [T T T]]]	w1
+t0466	[w1 [[T T T] [T T T] [T T T]] [F F F]]	[w1 [B B B] [[T T T] [T T T] [T T T]]]	w1
+t0467	[w1 [[T T T] [T T T] [T T T]] [B B B]]	[w1 [F F F] [[T T T] [T T T] [T T T]]]	w1
+t0468	[w1 [[F F F] [F F F] [F F F]] T]	[w1 B [[F F F] [F F F] [F F F]]]	w1
+t0469	[w1 [[F F F] [F F F] [F F F]] F]	[w1 F [[F F F] [F F F] [F F F]]]	w1
+t0470	[w1 [[F F F] [F F F] [F F F]] B]	[w1 T [[F F F] [F F F] [F F F]]]	w1
+t0471	[w1 [[F F F] [F F F] [F F F]] [T T T]]	[w1 [B B B] [[F F F] [F F F] [F F F]]]	w1
+t0472	[w1 [[F F F] [F F F] [F F F]] [F F F]]	[w1 [F F F] [[F F F] [F F F] [F F F]]]	w1
+t0473	[w1 [[F F F] [F F F] [F F F]] [B B B]]	[w1 [T T T] [[F F F] [F F F] [F F F]]]	w1
+t0474	[w1 [[B B B] [B B B] [B B B]] T]	[w1 F [[B B B] [B B B] [B B B]]]	w1
+t0475	[w1 [[B B B] [B B B] [B B B]] F]	[w1 T [[B B B] [B B B] [B B B]]]	w1
+t0476	[w1 [[B B B] [B B B] [B B B]] B]	[w1 B [[B B B] [B B B] [B B B]]]	w1
+t0477	[w1 [[B B B] [B B B] [B B B]] [T T T]]	[w1 [F F F] [[B B B] [B B B] [B B B]]]	w1
+t0478	[w1 [[B B B] [B B B] [B B B]] [F F F]]	[w1 [T T T] [[B B B] [B B B] [B B B]]]	w1
+t0479	[w1 [[B B B] [B B B] [B B B]] [B B B]]	[w1 [B B B] [[B B B] [B B B] [B B B]]]	w1
+t0480	[[T T T] T w1]	[T [T T T] w1]	w1
+t0481	[[F F F] F w1]	[F [F F F] w1]	w1
+t0482	[[B B B] B w1]	[B [B B B] w1]	w1
+t0483	[[[T T T] [T T T] [T T T]] T w1]	[T [[T T T] [T T T] [T T T]] w1]	w1
+t0484	[[[T T T] [T T T] [T T T]] F w1]	[B [[T T T] [T T T] [T T T]] w1]	w1
+t0485	[[[T T T] [T T T] [T T T]] B w1]	[F [[T T T] [T T T] [T T T]] w1]	w1
+t0486	[[[T T T] [T T T] [T T T]] [T T T] w1]	[[T T T] [[T T T] [T T T] [T T T]] w1]	w1
+t0487	[[[T T T] [T T T] [T T T]] [F F F] w1]	[[B B B] [[T T T] [T T T] [T T T]] w1]	w1
+t0488	[[[T T T] [T T T] [T T T]] [B B B] w1]	[[F F F] [[T T T] [T T T] [T T T]] w1]	w1
+t0489	[[[F F F] [F F F] [F F F]] T w1]	[B [[F F F] [F F F] [F F F]] w1]	w1
+t0490	[[[F F F] [F F F] [F F F]] F w1]	[F [[F F F] [F F F] [F F F]] w1]	w1
+t0491	[[[F F F] [F F F] [F F F]] B w1]	[T [[F F F] [F F F] [F F F]] w1]	w1
+t0492	[[[F F F] [F F F] [F F F]] [T T T] w1]	[[B B B] [[F F F] [F F F] [F F F]] w1]	w1
+t0493	[[[F F F] [F F F] [F F F]] [F F F] w1]	[[F F F] [[F F F] [F F F] [F F F]] w1]	w1
+t0494	[[[F F F] [F F F] [F F F]] [B B B] w1]	[[T T T] [[F F F] [F F F] [F F F]] w1]	w1
+t0495	[[[B B B] [B B B] [B B B]] T w1]	[F [[B B B] [B B B] [B B B]] w1]	w1
+t0496	[[[B B B] [B B B] [B B B]] F w1]	[T [[B B B] [B B B] [B B B]] w1]	w1
+t0497	[[[B B B] [B B B] [B B B]] B w1]	[B [[B B B] [B B B] [B B B]] w1]	w1
+t0498	[[[B B B] [B B B] [B B B]] [T T T] w1]	[[F F F] [[B B B] [B B B] [B B B]] w1]	w1
+t0499	[[[B B B] [B B B] [B B B]] [F F F] w1]	[[T T T] [[B B B] [B B B] [B B B]] w1]	w1
+t0500	[[[B B B] [B B B] [B B B]] [B B B] w1]	[[B B B] [[B B B] [B B B] [B B B]] w1]	w1
+t0501	[w1 [[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]]]	[w1 [[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]]]	w1
+t0502	[w1 [[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]]]	[w1 [[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]]]	w1
+t0503	[w1 [[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]]]	[w1 [[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]]]	w1
+t0504	[w1 [[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]]]	[w1 [[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]]]	w1
+t0505	[w1 [[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]]]	[w1 [[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]]]	w1
+t0506	[w1 [[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]]]	[w1 [[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]]]	w1
+t0507	[[[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]] w1]	[[[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]] w1]	w1
+t0508	[[[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]] w1]	[[[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]] w1]	w1
+t0509	[[[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]] w1]	[[[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]] w1]	w1
+t0510	[[[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]] w1]	[[[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]] w1]	w1
+t0511	[[[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]] w1]	[[[T T T] [T T T] [T T T]] [[T T T] [T T T] [T T T]] w1]	w1
+t0512	[[[B B B] [B B B] [B B B]] [[B B B] [B B B] [B B B]] w1]	[[[F F F] [F F F] [F F F]] [[F F F] [F F F] [F F F]] w1]	w1
+t0513	[[T T T] [F F F] [[T T T] w1 w2]]	[[F F F] [T T T] [[F F F] w1 w2]]	w1 w2
+t0514	[[F F F] [B B B] [[F F F] w1 w2]]	[[B B B] [F F F] [[B B B] w1 w2]]	w1 w2
+t0515	[[B B B] [T T T] [[B B B] w1 w2]]	[[T T T] [B B B] [[T T T] w1 w2]]	w1 w2
+t0516	[T [T T T] w1]	[[T T T] T w1]	w1
+t0517	[[w1 w2 [T T T]] w3 w4]	[w1 [w2 [T T T] w3] w4]	w1 w2 w3 w4
+t0518	[w1 [w2 [T T T] w3] w4]	[w1 w2 [[T T T] w3 w4]]	w1 w2 w3 w4
+t0519	[[B B B] [T T T] w1]	[[T T T] [F F F] w1]	w1
+t0520	[[B B B] [F F F] w1]	[[F F F] [T T T] w1]	w1
+t0521	[[B B B] [B B B] w1]	[[T T T] [T T T] w1]	w1
+t0522	[w1 F [T T T]]	[w1 [T T T] B]	w1
+t0523	[w1 B [T T T]]	[w1 [T T T] F]	w1
+t0524	[w1 T [F F F]]	[w1 [F F F] B]	w1
+t0525	[w1 B [F F F]]	[w1 [F F F] T]	w1
+t0526	[w1 T [B B B]]	[w1 [B B B] F]	w1
+t0527	[w1 F [B B B]]	[w1 [B B B] T]	w1
+t0528	[[w1 w2 [[T T T] [T T T] w3]] w4 w5]	[w1 [w2 [[T T T] [T T T] w3] w4] w5]	w1 w2 w3 w4 w5
+t0529	[w1 [w2 [[T T T] [T T T] w3] w4] w5]	[w1 w2 [[[T T T] [T T T] w3] w4 w5]]	w1 w2 w3 w4 w5
+t0530	[F F [T T [T T [T T F]]]]	[F F [F T [T T [T T T]]]]	
+t0531	[T T [T T [T T [F F F]]]]	[F F [F F [F F [F F F]]]]	
+t0532	[T T [T T [T T [B B B]]]]	[F F [F F [F F [B B B]]]]	
+t0533	[B B [T T [T T [T T B]]]]	[B B [F F [F F [F F B]]]]	
+t0534	[F F [F F [F F B]]]	[T T [T T [T T B]]]	
+t0535	[F T [T T [T T T]]]	[T T [T T [T T F]]]	
+t0536	[T B [B B [B B B]]]	[T F [F F [F F F]]]	
+t0537	[T T [T T [T T [T F F]]]]	[T F [F F [F F [F F F]]]]	
+t0538	[T F [F F [F F F]]]	[T T [T T [T T T]]]	
+t0539	[T T [T T [T T [T T T]]]]	[F F [F F [F F [T T T]]]]	
+t0540	[T T [T T [T T [T T F]]]]	[T T [F F [F F [F F F]]]]	

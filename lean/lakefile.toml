@@ -1,31 +1,57 @@
 name = "kernel"
-defaultTargets = ["Ternary", "Letters", "Steps", "Bridge"]
+defaultTargets = ["Ternary", "Braid", "Steps", "Bridge", "Lines", "Lemmas", "Results"]
 
-# The kernel folders: each file starts with `prelude` and imports only files of its own folder.
+# The kernel: what emit.py writes from modules/ (each file starts with `prelude` and imports only files of its own
+# folder; no file is edited by hand).
 [[lean_lib]]
 name = "Ternary"
 srcDir = "ternary"
-roots = ["Tri3", "NF3", "Move3", "Pairs3", "Cube3", "Flat3", "Twelve3", "Levels3"]
+roots = ["Prelude3", "Q6", "Q6Rows", "Q6Hub", "Q6Braid", "Q6Tower", "Q6Merge", "Q6Scale", "Q6Turns", "Q6Levels5", "Q6Meet9", "Q6Frame5", "Q6Colour", "Q6Cubes", "Q6Quot"]
 
+# The ternary law of the dual braid monoid M and its families, over the kernel's word (each file starts with
+# `prelude`, imports the kernel's word and files of its own folder).
 [[lean_lib]]
-name = "Letters"
-srcDir = "letters"
-roots = ["Letters3", "Centre3", "Return3", "Turn3", "Norm3", "Read3", "Rung3", "Shell4", "Nest3"]
+name = "Braid"
+srcDir = "braid"
+roots = ["Tri3", "NF3", "Move3", "Pairs3", "Cube3", "Twelve3", "Levels3", "Posits3", "Twist3", "Letters3", "Centre3", "Turn3", "Norm3", "Read3", "Rung3", "Nest3"]
 
-# The one-step reading of the words that the bridge needs; its files may import `ternary/`.
+# The one-step reading of the words that the bridge needs; its files may import `ternary/` and `braid/`.
 [[lean_lib]]
 name = "Steps"
 srcDir = "steps"
-roots = ["NF3Steps", "Move3Steps", "Pairs3Steps", "NF3FormSteps"]
+roots = ["NF3Steps", "Move3Steps", "Pairs3Steps"]
 
 # The bridge: the free model, read with Lean's core library.
 [[lean_lib]]
 name = "Bridge"
 srcDir = "bridge"
-roots = ["Free3", "Insert3", "Count3", "Central3", "OddPart", "Starred3", "Strings16", "Read16", "Rho3", "String3"]
+roots = ["OStr", "Free3", "Insert3", "Count3", "String3", "Least3", "Path3", "Q6Cancel", "Q6Model", "Q6Count", "Q6Free", "Least11",
+  "MergeInj", "Q6Number", "Group0", "Endo", "Solvable", "Amalgam", "Quandle", "Premise", "Invariant", "Scales", "Three",
+  "Perms"]
 
-# The Palomar entry: the Challenge states the twelve selected theorems with `sorry`, the Solution proves them from
-# the library.
+# The prelude, eleven lines over a variable sort of words, and the rules that they give: the files that the Palomar entry
+# reads (prelude/check.sh builds and checks the whole folder).
+[[lean_lib]]
+name = "Lines"
+srcDir = "prelude"
+roots = ["Base6", "RGRules", "Ties", "TriB", "TriC", "Orb3", "Any3", "ENative", "ENativeSix1"]
+
+# The general lemmas over the prelude and their corollaries at the letters: the files that the Palomar entry reads
+# (lemmas/check.sh builds and checks the whole folder).
+[[lean_lib]]
+name = "Lemmas"
+srcDir = "lemmas"
+roots = ["Spine", "SpineSix", "SpinePow", "SpineShift", "SpineCentre", "SpineTurns", "SixSpine"]
+
+# The derivations of the article's other results over the prelude: the files that the Palomar entry reads
+# (results/check.sh builds and checks the whole folder).
+[[lean_lib]]
+name = "Results"
+srcDir = "results"
+roots = ["CubeClosings", "LinearLevels"]
+
+# The Palomar entry: the Challenge states the selected theorems with `sorry`, over its own definitions, and the Solution
+# proves each by a theorem of the library.
 [[lean_lib]]
 name = "Palomar"
 srcDir = "palomar"

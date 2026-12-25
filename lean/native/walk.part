@@ -1,0 +1,38 @@
+section walk
+variable {x : Word} {R : Word → Word → Prop} {a b c : Word}
+  (tie_refl : ∀ (w : Word), R w w)
+  (tie_meet : ∀ {s a c : Word}, R s a → R s c → R a c)
+  (tie_cong : ∀ {u u' c c' v v' : Word}, R u u' → R c c' → R v v' → R (Word.tri u c v) (Word.tri u' c' v'))
+  (tie_N12_x : ∀ (p q d e : Word), R (Word.tri (Word.tri p q x) d e) (Word.tri p (Word.tri q x d) e))
+  (tie_N23_x : ∀ (p q d e : Word), R (Word.tri p (Word.tri q x d) e) (Word.tri p q (Word.tri x d e)))
+  (n12_a : ∀ (p q d e : Word), R (Word.tri (Word.tri p q a) d e) (Word.tri p (Word.tri q a d) e))
+  (n23_a : ∀ (p q d e : Word), R (Word.tri p (Word.tri q a d) e) (Word.tri p q (Word.tri a d e)))
+  (n12_c : ∀ (p q d e : Word), R (Word.tri (Word.tri p q c) d e) (Word.tri p (Word.tri q c d) e))
+  (n23_c : ∀ (p q d e : Word), R (Word.tri p (Word.tri q c d) e) (Word.tri p q (Word.tri c d e)))
+  (ha : R (Word.tri x x (Word.tri x x (Word.tri x x a))) (Word.tri (Word.tri (Word.tri a x x) x x) x x))
+  (hb : R (Word.tri x x (Word.tri x x (Word.tri x x b))) (Word.tri (Word.tri (Word.tri b x x) x x) x x))
+  (hc : R (Word.tri x x (Word.tri x x (Word.tri x x c))) (Word.tri (Word.tri (Word.tri c x x) x x) x x))
+
+include tie_refl tie_meet tie_cong tie_N12_x tie_N23_x n12_a n23_a n12_c n23_c ha hb hc in
+theorem lap_passes_act :
+    R (Word.tri x x (Word.tri x x (Word.tri x x (Word.tri a b c)))) (Word.tri (Word.tri (Word.tri (Word.tri a b c) x x) x x) x x) :=
+  (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_a n23_a x x b c))))
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a) x x b c)))
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a)) (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a)) x x b c))
+      (tie_trans tie_refl tie_meet (tie_cong ha (tie_refl b) (tie_refl c))
+      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (Word.tri (Word.tri a x x) x x) x b c)
+      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (Word.tri a x x) x x (Word.tri x b c))
+      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x a x x (Word.tri x x (Word.tri x b c)))
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x x x b c))))
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x x x (Word.tri x x b) c)))
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x a x (Word.tri x x (Word.tri x x b)) c))
+      (tie_trans tie_refl tie_meet (tie_cong (tie_refl a) hb (tie_refl c))
+      (tie_trans tie_refl tie_meet (tie_N23_x a (Word.tri (Word.tri b x x) x x) x c)
+      (tie_trans tie_refl tie_meet (tie_N23_x a (Word.tri b x x) x (Word.tri x x c))
+      (tie_trans tie_refl tie_meet (tie_N23_x a b x (Word.tri x x (Word.tri x x c)))
+      (tie_trans tie_refl tie_meet (tie_cong (tie_refl a) (tie_refl b) hc)
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N23_x tie_N23_x) a b x x))
+      (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) a b x x)) (tie_refl x) (tie_refl x))
+      (tie_cong (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_c n23_c a b x x)) (tie_refl x) (tie_refl x)) (tie_refl x) (tie_refl x)))))))))))))))))))
+
+end walk

@@ -1,0 +1,238 @@
+\subsection{The tetrahedral assembly}\label{sec:tetra}
+
+\standing{\(\mathcal K_0,\Delta\vdash\), \(\Delta\) the clauses of the gluing; another theory is named.}
+
+In a layout (\cref{def:assembly}), the TriStars stand on hosts. This incidence is given as data, and its drawing, as
+TriStars glued over shared hosts, is a reading. One such assembly consists of four TriStars on four hosts
+(\cref{lem:roots}(5)). A TriStar stands on three hosts, with one leg at each, so any two of the four TriStars share two
+hosts and no leg (\cref{fig:tetra}).
+
+The TriStar on \(i\), \(j\), \(k\) carries the loads \(a_{ij}\), \(a_{jk}\), \(a_{ik}\), which are named by the pairs of
+its hosts, and the two TriStars on a pair carry the load of that pair as one word. The leg of this TriStar at \(k\) carries
+\(a_{ij}\). This is the one matching of pairs and hosts that every permutation of \(i\), \(j\), \(k\) keeps. So each load
+lies on two legs, at two hosts, and a host carries three loads, where the initial model reads one
+(\cref{prop:reflections}(1),(4)). The layout carries no words and no order of the legs. This placement of the loads is an
+assumption, and their clauses are premises read on the assembly; together they form a gluing (\cref{def:assembly}). The
+results here concern this assembly and its six loads alone.\looseness=-1
+
+It is the only layout of its kind. Take a finite quotient of the tree by a free action in which no TriStar holds two
+slots of one host, and in which any two TriStars share either no host or two hosts. There a TriStar shares two hosts with
+each of three others, and these three share two hosts pairwise, so the TriStars are those of \(K_4\). Euler's formula
+gives the same result. Take the set \(C\) of TriStars as \(0\)-cells. Take the pairs that share two hosts as \(1\)-cells,
+each on the two hosts that its TriStars share. Take the hosts as \(2\)-cells, each bounded by its three TriStars. These
+cells form a closed connected surface. There are as many hosts as TriStars, with three legs at each, so
+\(\chi=|C|-\tfrac32|C|+|C|=\tfrac12|C|\le2\). Since \(|C|\) is even and at least four, \(|C|=4\).
+
+The incidence is data, and never a set of premises. As data, it is the tree modulo a subgroup \(\Gamma\) of index \(24\),
+which is never normal. Premises, by contrast, have even length (\cref{hyp:group}(1)), and they act through
+their normal closure. Taken as premises, the relations of \(\Gamma\) identify the letters modulo \(L\). The relations of
+length \(0\) modulo \(6\) alone identify them at \(4088\) of the \(4096\) such actions, and keep the letters apart at the
+other \(8\), in order \(18\).
+
+The initial model reads one reflection at each host, shared by its three TriStars (\cref{prop:reflections}(1),(4)).
+With one load on each host, the TriStar on \(i\), \(j\), \(k\) carries three loads, those of \(i\), \(j\) and \(k\), each
+on its leg at that host. Two TriStars on two common hosts then carry two common loads. Their clauses at one of these
+loads, with the other, have one left side, so \(\mathcal K_0\) makes their third loads congruent; this is a derived rule
+with these two clauses as premises. So the four loads are congruent, which is the case \(r=3\) of \cref{prop:fours}. Of
+the two placements that \cref{prop:fours} allows, only the placement by pairs leaves the loads apart, in a model of the
+eleven rules (\cref{prop:tetrafold}(3)).
+
+\begin{metatheorem}[four TriStars; by counting]\label{prop:fours}
+Let four TriStars carry four different sets of three of \(N\) items, let any two of them share \(s\ge1\) items, and let
+every item be carried by \(r\) of them. Then either \(r=2\), \(s=1\) and \(N=6\), which is the case of the loads on the
+pairs of four hosts, or \(r=3\), \(s=2\) and \(N=4\), which is the case of the hosts themselves.
+\end{metatheorem}
+
+\begin{proof}
+Counting incidences gives \(N=12/r\) items and \(s=r-1\), with \(2\le r\le3\). At \(r=2\), the six items are the six pairs
+of TriStars, which is the incidence of four hosts.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \coordinate (m) at (0,0); \coordinate (t) at (0,2.4);
+  \coordinate (l) at (-2.08,-1.2); \coordinate (r) at (2.08,-1.2);
+  \draw[thick] (m) -- node[pos=0.55,right] {\(e\)} (t);
+  \draw[thick] (m) -- node[above left] {\(a\)} (l);
+  \draw[thick] (m) -- node[above right] {\(b\)} (r);
+  \draw[thick] (l) -- node[left] {\(d\)} (t);
+  \draw[thick] (r) -- node[right] {\(c\)} (t);
+  \draw[thick] (l) -- node[pos=0.3,below] {\(f\)} (r);
+  \fill (m) circle (2.4pt); \fill (t) circle (2.4pt); \fill (l) circle (2.4pt); \fill (r) circle (2.4pt);
+  \node[anchor=south west,inner sep=1pt] at (0.1,0.05) {\(T_{321}\)}; \node[above right] at (t) {\(T_{431}\)};
+  \node[below left] at (l) {\(T_{421}\)}; \node[below right] at (r) {\(T_{432}\)};
+  \node at (-0.55,1.0) {\(1\)}; \node at (0.55,1.0) {\(3\)};
+  \node at (0.45,-0.75) {\(2\)}; \node at (2.0,1.6) {\(4\)};
+\end{tikzpicture}
+\caption{The tetrahedral assembly, with each TriStar drawn as its centre. The TriStar on the hosts \(i\), \(j\), \(k\)
+has the centre \(T_{ijk}\) and the loads \(a_{ij}\), \(a_{jk}\), \(a_{ik}\). Each line joins the centres of two TriStars
+that share two hosts, \(i\) and \(j\), and it is labelled with \(a_{ij}\), a load of each. The line draws that pair; it
+is not a leg, and it has no direction. Each host is drawn as the region bounded by the three TriStars that stand on it,
+and the line of \(a_{ij}\) separates the regions \(i\) and \(j\); the region \(4\) is the outer one. The legs of a
+TriStar, one to each of its three regions, are not drawn. The triangles of the drawing are these regions, read off the
+assembly; they are not blocks, and the drawing has no metric.}
+\label{fig:tetra}
+\end{figure}
+
+Name the loads \(a=a_{21}\), \(b=a_{32}\), \(c=a_{43}\), \(d=a_{41}\), \(e=a_{31}\), \(f=a_{42}\); they may be any six
+words. The four TriStars are then \(\tri{a}{b}{e}\), \(\tri{a}{d}{f}\), \(\tri{c}{d}{e}\) and \(\tri{c}{b}{f}\). Read
+the places of each as the order of its loads at the centre: these orders close to a sphere, with the hosts as its
+regions, as in \cref{fig:tetra}. The stabilizer of a TriStar in \(G_0\) permutes its three legs as \(S_3\)
+does, so \(G_0\) keeps no order of them (a metatheorem). The order is therefore part of the assumed placement, and so is
+the genus of the surface to which the places close. Of the \(16\) choices of an order at each centre, \(2\) close to a
+sphere, which is the surface with the hosts as \(2\)-cells above, and \(14\) close to a torus. The \emph{far
+pairs} \((a,c)\), \((b,d)\), \((e,f)\) share no TriStar, and every other load crosses a far pair. The \emph{gluing} at
+six words \(a,\dots,f\) consists of \(24\) congruences. Each TriStar carries the cube clauses at its three loads: for
+each load \(l\) of it and each other load \(m\) of it, with \(n\) the third, the clause
+\(\tri{m}{l}{\tri{l}{l}{w}}\tie\tri{l}{l}{\tri{l}{n}{w}}\) holds in front of every word. These clauses are not rules.
+The \emph{tetrahedral congruence} is the congruence that \(\mathcal K_0\) derives with the clauses \(\Delta\) of the
+gluing as premises, \(\mathcal K_0,\Delta\vdash\). A gluing is read over \(\mathcal K_{11}\), which contains \(\mathcal
+K_0\) (\cref{def:assembly}). A statement derived from these premises is a rule whose premises are the clauses it uses,
+and it is a theorem at six words where those clauses are themselves derived. The nesting at each load and the
+cancellation along each doubled load are rules of the prelude at every word, so no premise beside the clauses is taken.
+The clauses behind every word follow from those in front, one each, by the flip (S1). A non-cyclic three of the six
+clauses of a TriStar give the other three (\cref{thm:prelude}(2) at its loads). So twelve premises, a non-cyclic three
+at each TriStar, give the \(24\). No sixth-power relation and no clause at a far pair is written.
+
+\begin{derivedrule}[the bonds]\label{thm:cubebonds}
+Let \(a,\dots,f\) be six words. Each congruence below is derived in the tetrahedral congruence from four clauses of the
+gluing at \(a,\dots,f\), and the same four clauses serve for the congruences of one triple \((l,m,k)\).
+\begin{enumerate}
+\item For each far pair \((l,m)\), in either order, and each of the four loads \(k\) that cross it,
+  \(k^4\,m\,l^3\,w\tie k^4\,l^3\,m\,w\) holds in front of every term, with no cancellation. The same holds behind every
+  term, from the clauses behind every word, which the flip (S1) gives.
+\item With the cancellations, \(k^3\,m\,l^3\tie k^3\,l^3\,m\) holds, and so do \(m\,l^3\,w\tie l^3\,m\,w\) and
+  \(w\,m\,l^3\tie w\,l^3\,m\) at every term \(w\). All three far pairs commute at the cube.
+\end{enumerate}
+\end{derivedrule}
+
+\begin{proof}
+(1) At \((l,m,k)=(a,c,b)\),
+\(b\,bbb\,c\,aaa\,w\tie b\,f\,bbb\,aaa\,w\tie b\,f\,aaa\,eee\,w\tie b\,aaa\,d\,eee\,w\tie
+b\,aaa\,eee\,c\,w\tie b\,bbb\,aaa\,c\,w\), by nine clause steps. These are one step of the TriStar \((c,b,f)\) read
+backwards, three of \((a,b,e)\) (the turn (C1)), one of \((a,d,f)\), one of \((c,d,e)\), and three of \((a,b,e)\) read
+backwards. So the load \(c\) is carried round by the cubes of the three loads of \((a,b,e)\). The permutations of the four
+hosts move the \(24\) triples freely. Behind every term, the same chain runs with the clauses behind every word, which
+follow from those in front by the flip (S1). (2) In front, two cancellations of the doubled \(k\) give the congruence.
+Behind, the flip (S1) gives it, and the word of seven letters is the one read at \(w=kkk\). At each of the \(24\)
+triples, the chain of (1) uses four clauses: two at the cube of \(l\), one at the cube of \(k\) and one at the cube of
+another crossing load. Item (2) uses the same four. At the letters and at the cubes, where the clauses are derived
+(\cref{cor:levels}), each far pair is one word, and the instances are reflexivity.
+\end{proof}
+
+The word of seven letters, whose sides end in \(l\) and \(m\), needs the cancellation behind: the model of the last
+letter holds the other rules and fails it. Without the cancellation, \(m\,l^3\,g\), with a seventh letter \(g\) that no
+clause names, is alone in its class among the words of seven letters. Read the loads as the
+transpositions of \(S_4\): \(a=(12)\), \(b=(23)\), \(c=(34)\), \(d=(14)\), \(e=(13)\), \(f=(24)\), with \(\tau_l(m)=l\,m\,l\).
+A far load \(m\) has \(\tau_l(m)=m\), so the bond \(m\,l^3\tie l^3\,m\) is the cube clause at a far pair.
+
+\begin{metatheorem}[the six-load law]\label{prop:sixload}\label{prop:sixleg}
+Let the \emph{six-load law} be the congruence generated on the strings of the six loads by \(m\,l^3=l^3\,\tau_l(m)\) at
+all \(30\) ordered pairs, including the six far clauses, and by \(l^6=m^6\).
+\begin{enumerate}
+\item It is cancellative on both sides at every length. Its classes are read in \((\Z_3^{*6}\rtimes S_4)\times\Z\), with
+  each load \(l\) sent to \((g_l^{-1},l,1)\).
+\item At every odd length, it has the classes of the tetrahedral congruence on the strings of the loads, and the
+  cancellation rules are admissible over it, by (1). The far clauses and the sixth-power relation are derived rules of the
+  tetrahedral congruence, with clauses of the gluing as premises: four for a far clause, the six of a TriStar for the
+  sixth-power relation at two of its loads, and twelve at a far pair. The assembly glued with the sixth-power relation
+  alone has more classes.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The six-load law is \(M_3\) of the transpositions of \(S_4\) under conjugation, each load read as its transposition.
+The map is the \(\Psi\) of \cref{thm:quandlemonoids}, which is one to one by its (3) and (4). Indeed, two products of
+cubes with the same number of cubes and the same product in \(S_4\) are congruent, by the moves of Hurwitz and by \(L\),
+which takes off two cubes of one load. Applied at each written pair this is a schema, one closed derivation for each pair. (2) The far
+clauses are the bonds and the sixth-power relation is \cref{cor:square} at each TriStar, so the tetrahedral congruence
+is that of \cref{thm:quandlemonoids}(6) at the transpositions of \(S_4\), its table total. By that (6) and by (1) its
+classes are those of the six-load law.
+\end{proof}
+
+Which writing the kernel's layouts take is \cref{prob:withdrawn}(3). The gluing is not a rule of the prelude, and its
+clauses are not an assumption of this article. Each statement above takes the clauses it uses as premises, and only
+their reading as the gluing of a layout, with its loads placed as above, is assumed (\cref{prob:posits}).
+
+\begin{metatheorem}[the gluing and its far pairs]\label{prop:tetrafold}
+Let \(a,\dots,f\) be words, and call \((a,c)\), \((b,d)\), \((e,f)\) the \emph{far pairs}.
+\begin{enumerate}
+\item Compatibility, the two cancellations, the Euclidean rule and associativity derive each of the \(24\) clauses from
+  the congruence of the three far pairs together with the six clauses of any one TriStar.
+\item So six words whose far pairs are congruent satisfy the clauses of the gluing exactly when the loads of one TriStar
+  hold its six clauses. At \(a=c=x\), \(b=d=y\), \(e=f=z\), or at their cubes, the \(24\) clauses are derived, and so is
+  every congruence of \cref{thm:cubebonds} and \cref{prop:sixload}(2) there; at the far pairs these are reflexivity.
+  Which substitutions hold the six clauses in \(\mathrm{Q}_6\) is \cref{prop:closingletters}(3), and its internal form is
+  \cref{prob:subst}.
+\item The far pairs can stay apart. The group of \cref{prop:sixload}(1), with the six loads read as its six generators,
+  holds the prelude and the \(24\) clauses, with the six loads pairwise apart. So a gluing, read over the
+  prelude as \cref{def:assembly} says, can stand with its six loads apart. A smaller model does the same: \(S_4\) beside
+  the length, with the letters read as the transpositions of three of its four points and the six loads as its six
+  transpositions, holds the prelude and the \(24\) clauses with the far pairs apart, and with their cubes apart too.\looseness=-1
+\item At written loads whose clauses are theorems the far pairs are congruent. Let six words of one length \(n\)
+  satisfy the \(24\) clauses, each a theorem of the prelude. Then either the six are congruent, or \(a\tie c\),
+  \(b\tie d\), \(e\tie f\) and, read in \(G_0\), \(a\), \(b\), \(e\) are the three loads \(h\,g_l^n\,h^{-1}\) of one TriStar
+  of the tree (\cref{prop:closingletters}(3)).
+  In the second case the gluing reads that TriStar twice (the gluings are \(9\), \(33\), \(213\) and \(1593\) at \(n=1,3,5,7\)). So at written loads a gluing whose clauses are theorems has its far pairs congruent; at word variables
+  see \cref{prob:withdrawn}(3).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Take the clauses of \((a,b,e)\): the three other TriStars, \((a,d,f)\), \((c,d,e)\) and \((c,b,f)\), are \((a,b,e)\) with
+\(b,e\), with \(a,b\) and with \(a,e\) replaced by their far partners. A clause at a load exchanges the other two, so the
+replacement carries clauses to clauses, and compatibility carries each congruence along the congruent far pairs. The
+words \(a,\dots,f\) are variables, and exchanging the two words of each of two far pairs keeps the gluing (the six
+clauses of a TriStar do not depend on the order of its loads) and carries \((a,b,e)\) to each of the three others. So
+the same derivation, read at these three relabellings, gives the statement from the clauses of each TriStar, one
+\looseness=-1 application each, and no TriStar is singled out.
+(2) is (1); at the letters and at their cubes the six clauses are rules or theorems (\cref{cor:levels}).
+(3) is checked by multiplying in the two groups.
+(4) The clauses hold in \(\mathrm{Q}_6\) (\cref{thm:lawclasses}(1)), and so in the model \(\Lambda\) of
+\cref{prop:closingletters}, into which the words of length \(n\) go one to one. There the loads of each TriStar of the gluing are either three equal elements or the three \(h\,g_l^n\,h^{-1}\) of one
+TriStar of the tree, which are different and fix its three hosts, one each (\cref{prop:closingletters}(3)). In a TriStar
+of the gluing the third load is given by the other two: \(n'=l^{-3}ml^3\) for the loads \(l\), \(m\), \(n'\). Suppose the loads of \((a,b,e)\) are
+equal, to \(u\), and those of \((a,d,f)\) are not. Then \(c=b^{-3}fb^3=a^{-3}fa^3=d\), by the clauses at \(b\) in \((c,b,f)\)
+and at \(a\) in \((a,d,f)\). So \((c,d,e)\) has two equal loads and a third, \(u\ne d\), which neither case allows. As any two TriStars of the gluing share a
+load, one with equal loads makes all six equal. Otherwise each TriStar of the gluing is a TriStar of the tree, and two that share a load share the host it fixes. So
+\((a,b,e)\), the host of \(a\), \((a,d,f)\), the host of \(d\), \((c,d,e)\), the host of \(e\), and \((a,b,e)\) again form a
+closed walk in the tree. This walk turns back somewhere, and not at a TriStar, whose three hosts here are different; so two TriStars next to
+each other on it are equal. What is left is a closed walk of four steps, and in the same way the three TriStars are one.
+With the hosts of \(b\) and \(c\), so is \((c,b,f)\). On one
+TriStar of the tree each host carries one load, so \(\{d,f\}=\{b,e\}\) with \(d\ne e\), as \((c,d,e)\) has three different
+loads: \(d=b\), \(f=e\), and then \(c=a\).
+\end{proof}
+
+\subsubsection{Closings}\label{sec:walk}
+
+\begin{metatheorem}[closings in the prelude]\label{prop:closings}
+Let the \emph{central premise of \(n\)} be \((xxyy)^n\,a\tie a\,(xxyy)^n\) at the three letters \(a\).
+\begin{enumerate}
+\item \emph{Not derived.} No closing is a rule of the prelude. Nor does the prelude derive any of the following,
+  since each is false in a model of it: \(x^n\tie y^n\) at odd \(n\), the two congruences \(x^4w\tie x^6w\) and
+  \(x^8w\tie x^6w\), and the central premise of \(n\).
+\item \emph{Derived.} At each letter \(a\) and each other letter \(b\), with \(c=\tau_a(b)\), \(aaa\,bb\tie cc\,aaa\) is a
+  congruence of the law at words; it is the cube clause applied twice.
+\item \emph{Consequences of a premise.} Each of the following is a rule over \(\mathcal K_{11}\) with the premise named.
+  The premise \(x^n\tie y^n\) gives \(x\tie y\) at \(n=3,5,7,11,13\). The premises \(x^4w\tie x^6w\) and \(x^8w\tie
+  x^6w\) give \(w\tie xx\,w\), a neutral. The central premise of \(n\) makes \((yyxx)^n\) and \((xxzz)^n\) congruent to
+  \((xxyy)^n\) in front of every word at \(n=2,3\). Two central premises, of \(n\) and of \(m\), give the central
+  premise of the divisor that Euclid's steps reach; this is shown at the pairs written, \((3,2)\), \((6,4)\) and
+  \((13,11)\). Where the premise is derived, as at the cubes for the central premises of \(2\) and \(3\), the instances
+  \looseness=-1 are derivations.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) \(x^n\tie y^n\) is false in \(\mathcal H_\infty\) at every odd \(n\), where \(x^n\) is the transposition of \(x\)
+beside \(n\). \(x^4w\tie x^6w\) and \(x^8w\tie x^6w\) are false in the model of the lengths. The central premise is false
+in \(\mathrm{Q}_6\) at every \(n\). Indeed, in \(G_0\cong H\rtimes S_3\) (\cref{lem:roots}), \(xxyy\) is \((s_xs_y,1)\),
+and \(x\,(xxyy)^n\) and \((xxyy)^n\,x\) have the first parts \(s_z(s_xs_z)^{n-1}\) and \((s_xs_y)^ns_x^{-1}\), which are
+distinct reduced words. (2) Apply the clause twice: \(aaa\,b\,b\tie c\,aaa\,b\tie c\,c\,aaa\). (3) From \(x^3\tie y^3\),
+the clauses at \(x\) and at \(y\) give \(x^3\,y\,w\tie z\,x^3\,w\tie z\,y^3\,w\tie y^3\,x\,w\tie x^3\,x\,w\), and (D)
+and (S4) give \(y\tie x\). At \(n=7,13\), \(x^n=x\,L^{(n-1)/6}\), and \(L\) is cancelled. At \(n=5,11\),
+\(x^n\,y\,w\tie y^n\,y\,w\tie L^{(n+1)/6}w\tie x^n\,x\,w\), and (D) and (S4) give \(y\tie x\). For the closings at
+\(x^4\) and \(x^8\), (D) takes \(x^4\), or \(x^6\), off both sides. The consequences of the central premise at \(n=2,3\),
+and Euclid's steps at the pairs written, are compiled.\looseness=-1
+\end{proof}

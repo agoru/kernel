@@ -1,0 +1,357 @@
+\section{Closings, bonds and layouts}\label{sec:closings}
+
+This section reads the structures larger than one TriStar: layouts \(T/\Gamma\) and the assemblies in them, the
+closings \(T^{2k}w\tie L^kw\), and reflections with their bonds. Each is data or a premise, never a consequence of the
+rules. A layout is incidence data, and what it carries is its colours, phases and faces (\cref{prop:shell}). The
+closings are derived at the cubes and refuted at every other word of three letters (\cref{prop:closingletters}). The
+Coxeter graphs that reflections carry on a layout are classified in \cref{prop:reflections}, and the tetrahedral
+assembly is read in \cref{sec:tetra}. The open questions are \cref{prob:assemblies,prob:leastmodel,prob:mergeback}.
+
+\begin{definition}[an assembly]\label{def:assembly}
+The rules of the prelude are identities and quasi-identities, so its models form the quasivariety that these rules
+define, and its initial model is the part of odd length of \(\mathrm{Q}_6\) (\cref{thm:lawclasses}(1)). An
+\emph{assembly} is a set of TriStars (vertices of type \(S_3\)) of a layout \(T/\Gamma\), \(\Gamma\le G_0\), a quotient
+graph of the tree of \cref{lem:roots}(5), together with the hosts (vertices of type \(\Z_6\)) that hold their legs. It is an incidence given as data, never as premises such as the closings
+(below). A slot of one of these hosts that no TriStar of the set holds is \emph{open}. An assembly with no open slot, if
+it is not empty, is its whole layout, and it is finite exactly when \([G_0:\Gamma]\) is. Words placed as loads on the
+legs of an assembly, and read with the clauses of its TriStars there, form a \emph{gluing} (\cref{sec:tetra}). A gluing
+is a set of premises read on the assembly over the prelude, so what it derives are derived rules, not internal theorems.
+The gluing is an assumption, and no derivation forces it; the tetrahedral gluing keeps its loads apart in a model
+(\cref{prop:tetrafold}(3)).
+\end{definition}
+
+\begin{metatheorem}[what a layout carries]\label{prop:shell}
+Let \(\Gamma\le G_0\) have finite index \(d\). Let \(\pi\colon G_0\to S_3\), \(g_a\mapsto\tau_a\), be the map with
+kernel \(H\) (\cref{lem:roots}(1)), let \(\lambda\colon G_0\to\mathbb Z/6\) be the length, and let
+\(e=\langle g_x^3\rangle\) be the leg of the TriStar \(S_3\) at the host \(\langle g_x\rangle\).
+\begin{enumerate}
+\item \emph{Colours and phases.} The leg \(g\,e\) has the \emph{colour} \(\pi(g)(x)\), which is a letter, and the
+  \emph{phase} \(\lambda(g)\) modulo three. The three legs of a TriStar have three colours and one phase. The three slots
+  of a host have one colour, the letter \(a\) at the host that \(g_a\) fixes, and three phases. So colour and phase play
+  exchanged roles at TriStars and at hosts. \(G_0\) moves the colours by \(\pi\) and the phases by \(\lambda\). Along a
+  word \(w\), the colours move by \(\pi(g_w)\), the product of the \(\tau_a\) of its letters, and the levels of residue
+  \(3\) read this product (\cref{prop:closingletters}(4)). \(T/\Gamma\) keeps the colours exactly when \(\Gamma\le H\),
+  and it keeps the phases exactly when \(\lambda(\Gamma)\) lies in \(3\mathbb Z/6\).
+\item \emph{Counts.} The Euler characteristic of the quotient graph of groups is \(d\,\chi(G_0)=-d/6\), with
+  \(\chi(G_0)=\tfrac16+\tfrac16-\tfrac12\). \(\Gamma\) acts freely exactly when it has no element of finite order other
+  than \(1\). In that case \(d\) is a multiple of six, and \(T/\Gamma\) has \(d/6\) TriStars, \(d/6\) hosts, \(d/2\)
+  legs and \(1+d/6\) independent loops; this last number is the rank of \(\Gamma\), which is free. The tree has one orbit
+  of each kind under \(G_0\), and it has no loop.
+\item \emph{Hosts holding two or three legs.} Let \(S\) be an assembly of \(T/\Gamma\) in which no host holds exactly
+  one of its legs. Then each host holds \(0\), \(2\) or \(3\) of its legs. When \(S\) is finite, its legs number
+  \(2b+3i\), where \(b\) and \(i\) are the numbers of hosts holding two and three legs, and this number is
+  \(3\lvert S\rvert\) when \(\Gamma\) acts freely. In \(T\) itself, where \(\Gamma=1\), no finite non-empty assembly has
+  this property.
+\item \emph{Rotations.} The cyclic order \((g\,e,\ g\,g_x\,e,\ g\,g_x^2\,e)\) of the slots of the host \(g\langle
+  g_x\rangle\) does not depend on \(g\), and \(G_0\) keeps it. It and its reverse are the only orders of the hosts'
+  slots that \(G_0\) keeps. The automorphism \(a\mapsto a^{-1}\) of \(G_0\), which is the level map modulo \(L\),
+  exchanges the two, as no inner automorphism does. No order of the legs of a TriStar is kept by its stabilizer, whose
+  transpositions reverse both. Let \(\varepsilon\colon G_0\to\{\pm1\}\) be the homomorphism
+  \(\varepsilon(g)=(-1)^{\lambda(g)}\), and \(o\) an order of the legs of the TriStar \(S_3\), with \(-o\) its reverse.
+  The order \(g\cdot\varepsilon(g)o\) at \(gS_3\) does not depend on \(g\). It and its reverse are the only orders of
+  the TriStars' legs kept by the elements of even length, which form \(G_0^+=\ker\varepsilon\), and every element of odd
+  length exchanges them. So \(T/\Gamma\) receives these orders of its TriStars exactly when \(\Gamma\le G_0^+\), and
+  then up to one reversal at all of them at once. Together with the orders of the hosts' slots, this gives a
+  \emph{rotation system} of the graph \(T/\Gamma\), that is, a cyclic order at each node. A rotation system draws the
+  graph on a closed oriented surface of some genus, and the drawing is a \emph{map}. The homomorphism \(\varepsilon\) is
+  the only homomorphism of \(G_0\) onto \(\{\pm1\}\), and when \(\Gamma\not\le G_0^+\) no order of the TriStars' legs of
+  \(T/\Gamma\) comes from one kept by \(G_0^+\). At \(\Gamma\le G_0^+\), the two maps of \(T/\Gamma\) are \emph{Petrie
+  duals}: each face of one is a walk of the other that turns alternately either way. Their genera can differ.
+\item \emph{Regimes.} At \(\Gamma\) free, \(T/\Gamma\) is a connected bipartite cubic graph, whose two classes are the
+  TriStars and the hosts. Every such graph, with or without multiple edges, arises in this way, and every rotation
+  system of it is given by (4) at some free \(\Gamma\le G_0^+\). Over all its rotation systems, the genus is \(0\) to
+  \(2\) at the cube graph, \(0\) to \(3\) at the hexagonal prism, \(1\) to \(4\) at the Heawood graph and \(1\) to \(5\)
+  at the Pappus graph, and \(7\) to \(14\) at the Gray graph \cite{MarusicPisanskiWilson2005,Duke1966}. The
+  graphs of the tetrahedron and of the dodecahedron are not bipartite, so they are not layouts. Consider the \(4096\)
+  actions of \(G_0\) whose point stabilizer acts freely on \(T\) with the cube graph as its tetrahedral layout
+  (\cref{sec:tetra}). Of these, \(128\) have \(\Gamma\le G_0^+\). Their pairs of maps are the Petrie pairs of the
+  \(256\) rotation systems of the cube graph, each counted once, and their genera are \(\{0,1\}\) twice, \(\{1,1\}\) six
+  times, \(\{1,2\}\) forty times and \(\{2,2\}\) eighty times.
+\item \emph{Faces under the colours or the phases.} Let \(\Gamma\le G_0^+\) act freely, and let \(T/\Gamma\) keep the
+  colours or keep the phases. Then every face of each of its two maps of (4) has \(6k\) sides, \(k\ge1\). Along a face,
+  the colours and the phases each run through their three values in turn, one step every two sides; the one that the
+  layout does not keep is read on a preimage of the face in \(T\). The number of TriStars is a multiple of three. Each
+  map has genus at least one, and exactly one when its faces are hexagons. So no such layout is a sphere in these two
+  maps. With \(t=g_x^3g_y^3\) and \(c=g_x^2\) (\cref{prop:treelevels}(6)), let \(K_3\) and \(K_3'\) be the normal closures
+  of \((tc)^3\) and of \((t^{-1}c)^3\) in \(G_0^+\), so that \(T/K_3\) and \(T/K_3'\) are the honeycomb and its mirror
+  (\cref{prop:ecover}(5)). The layouts that keep both the colours and the phases and have genus one in one of their two
+  maps are the tori \(T/\Gamma\) with \(K_3\le\Gamma\le F_4\) or \(K_3'\le\Gamma\le F_4\), which are quotients of the
+  honeycomb or of its mirror.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The stabilizer \(\langle g_x^3\rangle\) of \(e\) maps to \(\langle\tau_x\rangle\), which fixes \(x\), and its
+elements have length \(0\) or \(3\) modulo six. So colour and phase are well defined, and \(h\) carries the leg \(g\,e\)
+to a leg of colour \(\pi(h)(\pi(g)(x))\) and phase \(\lambda(h)+\lambda(g)\). The legs of the TriStar \(gS_3\) are the
+\(gs\,e\), \(s\in S_3\). Their colours are the \(\pi(g)(s(x))\), which are the three letters, since \(\pi\) is the
+identity on \(S_3\); and they all have the phase of \(g\), since \(\lambda(S_3)\) is \(\{0,3\}\). The slots of the host
+\(g\langle g_x\rangle\) are the \(g\,g_x^j e\). They all have the one colour \(\pi(g)(\tau_x^j(x))=\pi(g)(x)\), and their
+phases are \(\lambda(g)+j\). An element \(\gamma\) of \(\Gamma\) carries each leg to the same leg of \(T/\Gamma\). So the
+colours pass to \(T/\Gamma\) exactly when every \(\pi(\gamma)\) is \(1\), and the phases pass exactly when every
+\(\lambda(\gamma)\) is \(0\) modulo three. (2) \(T/G_0\) is one leg, with stabilizers \(S_3\), \(\langle g_x\rangle\),
+\(\langle g_x^3\rangle\) of orders \(6\), \(6\), \(2\), and the characteristic is multiplicative in the index
+\cite{Serre1980}. Every element of finite order fixes a TriStar or a host (\cref{lem:roots}(5)), so \(\Gamma\) acts
+freely exactly when it has no such element other than \(1\). In that case the \(d\) cosets \(\Gamma g\) fall six to a
+TriStar, six to a host and two to a leg. So \(T/\Gamma\) is a graph whose fundamental group is \(\Gamma\), free of rank
+\(1-(-d/6)\) \cite{Serre1980}, as in \cref{rem:three}. (3) Each leg is at one host, and this gives the count; when
+\(\Gamma\) acts freely, each TriStar has three legs. In \(T\), consider the finite graph of \(S\) and the hosts that hold
+its legs. Every TriStar and every host in it has degree two or more, so it has a cycle, and a tree has none.
+(4) The stabilizer \(g\langle g_x\rangle g^{-1}\) of the host carries \(g\,g_x^k e\) to \(g\,g_x^{k+j}e\), turning its
+slots. So it keeps both orders, and any \(g\,g_x^j\) gives the same order. The element \(h\) carries the order at \(P\) to
+the order at \(hP\). Since \(G_0\) is transitive on the hosts, an order that \(G_0\) keeps is fixed at one host up to
+reversal. The automorphism \(\varphi\), \(a\mapsto a^{-1}\), keeps \(S_3\) and \(\langle g_x\rangle\). It acts on \(T\)
+by \(gP\mapsto\varphi(g)P\), which is the one map of \(T\) along \(\varphi\), since \(S_3\) fixes one TriStar and
+\(\langle g_x\rangle\) fixes one host. It takes \(g\,g_x^ke\) to \(\varphi(g)\,g_x^{-k}e\), so it reverses the order,
+while an inner automorphism by \(k\) acts by \(P\mapsto kP\) and keeps the order. The stabilizer of a TriStar acts on its
+three legs faithfully, as \(S_3\) acts on three points, and the sign of \(s\in S_3\) there is \(\varepsilon(s)\). So
+\(gs\cdot\varepsilon(gs)o=g\cdot\varepsilon(g)\varepsilon(s)\,s\,o=g\cdot\varepsilon(g)o\), and \(h\) carries the order
+at \(P\) to \(\varepsilon(h)\) times the order at \(hP\). \(G_0^+\) is transitive on the TriStars, as \(S_3\) has elements
+of odd length, and its stabilizer \(A_3\) there keeps both orders; this gives the two orders. An element of \(\Gamma\) of
+odd length reverses them. The abelianization of \(G_0\) is \(\mathbb Z/6\), by \(\lambda\), so \(\varepsilon\) is its
+only map onto \(\{\pm1\}\). A face of the map with the TriStars' orders reversed turns at the hosts as before and at the
+TriStars the other way. Since the graph is bipartite, the face turns alternately either way, so it is a Petrie walk of
+the first map. (5) Given the graph, let \(S_3\) act regularly on six points at each TriStar, two on each leg, and let
+\(g_x\) act as a six-cycle through the six points of the three slots at each host, in a chosen order of the slots. This
+makes a transitive action of \(G_0\) in which \(S_3\) and \(\langle g_x\rangle\) act freely, and its quotient is the
+graph. Every letter changes the sign of the points, so \(\Gamma\le G_0^+\). The chosen orders at the hosts, with the
+choice of sign at each TriStar, give every rotation system. The cube graph and the \(4096\) actions are checked in
+\texttt{layout.py} and \texttt{cycle.py}. The genera are counted over all \(2^V\) rotation systems. At the Gray graph, genus \(7\) is the minimum
+\cite{MarusicPisanskiWilson2005}; \(14=\lfloor(81-54+1)/2\rfloor\) is attained, by a rotation system with one face
+(computed in \texttt{cycle.py}); and every genus between two attained ones is attained \cite{Duke1966}.
+(6) \(G_0^+=\langle t\rangle*\langle c\rangle\) acts simply transitively on the legs (\cref{prop:treelevels}(4)). So the
+legs of \(T/\Gamma\) are the cosets \(\Gamma g\), \(g\in G_0^+\); its TriStars are the orbits of \(t\) acting on the
+right, and its hosts are those of \(c\). The faces of the two maps of (4) are the orbits of \(tc\) and of \(t^{-1}c\),
+and an orbit of \(k'\) legs is a face of \(2k'\) sides. The face of \(tc\) through \(\Gamma g\) closes after \(k'\) steps
+exactly when \((tc)^{k'}\) lies in \(g^{-1}\Gamma g\), and the face of \(t^{-1}c\) behaves in the same way. Now
+\(\pi(t)\) is a \(3\)-cycle and \(\pi(c)=1\), while \(\lambda(t)\equiv0\) and \(\lambda(c)\equiv2\) modulo six. So
+\(\pi(tc)\) and \(\pi(t^{-1}c)\) are \(3\)-cycles, and \(\lambda(tc)\) and \(\lambda(t^{-1}c)\) are \(2\) modulo three.
+By (1), if the colours pass, \(\pi\) is trivial on \(g^{-1}\Gamma g\), and if the phases pass, \(\lambda\) is \(0\) on it
+modulo three; either way \(3\mid k'\). With \(m\) TriStars there are \(m\) hosts and \(3m\) legs, and the faces have
+\(6m\) sides in all. So there are at most \(m\) faces, and \(2-2g=2m-3m+F\le0\), with equality exactly when every face is
+a hexagon. The subgroup \(H^+=H\cap G_0^+\), of index three in \(G_0^+\), contains \(c\) and not \(t\). It is transitive
+on the TriStars, as \(\pi(t)\) generates \(\pi(G_0^+)\), with trivial stabilizers, and it has three orbits of hosts, each
+with a stabilizer of order three. If the colours pass, then \(\Gamma\le H^+\), and \(T/\Gamma\) has \(m=[H^+:\Gamma]\)
+TriStars and \(m/3\) hosts over each of the three orbits, so \(3\mid m\). The kernel \(W^+\) of \(\lambda\) modulo three
+on \(G_0^+\) contains \(t\) and not \(c\), and the same count, with TriStars and hosts exchanged, gives \(3\mid m\) when
+the phases pass. Both pass exactly when \(\Gamma\le H\cap W^+\), which has index \(18\) in \(G_0\). This subgroup
+contains \(F_4\), on which \(\pi\) is trivial and \(\lambda\) is \(0\) (\cref{rem:three}), so it is \(F_4\). The faces of
+\(tc\) are all hexagons exactly when \((tc)^3\) lies in every conjugate of \(\Gamma\) by \(G_0^+\), that is, when
+\(K_3\le\Gamma\), since \(K_3\) is normal in \(G_0^+\) and lies in \(F_4\) (\cref{prop:ecover}(4)). Likewise, the faces
+of \(t^{-1}c\) are all hexagons when \(K_3'\le\Gamma\). Finally, \(F_4\) acts freely. The face counts and the genera were
+checked, the faces as the cycles of \(tc\) and \(t^{-1}c\) on the legs, on every layout with at most four TriStars, and on random ones with six, nine and twelve.
+\end{proof}
+
+\emph{Closings.} The braid relation \(yxy\tie xyx\) and the congruence of squares \(yy\,w\tie xx\,w\) are false in
+\(\mathrm{Q}_6\). For a word \(T\) of three letters and a written \(k\), the \emph{closing at \(k\)} is \(T^{2k}\,w\tie
+L^k\,w\) in front of every word, and the closing at \(1\) is the \emph{square closing}. At \(T=aaa\) the closing is a
+theorem for \(k=1,2,3\). At each of the other \(24\) words, it fails at every \(k\) in a model of the prelude
+(\cref{prop:closingletters}), so there a closing is a premise. A closing at \(k\le3\) in front of one word gives the
+closing in front of every word, by a derivation of the core, so as a premise it is one closed congruence. The closings
+do not give the congruence of squares: the group \((\Z_3^3\rtimes S_3)\times\Z\) modulo them holds the eleven rules and
+keeps \(xx\) and \(yy\) apart. With the congruence of squares, two clauses give the braid relation; this is a rule whose
+premise is one closed congruence. The Artin relation of type \(A_2\) needs no closing. At two letters \(a\ne b\), the
+words \(s=a^4b^3\) and \(t=b^3a^4\) satisfy \(s\,t\,s\tie t\,s\,t\), because the two sides are equal strings in
+\(\mathrm{Q}_6\) (\cref{thm:lawclasses}(1)). A congruence of words of two lengths is not a closing. A closing is written
+at equal length, and the model of the lengths (\cref{rem:count}) holds the prelude and every closing. So the closings
+derive no congruence of two lengths.
+
+\begin{metatheorem}[the closings at the letters]\label{prop:closingletters}
+Let \(\Lambda\) be the set of pairs \((g,n)\) with \(g\in G_0\), \(n\) odd and positive, and \(\lambda(g)\equiv n\pmod 6\)
+(\cref{lem:roots}). A word is read in \(\Lambda\) as its image and its length.
+\begin{enumerate}
+\item \(\Lambda\) is a model of the prelude with the letters apart.
+\item At each of the \(24\) words \(T\) of three letters other than a cube, \(T^{2k}\,w\) and \(L^k\,w\) are apart in
+  \(\Lambda\), at every \(k\ge1\) and every word \(w\). So the prelude derives no closing at such a word.
+\item Let three elements of \(\Lambda\) of equal length \(n\) hold the six clauses in place of the letters. Then they are
+  equal, or, for one \(h\in G_0\), they are the three \(h\,g_a^n\,h^{-1}\) beside \(n\), where \(g_a\) is the image of
+  the letter \(a\); that is, they form a conjugate of the scale map \(s_n=(x^n,y^n,z^n)\). Suppose that they are not
+  equal and that a closing, read with them in place of the letters (with \(L\) the sixth power of one of them), holds at
+  one of the \(24\) words of (2). Then \(n\equiv3\pmod6\), and up to a power of \(L\) they form a conjugate of \(s_3\),
+  of residue \(3\). Among the values of words of length \(n\), these triples are as follows. At \(n=5\) there are the
+  \(207\) constant ones and the six \(a\mapsto\sigma(a)^5\), with \(\sigma\) a relabelling. At \(n=7\) there are the
+  \(1551\) constant ones, the six \(a\mapsto\sigma(a)\,L\), and their \(36\) conjugates by a power of a letter,
+  over all values of words of these lengths.
+\item Such three elements form a level of \(\Lambda\), and they give two strings \(u\), \(v\) one value in
+  \(G_0\times\Z\) in one of three ways. If the three are equal, this happens exactly when \(|u|=|v|\). Otherwise it
+  happens exactly when \(u=v\) in \(\mathrm{Q}_6\) at \(n\equiv\pm1\pmod6\), and exactly when the heap identifies \(u\)
+  and \(v\) at \(n\equiv3\). Consider the levels of residue \(3\), which are the conjugates of \(s_3\) beside a length
+  \(n\equiv3\), each taking the letters into the stabilizer of one TriStar of the tree. They are exactly the levels of
+  \(\Lambda\) that identify exactly the pairs the heap identifies, and they are exactly the levels of three different
+  elements with equal squares.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The operation is the product in \(G_0\) beside the sum of the lengths. A group is associative and cancels, and the
+clauses hold in \(G_0\).
+(2) \(L\) is \(1\) in \(G_0\), so the two sides differ by \(T^{2k}\). In the amalgam \(G_0\), \(T\) is conjugate to an
+element whose normal form is cyclically reduced of length four or six (computed in \texttt{apart.py}; the normal form of \(T\) itself is so at
+\(12\) of the \(24\) words). So \(T\) acts on the tree of the amalgam as a translation, and it has infinite order
+\cite[I.6.4]{Serre1980}.
+(3) Write \(h_a\) for the three elements of \(G_0\), \(c_a=h_a^3\) and \(\ell=h_x^6\). By (C2) and (C3) of
+\cref{lem:centre}, \(\ell=h_y^6=h_z^6\), and \(\ell\) commutes with each \(h_a\). Only \(1\) fixes a line of \(T\)
+pointwise, because a line passes a TriStar by two of its legs, whose stabilizers are two different subgroups of order
+two. Suppose first that \(\ell\) is hyperbolic. Then each \(h_a\) preserves its axis and translates it, since an element
+that reverses the axis conjugates \(\ell\) to an element that translates it the other way. So the \(h_a\) lie in a group
+that acts on the axis faithfully and by translations, which is a cyclic group, and there the clauses
+\(h_y\,c_x=c_x\,h_z\) and \(h_x\,c_y=c_y\,h_z\) make them equal. Otherwise \(\ell\) fixes a vertex of \(T\), and so does
+each \(h_a\), because \(\ell\) is its sixth power and a power of a hyperbolic element is hyperbolic. Then \(h_a^6=1\),
+since the stabilizers of the vertices are conjugates of \(S_3\) and of \(\langle g_x\rangle\). So \(c_a^2=1\), the clauses
+read \(h_c=c_a\,h_b\,c_a\), and their cubes read \(c_c=c_a\,c_b\,c_a\), at the three letters in every order. If two of
+the \(c_a\) are equal, then the third, which is a conjugate of one by the other, is equal to them, and the clauses make
+the \(h_a\) equal, since each commutes with its cube. Otherwise none of the \(c_a\) is \(1\), since \(c_a=1\) gives
+\(c_b=c_c\). The \(c_a\) are then three involutions with \(c_x\,c_y\,c_x=c_z=c_y\,c_x\,c_y\). They generate a group of
+order six that is not abelian, so this group fixes a TriStar and no host \cite[I.4.3]{Serre1980}, and it is the
+stabilizer \(h\,S_3\,h^{-1}\) of that TriStar. The conjugations by \(S_3\) permute its three involutions in all six ways,
+so \(h\) can be taken with \(c_a=h\,g_a^3\,h^{-1}\) at each letter. Now \(h_a\) commutes with \(c_a\). As in the proof of
+\cref{lem:roots}(2), it fixes the one host that \(h\,g_a\,h^{-1}\) fixes, so \(h_a=h\,g_a^k\,h^{-1}\), and \(\lambda\)
+gives \(k\equiv n\pmod6\). At \(n\equiv\pm1\pmod6\), the three elements are the \(\psi(g_a)\), where \(\psi\) is the
+automorphism of \(G_0\) given by the conjugation by \(h\), composed at \(-1\) with the inverse on each letter
+(\cref{prop:scale}(2)). A closing at \(k\), read at three elements of one length, has two sides of one length. So it is the
+equality \(\psi(g_T)^{2k}=\psi(g_x^6)^k=1\) in \(G_0\), that is, \(g_T^{2k}=1\), and the proof of (2) refutes it. So a
+closing gives \(n\equiv3\pmod6\), and then \(h_a=c_a\); up to a power of \(L\), the triple is the conjugate by \(h\) of
+\(s_3\).
+(4) Three equal elements \((g,n)\) give \(u\) the value \((g^{|u|},n|u|)\), which depends on the length alone.
+Otherwise, by (3), the value of \(u\) is the conjugate by \(h\) of the image of \(s_n(u)\) in \(G_0\), beside \(n|u|\).
+The map \(w\mapsto(g_w,|w|)\) is one to one on \(G\) (\cref{lem:roots}(1)), and \(\mathrm{Q}_6\) embeds in \(G\). So the
+level identifies \(u\) and \(v\) exactly when \(s_n(u)=s_n(v)\) in \(\mathrm{Q}_6\), and \cref{thm:quandlemonoids}(5) at
+\(k=3\) reads this: the equality is that of \(\mathrm{Q}_6\) at \(\gcd(n,3)=1\), and that of the heap at \(\gcd(n,3)=3\)
+(with its (4)). At \(n\equiv3\), \(g_a^n=g_a^3\) in \(G_0\), which is the level \(s_3\), and the squares
+\(h\,g_a^{2n}h^{-1}\) are \(1\). At \(n\equiv\pm1\), the squares are \(h\,g_a^{\pm2}h^{-1}\), the conjugates by one \(h\)
+of three elements with the different images \((s_a^{\mp2},1)\) in \(H\rtimes S_3\).
+\end{proof}
+
+At the cubes, the closing at \(k=1\) at each of the \(27\) words of three cubes is a derivation of the eleven rules, the
+square of a cube is \(L\), and the braid relation among the cubes is a theorem (\cref{sec:mergeinj}). Modulo \(L\), these
+are the relations of the Coxeter group of type \(A_2\). By \cref{prop:closingletters}(3), the cube level is, up to
+conjugation and a power of \(L\), the one level of \(\Lambda\) with its letters apart that holds a square closing at a word
+other than a cube. The group of \(\mathrm{Q}_6\) with the closing at \(k=1\) at every word of three letters is the model
+of lengths and vectors of \cref{lem:roots}(6). One closing at a word with a repeated letter gives the others, and the
+model fails the braid relation and the congruence of squares. This model is given by premises, the closings,
+and so it is not a layout (\cref{def:assembly}). The layout \(T/N\), where \(N\) is the normal closure of the \(g_T^2\) in
+\(G_0\), is a layout, given as data.
+
+\subsection{Reflections, bonds and layouts}\label{sec:reflections}
+
+A \emph{reflection} is a word whose square is a power of \(L\), and the \emph{bond} of two reflections is the order of
+their product modulo \(L\). At the cubes, the reflections are the words \(g\,q^3g'\), where \(q\) is a letter and \(g\),
+\(g'\) are strings such that \(g\,g'\) is a power of \(L\) in \(\mathrm{Q}_6\). A \emph{simplex gluing} on \(n\) indices
+has a word for each pair of indices and a TriStar for each three indices. The loads of the TriStar on \(i\), \(j\),
+\(k\) are the words of \(ij\), \(jk\) and \(ik\), and this placement is assumed, as in \cref{sec:tetra}. At \(n=4\), the
+indices are the hosts of the tetrahedral layout. From \(n=5\) on, an index lies under more than three TriStars, so it is
+not a host, and the gluing is not a layout: a TriStar there is three words with their six clauses. The congruence of the
+gluing is the one that \(\mathcal K_0\) derives with the cube clauses of each TriStar, in front of every word, as
+premises, as in \cref{sec:tetra}. No clause is written at a \emph{far pair}, that is, at two words with no common
+TriStar. The gluing of the tetrahedral assembly of \cref{sec:tetra} is the one on four indices.
+
+\begin{metatheorem}[reflections, bonds and layouts]\label{prop:reflections}\leavevmode
+\begin{enumerate}
+\item \emph{Bonds.} Modulo \(L\), a reflection \(g\,q^3g'\) lies in the stabilizer of each TriStar \(g\,q^jS_3\),
+  \(j=0,1,2\), that is, of the three TriStars at one host. The \emph{bond} of two reflections \(r\), \(s\) is the order of
+  \(r\,s\) modulo \(L\); at that order \(m\), \((r\,s)^m\) is the power of \(L\) of its own length. Two reflections
+  of one TriStar have bond \(3\). Two reflections with no common TriStar have no bond, since no power of their product is
+  a power of \(L\). So the Coxeter graph of all the reflections is the graph of the
+  hosts, two joined when they share a TriStar, and its triangles are the TriStars. In every model of the prelude with the letters apart, two reflections of one TriStar still have bond
+  exactly \(3\), while a bond at a far pair is data of the model; it is \(2\) in the models of (2) and (5).
+\item \emph{Even bonds.} A model of the prelude in \(S_7\) holds a Coxeter group of type \(B_3\). A solvable
+  model, of order \(576\) modulo \(L\), is \(W(D_4)\rtimes\Z_3\) beside the length, and it has a bond \(2\): there \(y^3\)
+  and \(x^2y^3x^4\) commute and are apart. In a model whose elements of even length include no involution
+  modulo \(L\), as in the initial model, every finite bond is odd. Three letters generate no Coxeter group with two
+  classes of reflections, because the twisted commutations make them conjugate.
+\item \emph{Finite models.} A model of the prelude that is finite modulo \(L\), and whose \(L\) has infinite order, keeps
+  the length.
+\item \emph{Layouts.} In the initial model, each reflection is one host of the tree of the amalgam. A tree is \emph{laid
+  out} when reflections sit at its nodes with bond \(3\) on its edges and no finite bond off them, rather than the \(2\)
+  of a Coxeter diagram. A tree is laid out exactly when it has at most three neighbours at each node. So \(A_n\), \(D_n\),
+  \(E_6\) to \(E_8\), \(\tilde E_6\) to \(\tilde E_8\), \(\tilde D_n\) for \(n\ge5\) and the hyperbolic \(T(p,q,r)\) are
+  laid out, and \(\tilde D_4\) is not. Among the finite types, those laid out are exactly the simply laced ones,
+  \(A_n\), \(D_n\) and \(E_6\) to \(E_8\), since every bond of (1) is \(3\) or none; the affine and hyperbolic trees above
+  show that the diagram alone does not bound the rank. The cycle \(\tilde A_2\) is laid out by the three reflections of one TriStar, and
+  no cycle \(\tilde A_n\), \(n\ge3\), is laid out. The layout of \(D_4\) at two letters joins \(q^3\) to \(p^3\),
+  \(q^2p^3q^4\) and \(q^4p^3q^2\), and its edges are derived over the eleven rules.
+\item \emph{Simplex gluings.} Let \(N=\binom n2\), and read each load \(l\) of the simplex gluing on \(n\) indices as
+  \((g_l^{-1},l,1)\) in \((\Z_3^{*N}\rtimes S_n)\times\Z\). At every \(n\) the clauses hold there, the loads are apart,
+  and the cubes generate \(S_n\) modulo \(L\), with bond \(3\) at two loads of one TriStar and bond \(2\) at a far pair.\looseness=-1
+  This is \(A_{n-1}\) with the bonds of its Coxeter diagram, though not laid out. Consider the monoid presented on the
+  loads by all the clauses, including the far ones, and by \(l^6=m^6\); it is the \(M_3\) of the transpositions of
+  \(S_n\). It embeds in that group and cancels on both sides, at every \(n\). The far bond of \cref{thm:cubebonds} is
+  derived at every far pair, from four clauses of the gluing on the four indices of the pair, which are the clauses of a
+  tetrahedral assembly.
+\item \emph{Closings of a layout.} The \emph{closing} of a layout of a tree \(D\) is \(G_0\) modulo the squares
+  \((r\,s)^2\) of the reflections \(r\), \(s\) at two nodes that are not joined in \(D\). Every quotient of \(G_0\) in
+  which the reflections of the layout satisfy the Coxeter relations of \(D\) is a quotient of this closing. The closing of
+  a layout of \(A_3\) is \(G_0[2]\), of order \(576\) (\cref{prop:coxspoke}(6)), when its two ends have one colour, and it
+  is \(\Z_3\times S_5\), of order \(360\), when they have two. Any two hosts at distance four are the ends of a layout of
+  \(A_3\), through the host between them, so one bond \(2\) at such a pair already gives one of these two groups. In
+  \(G_0[2]\) two hosts of two colours at distance four have bond exactly \(3\), and in \(\Z_3\times S_5\) two of one
+  colour do; so a further bond \(t\) at a pair of the other kind keeps the group when \(3\) divides \(t\), and otherwise identifies the letters, as \((rs)^3=(rs)^t=1\), \(3\nmid t\), gives \(rs=1\), hence bond \(2\) at both kinds of pair, whose closing is \(\Z_6\). With bond \(3\) at both kinds of pair the group is not determined: the quotients
+  \(G_0/N_{54}\) and \(G_0/G_0''\) of \cref{sec:groupmodl}, of orders \(54\) and \(162\), and \(E_3=G_0/[F_4,F_4]F_4^3\), of
+  order \(1458\), each have it, with the letters apart. Their universal group \(U\), the quotient of \(G_0\) in which
+  both kinds of pair have bond \(3\), is infinite: the kernel of \(U\to E_3\) has abelianization
+  \(\Z^6\oplus(\Z/3)^5\oplus\Z/9\), so \(U\) has finite quotients of order \(1458\,k^6\) for every \(k\ge1\), the letters
+  apart. With bond \(3\) at the pairs of two colours and bond \(4\), \(5\) or \(6\) at those of one colour, the universal
+  group is infinite as well. One bond \(2\) at two hosts at distance six does not fix the group: the two ends of a
+  layout of \(A_4\) whose closing is \(\Z_3\times S_5\) have bond \(2\) in \(G_0[2]\) as well. The closing of a layout of \(D_4\) is \(G_0[2]\) when its
+  three outer nodes have one colour. The closing of a layout of \(A_4\) is \(\Z_3\times S_5\) at two of its sixteen
+  layouts up to \(G_0\), which are one layout read in its two directions, exchanged by reversal and \(\varphi\), its two
+  ends of one colour. Every other closing of \(A_4\) and \(D_4\), and every closing of \(A_5\) and of \(D_5\),
+  identifies the letters, with group \(\Z_6\). Where the letters stay apart, the reflections of the layout
+  generate \(W(D)\) one to one. So a quotient of \(G_0\) with the letters apart holds the Coxeter relations of a tree on a
+  layout of it only for \(A_1\) to \(A_4\) and \(D_4\). The step \(c=g_x^2\) acts on the \(W(D_4)\) of \(G_0[2]\) as an
+  outer automorphism, the triality, and on the \(S_5\) of \(\Z_3\times S_5\) as an inner one. The group
+  \(\Z_3\times S_5\) keeps the phases and not the colours, and its quotient by the phases is the \(S_5\) of
+  \cref{prop:coxspoke}(4). One congruence of equal length gives it, \((yyy\,xx\,zzz\,xxxx)^2w\tie L^4w\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof} (1) In \(G_0\), the amalgam of \(S_3\) and \(\Z_6\), each reflection is the image of a conjugate of a
+cube, which is an element of order two. On the tree \(T\) of the amalgam, every element of order two is a conjugate of
+\(g_x^3\), whose fixed points are the closed star at the host \(\langle g_x\rangle\) (proof of \cref{lem:roots}). So
+modulo \(L\) the reflections are the hosts of \(T\), one for each, and the TriStars whose stabilizers contain a
+reflection are the three at its host. Two reflections of one TriStar are two transpositions of a conjugate of \(S_3\),
+and their product has order three. Two reflections of no common TriStar have hosts at distance at least four. Their
+fixed stars are then disjoint, and their product is hyperbolic \cite[Ch.~I, Section~6.5, Proposition~26]{Serre1980}, of
+infinite order in \(G_0\), so no power of it is a power of \(L\). In any model, two reflections of one TriStar are
+conjugate to two of the cubes of the letters, say \(x^3\) and \(y^3\). The congruence \((x^3y^3)^3\tie L^3\) is derived
+(\cref{prop:carries}(1)), so the bond divides \(3\). The premise \(x^3y^3\tie L\) gives \(x^3\tie y^3\), since
+\(x^3y^{-3}=x^3y^3L^{-1}\) in \(G\) (\cref{hyp:group}(2)), and hence \(x\tie y\) (\cref{prop:closings}(3)). The
+bonds at far pairs in (2) and (5) are those computed there. (2) The model in \(S_7\) is computed in \texttt{reflections.py}, and the group of order \(576\) in \texttt{w343.py}.
+The latter has order \(2^6\cdot3^2\), so it is solvable by Burnside's \(p^aq^b\) theorem. A reflection has length \(3\)
+modulo \(6\). At a bond \(2k\) between \(r\) and \(s\), \((rs)^k\) has length \(0\) modulo \(6\), and it is an
+involution modulo \(L\). In the initial model every involution has length \(3\) modulo \(6\) (proof of
+\cref{lem:roots}). The letters are conjugate by the clauses, so every reflection they generate is conjugate to one of
+them. (3) Read the model as a group \(\bar G=G/N\) (\cref{hyp:group}(1)). There \(L\) is central and of finite index
+\(n\), so the transfer of \(\bar G\) to \(\langle L\rangle\) sends \(L\) to \(L^n\) \cite[Section~10.1]{Robinson1996},
+which has infinite order. The transfer factors through the abelianization of \(\bar G\). The abelianization of \(G\) is
+\(\Z\), read as the length, since the clauses make the three letters equal there, and that of \(\bar G\) is \(\Z\)
+modulo the lengths of the elements of \(N\). This abelianization is infinite, so every element of \(N\) has length zero,
+and the model keeps the length. (4) By (1), the neighbours of bond \(3\) of a reflection lie in its three TriStars, two
+in each, and the two of one TriStar have bond \(3\) with each other. So a node of a laid-out tree has at most three
+neighbours, and this excludes \(\tilde D_4\). Bond \(3\) joins reflections whose hosts are at distance two, and \(T\)
+has no loop, so no cycle \(\tilde A_n\), \(n\ge3\), is laid out. Conversely, put a root at \(g_x^3\), and give a node
+\(g\,g_a^3g^{-1}\) one neighbour in each conjugate \(g\,g_a^kS_3\,g_a^{-k}g^{-1}\), with \(k=0,1,2\) at the root and
+\(k=1,2\) below it (\(k=0\) being the conjugate shared with the parent). That neighbour is the reflection
+\((g\,g_a^k)\,g_b^3\,(g\,g_a^k)^{-1}\), where \(b\) is the letter after \(a\) in the order \(x\), \(y\), \(z\) of the
+rotation (\cref{prop:views}(2)). A path of the tree enters and leaves each node through two distinct TriStars, so it
+goes to a path of \(T\) that never turns back, and nodes at distance \(d\) go to hosts at distance \(2d\). By (1), nodes
+that are not joined have no bond. The edges of the layout of \(D_4\) are derivations of the eleven rules. (5) The loads
+are the transpositions of \(S_n\) under conjugation, and the map is the \(\Psi\) of \cref{thm:quandlemonoids}. By its
+(1), \(m\,l^3\) and \(l^3\,\tau_l(m)\) are equal there. By its (3) and (4), the monoid with all the clauses, including
+the far ones, and with \(l^6=m^6\) embeds. The cube of a load is its transposition beside the length. Two loads of one
+TriStar give transpositions with a common point, and a far pair gives disjoint ones. (6) The layouts are those of (4),
+taken up to \(c\) and \(g_x^3\), which fix the first neighbour of the root. The closings, their orders, the subgroups
+and the action of \(c\) are computed in \texttt{bondtwo.py}, and the relator of the congruence generates the normal closure
+of the closing of \(A_3\) at two colours. The kernel \(K\) of \(U\to E_3\), of index \(1458\), and its abelianization are
+computed by coset enumeration and Reidemeister--Schreier; the kernel of \(K\to(\Z/k)^6\) through \(K^{\mathrm{ab}}\) modulo its torsion is
+characteristic in \(K\), so normal in \(U\), of index \(1458\,k^6\). With bond \(s=4\), \(5\), \(6\) at one colour, a
+subgroup of finite index of the universal group has abelianization of free rank \(18\), \(36\) and \(60\) (computed by coset enumeration and Reidemeister--Schreier). The
+two ends of the layout of \(A_4\) closing to \(\Z_3\times S_5\) have bond \(2\) in \(G_0[2]\) (\texttt{bondtwo.py}). A tree of five nodes with at most three neighbours at each node is \(A_5\) or \(D_5\), and a
+larger tree contains one of them as a subtree, laid out by the restriction. A quotient that holds the relations of the
+larger tree holds those of the subtree, so it is a quotient of a closing of \(A_5\) or \(D_5\).
+\end{proof}
+
+The bonds are read on the tree of the amalgam (\cref{sec:quandle}). Folding a diagram by a symmetry gives the types
+\(B\), \(F_4\) and \(G_2\) \cite{Steinberg2016}. The cyclic permutation of the three outer nodes of \(D_4\) is the cycle
+at the host of \(q\), that is, the word \(q^2\) (\cref{def:cycle}(1)), and a swap is not a word. What stays open is
+\cref{prob:families}.

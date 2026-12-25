@@ -13,12 +13,12 @@ and its dual `[a [b c d] e] ~ [a b [c d e]]`.
 
 **What is proved.**
 - `etie_ev`: two words tied by `ETie` have one string, at every word.
-- `leg_ev_e`, `comb_dec_e`: a leg, and a right comb, is tied by `ETie` to the comb its string decodes to (`dec`).
+- `load_ev_e`, `comb_dec_e`: a load, and a right comb, is tied by `ETie` to the comb its string decodes to (`dec`).
 - `ev_etie`, `etie_string`: two written words are tied by `ETie` exactly when they have one string. The tying half
   reads every written word to a right comb by `ecomb_of_spelled` (`Pairs3Steps`).
-- `tie_of_string`: a tie that holds the nesting tie and its dual ties any two written words of one string.
-- `nest_of_string`, `nest_dual_of_string`: a relation that ties any two words of one string holds the nesting tie and
-  its dual, at every word and every reading of the letters.
+- No statement here binds a relation on words in its type (`axioms/AuditBridge`): `ETie` and the string are named. That
+  a relation holding the nesting tie and its dual ties any two written words of one string is `ev_etie` read through the
+  definition of `ETie`; that one string ties the two sides of each nesting is `n12_fst` and `n23_fst` (`Free3`).
 -/
 
 @[expose] public section
@@ -42,74 +42,53 @@ theorem etie_ev {u v : Word} (h : ETie u v) : (ev gA gB gC u).1 = (ev gA gB gC v
     (fun _ _ _ _ _ => n12_fst _ _ _ _ _)
     (fun _ _ _ _ _ => n23_fst _ _ _ _ _)
 
-/-- a leg evaluates to a generator, and is tied by the positive tie to the leg of that generator -/
-theorem leg_ev_e (F : Frame gA gB gC x y z) {l : Word} (h : Leg x y z l) :
-    ∃ g : G, ev gA gB gC l = lf g ∧ ETie l (legW x y z g) :=
-  h (fun l => ∃ g : G, ev gA gB gC l = lf g ∧ ETie l (legW x y z g))
+/-- a load evaluates to a generator, and is tied by the positive tie to the load of that generator -/
+theorem load_ev_e (F : Frame gA gB gC x y z) {l : Word} (h : Load x y z l) :
+    ∃ g : G, ev gA gB gC l = lf g ∧ ETie l (loadW x y z g) :=
+  h (fun l => ∃ g : G, ev gA gB gC l = lf g ∧ ETie l (loadW x y z g))
     ⟨.x, F.hx, erefl x⟩ ⟨.y, F.hy, erefl y⟩ ⟨.z, F.hz, erefl z⟩
 
-/-- a right comb is tied by the positive tie to the comb its string decodes to -/
-theorem comb_dec_e (F : Frame gA gB gC x y z) {C : Word} (h : Comb x y z C) :
-    ETie C (dec x y z (ev gA gB gC C).1) :=
-  h (fun C => ETie C (dec x y z (ev gA gB gC C).1))
+/-- a right comb's string is of odd length, and the comb is tied by the positive tie to the comb that string decodes
+to -/
+theorem comb_dec_e (F : Frame gA gB gC x y z) {Ch : Word} (h : Comb x y z Ch) :
+    ∃ s : OStr G, s.toL = (ev gA gB gC Ch).1 ∧ ETie Ch (dec x y z s) :=
+  h (fun Ch => ∃ s : OStr G, s.toL = (ev gA gB gC Ch).1 ∧ ETie Ch (dec x y z s))
     (fun l hl => by
-      cases leg_ev_e F hl with
-      | intro g hg => rw [hg.1]; exact hg.2)
+      cases load_ev_e F hl with
+      | intro g hg => exact ⟨.one g, by rw [hg.1]; rfl, hg.2⟩)
     (fun a b v ha hb hv => by
-      cases leg_ev_e F ha with
-      | intro ga hga => cases leg_ev_e F hb with
-        | intro gb hgb =>
-          show ETie (Word.tri a b v)
-            (dec x y z ((ev gA gB gC a).1 ++ (ev gA gB gC b).1 ++ (ev gA gB gC v).1))
-          rw [hga.1, hgb.1]
-          exact econg hga.2 hgb.2 hv)
+      cases load_ev_e F ha with
+      | intro ga hga => cases load_ev_e F hb with
+        | intro gb hgb => cases hv with
+          | intro s hs =>
+            refine ⟨.two ga gb s, ?_, econg hga.2 hgb.2 hs.2⟩
+            show ga :: gb :: s.toL = (ev gA gB gC a).1 ++ (ev gA gB gC b).1 ++ (ev gA gB gC v).1
+            rw [hga.1, hgb.1, ← hs.1]
+            rfl)
 
 /-- **two written words of one string are tied by the positive tie** -/
 theorem ev_etie (F : Frame gA gB gC x y z) {u v : Word} (hu : Spelled x y z u) (hv : Spelled x y z v)
     (h : (ev gA gB gC u).1 = (ev gA gB gC v).1) : ETie u v :=
-  ecomb_of_spelled hu (ETie u v) (fun C hC tu =>
+  ecomb_of_spelled hu (ETie u v) (fun Ch hC tu =>
     ecomb_of_spelled hv (ETie u v) (fun D hD tv =>
-      have e : (ev gA gB gC C).1 = (ev gA gB gC D).1 := (etie_ev tu).symm.trans (h.trans (etie_ev tv))
-      etrans (etrans tu (comb_dec_e F hC))
-        (eback (by rw [e]; exact etrans tv (comb_dec_e F hD)))))
+      have e : (ev gA gB gC Ch).1 = (ev gA gB gC D).1 := (etie_ev tu).symm.trans (h.trans (etie_ev tv))
+      match comb_dec_e F hC, comb_dec_e F hD with
+      | ⟨_, hs⟩, ⟨_, ht⟩ =>
+        etrans (etrans tu hs.2)
+          (eback (OStr.toL_inj (hs.1.trans (e.trans ht.1.symm)) ▸ etrans tv ht.2))))
 
 /-- **the positive tie ties exactly the written words of one string** -/
 theorem etie_string (F : Frame gA gB gC x y z) {u v : Word} (hu : Spelled x y z u) (hv : Spelled x y z v) :
     ETie u v ↔ (ev gA gB gC u).1 = (ev gA gB gC v).1 :=
   ⟨etie_ev, ev_etie F hu hv⟩
 
-/-- a tie that holds the nesting tie and its dual ties any two written words of one string -/
-theorem tie_of_string (F : Frame gA gB gC x y z) (R : Word → Word → Prop) (r : ∀ (w : Word), R w w)
-    (m : ∀ {s a c : Word}, R s a → R s c → R a c)
-    (cg : ∀ {u u' c c' v v' : Word}, R u u' → R c c' → R v v' → R (Word.tri u c v) (Word.tri u' c' v'))
-    (n1 : ∀ (a b c d e : Word), R (Word.tri (Word.tri a b c) d e) (Word.tri a (Word.tri b c d) e))
-    (n2 : ∀ (a b c d e : Word), R (Word.tri a (Word.tri b c d) e) (Word.tri a b (Word.tri c d e)))
-    {u v : Word} (hu : Spelled x y z u) (hv : Spelled x y z v)
-    (h : (ev gA gB gC u).1 = (ev gA gB gC v).1) : R u v :=
-  ev_etie F hu hv h R r m cg n1 n2
-
-/-- **a relation that ties any two words of one string holds the nesting tie** -/
-theorem nest_of_string (R : Word → Word → Prop)
-    (H : ∀ (u v : Word), (ev gA gB gC u).1 = (ev gA gB gC v).1 → R u v) (a b c d e : Word) :
-    R (Word.tri (Word.tri a b c) d e) (Word.tri a (Word.tri b c d) e) :=
-  H _ _ (n12_fst _ _ _ _ _)
-
-/-- a relation that ties any two words of one string holds the dual of the nesting tie -/
-theorem nest_dual_of_string (R : Word → Word → Prop)
-    (H : ∀ (u v : Word), (ev gA gB gC u).1 = (ev gA gB gC v).1 → R u v) (a b c d e : Word) :
-    R (Word.tri a (Word.tri b c d) e) (Word.tri a b (Word.tri c d e)) :=
-  H _ _ (n23_fst _ _ _ _ _)
-
 end
 
 #print axioms app3_congr
 #print axioms etie_ev
-#print axioms leg_ev_e
+#print axioms load_ev_e
 #print axioms comb_dec_e
 #print axioms ev_etie
 #print axioms etie_string
-#print axioms tie_of_string
-#print axioms nest_of_string
-#print axioms nest_dual_of_string
 
 end Tristar3.Bridge

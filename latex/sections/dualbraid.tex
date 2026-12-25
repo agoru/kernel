@@ -1,0 +1,104 @@
+\subsection{The dual braid monoid inside \texorpdfstring{\(\mathrm{Q}_6\)}{Q6}}\label{sec:dualbraid}
+
+\standing{The prelude at the letters, beside the law of \(\M\) (\cref{def:mlaw}).}
+
+The dual braid monoid of three strands embeds in \(\mathrm{Q}_6\) by a substitution of strings of length three
+(\cref{thm:mergeinj}). This subsection proves the embedding. It then reads the ternary law of that monoid inside the
+prelude, by two routes: the image along \(a\mapsto\tri{a}{a}{a}\), and the merged substitution.
+
+\subsubsection{The embedding}\label{sec:mergeinj}
+
+The monoid \(\M=\langle x,y,z\mid yx=xz=zy\rangle^+\) is the dual braid monoid of three strands \cite{BKL1998}, that is,
+the positive monoid of \(\Bthree\) on the generators of Birman, Ko and Lee. We write \(\cen\) for the class of \(yx\),
+its Garside element. Then \(\Delta=x\cen\) is \(\sigma_1\sigma_2\sigma_1\), and \(\lap=\Delta^2\), the \emph{full
+twist}, generates the centre of \(\Bthree\). The \emph{merge} is the substitution \(x\mapsto xxz\), \(y\mapsto yyx\),
+\(z\mapsto zzy\).
+
+\begin{metatheorem}[the dual braid monoid embeds in \(\mathrm{Q}_6\)]\label{thm:mergeinj}
+The merge \(\mu\), with \(\mu(x)=xxz\), \(\mu(y)=yyx\) and \(\mu(z)=zzy\), induces an injective homomorphism of monoids
+\(\M\to\mathrm{Q}_6\).
+\end{metatheorem}
+
+\begin{proof}
+Write \(\rho\) for the 3-cycle \(x\mapsto z\mapsto y\mapsto x\), one of the two rotations of \cref{prop:views}(2), so
+that \(\mu(a)=aa\,\rho(a)\). The relations of \(\M\) have equal images, \(yyx\,xxz=xxx\,zzz=xxz\,zzy\), each by three
+clause steps (\cref{cor:merge}). In \(\M\), \(\cen\,a=\rho(a)\,\cen\), so every element is \(\cen^k\,c\), where \(c\) is
+a \emph{chain}, that is, a string with no factor \(a\,\rho(a)\). In \(\mathrm{Q}_6\), \(\mu(\cen)=yyy\,xxx\), and
+\(\mu(c)\) has no run of three: a block \(aa\,\rho(a)\) is followed by a block \(bb\,\rho(b)\) with \(b\ne\rho(a)\),
+because \(c\) has no factor \(a\,\rho(a)\). In \(\mathrm{Q}_6\), \(yyy\,xxx\,b=\rho(b)\,yyy\,xxx\) at each letter \(b\).
+Carrying the \(2k\) cubes to the back therefore gives \(\mu(\cen^kc)=\pi_k(\mu(c))\,(yyy\,xxx)^k\), where \(\pi_k\)
+applies \(\rho^k\) to each letter, and this is the normal form of \cref{thm:lawclasses}(2). By the uniqueness of the
+normal form, it determines \(k\) and \(\mu(c)\), and the letters of \(\mu(c)\) at the places \(1,4,7,\dots\) are the
+letters of \(c\). So the merge is one to one.
+\end{proof}
+
+The monoid \(\M\) has \(2^{n+1}-1\) elements of length \(n\) \cite{AlbenqueNadeau2009}. The image therefore grows by a
+factor of \(2\) for each letter of \(\M\), against \((1+\sqrt3)^3\approx20.4\) in \(\mathrm{Q}_6\). The theorem is a
+metatheorem about the congruences of the two presentations, because its proof reads the uniqueness of the normal form.
+
+Among the cubes, the prelude holds the braid relation \(aaa\,bbb\,aaa\tie bbb\,aaa\,bbb\) and the trefoil relation. The
+trefoil relation uses the half twist \(d=xxx\,yyy\,xxx\) and a turn \(R=xxx\,yyy\) (the other turn is \(R'=xxx\,zzz\)),
+and reads \(d\,d\tie R\,R\,R\tie x^{18}\). The braid relations and \(d\,d\tie R\,R\,R\) are derivations from the clauses
+in front and the nestings alone. The prelude holds these relations in a proper quotient of the braid monoid, since
+\(x^6\) and \(y^6\) are apart in the braid group. The cubes generate \(\Z\times_{\Z_2}S_3\) (\cref{sec:quandle}), the
+pairs of an integer and a permutation of the same parity, which are the elements of the group over the stabilizer of
+one TriStar (\cref{prop:helices}(3)). This group has torsion, so it is neither the braid group nor a Garside group
+\cite{Dehornoy1998}. The full twist \(\lap\) goes to \(L^3\).
+
+\subsubsection{The ternary law of \texorpdfstring{\(\M\)}{M}}\label{sec:mlaw}
+
+\begin{definition}[the law of \(\M\)]\label{def:mlaw}
+On the terms of \cref{def:words}, the \emph{clauses} of the law of \(\M\) are, at all terms \(a,\dots,e\) and \(w\),
+\[
+  \text{(C)}\quad \tri{y}{x}{w}\tie\tri{x}{z}{w}\tie\tri{z}{y}{w},\qquad
+  \text{(N)}\quad \tri{\tri{a}{b}{c}}{d}{e}\tie\tri{a}{\tri{b}{c}{d}}{e}.
+\]
+The \emph{law of \(\M\)} derives the congruence closed under these clauses and under the duality \(\iota\) of
+\cref{def:words}(2). Its \emph{thirteen rules} at its letters are the following. There are the three rules of the form:
+reflexivity, the Euclidean rule and compatibility. There are six rules of associativity with a letter as the middle term
+\(c\), namely its two links at each letter. And there are the four links of (C): two in front of every term, and two of
+its image under \(\iota\), the \emph{back clause}, behind every term.
+\end{definition}
+
+(N) is D\"ornte's ternary associativity \cite[p.~1, postulate~\(P_2\)]{Doernte1929}, and (C), read on strings, gives the
+relations of \(\M\). With a letter as the self-dual load, (C) is three of the six folds of \cref{sec:core-exponent}. At
+the letters the two laws part. (C) makes congruent three words of length three that are distinct in \(\mathrm{Q}_6\), and
+\(x^6\) and \(z^6\) are apart in \(\M\).
+
+\subsubsection{Two routes}\label{sec:mroutes}
+
+\begin{derivedrule}[the clauses (C) at the cubes]\label{cor:mpush}\leavevmode
+\begin{enumerate}
+\item In a congruence that holds the prelude and \(\tri{a}{a}{a}\tie a\), the cube clauses give the six folds, and so
+  they give (C) in both orientations.
+\item At the level \((\tri{x}{x}{x},\tri{y}{y}{y},\tri{z}{z}{z})\), that is, at the cubes, the six folds are the turns
+  on cubes (C4), with no cancellation. So (C) holds there in front of every term, and associativity is a rule. Behind
+  every term, (C) holds by the flips (S1).
+\end{enumerate}
+\end{derivedrule}
+
+\begin{theorem}[the merge]\label{cor:merge}
+At the substitution \((xxz,yyx,zzy)\), the clauses (C) of \(\M\) hold: the links \(yyx\,xxz\tie xxz\,zzy\tie zzy\,yyx\)
+hold in front of every word, and their flips hold behind every word. The nesting (N) at each merged letter is an
+instance of associativity.
+\end{theorem}
+
+\begin{proof}
+Each link passes through a product of two cubes, by three clause steps, as \(yyx\,xxz\tie xxx\,zzz\tie xxz\,zzy\) does
+(\cref{thm:mergeinj}). Behind every word, each link is its flip (S1). Each link is a chain (\decl{Spine.Kernel.mq\_F1},
+\decl{Spine.Kernel.mq\_B1} and their kin), and so is the nesting at a merged letter (\decl{Spine.Kernel.mq\_N12\_X} and
+its kin, \cref{app:formal}).
+\end{proof}
+
+\noindent The cancellation along each doubled merged letter is an instance of the two cancellations, so it is a rule.
+Each of the thirteen rules of \(\M\) therefore holds at the merged substitution, and every closed consequence of them
+holds there by one application, which is a schema. Among these consequences are the braid relations of \(\M\),
+\(\mu(a)\mu(b)\mu(a)\tie\mu(b)\mu(a)\mu(b)\).
+
+By \cref{thm:mergeinj}, \(\M\) is the submonoid of \(\mathrm{Q}_6\) that the merged letters generate. Over the prelude,
+the nesting (N) at a variable middle word is associativity, which is a rule. Over the cube law (\cref{sec:cubelawapp}), it
+needs induction on terms (\cref{rem:cubelaw}(1), \cref{prop:onestep}(3)).
+
+The cancellation along the merge, by which \(\mu(u)\tie\mu(v)\) gives \(u\tie v\) in \(\M\), is a property of initial
+models, and no derivation from the two laws concludes it. The steps of it that the kernel holds are read as two round
+trips in \cref{sec:mergepull} (\cref{rem:mergeabout}).

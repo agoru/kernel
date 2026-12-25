@@ -1,0 +1,19 @@
+We study a positive universal Horn theory of one ternary operation \(\tri{u}{c}{w}\) on the closed terms over three
+constants \(x\), \(y\), \(z\). The theory has no empty term (no unit, no inverse, no identity between terms of different
+lengths), makes no choice and has no induction principle. Its axioms, the prelude, are eleven rules that every
+permutation of the constants fixes: compatibility, the Euclidean rule, ternary associativity, left and right
+cancellation, and six cube clauses \(b\,a^3\tie a^3\,\tau_a(b)\), where \(\tau_a\) exchanges the two constants other
+than \(a\) and the cube \(a^3\) is the diagonal \(\tri{a}{a}{a}\). The internal theorems are derivations from the rules,
+compiled in Lean~4 with no axiom. Four results organize the theory. First, the rules keep one shape under substitution:
+at the cubes and at the fifth powers of the constants the six clauses are derived again, so every theorem holds there,
+and at \(xxz\), \(yyx\), \(zzy\) the ternary law of the dual braid monoid of three strands holds. Second, one invariant
+decides the derived congruence: the rules derive exactly the equalities of a cancellative monoid \(\mathrm{Q}_6\), whose
+group modulo its central sixth power is the amalgam \(S_3*_{\Z_2}\Z_6\), and the Bass--Serre tree of this amalgam is the
+geometry of the theory. Third, this self-similarity is forced: up to conjugation, every endomorphism of that group is
+the identity, the fifth power, the cube or a constant, and three is the only odd exponent \(k\) at which the power maps
+that keep the relations, taken modulo \(a^{2k}\), form exactly one pair \(m\), \(2k-m\) beside the self-dual map \(a\mapsto a^k\) and the constant. Fourth, the rules stop at premises and at larger structures. Take a premise \(u\tie v\) of two terms of equal
+length whose values differ when each constant is read as a transposition of \(S_3\). At \(240\) of the \(243\) such
+pairs of length three and \(13{,}830\) of the \(14{,}283\) of length five, the rules derive from it a congruence of two
+constants, and every model that keeps the constants apart at such a premise has a group modulo the sixth power that is
+not residually solvable. Quotient graphs of the tree, and the Coxeter relations they would carry, are data or premises.
+Whether a rule beyond the eleven is necessary is open.

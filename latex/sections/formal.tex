@@ -1,0 +1,42 @@
+\section{Formalization}\label{app:formal}
+
+The kernel is formalized in Lean~4 \cite{MouraUllrich2021}, release v4.35.0, with no library, not even Lean's core
+library, except in its bridge to the initial model and a standalone challenge file, which declare the word and the
+inductive types \texttt{G}, \texttt{QRel}, \texttt{QStep} and \texttt{QEq}. Each theorem is a derivation from the rules it
+names at a variable relation, compiled again at a variable sort of words and ternary operation and read over the
+prelude, each rule replaced by its derivation from \(\mathcal K_{11}\); it depends on no axiom, not even
+\texttt{propext}, \texttt{Quot.sound} or \texttt{Classical.choice}. Two other files declare the word as an inductive type
+whose recursor no declaration names, and the braid modules quantify over a relation, a predicate or a proposition. No
+theorem takes a congruence as a premise and concludes anything else about the words; that a listed set of words is a
+whole class is a statement of the bridge or of a computation. Some proofs use computations, in Python with its standard
+library, one program in C and coset enumerations; the repository lists them with the claims they check, and maps each
+labelled statement to its declarations (Code availability).
+
+\subsection*{The word and the prelude in Lean}\label[appendix]{sec:wordlean}
+
+In Lean a word is a term of a plain inductive type, \(\mathrm{Word} ::= \cx \mid \cy \mid \cz \mid \tri{u}{c}{w}\), and no
+theorem uses its recursor: a statement about the written words is made at each word, so every formal theorem is a
+congruence. In \texttt{prelude}, \texttt{lemmas}, \texttt{results} and \texttt{native} the sort and the operation are
+variables. The prelude is the following block, the formalization's own without its comments, with \texttt{forall} and
+\texttt{->} for \(\forall\) and \(\to\) and the letters printed \(x\), \(y\), \(z\). \texttt{Word}, \texttt{tri}, the
+letters and the relation \texttt{K}, the congruence \(\tie\), are variables. The clause \texttt{epqr} is \(p\,q^3\tie
+q^3\,r\) written in front of its pivot \(q\), so \texttt{ezxy} is \(z\,x^3\,x\tie x^3\,y\,x\), equivalent over
+\(\mathcal K_0\) to the clause in front of every word (\cref{sec:signature}); \texttt{carry} is compatibility,
+\texttt{meet} the Euclidean rule, \texttt{nest} associativity, \texttt{pullF} and \texttt{pullB} left and right
+cancellation.
+\begin{Verbatim}[fontsize=\footnotesize,frame=lines,framesep=2mm]
+section TriStar
+variable {Word : Type} (tri : Word -> Word -> Word -> Word) (y z x : Word)
+  (K : Word -> Word -> Prop)
+variable (carry : forall u v a c : Word, K u v -> K (tri a u c) (tri a v c))
+  (pullF : forall a b u v : Word, K (tri a b u) (tri a b v) -> K u v)
+  (pullB : forall a b u v : Word, K (tri u a b) (tri v a b) -> K u v)
+variable (ezxy : K (tri z x (tri x x x)) (tri x x (tri x y x)))
+  (eyxz : K (tri y x (tri x x x)) (tri x x (tri x z x)))
+  (exyz : K (tri x y (tri y y y)) (tri y y (tri y z y)))
+  (ezyx : K (tri z y (tri y y y)) (tri y y (tri y x y)))
+  (exzy : K (tri x z (tri z z z)) (tri z z (tri z y z)))
+  (eyzx : K (tri y z (tri z z z)) (tri z z (tri z x z)))
+variable (meet : forall a b c : Word, K a c -> K b c -> K a b)
+  (nest : forall a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e))
+\end{Verbatim}

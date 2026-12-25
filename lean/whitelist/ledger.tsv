@@ -1,0 +1,152 @@
+# The failures of the whitelist in the gated modules (whitelist.py, Whitelist.lean): folder/module,
+# a declaration or * (every constant of the module, with their number), and a cause. Written by
+# whitelist.py --write-ledger.
+braid/Centre3	*	count: 51
+braid/Centre3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Centre3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Centre3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Centre3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Centre3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Centre3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Cube3	*	count: 9
+braid/Cube3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Letters3	*	count: 27
+braid/Letters3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Letters3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Letters3	*	self: induction: is a constructor of the inductive type Centre.Word
+braid/Letters3	*	self: induction: is an eliminator (a recursor, a case analysis, a match)
+braid/Letters3	*	self: induction: is an inductive type
+braid/Letters3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Letters3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Letters3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/Letters3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Letters3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Levels3	*	count: 45
+braid/Levels3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Levels3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Levels3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Levels3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/Levels3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Levels3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Move3	*	count: 10
+braid/Move3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Move3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Move3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Move3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Move3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/NF3	*	count: 77
+braid/NF3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/NF3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/NF3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/NF3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/NF3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/NF3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/NF3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/NF3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Nest3	*	count: 23
+braid/Nest3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Nest3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Nest3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/Nest3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Nest3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Nest3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/Nest3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Nest3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Norm3	*	count: 19
+braid/Norm3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Norm3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Norm3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/Norm3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Norm3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Norm3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/Norm3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Norm3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Pairs3	*	count: 29
+braid/Pairs3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Pairs3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Pairs3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Pairs3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Posits3	*	count: 20
+braid/Posits3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Posits3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Posits3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Posits3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Read3	*	count: 46
+braid/Read3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Read3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Read3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/Read3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Read3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Read3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Read3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Rung3	*	count: 67
+braid/Rung3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Rung3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Rung3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/Rung3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Rung3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Rung3	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+braid/Rung3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Rung3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Tri3	*	count: 80
+braid/Tri3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Tri3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Tri3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Tri3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Tri3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Turn3	*	count: 17
+braid/Turn3	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+braid/Turn3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Turn3	*	self: church: binds a proposition (a quantifier over Prop)
+braid/Turn3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Turn3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Turn3	*	self: other: forms a type that is not a formula (a function type or a type of types)
+braid/Turn3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Twelve3	*	count: 36
+braid/Twelve3	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+braid/Twelve3	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+braid/Twelve3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Twelve3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+braid/Twist3	*	count: 9
+braid/Twist3	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+braid/Twist3	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+steps/Move3Steps	*	count: 7
+steps/Move3Steps	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+steps/Move3Steps	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+steps/Move3Steps	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+steps/Move3Steps	*	self: other: forms a type that is not a formula (a function type or a type of types)
+steps/Move3Steps	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+steps/NF3Steps	*	count: 9
+steps/NF3Steps	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+steps/NF3Steps	*	self: church: binds a predicate or a relation inside a formula or a term (an impredicative quantifier)
+steps/NF3Steps	*	self: church: binds a proposition (a quantifier over Prop)
+steps/NF3Steps	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+steps/NF3Steps	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+steps/NF3Steps	*	self: other: binds a predicate, a relation or a family of types beside K (a signature beyond the prelude's)
+steps/NF3Steps	*	self: other: forms a type that is not a formula (a function type or a type of types)
+steps/NF3Steps	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+steps/Pairs3Steps	*	count: 5
+steps/Pairs3Steps	*	self: church: abstracts a word in a term that is no proof: a function of words (a context)
+steps/Pairs3Steps	*	self: church: binds a proposition (a quantifier over Prop)
+steps/Pairs3Steps	*	self: other: binds a hypothesis over a relation or a proposition other than the tie
+steps/Pairs3Steps	*	self: other: binds a hypothesis whose type is no formula of the fragment (its constant fails)
+steps/Pairs3Steps	*	self: other: forms a type that is not a formula (a function type or a type of types)
+steps/Pairs3Steps	*	self: other: its type ends in neither a formula, Prop nor the sort of words
+ternary/Prelude3	*	count: 7
+ternary/Prelude3	*	self: induction: is a constructor of the inductive type Tristar3.Word
+ternary/Prelude3	*	self: induction: is an eliminator (a recursor, a case analysis, a match)
+ternary/Prelude3	*	self: induction: is an inductive type
+ternary/Q6	*	count: 36
+ternary/Q6Braid	*	count: 6
+ternary/Q6Colour	*	count: 28
+ternary/Q6Cubes	*	count: 14
+ternary/Q6Frame5	*	count: 15
+ternary/Q6Hub	*	count: 374
+ternary/Q6Levels5	*	count: 42
+ternary/Q6Meet9	*	count: 48
+ternary/Q6Merge	*	count: 20
+ternary/Q6Quot	*	count: 29
+ternary/Q6Rows	*	count: 110
+ternary/Q6Scale	*	count: 9
+ternary/Q6Tower	*	count: 63
+ternary/Q6Turns	*	count: 36

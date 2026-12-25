@@ -1,0 +1,112 @@
+\section{Further questions, and data on the open problems}\label{app:problemsdata}
+
+\emph{The collapse at a premise} (\cref{prob:collapse}) is equivalent to the mirror there together with the collapse of
+the premise beside its mirror, and a yes gives mirror cancellation there, since the named models keep their congruences
+read backwards. With its mirror beside it, the premise collapses at \(12\) of the \(15\) open pairs of five letters (two
+by derivations, ten by relabelling), the three pairs of palindromes being undecided; none of the \(15\) holds with the
+letters apart in \(\mathrm{PSL}(2,q)\) or \(\mathrm{PGL}(2,q)\), \(q\) a prime below \(400\), read through the amalgam of
+\cref{lem:roots}.
+
+\emph{The mirror at a premise} (\cref{prob:mirror}) is admissible, since the group of \(\mathrm{Q}_6\) is closed under
+reading backwards; \cref{tab:premise} counts the pairs at which a written context carries it, and mirror cancellation
+across two lengths fails in \(\mathcal H_5\).
+
+\emph{The backward step.} An apartness with its rules as hypotheses carries the cancellation at \(s_7\) at one pair; read
+as ``not derived'', the dual rules hold beside written premises that do not identify \(x\) and \(y\), and a rule reaching
+further fails at some premises. Two of the metatheorems not carried back (\cref{sec:carries-back}) have a finite cover of
+five rules true in \(\mathrm{Q}_6\) that keep the length:
+\(\tri{a}{b}{\tri{a}{b}{w}}\tie\tri{c}{d}{\tri{c}{d}{w}}\Rightarrow\tri{a}{b}{w}\tie\tri{c}{d}{w}\), and four saying that
+a string of six letters, one in each of four conjugacy classes of the group, is not a square, even times a word commuting
+with \(x\) and \(y\); three are reached by no known finite list.
+
+\emph{Substitutions.} \Cref{tab:substitutions} counts what the rules give at length three; at \(19\) substitutions the
+group of \(\mathrm{Q}_6\) modulo the clauses and \(L\) is finite, of order \(6\), \(18\) or \(162\) (Knuth--Bendix), and
+the group reading gives a derivation of each, a metatheorem.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
+\toprule
+premise & count & a derivation & refuted in a model & open\\
+\midrule
+a substitution of length three at which the clauses fail in \(\mathrm{Q}_6\) & \(496\) & by a closure search within
+\(15\) letters, a congruence of two letters at \(309\), of the three words at \(26\), a conjugation to the cubes at \(97\);
+by the group reading at \(19\), the same three at \(12\), \(1\), \(6\), a closure search finding \(11\) within \(17\) or
+\(19\) letters & \(45\) & none\\
+\bottomrule
+\end{tabular}
+\caption{The substitutions of length three at which the clauses fail in \(\mathrm{Q}_6\), up to relabelling the letters
+and permuting the words (\cref{prob:subst}).}\label{tab:substitutions}
+\end{table}
+
+\emph{Quaternions and Artin groups.} The group of \(\mathrm{Q}_6\) maps onto none of \(Q_8\), \(2T\), \(2O\), \(2I\); its
+one finite nonabelian image in the unit quaternions is \(\mathrm{Dic}_3\). The group of the cubes,
+\(\Z\times_{\Z_2}S_3\), is virtually cyclic and holds no Artin group of finite type and rank two or more. In \(G_0[2]\)
+the step of the host acts on its \(W(D_4)\) as the triality (\cref{prop:reflections}(6)). In the initial model no two
+turns at a host commute, and no reduced product of at most eight turns is \(1\).
+
+\begin{question}[substitutions of equal length]\label{prob:subst}
+Give, substitution by substitution, an internal form of the metatheorem, a disjunction and so no Horn statement, that
+three words of equal length \(n\) satisfying the six clauses in \(\mathrm{Q}_6\) are congruent to one word or conjugate to
+\((x^n,y^n,z^n)\), \(P\,u_a\tie a^n\,P\) for a string \(P\) (\cref{prop:closingletters}(3)).
+\end{question}
+
+\begin{question}[the backward step, and a cover]\label{prob:backward}
+Is there a positive backward step beyond the collapse forms (\cref{prop:carries}(4) and \ref{prop:apartcollapse}) that reads
+no induction over derivations, and a finite set of rules true in \(\mathrm{Q}_6\) that turns every metatheorem not
+carried back into a collapse form?
+\end{question}
+
+\begin{question}[the centre at the cubes]\label{prob:centre}
+Are the rules that \(L\) satisfies, its sixth-power relation and its commuting with every word, the law read at the
+cubes?
+\end{question}
+
+\begin{question}[the cube law]\label{prob:cubetie}\label{prob:residue}
+(1) Is (D) admissible over the other rules of the cube law at every substitution, including words not in its letters
+(\cref{rem:cubelaw}(4)), as it is over the prelude by left cancellation, and (2) does a rule packing two parts into one
+give the cube law in ten rules, as \cref{rem:cubelaw}(6) gives it in eleven?
+\end{question}
+
+\begin{question}[assemblies, families and quaternions]\label{prob:families}
+(1) Is a closing at the loads derived at some reading of an assembly by words other than the free one; (2) which
+families of types \(D\) and \(E\) are groups of words of a gluing, and does a gluing with an odd bond other than \(3\),
+or with a symmetry that is not a word, contain others; which finite Coxeter groups lie one to one, off a layout, in a
+quotient of \(G_0\) with the letters apart and with their generators the images of reflections, and which Artin groups of
+rank three or more in a hyperbolic closing \(G_0[m]\), \(m\ge3\); is the group that one bond \(2\) at distance six gives
+finite; and is the closing at bonds \(s,t\ge3\) of two arms and of an arm and the conjugate by \(b\) of another, which is
+infinite at \(t=3\), \(3\le s\le6\) (\cref{prop:reflections}(6), \cref{prop:coxspoke}(6)), finite at some other pair; and (3) do closings on the loads of a layout give a binary polyhedral group, and do the
+elements of even length of \(G_0[2]\) form \((2T\times2T)/\langle(-1,-1)\rangle\)?
+\end{question}
+
+\begin{question}[the two splits, and the law of \(\M\)]\label{prob:mergeback}\label{prob:msub}
+(1) Is the cancellation along \(\lap\) derived from the law of \(\M\) at the merged substitution, by Horn rules carrying
+each derivation of the cube law between merged words to one of the law of \(\M\) in place of the transducer of
+\cref{prop:sheets}; (2) which congruences across two lengths give a neutral (\cref{rem:twolengths}); and (3) are the
+classes, the normal form, the cancellation, the centre and the tetrahedral gluing of the law of \(\M\) corollaries of the
+prelude, whose rules at the merged substitution are theorems (\cref{cor:merge})?
+\end{question}
+
+\begin{question}[one member of a pair]\label{prob:members}
+Is any member forced, once more structure is derived, of the pairs and orbits forced while none of their members is (the
+sense of a host's cycle, one turn, one diagonal, one sense of a step, one merge, one homothety of \(G_0^+\), one position
+at a TriStar: \cref{def:cycle}(1), \cref{prop:forcedobjects}(3),(5), \cref{prop:engine}(1), \cref{prop:stars}(3),
+\cref{prop:braidglobal}(2), \cref{prop:treelevels}(4)), or is each a typing?
+\end{question}
+
+\begin{question}[the 3+1 cycle and a moving typing]\label{prob:frame}
+Is the closing of the turn class with the half twists at one power of \(L\) (\cref{prop:forcedobjects}(4)), or a typing
+that moves with the turn, one derived object, or is only the family forced?
+\end{question}
+
+\begin{question}[the roles and the residues]\label{prob:roles}
+Is there a rule-forced reason that one dual role sits at residue \(1\) and the other at \(5\) (\cref{prop:roles}(3)), and
+is the meet of two pivot theories the core with one more congruence (\cref{prop:roles}(1))?
+\end{question}
+
+\begin{question}[the layer of \(E\)]\label{prob:affine}
+Do the rules give \([F_4,F_4]\), which \(E\) costs as the premise \(z\,xxx\,z\tie y\,z\,x\,z\,y\) and the cubes of
+\(G_0^+\) off the diagonals give (\cref{prop:ecover}(3)), in another way, do they single out a finite set of these cubes or only the family, and do the
+cubes \((a^2b^2)^3\) and \((a^{-2}b^{-2})^3\) of the host steps give only \(\Theta\)?
+\end{question}

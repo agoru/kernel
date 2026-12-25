@@ -1,4 +1,8 @@
-# the build of the Lake project, the work folders of its checks, and the caches of Python
+# the build of the article, the build of the Lake project, the work folders of its checks, the caches of Python, and
+# the program built from tests/closure.c
+/latex/kernel.*
+!/latex/kernel.tex
 .lake/
 __pycache__/
 *.pyc
+/closure

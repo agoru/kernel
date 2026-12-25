@@ -1,0 +1,686 @@
+tie_SF_x_y	xzzz	eBTF:f:3 eBTF:f:2 eBTF:f:1 eBFT:b:4 eBFT:b:5 eBFT:b:6 eTBF:f:3 eTBF:f:2 eTBF:f:1
+tie_SF_x_z	xyyy	eBFT:b:1 eBFT:b:2 eBFT:b:3 eFTB:f:6 eFTB:f:5 eFTB:f:4 eFBT:b:1 eFBT:b:2 eFBT:b:3
+tie_SF_y_x	xzzz	eBFT:f:3 eBFT:f:2 eBFT:f:1 eBTF:b:4 eBTF:b:5 eBTF:b:6 eFBT:f:3 eFBT:f:2 eFBT:f:1
+tie_SF_y_z	xxxx	eBTF:b:1 eBTF:b:2 eBTF:b:3 eTFB:f:6 eTFB:f:5 eTFB:f:4 eTBF:b:1 eTBF:b:2 eTBF:b:3
+tie_SF_z_x	xyyy	eFBT:f:3 eFBT:f:2 eFBT:f:1 eFTB:b:4 eFTB:b:5 eFTB:b:6 eBFT:f:3 eBFT:f:2 eBFT:f:1
+tie_SF_z_y	xxxx	eFTB:b:1 eFTB:b:2 eFTB:b:3 eTBF:f:6 eTBF:f:5 eTBF:f:4 eTFB:b:1 eTFB:b:2 eTFB:b:3
+act1_x_y	-	eBTF:b:0
+act1_x_z	-	eFTB:b:0
+act1_y_x	-	eBFT:b:0
+act1_y_z	-	eTFB:b:0
+act1_z_x	-	eFBT:b:0
+act1_z_y	-	eTBF:b:0
+act2_x_y	-	eBTF:b:6 eFTB:b:3 eBTF:b:0
+act2_x_z	-	eFTB:b:6 eBTF:b:3 eFTB:b:0
+act2_y_x	-	eBFT:b:6 eTFB:b:3 eBFT:b:0
+act2_y_z	-	eTFB:b:6 eBFT:b:3 eTFB:b:0
+act2_z_x	-	eFBT:b:6 eTBF:b:3 eFBT:b:0
+act2_z_y	-	eTBF:b:6 eFBT:b:3 eTBF:b:0
+act3_x_y	xx	eBTF:b:26 eFTB:b:23 eBTF:b:20 eFTB:b:17 eBTF:b:14 eFTB:b:11 eBTF:b:8 eFTB:b:5 eBTF:b:2
+act3_x_z	xx	eFTB:b:26 eBTF:b:23 eFTB:b:20 eBTF:b:17 eFTB:b:14 eBTF:b:11 eFTB:b:8 eBTF:b:5 eFTB:b:2
+act3_y_x	xx	eBFT:b:26 eTFB:b:23 eBFT:b:20 eTFB:b:17 eBFT:b:14 eTFB:b:11 eBFT:b:8 eTFB:b:5 eBFT:b:2
+act3_y_z	xx	eTFB:b:26 eBFT:b:23 eTFB:b:20 eBFT:b:17 eTFB:b:14 eBFT:b:11 eTFB:b:8 eBFT:b:5 eTFB:b:2
+act3_z_x	xx	eFBT:b:26 eTBF:b:23 eFBT:b:20 eTBF:b:17 eFBT:b:14 eTBF:b:11 eFBT:b:8 eTBF:b:5 eFBT:b:2
+act3_z_y	xx	eTBF:b:26 eFBT:b:23 eTBF:b:20 eFBT:b:17 eTBF:b:14 eFBT:b:11 eTBF:b:8 eFBT:b:5 eTBF:b:2
+actb1_x_y	flip:x	eBTF:b:0
+actb1_x_z	flip:x	eFTB:b:0
+actb1_y_x	flip:x	eBFT:b:0
+actb1_y_z	flip:x	eTFB:b:0
+actb1_z_x	flip:x	eFBT:b:0
+actb1_z_y	flip:x	eTBF:b:0
+actb2_x_y	flip:x	eBTF:b:6 eFTB:b:3 eBTF:b:0
+actb2_x_z	flip:x	eFTB:b:6 eBTF:b:3 eFTB:b:0
+actb2_y_x	flip:x	eBFT:b:6 eTFB:b:3 eBFT:b:0
+actb2_y_z	flip:x	eTFB:b:6 eBFT:b:3 eTFB:b:0
+actb2_z_x	flip:x	eFBT:b:6 eTBF:b:3 eFBT:b:0
+actb2_z_y	flip:x	eTBF:b:6 eFBT:b:3 eTBF:b:0
+braid_xy	-	eTFB:f:2 eTFB:f:1 eTFB:f:0 eBTF:f:5 eBTF:f:4 eBTF:f:3
+braid_yz	-	eTBF:b:3 eTBF:b:4 eTBF:b:5 eBFT:b:0 eBFT:b:1 eBFT:b:2
+braid_zx	-	eBTF:f:2 eBTF:f:1 eFBT:f:5 eFBT:f:4 eBTF:f:0 eFBT:f:3
+centre1_cube_x	-	
+centre1_cube_y	-	
+centre1_cube_z	-	
+centre1_x_y	-	tie_SF_x_y:f:0
+centre1_x_z	-	tie_SF_x_z:f:0
+centre1_y_z	-	tie_SF_y_z:f:0
+centre2_cube_x	-	
+centre2_cube_y	-	
+centre2_cube_z	-	
+centre2_x_y	-	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:6
+centre2_x_z	-	tie_SF_x_z:f:0 tie_SF_x_z:f:12 tie_SF_x_z:f:6
+centre2_y_z	-	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:6
+centreb1_x_y	flip:x	tie_SF_x_y:f:0
+centreb1_x_z	flip:x	tie_SF_x_z:f:0
+centreb1_y_z	flip:x	tie_SF_y_z:f:0
+centreb2_x_y	flip:x	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:6
+centreb2_x_z	flip:x	tie_SF_x_z:f:0 tie_SF_x_z:f:12 tie_SF_x_z:f:6
+centreb2_y_z	flip:x	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:6
+close_xy	-	eFTB:b:11 eBFT:b:9 eBFT:b:10 eBFT:b:11 eFTB:f:4 eFTB:f:3 eBTF:f:2 tie_SF_y_z:b:6 tie_SF_x_y:b:5 tie_SF_x_y:b:11
+close_xz	-	eTBF:b:14 eFTB:b:12 eFTB:b:13 eFTB:b:14 eTBF:b:2 eTBF:f:7 eTBF:f:6 tie_SF_x_z:b:3 tie_SF_x_y:b:9
+close_yx	-	eFTB:b:14 eFTB:b:8 eBFT:b:6 eBFT:b:7 eBFT:b:8 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3 tie_SF_x_y:b:9
+close_yz	-	eBFT:b:11 eBFT:b:5 eFBT:f:8 eFBT:f:7 eFBT:f:6 eTFB:b:12 eTFB:b:13 tie_SF_x_z:b:3 tie_SF_x_y:f:2 tie_SF_x_y:f:8 tie_SF_x_y:b:6 tie_SF_x_y:b:12 tie_SF_x_y:b:0
+close_zx	-	eTBF:b:5 eFTB:f:2 eTBF:f:10 eTBF:f:9 eBFT:f:11 eFTB:b:14 tie_SF_y_z:b:5 tie_SF_x_y:b:9 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+close_zy	-	eBFT:b:2 eBFT:b:8 eBFT:f:13 eBFT:f:12 eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0 tie_SF_x_y:b:9
+closem_xy	-	eTFB:b:14 eBTF:b:12 eBTF:b:13 eBTF:b:14 eTFB:b:2 eTFB:f:7 eTFB:f:6 tie_SF_x_z:b:9 tie_SF_x_y:b:3
+closem_xz	-	eBTF:b:11 eBTF:b:5 eFBT:b:3 eFBT:b:4 eFBT:b:5 eFTB:b:12 eFTB:b:13 tie_SF_y_z:b:6 tie_SF_x_y:b:8 tie_SF_x_y:b:2
+closem_yx	-	eTFB:b:5 eBTF:f:2 eTFB:f:10 eTFB:f:9 eFBT:f:11 eBTF:b:14 tie_SF_y_z:f:5 tie_SF_x_z:b:9 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+closem_yz	-	eFBT:b:2 eFBT:b:8 eBFT:f:5 eBFT:f:4 eBFT:f:3 eFBT:f:13 eTBF:b:9 tie_SF_x_z:b:10 tie_SF_x_y:b:0
+closem_zx	-	eBTF:b:14 eBTF:b:8 eBTF:f:1 eBTF:f:0 eFBT:b:6 eFBT:b:7 eFBT:b:8 tie_SF_x_z:b:9 tie_SF_x_y:b:3
+closem_zy	-	eFBT:b:11 eFBT:b:5 eBFT:f:8 eBFT:f:7 eBFT:f:6 eTBF:b:12 eTBF:b:13 tie_SF_x_y:b:3 tie_SF_x_z:f:2 tie_SF_x_z:f:8 tie_SF_x_z:b:6 tie_SF_x_z:b:12 tie_SF_x_z:b:0
+colour_B_xy	flip:x	eTFB:f:2 eTFB:f:1 eTFB:f:0 tie_SF_y_z:f:6 tie_SF_y_z:b:3
+colour_B_xz	flip:x	eTBF:f:2 eTBF:f:1 eTBF:f:0 tie_SF_y_z:b:6 tie_SF_y_z:f:3
+colour_B_yx	flip:x	eFTB:f:2 eFTB:f:1 eFTB:f:0 tie_SF_x_z:f:6 tie_SF_x_z:b:3
+colour_B_yz	flip:x	eFBT:f:2 eFBT:f:1 eFBT:f:0 tie_SF_x_z:b:6 tie_SF_x_z:f:3
+colour_B_zx	flip:x	eBTF:f:2 eBTF:f:1 eBTF:f:0 tie_SF_x_y:f:6 tie_SF_x_y:b:3
+colour_B_zy	flip:x	eBFT:f:2 eBFT:f:1 eBFT:f:0 tie_SF_x_y:b:6 tie_SF_x_y:f:3
+colour_F_xy	-	eTFB:f:2 eTFB:f:1 eTFB:f:0 tie_SF_y_z:f:6 tie_SF_y_z:b:3
+colour_F_xz	-	eTBF:f:2 eTBF:f:1 eTBF:f:0 tie_SF_y_z:b:6 tie_SF_y_z:f:3
+colour_F_yx	-	eFTB:f:2 eFTB:f:1 eFTB:f:0 tie_SF_x_z:f:6 tie_SF_x_z:b:3
+colour_F_yz	-	eFBT:f:2 eFBT:f:1 eFBT:f:0 tie_SF_x_z:b:6 tie_SF_x_z:f:3
+colour_F_zx	-	eBTF:f:2 eBTF:f:1 eBTF:f:0 tie_SF_x_y:f:6 tie_SF_x_y:b:3
+colour_F_zy	-	eBFT:f:2 eBFT:f:1 eBFT:f:0 tie_SF_x_y:b:6 tie_SF_x_y:f:3
+colour_SB_x_y	flip:x	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:6
+colour_SB_y_z	flip:x	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:6
+colour_SF_x_y	-	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:6
+colour_SF_y_z	-	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:6
+hub6_xxxzzz	-	eFTB:b:0 eFTB:b:1 eFTB:b:2
+hub6_xxyyyz	-	eTFB:b:2
+hub6_xxzzzy	-	eTBF:b:2 eFTB:b:0 eFTB:b:1 eFTB:b:2
+hub6_xyyyzz	-	eTFB:b:1 eTFB:b:2
+hub6_xzzzyy	-	eTBF:f:0 eBFT:f:2 eBFT:f:1 eBFT:f:0
+hub6_yxxxzz	-	eFTB:b:1 eFTB:b:2
+hub6_yyxxxz	-	eFTB:b:2
+hub6_yyyyyy	-	tie_SF_x_y:b:0
+hub6_yyyzzz	-	eTFB:b:0 eTFB:b:1 eTFB:b:2
+hub6_yyzzzx	-	eFBT:b:2 eTFB:b:0 eTFB:b:1 eTFB:b:2
+hub6_yzzzxx	-	eFBT:f:0 eBTF:f:2 eBTF:f:1 eBTF:f:0
+hub6_zxxxyy	-	eBTF:f:0
+hub6_zyyyxx	-	eBFT:f:0
+hub6_zzxxxy	-	eBTF:f:1 eBTF:f:0
+hub6_zzyyyx	-	eBFT:f:1 eBFT:f:0
+hub6_zzzxxx	-	eBTF:f:2 eBTF:f:1 eBTF:f:0
+hub6_zzzyyy	-	eBFT:f:2 eBFT:f:1 eBFT:f:0
+hub6_zzzzzz	-	tie_SF_x_z:b:0
+hub9_xxxxxxyyy	-	tie_SF_x_y:f:0
+hub9_xxxxxxzzz	-	tie_SF_x_z:f:0
+hub9_xxxxxyyyz	-	eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxxxxzzzy	-	eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxxxyyyzz	-	eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxxxzzzyy	-	eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxxyxxxzz	-	eFTB:f:3 tie_SF_x_z:f:0
+hub9_xxxyyxxxz	-	eBTF:b:0 eBTF:b:1 tie_SF_x_z:f:2
+hub9_xxxyyyxxx	-	eBTF:b:0 eBTF:b:1 eBTF:b:2 tie_SF_x_z:f:3
+hub9_xxxyyyyyy	-	tie_SF_x_y:b:3
+hub9_xxxyyyzzz	-	eTFB:b:3 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxxyyzzzx	-	eFBT:b:5 eTFB:b:3 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxxyzzzxx	-	eFBT:f:3 eBTF:f:5 eBTF:f:4 eBTF:f:3 tie_SF_x_y:f:0
+hub9_xxxzxxxyy	-	eBTF:f:3 tie_SF_x_y:f:0
+hub9_xxxzyyyxx	-	eBFT:f:3 eFTB:f:5 eFTB:f:4 eFTB:f:3 tie_SF_x_z:f:0
+hub9_xxxzzxxxy	-	eBTF:f:4 eBTF:f:3 tie_SF_x_y:f:0
+hub9_xxxzzyyyx	-	eBFT:b:5 eTBF:b:3 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxxzzzxxx	-	eBTF:f:5 eBTF:f:4 eBTF:f:3 tie_SF_x_y:f:0
+hub9_xxxzzzyyy	-	eTBF:b:3 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxxzzzzzz	-	tie_SF_x_z:b:3
+hub9_xxyxxxzzy	-	eFTB:f:2 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxyyxxxzy	-	eFTB:f:3 eFTB:f:2 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxyyyxxxy	-	eFTB:f:4 eFTB:f:3 eFTB:f:2 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xxyyyyyyx	-	tie_SF_x_y:b:2
+hub9_xxyyyzxxx	-	eTFB:b:2 eFTB:f:5 eFTB:f:4 eFTB:f:3 tie_SF_x_z:f:0
+hub9_xxyyyzyyy	-	eBFT:f:5 tie_SF_x_y:b:2
+hub9_xxyyyzzzz	-	eTFB:f:1 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xxyyzzzxz	-	eFBT:b:4 eTFB:f:1 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xxyzzzxxz	-	eFBT:b:3 eFBT:b:4 eTFB:f:1 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xxzxxxyyz	-	eBTF:f:2 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxzyyyxxy	-	eBFT:b:3 eBFT:b:4 eTBF:f:1 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xxzzxxxyz	-	eBTF:f:3 eBTF:f:2 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxzzyyyxy	-	eBFT:b:4 eTBF:f:1 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xxzzzxxxz	-	eBTF:f:4 eBTF:f:3 eBTF:f:2 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xxzzzyxxx	-	eTBF:b:2 eBTF:f:5 eBTF:f:4 eBTF:f:3 tie_SF_x_y:f:0
+hub9_xxzzzyyyy	-	eTBF:f:1 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xxzzzyzzz	-	eFBT:f:5 tie_SF_x_z:b:2
+hub9_xxzzzzzzx	-	tie_SF_x_z:b:2
+hub9_xyxxxzzyy	-	eFTB:f:1 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xyyxxxzyy	-	eFTB:f:2 eFTB:f:1 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xyyyxxxyy	-	eBFT:b:1 eBFT:b:2 eBFT:b:3 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xyyyyyyxx	-	tie_SF_x_y:b:1
+hub9_xyyyzxxxy	-	eTFB:b:1 eFTB:f:4 eFTB:f:3 eFTB:f:2 eTBF:b:5 tie_SF_x_z:f:0
+hub9_xyyyzyyyx	-	eBFT:f:4 tie_SF_x_y:b:1
+hub9_xyyyzzxxx	-	eTFB:f:0 eFBT:f:2 eFBT:f:1 eFBT:f:0 tie_SF_x_z:f:3
+hub9_xyyyzzyyy	-	eBFT:f:5 eBFT:f:4 tie_SF_x_y:b:1
+hub9_xyyyzzzzz	-	eTFB:f:0 tie_SF_y_z:b:3
+hub9_xyyzzzxzz	-	eFBT:b:3 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xyzzzxxzz	-	eFBT:b:2 eFBT:b:3 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xzxxxyyzz	-	eBTF:f:1 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xzyyyxxyy	-	eBFT:b:2 eBFT:b:3 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xzzxxxyzz	-	eBTF:f:2 eBTF:f:1 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xzzyyyxyy	-	eBFT:b:3 eTBF:f:0 tie_SF_y_z:f:3
+hub9_xzzzxxxzz	-	eFBT:b:1 eFBT:b:2 eFBT:b:3 eTFB:f:0 tie_SF_y_z:b:3
+hub9_xzzzyxxxz	-	eTBF:b:1 eBTF:f:4 eBTF:f:3 eBTF:f:2 eTFB:b:5 tie_SF_x_y:f:0
+hub9_xzzzyyxxx	-	eTBF:f:0 eBFT:f:2 eBFT:f:1 eBFT:f:0 tie_SF_x_y:f:3
+hub9_xzzzyyyyy	-	eTBF:f:0 tie_SF_y_z:f:3
+hub9_xzzzyyzzz	-	eFBT:f:5 eFBT:f:4 tie_SF_x_z:b:1
+hub9_xzzzyzzzx	-	eFBT:f:4 tie_SF_x_z:b:1
+hub9_xzzzzzzxx	-	tie_SF_x_z:b:1
+hub9_yxxxxxxyy	-	tie_SF_x_y:f:1
+hub9_yxxxyyyxx	-	eBTF:b:1 eBTF:b:2 eBTF:b:3 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yxxxzxxxy	-	eBTF:f:4 tie_SF_x_y:f:1
+hub9_yxxxzyyyx	-	eBFT:b:5 eFTB:f:0 eTBF:b:3 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_yxxxzzxxx	-	eBTF:f:5 eBTF:f:4 tie_SF_x_y:f:1
+hub9_yxxxzzyyy	-	eFTB:f:0 eTBF:b:3 eTBF:b:4 eTBF:b:5 tie_SF_x_z:f:0
+hub9_yxxxzzzzz	-	eFTB:f:0 tie_SF_x_z:b:3
+hub9_yxxyyyzxx	-	eTFB:f:2 eTFB:f:1 eFBT:b:4 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yxxzzzyzz	-	eTBF:b:3 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yxyyyzzxx	-	eTFB:f:1 eFBT:b:4 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yxzzzyyzz	-	eTBF:b:2 eTBF:b:3 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yyxxxxxxy	-	tie_SF_x_y:f:2
+hub9_yyxxxyyyx	-	eTFB:f:4 eTFB:f:3 eTFB:f:2 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyxxxzxxx	-	eBTF:f:5 tie_SF_x_y:f:2
+hub9_yyxxxzyyy	-	eFTB:b:2 eTFB:f:5 eTFB:f:4 eTFB:f:3 tie_SF_y_z:f:0
+hub9_yyxxxzzzz	-	eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yyxxyyyzx	-	eTFB:f:3 eTFB:f:2 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyxxzzzyz	-	eTBF:b:4 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yyxyyyzzx	-	eTFB:f:2 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyxzzzyyz	-	eTBF:b:3 eTBF:b:4 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yyyxxxxxx	-	tie_SF_x_y:f:3
+hub9_yyyxxxyyy	-	eBFT:b:0 eBFT:b:1 eBFT:b:2 tie_SF_y_z:f:3
+hub9_yyyxxxzzz	-	eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyyxxyyyz	-	eBFT:b:0 eBFT:b:1 tie_SF_y_z:f:2
+hub9_yyyxxzzzy	-	eTBF:b:5 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyyxyyyzz	-	eTFB:f:3 tie_SF_y_z:f:0
+hub9_yyyxzzzyy	-	eTBF:f:3 eBFT:f:5 eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+hub9_yyyyxxxzz	-	eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyyyyxxxz	-	eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyyyyyxxx	-	tie_SF_x_y:b:0
+hub9_yyyyyyzzz	-	tie_SF_y_z:f:0
+hub9_yyyyyzzzx	-	eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyyyzzzxx	-	eFBT:b:4 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyyzxxxyy	-	eBTF:f:3 eTFB:f:5 eTFB:f:4 eTFB:f:3 tie_SF_y_z:f:0
+hub9_yyyzyyyxx	-	eBFT:f:3 tie_SF_x_y:b:0
+hub9_yyyzzxxxy	-	eBTF:b:5 eFBT:f:2 eFBT:f:1 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yyyzzyyyx	-	eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+hub9_yyyzzzxxx	-	eFBT:b:3 eFBT:b:4 eFBT:b:5 tie_SF_y_z:f:0
+hub9_yyyzzzyyy	-	eBFT:f:5 eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+hub9_yyyzzzzzz	-	tie_SF_y_z:b:3
+hub9_yyzxxxyyx	-	eBTF:b:3 eBTF:b:4 eFBT:f:1 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yyzyyyxxz	-	eBFT:f:2 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyzzxxxyx	-	eBTF:b:4 eFBT:f:1 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yyzzyyyxz	-	eBFT:f:3 eBFT:f:2 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyzzzxxxx	-	eFBT:f:1 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yyzzzxyyy	-	eFBT:b:2 eBFT:f:5 eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+hub9_yyzzzxzzz	-	eTBF:f:5 tie_SF_y_z:b:2
+hub9_yyzzzyyyz	-	eBFT:f:4 eBFT:f:3 eBFT:f:2 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yyzzzzzzy	-	tie_SF_y_z:b:2
+hub9_yzxxxyyxx	-	eBTF:b:2 eBTF:b:3 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yzyyyxxzz	-	eBFT:f:1 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yzzxxxyxx	-	eBTF:b:3 eFBT:f:0 tie_SF_x_z:f:3
+hub9_yzzyyyxzz	-	eBFT:f:2 eBFT:f:1 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yzzzxxxxx	-	eFBT:f:0 tie_SF_x_z:f:3
+hub9_yzzzxxyyy	-	eFBT:f:0 eBTF:f:2 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+hub9_yzzzxxzzz	-	eFBT:b:1 eFBT:b:2 tie_SF_y_z:b:3
+hub9_yzzzxyyyz	-	eFBT:b:1 eBFT:f:4 eBFT:f:3 eBFT:f:2 eFTB:b:5 tie_SF_x_y:b:0
+hub9_yzzzxzzzy	-	eTBF:f:4 tie_SF_y_z:b:1
+hub9_yzzzyyyzz	-	eTBF:b:1 eTBF:b:2 eTBF:b:3 eFTB:f:0 tie_SF_x_z:b:3
+hub9_yzzzzzzyy	-	tie_SF_y_z:b:1
+hub9_zxxxxxxzz	-	tie_SF_x_z:f:1
+hub9_zxxxyxxxz	-	eFTB:f:4 tie_SF_x_z:f:1
+hub9_zxxxyyxxx	-	eBTF:b:1 eBTF:b:2 tie_SF_x_z:f:3
+hub9_zxxxyyyyy	-	eBTF:f:0 tie_SF_x_y:b:3
+hub9_zxxxyyzzz	-	eBTF:f:0 eTFB:b:3 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_zxxxyzzzx	-	eBTF:f:0 eFBT:b:5 eTFB:b:3 eTFB:b:4 eTFB:b:5 tie_SF_x_y:f:0
+hub9_zxxxzzzxx	-	eFTB:b:1 eFTB:b:2 eFTB:b:3 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zxxyyyzyy	-	eTFB:b:3 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zxxzzzyxx	-	eTBF:f:2 eTBF:f:1 eBFT:b:4 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zxyyyzzyy	-	eTFB:b:2 eTFB:b:3 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zxzzzyyxx	-	eTBF:f:1 eBFT:b:4 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zyxxxzzxx	-	eFTB:b:2 eFTB:b:3 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zyyxxxzxx	-	eFTB:b:3 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zyyyxxxxx	-	eBFT:f:0 tie_SF_x_y:f:3
+hub9_zyyyxxyyy	-	eBFT:b:1 eBFT:b:2 tie_SF_y_z:f:3
+hub9_zyyyxxzzz	-	eBFT:f:0 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_zyyyxyyyz	-	eTFB:f:4 tie_SF_y_z:f:1
+hub9_zyyyxzzzy	-	eBFT:f:0 eTBF:b:5 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+hub9_zyyyyyyzz	-	tie_SF_y_z:f:1
+hub9_zyyyzzzyy	-	eTFB:b:1 eTFB:b:2 eTFB:b:3 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zyyzzzxyy	-	eFBT:f:2 eFBT:f:1 eBTF:b:4 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zyzzzxxyy	-	eFBT:f:1 eBTF:b:4 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzxxxxxxz	-	tie_SF_x_z:f:2
+hub9_zzxxxyxxx	-	eFTB:f:5 tie_SF_x_z:f:2
+hub9_zzxxxyyyy	-	eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zzxxxyzzz	-	eBTF:b:2 eTBF:f:5 eTBF:f:4 eTBF:f:3 tie_SF_y_z:b:0
+hub9_zzxxxzzzx	-	eTBF:f:4 eTBF:f:3 eTBF:f:2 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzxxyyyzy	-	eTFB:b:4 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zzxxzzzyx	-	eTBF:f:3 eTBF:f:2 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzxyyyzzy	-	eTFB:b:3 eTFB:b:4 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zzxzzzyyx	-	eTBF:f:2 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzyxxxzzx	-	eFTB:b:3 eFTB:b:4 eBFT:f:1 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zzyyxxxzx	-	eFTB:b:4 eBFT:f:1 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zzyyyxxxx	-	eBFT:f:1 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zzyyyxyyy	-	eTFB:f:5 tie_SF_y_z:f:2
+hub9_zzyyyxzzz	-	eBFT:b:2 eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+hub9_zzyyyyyyz	-	tie_SF_y_z:f:2
+hub9_zzyyyzzzy	-	eFBT:f:4 eFBT:f:3 eFBT:f:2 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzyyzzzxy	-	eFBT:f:3 eFBT:f:2 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzyzzzxxy	-	eFBT:f:2 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzzxxxxxx	-	tie_SF_x_z:f:3
+hub9_zzzxxxyyy	-	eBTF:b:3 eBTF:b:4 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzzxxxzzz	-	eFBT:b:0 eFBT:b:1 eFBT:b:2 tie_SF_y_z:b:3
+hub9_zzzxxyyyz	-	eTFB:b:5 eBTF:f:2 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+hub9_zzzxxzzzy	-	eFBT:b:0 eFBT:b:1 tie_SF_y_z:b:2
+hub9_zzzxyyyzz	-	eTFB:f:3 eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+hub9_zzzxzzzyy	-	eTBF:f:3 tie_SF_y_z:b:0
+hub9_zzzyxxxzz	-	eFTB:f:3 eTBF:f:5 eTBF:f:4 eTBF:f:3 tie_SF_y_z:b:0
+hub9_zzzyyxxxz	-	eFTB:b:5 eBFT:f:2 eBFT:f:1 eBFT:f:0 tie_SF_x_y:f:3
+hub9_zzzyyyxxx	-	eBFT:b:3 eBFT:b:4 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzzyyyyyy	-	tie_SF_y_z:f:3
+hub9_zzzyyyzzz	-	eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+hub9_zzzyyzzzx	-	eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+hub9_zzzyzzzxx	-	eFBT:f:3 tie_SF_x_z:b:0
+hub9_zzzzxxxyy	-	eBTF:b:4 eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzzzyyyxx	-	eBFT:b:4 eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzzzzxxxy	-	eBTF:b:5 tie_SF_x_z:b:0
+hub9_zzzzzyyyx	-	eBFT:b:5 tie_SF_y_z:b:0
+hub9_zzzzzzxxx	-	tie_SF_x_z:b:0
+hub9_zzzzzzyyy	-	tie_SF_y_z:b:0
+loop_T'T	-	tie_SF_x_y:f:3 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+loop_T'T'	-	eBFT:b:6 eBFT:b:7 eBFT:b:8 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+loop_TT	-	eFTB:f:5 eFTB:f:4 eFTB:f:3 eBFT:f:8 eBFT:f:7 eBFT:f:6
+loop_TT'	-	tie_SF_x_y:b:3
+lv5F_xy	-	tie_SF_x_y:b:5 tie_SF_x_y:f:0 tie_SF_y_z:f:14 eTFB:b:11 tie_SF_x_y:f:6
+lv5F_xz	-	tie_SF_x_z:b:5 tie_SF_x_z:f:0 tie_SF_y_z:b:14 eTBF:b:11 tie_SF_x_z:f:6
+lv5F_yx	-	tie_SF_x_y:f:5 tie_SF_x_y:b:0 tie_SF_x_z:f:14 eFTB:b:11 tie_SF_x_y:b:6
+lv5F_yz	-	tie_SF_x_z:b:14 eFBT:b:11 eTBF:b:8 eFBT:b:5 tie_SF_y_z:f:0
+lv5F_zx	-	tie_SF_x_y:f:14 eBTF:b:11 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+lv5F_zy	-	tie_SF_x_y:b:14 eBFT:b:11 eTFB:b:8 eBFT:b:5 tie_SF_y_z:b:0
+lv5S_xy	-	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:18 tie_SF_x_y:f:6 tie_SF_x_y:f:24
+lv5S_xz	-	tie_SF_x_z:f:0 tie_SF_x_z:f:12 tie_SF_x_z:f:18 tie_SF_x_z:f:6 tie_SF_x_z:f:24
+lv5S_yx	-	tie_SF_x_y:b:0 tie_SF_x_y:b:12 tie_SF_x_y:b:18 tie_SF_x_y:b:6 tie_SF_x_y:b:24
+lv5S_yz	-	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:18 tie_SF_y_z:f:6 tie_SF_y_z:f:24
+lv5S_zx	-	tie_SF_x_z:b:0 tie_SF_x_z:b:12 tie_SF_x_z:b:18 tie_SF_x_z:b:6 tie_SF_x_z:b:24
+lv5S_zy	-	tie_SF_y_z:b:0 tie_SF_y_z:b:12 tie_SF_y_z:b:18 tie_SF_y_z:b:6 tie_SF_y_z:b:24
+meet9_xxxyxxxyy_zxxxzzxxx	-	eBTF:b:0 eBTF:b:4 eBTF:b:5
+meet9_xxxyxxxzz_yxxxzzyyy	-	eFTB:f:3 eTBF:f:5 eTBF:f:4 eTBF:f:3 eFTB:b:0
+meet9_xxxyyxxxy_zzxxxzxxx	-	eBTF:b:0 eBTF:b:1 eBTF:b:5
+meet9_xxxyyxxxz_yyxxxzyyy	-	eFTB:b:5 eBFT:b:3 eFTB:b:0 eBFT:b:4 eFTB:b:1 eBFT:b:5
+meet9_xxxyyzzzx_yyzzzxzzz	-	eFBT:b:5 eTFB:f:2 eTFB:f:1 eTFB:f:0 eFBT:f:2
+meet9_xxxyyzzzy_zzyyyzxxx	-	eBTF:b:0 eBTF:b:1 eFTB:b:2 eFTB:b:3 eFTB:b:4 eBTF:b:5
+meet9_xxxyzzzxx_yzzzxxzzz	-	eBTF:b:0 eFBT:b:4 eBTF:b:1 eFBT:b:5 eBTF:b:2 eFBT:b:0
+meet9_xxxyzzzyy_zyyyzzxxx	-	eBTF:b:0 eFTB:b:1 eFTB:b:2 eFTB:b:3 eBTF:b:4 eBTF:b:5
+meet9_xxxzxxxyy_zxxxyyzzz	-	eBTF:f:3 eTFB:f:5 eTFB:f:4 eTFB:f:3 eBTF:b:0
+meet9_xxxzxxxzz_yxxxyyxxx	-	eFTB:b:0 eFTB:b:4 eFTB:b:5
+meet9_xxxzyyyxx_zyyyxxyyy	-	eBFT:b:4 eBFT:b:5 eFTB:b:0 eFTB:b:1 eFTB:b:2 eBFT:b:0
+meet9_xxxzyyyzz_yzzzyyxxx	-	eFTB:b:0 eBTF:b:1 eBTF:b:2 eBTF:b:3 eFTB:b:4 eFTB:b:5
+meet9_xxxzzxxxy_zzxxxyzzz	-	eBTF:b:5 eFBT:b:3 eFBT:b:4 eFBT:b:5 eBTF:b:0 eBTF:b:1
+meet9_xxxzzxxxz_yyxxxyxxx	-	eFTB:b:0 eFTB:b:1 eFTB:b:5
+meet9_xxxzzyyyx_zzyyyxyyy	-	eBFT:b:5 eTBF:f:2 eTBF:f:1 eTBF:f:0 eBFT:f:2
+meet9_xxxzzyyyz_yyzzzyxxx	-	eFTB:b:0 eFTB:b:1 eBTF:b:2 eBTF:b:3 eBTF:b:4 eFTB:b:5
+meet9_xxyyyxyyy_yyyzzyyyz	-	eTFB:f:1 eTFB:f:0 eTFB:f:5
+meet9_xxyyyxzzz_zzzyyxxxy	-	eTBF:f:5 eFBT:f:4 eFBT:f:3 eFBT:f:2 eTBF:f:1 eTBF:f:0
+meet9_xxyyyzxxx_yyyxxyyyz	-	eBTF:f:5 eTFB:f:1 eBTF:f:4 eTFB:f:0 eBTF:f:3 eTFB:f:5
+meet9_xxyyyzyyy_zzzxxyyyz	-	eTFB:b:2 eBTF:b:0 eBTF:b:1 eBTF:b:2 eTFB:f:5
+meet9_xxzzzxyyy_yyyzzxxxz	-	eTFB:f:5 eBFT:f:4 eBFT:f:3 eBFT:f:2 eTFB:f:1 eTFB:f:0
+meet9_xxzzzxzzz_zzzyyzzzy	-	eTBF:f:1 eTBF:f:0 eTBF:f:5
+meet9_xxzzzyxxx_zzzxxzzzy	-	eFTB:f:5 eTBF:f:1 eFTB:f:4 eTBF:f:0 eFTB:f:3 eTBF:f:5
+meet9_xxzzzyzzz_yyyxxzzzy	-	eTBF:b:2 eFTB:b:0 eFTB:b:1 eFTB:b:2 eTBF:f:5
+meet9_xyyyxxyyy_yyyzyyyzz	-	eTFB:f:0 eTFB:f:5 eTFB:f:4
+meet9_xyyyxxzzz_zzzyxxxyy	-	eTBF:f:5 eTBF:f:4 eFBT:f:3 eFBT:f:2 eFBT:f:1 eTBF:f:0
+meet9_xyyyzzxxx_yyyxyyyzz	-	eTFB:f:0 eFBT:b:3 eFBT:b:4 eFBT:b:5 eTFB:b:3
+meet9_xyyyzzyyy_zzzxyyyzz	-	eTFB:f:0 eFBT:f:2 eTFB:f:5 eFBT:f:1 eTFB:f:4 eFBT:f:0
+meet9_xzzzxxyyy_yyyzxxxzz	-	eTFB:f:5 eTFB:f:4 eBFT:f:3 eBFT:f:2 eBFT:f:1 eTFB:f:0
+meet9_xzzzxxzzz_zzzyzzzyy	-	eTBF:f:0 eTBF:f:5 eTBF:f:4
+meet9_xzzzyyxxx_zzzxzzzyy	-	eTBF:f:0 eBFT:b:3 eBFT:b:4 eBFT:b:5 eTBF:b:3
+meet9_xzzzyyzzz_yyyxzzzyy	-	eTBF:f:0 eBFT:f:2 eTBF:f:5 eBFT:f:1 eTBF:f:4 eBFT:f:0
+meet9_yxxxyyzzz_zzzxyyyxx	-	eFBT:f:5 eFBT:f:4 eTBF:f:3 eTBF:f:2 eTBF:f:1 eFBT:f:0
+meet9_yxxxzzxxx_zzzyxxxzz	-	eFTB:f:0 eTBF:f:2 eTBF:f:1 eTBF:f:0 eFTB:f:5 eFTB:f:4
+meet9_yyxxxyzzz_zzzxxyyyx	-	eFBT:f:5 eTBF:f:4 eTBF:f:3 eTBF:f:2 eFBT:f:1 eFBT:f:0
+meet9_yyxxxzxxx_zzzyyxxxz	-	eFTB:b:2 eBFT:b:0 eBFT:b:1 eBFT:b:2 eFTB:f:5
+meet9_yyyxxyyyx_zzyyyzyyy	-	eBFT:b:0 eBFT:b:1 eBFT:b:5
+meet9_yyyxxzzzx_zzxxxzyyy	-	eBFT:b:0 eBFT:b:1 eTFB:b:2 eTFB:b:3 eTFB:b:4 eBFT:b:5
+meet9_yyyxyyyxx_zyyyzzyyy	-	eBFT:b:0 eBFT:b:4 eBFT:b:5
+meet9_yyyxzzzxx_zxxxzzyyy	-	eBFT:b:0 eTFB:b:1 eTFB:b:2 eTFB:b:3 eBFT:b:4 eBFT:b:5
+meet9_yyyzxxxyy_zxxxyyxxx	-	eBTF:b:4 eBTF:b:5 eTFB:b:0 eTFB:b:1 eTFB:b:2 eBTF:b:0
+meet9_yyyzyyyxx_zyyyxxzzz	-	eBFT:f:3 eFTB:f:5 eFTB:f:4 eFTB:f:3 eBFT:b:0
+meet9_yyyzzxxxy_zzxxxyxxx	-	eBTF:b:5 eFBT:f:2 eFBT:f:1 eFBT:f:0 eBTF:f:2
+meet9_yyyzzyyyx_zzyyyxzzz	-	eBFT:b:5 eTBF:b:3 eTBF:b:4 eTBF:b:5 eBFT:b:0 eBFT:b:1
+meet9_yyzzzxyyy_zzzyyzzzx	-	eFBT:f:1 eFBT:f:0 eTFB:f:5 eTFB:f:4 eTFB:f:3 eFBT:f:5
+meet9_yyzzzyzzz_zzzxxzzzx	-	eFBT:f:1 eFBT:f:0 eFBT:f:5
+meet9_yzzzxxyyy_zzzyzzzxx	-	eFBT:f:0 eBTF:b:3 eBTF:b:4 eBTF:b:5 eFBT:b:3
+meet9_yzzzyyzzz_zzzxzzzxx	-	eFBT:f:0 eFBT:f:5 eFBT:f:4
+merge_turn	-	eFTB:b:2
+merge_xz_zy	-	eTBF:f:1 eTBF:f:0 eBFT:f:2
+merge_yx_xz	-	eFTB:f:1 eFTB:f:0 eTBF:f:2
+merge_yx_zy	-	eFTB:b:2 eBFT:b:0 eBFT:b:1
+mergem_turn	-	eTFB:b:2
+mergem_xy_yz	-	eTFB:f:1 eTFB:f:0 eFBT:f:2
+mergem_xy_zx	-	eTFB:b:2 eBTF:b:0 eBTF:b:1
+mergem_zx_yz	-	eBTF:b:2 eFBT:b:0 eFBT:b:1
+mq_B1	flip:x	eFTB:f:1 eFTB:f:0 eTBF:f:2
+mq_B2	flip:x	eTBF:f:1 eTBF:f:0 eBFT:f:2
+mq_F1	-	eFTB:f:1 eFTB:f:0 eTBF:f:2
+mq_F2	-	eTBF:f:1 eTBF:f:0 eBFT:f:2
+mq_pbB_X_1	flip:x	eTBF:f:4 eTBF:f:3 eTBF:f:1 eTBF:f:0
+mq_pbB_X_2	flip:x	eTBF:b:0 eTBF:b:1
+mq_pbB_Y_1	flip:x	eFTB:f:4 eFTB:f:3
+mq_pbB_Z_1	flip:x	eBFT:f:4 eBFT:f:3 eBFT:f:1 eBFT:f:0
+mq_pbB_Z_2	flip:x	eBFT:b:0 eBFT:b:1
+mq_pbF_X_1	-	
+mq_pbF_X_2	-	eFBT:b:0 eFBT:b:1
+mq_pbF_Y_1	-	
+mq_pbF_Y_2	-	eBTF:b:0 eBTF:b:1
+mq_pbF_Z_1	-	
+mq_pbF_Z_2	-	eTFB:b:0 eTFB:b:1
+p2_xxxxxxyyyyyy	-	tie_SF_x_y:b:6
+p2_xxxxxxzzzzzz	-	tie_SF_x_z:b:6
+p2_xxxyyyxxxzzz	-	eFTB:b:6 eFTB:b:7 eFTB:b:8 tie_SF_x_y:b:3
+p2_xxxyyyyyyxxx	-	tie_SF_x_y:b:3
+p2_xxxyyyzzzyyy	-	eBFT:f:8 eBFT:f:7 eBFT:f:6 tie_SF_x_y:b:3
+p2_xxxzzzxxxyyy	-	eBTF:f:5 eBTF:f:4 eBTF:f:3 tie_SF_x_y:b:6
+p2_xxxzzzyyyzzz	-	eFBT:f:8 eFBT:f:7 eFBT:f:6 tie_SF_x_z:b:3
+p2_xxxzzzzzzxxx	-	tie_SF_x_z:b:3
+p2_xxyxxzzzyzzx	-	eTBF:b:5 eFTB:f:2 tie_SF_x_z:b:5
+p2_xxyxzzzyyzzx	-	eTBF:b:4 eTBF:b:5 eFTB:f:2 tie_SF_x_z:b:5
+p2_xxyyxxxzzzzx	-	eFTB:f:3 eFTB:f:2 tie_SF_x_z:b:5
+p2_xxyyyxxxzzzx	-	eFTB:b:5 eFTB:b:6 eFTB:b:7 tie_SF_x_y:b:2
+p2_xxyyyzxxzzzy	-	eTBF:b:8 eFTB:b:6 eFTB:b:7 eFTB:b:8 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyyzxzzzyy	-	eTBF:f:6 eBFT:f:8 eBFT:f:7 eBFT:f:6 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyyzyxxxzz	-	eFTB:b:7 eFTB:b:8 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyyzyyxxxz	-	eFTB:b:8 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyyzzyyyxx	-	eBFT:f:6 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyyzzzyyyx	-	eBFT:f:7 eBFT:f:6 eBFT:f:5 tie_SF_x_y:b:2
+p2_xxyyzyyyxxzx	-	eBFT:f:4 eFTB:b:7 tie_SF_x_y:b:2
+p2_xxyzyyyxxzzx	-	eBFT:f:3 eFTB:b:6 eFTB:b:7 tie_SF_x_y:b:2
+p2_xxyzzyyyxzzx	-	eBFT:f:4 eBFT:f:3 eFTB:b:6 eFTB:b:7 tie_SF_x_y:b:2
+p2_xxzxxyyyzyyx	-	eTFB:b:5 eBTF:f:2 tie_SF_x_y:b:5
+p2_xxzxyyyzzyyx	-	eTFB:b:4 eTFB:b:5 eBTF:f:2 tie_SF_x_y:b:5
+p2_xxzyyzzzxyyx	-	eFBT:f:4 eFBT:f:3 eBTF:b:6 eBTF:b:7 tie_SF_x_z:b:2
+p2_xxzyzzzxxyyx	-	eFBT:f:3 eBTF:b:6 eBTF:b:7 tie_SF_x_z:b:2
+p2_xxzzxxxyyyyx	-	eBTF:f:3 eBTF:f:2 tie_SF_x_y:b:5
+p2_xxzzyzzzxxyx	-	eFBT:f:4 eBTF:b:7 tie_SF_x_z:b:2
+p2_xxzzzxxxyyyx	-	eBTF:f:4 eBTF:f:3 eBTF:f:2 tie_SF_x_y:b:5
+p2_xxzzzyxxyyyz	-	eTBF:b:2 eTFB:b:8 eBTF:b:6 eBTF:b:7 eBTF:b:8 tie_SF_x_z:b:3
+p2_xxzzzyxyyyzz	-	eTBF:b:2 eTFB:f:6 eFBT:f:8 eFBT:f:7 eFBT:f:6 tie_SF_x_z:b:3
+p2_xxzzzyyyzzzx	-	eFBT:f:7 eFBT:f:6 eFBT:f:5 tie_SF_x_z:b:2
+p2_xxzzzyyzzzxx	-	eFBT:f:6 eFBT:f:5 tie_SF_x_z:b:2
+p2_xxzzzyzxxxyy	-	eBTF:b:7 eBTF:b:8 eFBT:f:5 tie_SF_x_z:b:2
+p2_xxzzzyzzxxxy	-	eBTF:b:8 eFBT:f:5 tie_SF_x_z:b:2
+p2_xyxxxzzyzzzx	-	eFBT:f:7 eFTB:f:1 tie_SF_x_z:b:4
+p2_xyxxzzzyzzxx	-	eTBF:b:4 eFTB:f:1 tie_SF_x_z:b:4
+p2_xyyxxzzzyzxx	-	eTBF:b:5 eFTB:f:2 eFTB:f:1 tie_SF_x_z:b:4
+p2_xyyxzzzyyzxx	-	eTBF:b:4 eTBF:b:5 eFTB:f:2 eFTB:f:1 tie_SF_x_z:b:4
+p2_xyyyxxxzzzxx	-	eFTB:b:4 eFTB:b:5 eFTB:b:6 tie_SF_x_y:b:1
+p2_xyyyyxxxzzxx	-	eFTB:b:5 eFTB:b:6 tie_SF_x_y:b:1
+p2_xyyyzyyxxxzx	-	eFTB:b:7 eBFT:f:4 tie_SF_x_y:b:1
+p2_xyyyzzxxzzzy	-	eTBF:f:7 eTBF:f:6 eTFB:f:0 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_xyyyzzxzzzyy	-	eTBF:f:6 eTFB:f:0 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_xyyyzzyxxxzz	-	eFTB:b:7 eFTB:b:8 eBFT:f:5 eBFT:f:4 tie_SF_x_y:b:1
+p2_xyyyzzyyxxxz	-	eFTB:b:8 eBFT:f:5 eBFT:f:4 tie_SF_x_y:b:1
+p2_xyyyzzzyyyxx	-	eBFT:f:6 eBFT:f:5 eBFT:f:4 tie_SF_x_y:b:1
+p2_xyyyzzzzyyyx	-	eBFT:b:8 eTFB:f:0 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_xyyzyyyxxzxx	-	eBFT:f:3 eFTB:b:6 tie_SF_x_y:b:1
+p2_xyyzzyyyxzxx	-	eBFT:f:4 eBFT:f:3 eFTB:b:6 tie_SF_x_y:b:1
+p2_xzxxxyyzyyyx	-	eBFT:f:7 eBTF:f:1 tie_SF_x_y:b:4
+p2_xzxxyyyzyyxx	-	eTFB:b:4 eBTF:f:1 tie_SF_x_y:b:4
+p2_xzzxxyyyzyxx	-	eTFB:b:5 eBTF:f:2 eBTF:f:1 tie_SF_x_y:b:4
+p2_xzzxyyyzzyxx	-	eTFB:b:4 eTFB:b:5 eBTF:f:2 eBTF:f:1 tie_SF_x_y:b:4
+p2_xzzyyzzzxyxx	-	eFBT:f:4 eFBT:f:3 eBTF:b:6 tie_SF_x_z:b:1
+p2_xzzyzzzxxyxx	-	eFBT:f:3 eBTF:b:6 tie_SF_x_z:b:1
+p2_xzzzxxxyyyxx	-	eBTF:f:3 eBTF:f:2 eBTF:f:1 tie_SF_x_y:b:4
+p2_xzzzyyxxyyyz	-	eTBF:f:0 eBFT:b:3 eBFT:b:4 tie_SF_y_z:f:5 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_xzzzyyxyyyzz	-	eTBF:f:0 eBFT:b:3 tie_SF_y_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_xzzzyyyyzzzx	-	eFBT:b:8 eTBF:f:0 tie_SF_y_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_xzzzyyyzzzxx	-	eFBT:f:6 eFBT:f:5 eFBT:f:4 tie_SF_x_z:b:1
+p2_xzzzyyzxxxyy	-	eBTF:b:7 eBTF:b:8 eFBT:f:5 eFBT:f:4 tie_SF_x_z:b:1
+p2_xzzzyyzzxxxy	-	eBTF:b:8 eFBT:f:5 eFBT:f:4 tie_SF_x_z:b:1
+p2_xzzzyzzxxxyx	-	eBTF:b:7 eFBT:f:4 tie_SF_x_z:b:1
+p2_xzzzzxxxyyxx	-	eBTF:b:5 eBTF:b:6 tie_SF_x_z:b:1
+p2_yxxxxyyyzzyy	-	eTFB:b:5 eTFB:b:6 tie_SF_x_y:f:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxxxyyyzzzyy	-	eFTB:f:0 eTFB:b:4 eTFB:b:5 eTFB:b:6 eBTF:f:3 tie_SF_x_y:b:6
+p2_yxxxzxxyyyzy	-	eFTB:b:1 eTFB:b:7 tie_SF_x_y:f:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxxxzzxxyyyz	-	eFTB:b:1 eFTB:b:2 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxxxzzxyyyzz	-	eFTB:f:0 eTFB:f:6 eFBT:f:8 eFBT:f:7 eFBT:f:6 tie_SF_x_z:b:3
+p2_yxxxzzyyzzzx	-	eFBT:f:7 eFBT:f:6 eFTB:f:0 tie_SF_x_z:b:3
+p2_yxxxzzyzzzxx	-	eFBT:f:6 eFTB:f:0 tie_SF_x_z:b:3
+p2_yxxxzzzxxxyy	-	eBTF:b:7 eFTB:f:0 eBTF:b:8 tie_SF_x_z:b:3
+p2_yxxxzzzzxxxy	-	eBTF:b:8 eFTB:f:0 tie_SF_x_z:b:3
+p2_yxxyyzzzxzyy	-	eFBT:b:5 eTFB:f:2 eTFB:f:1 tie_SF_y_z:b:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxxyzzzxxzyy	-	eFBT:b:4 eFBT:b:5 eTFB:f:2 eTFB:f:1 tie_SF_y_z:b:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxxzxxxyyzyy	-	eBTF:f:3 eFTB:f:0 eTFB:b:6 eBTF:f:3 tie_SF_x_y:b:6
+p2_yxxzzxxxyzyy	-	eBTF:f:4 eBTF:f:3 eTFB:b:6 tie_SF_x_y:f:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxyyyzzxzzzy	-	eTBF:f:7 eTFB:f:1 tie_SF_y_z:b:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yxyyzzzxzzyy	-	eFBT:b:4 eTFB:f:1 tie_SF_y_z:b:4 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyxxxyyyzzzy	-	eTFB:b:5 eTFB:b:6 eTFB:b:7 tie_SF_x_y:f:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxxxzxxyyyz	-	eFTB:b:2 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxxxzxyyyzz	-	eFTB:b:2 eTFB:b:7 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxxxzyyzzzx	-	eFBT:f:7 eFTB:f:1 eFTB:f:0 eFBT:f:6 tie_SF_x_z:b:3
+p2_yyxxxzyzzzxx	-	eFBT:f:6 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+p2_yyxxxzzxxxyy	-	eBTF:f:6 eBTF:f:5 tie_SF_x_y:f:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxxxzzzxxxy	-	eFTB:f:1 eFTB:f:0 eBTF:b:8 tie_SF_x_z:b:3
+p2_yyxxyyyzzzzy	-	eTFB:f:3 eTFB:f:2 tie_SF_y_z:b:5 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxxzxxxyyzy	-	eBTF:f:4 eTFB:b:7 tie_SF_x_y:f:2 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyxyyzzzxzzy	-	eFBT:b:5 eTFB:f:2 tie_SF_y_z:b:5 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyxyzzzxxzzy	-	eFBT:b:4 eFBT:b:5 eTFB:f:2 tie_SF_y_z:b:5 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxzxxxyyzzy	-	eBTF:f:3 eTFB:b:6 eTFB:b:7 tie_SF_x_y:f:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyxzzxxxyzzy	-	eBTF:f:4 eBTF:f:3 eTFB:b:6 eTFB:b:7 tie_SF_x_y:f:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyyxxxxxxyyy	-	tie_SF_x_y:f:3 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyyxxxyyyzzz	-	eTFB:f:5 eTFB:f:4 eTFB:f:3 tie_SF_x_z:b:6 tie_SF_x_y:b:0
+p2_yyyxxxzzzxxx	-	eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+p2_yyyyyyxxxxxx	-	tie_SF_x_y:b:0
+p2_yyyyyyyyyyyy	-	tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyyyyyzzzzzz	-	tie_SF_x_z:b:6 tie_SF_x_y:b:0
+p2_yyyzzzxxxzzz	-	eFBT:b:3 eFBT:b:4 eFBT:b:5 tie_SF_x_z:b:6 tie_SF_x_y:b:0
+p2_yyyzzzyyyxxx	-	eBFT:f:5 eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+p2_yyyzzzzzzyyy	-	tie_SF_y_z:b:3 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyzxxzzzyxxy	-	eTBF:b:5 eBTF:f:2 eFBT:f:5 eBTF:b:8 eFTB:f:1 eFTB:f:0 tie_SF_x_z:b:3
+p2_yyzxzzzyyxxy	-	eTBF:f:3 eBFT:b:6 eBFT:b:7 tie_SF_y_z:b:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyzyxxxzzxxy	-	eFTB:b:4 eFTB:b:5 eBFT:f:2 eBTF:b:8 eFTB:b:5 tie_SF_x_y:b:0
+p2_yyzyyxxxzxxy	-	eFTB:b:5 eBFT:f:2 eBTF:b:8 eFTB:b:5 tie_SF_x_y:b:0
+p2_yyzzxzzzyyxy	-	eTBF:f:4 eBFT:b:7 tie_SF_y_z:b:2 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yyzzyyyxxxxy	-	eBFT:f:3 eBFT:f:2 eBTF:b:8 eFTB:b:5 tie_SF_x_y:b:0
+p2_yyzzzxxxzzzy	-	eTBF:f:7 eTBF:f:6 eTBF:f:5 tie_SF_y_z:b:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyzzzxxzzzyy	-	eFBT:b:2 eFBT:b:3 tie_SF_y_z:b:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyzzzxyxxxzz	-	eFBT:f:1 eFBT:f:0 eBTF:b:3 tie_SF_x_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_yyzzzxyyxxxz	-	eFBT:b:2 eFTB:b:8 eBFT:f:5 eBFT:f:4 eBFT:f:3 tie_SF_x_y:b:0
+p2_yyzzzxzyyyxx	-	eBFT:b:7 eBFT:b:8 eFBT:b:2 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyzzzxzzyyyx	-	eBFT:b:8 eFBT:b:2 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yyzzzyyyxxxy	-	eBFT:b:5 eBFT:b:6 eBFT:b:7 tie_SF_y_z:b:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzyyxxxzxxyy	-	eFTB:b:4 eBFT:f:1 tie_SF_x_y:f:4 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yzyyyxxzxxxy	-	eBFT:f:1 eBTF:b:8 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+p2_yzzxxzzzyxyy	-	eTBF:f:4 eTBF:f:3 eBFT:b:6 tie_SF_y_z:b:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzxzzzyyxyy	-	eTBF:f:3 eBFT:b:6 tie_SF_y_z:b:1 tie_SF_x_y:b:0 tie_SF_x_y:b:6
+p2_yzzyxxxzzxyy	-	eFTB:b:4 eFTB:b:5 eBFT:f:2 eBFT:f:1 tie_SF_x_y:f:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzyyxxxzxyy	-	eFTB:b:5 eBFT:f:2 eBFT:f:1 tie_SF_x_y:f:4 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzzxxxxzzzy	-	eFBT:f:0 eTBF:b:8 tie_SF_x_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_yzzzxxxzzzyy	-	eTBF:f:6 eTBF:f:5 eTBF:f:4 tie_SF_y_z:b:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzzxxyxxxzz	-	eFBT:f:0 eBTF:b:3 tie_SF_x_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_yzzzxxyyxxxz	-	eFBT:f:0 eBTF:b:3 eBTF:b:4 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+p2_yzzzxxzyyyxx	-	eBFT:f:6 eFBT:f:0 eBTF:b:3 eBTF:b:4 eBTF:b:5 tie_SF_x_z:b:0
+p2_yzzzxxzzyyyx	-	eBFT:b:8 eFBT:b:1 eFBT:b:2 tie_SF_y_z:b:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzzxzzyyyxy	-	eBFT:b:7 eFBT:b:1 tie_SF_y_z:b:2 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzzyyyxxxyy	-	eBFT:b:4 eBFT:b:5 eBFT:b:6 tie_SF_y_z:b:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_yzzzzyyyxxyy	-	eBFT:b:5 eBFT:b:6 tie_SF_y_z:b:1 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zxxxxzzzyyzz	-	eTBF:b:5 eTBF:b:6 tie_SF_x_z:f:1 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxxxyxxzzzyz	-	eBTF:b:1 eTBF:b:7 tie_SF_x_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxxxyyxxzzzy	-	eBTF:b:1 eBTF:b:2 eTBF:b:8 tie_SF_x_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxxxyyxzzzyy	-	eBTF:f:0 eTBF:f:6 eBFT:f:8 eBFT:f:7 eBFT:f:6 tie_SF_x_y:b:3
+p2_zxxxyyyxxxzz	-	eFTB:b:7 eFTB:b:8 eBTF:f:0 tie_SF_x_y:b:3
+p2_zxxxyyyyxxxz	-	eBTF:f:0 eFTB:b:8 tie_SF_x_y:b:3
+p2_zxxxyyzyyyxx	-	eBFT:f:6 eBTF:f:0 tie_SF_x_y:b:3
+p2_zxxxyyzzyyyx	-	eBFT:f:7 eBFT:f:6 eBTF:f:0 tie_SF_x_y:b:3
+p2_zxxxzzzyyyzz	-	eBTF:f:0 eTBF:b:4 eTBF:b:5 eTBF:b:6 eFTB:f:3 tie_SF_x_z:b:6
+p2_zxxyxxxzzyzz	-	eFTB:f:3 eBTF:f:0 eTBF:b:6 eFTB:f:3 tie_SF_x_z:b:6
+p2_zxxyyxxxzyzz	-	eFTB:f:4 eFTB:f:3 eTBF:b:6 tie_SF_x_z:f:1 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxxzyyyxxyzz	-	eBFT:b:4 eBFT:b:5 eTBF:f:2 eTBF:f:1 tie_SF_y_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxxzzyyyxyzz	-	eBFT:b:5 eTBF:f:2 eTBF:f:1 tie_SF_y_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zxzzyyyxyyzz	-	eBFT:b:4 eTBF:f:1 tie_SF_y_z:f:4 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zxzzzyyxyyyz	-	eTBF:f:1 eBFT:b:4 tie_SF_y_z:f:5 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyxxyyyzxzz	-	eTFB:f:4 eTFB:f:3 eFBT:b:6 tie_SF_y_z:f:1 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyxyyyzzxzz	-	eTFB:f:3 eFBT:b:6 tie_SF_y_z:f:1 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zyyyxxxxyyyz	-	eBFT:f:0 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zyyyxxxyyyzz	-	eBFT:f:0 eTFB:b:7 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zyyyxxyyzzzx	-	eBFT:b:1 eBFT:b:2 eFBT:b:8 tie_SF_y_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyyxxyzzzxx	-	eBFT:f:0 eFBT:f:6 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+p2_zyyyxxzxxxyy	-	eBFT:f:0 eBTF:f:6 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zyyyxxzzxxxy	-	eBFT:f:0 eBTF:b:8 eFTB:b:3 eFTB:b:4 eFTB:b:5 tie_SF_x_y:b:0
+p2_zyyyxyyzzzxz	-	eBFT:b:1 eFBT:b:7 tie_SF_y_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyyyzzzxxzz	-	eFBT:b:5 eFBT:b:6 tie_SF_y_z:f:1 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyyzzzxxxzz	-	eFBT:b:4 eFBT:b:5 eFBT:b:6 tie_SF_y_z:f:1 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyzxxxyyxzz	-	eBTF:b:4 eBTF:b:5 eFBT:f:2 eFBT:f:1 tie_SF_x_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyyzzxxxyxzz	-	eBTF:b:5 eFBT:f:2 eFBT:f:1 tie_SF_x_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zyzzxxxyxxzz	-	eBTF:b:4 eFBT:f:1 tie_SF_x_z:f:4 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zyzzzxxyxxxz	-	eFBT:f:1 eBTF:b:4 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+p2_zzxxxyxxzzzy	-	eBTF:b:2 eTBF:b:8 tie_SF_x_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxxxyxzzzyy	-	eBTF:b:2 eTBF:b:7 eTBF:b:8 tie_SF_x_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxxxyyxxxzz	-	eBTF:f:1 eFTB:b:7 eFTB:b:8 eBTF:f:0 tie_SF_x_y:b:3
+p2_zzxxxyyyxxxz	-	eBTF:f:1 eFTB:b:8 eBTF:f:0 tie_SF_x_y:b:3
+p2_zzxxxyzyyyxx	-	eBFT:f:6 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+p2_zzxxxyzzyyyx	-	eBFT:f:7 eBTF:f:1 eBTF:f:0 eBFT:f:6 tie_SF_x_y:b:3
+p2_zzxxxzzzyyyz	-	eTBF:b:5 eTBF:b:6 eTBF:b:7 tie_SF_x_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxxyxxxzzyz	-	eFTB:f:4 eTBF:b:7 tie_SF_x_z:f:2 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zzxxzzzyyyyz	-	eTBF:f:3 eTBF:f:2 tie_SF_y_z:f:5 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxyxxxzzyyz	-	eFTB:f:3 eTBF:b:6 eTBF:b:7 tie_SF_x_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxyyxxxzyyz	-	eFTB:f:4 eFTB:f:3 eTBF:b:6 eTBF:b:7 tie_SF_x_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxzyyyxxyyz	-	eBFT:b:4 eBFT:b:5 eTBF:f:2 tie_SF_y_z:f:5 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzxzzyyyxyyz	-	eBFT:b:5 eTBF:f:2 tie_SF_y_z:f:5 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zzyxxyyyzxxz	-	eTFB:b:5 eFTB:f:2 eBFT:f:5 eBTF:f:1 eBTF:f:0 eFTB:b:8 tie_SF_x_y:b:3
+p2_zzyxyyyzzxxz	-	eTFB:f:3 eFBT:b:6 eFBT:b:7 tie_SF_y_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzyyxyyyzzxz	-	eTFB:f:4 eFBT:b:7 tie_SF_y_z:f:2 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zzyyyxxxyyyz	-	eBFT:f:1 eBFT:f:0 eTFB:b:8 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zzyyyxxyyyzz	-	eBFT:b:2 eBFT:b:3 tie_SF_y_z:f:4 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzyyyxyyzzzx	-	eBFT:b:2 eFBT:b:8 tie_SF_y_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzyyyxyzzzxx	-	eBFT:b:2 eFBT:b:7 eFBT:b:8 tie_SF_y_z:f:3 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzyyyxzxxxyy	-	eBFT:f:1 eBFT:f:0 eBTF:f:6 tie_SF_x_y:f:3 tie_SF_x_y:b:6 tie_SF_x_y:b:0
+p2_zzyyyxzzxxxy	-	eBFT:b:2 eBTF:b:8 eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+p2_zzyyyzzzxxxz	-	eFBT:b:5 eFBT:b:6 eFBT:b:7 tie_SF_y_z:f:2 tie_SF_x_z:b:6 tie_SF_x_z:b:0
+p2_zzyyzzzxxxxz	-	eFBT:f:3 eFBT:f:2 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+p2_zzyzxxxyyxxz	-	eBTF:b:4 eBTF:b:5 eFBT:f:2 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+p2_zzyzzxxxyxxz	-	eBTF:b:5 eFBT:f:2 eFTB:b:8 eBTF:b:5 tie_SF_x_z:b:0
+p2_zzzxxxxxxzzz	-	tie_SF_x_z:f:3 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zzzxxxyyyxxx	-	eBTF:f:2 eBTF:f:1 eBTF:f:0 tie_SF_x_y:b:3
+p2_zzzxxxzzzyyy	-	eTBF:f:5 eTBF:f:4 eTBF:f:3 tie_SF_x_z:b:0 tie_SF_x_y:b:6
+p2_zzzyyyxxxyyy	-	eBFT:b:3 eBFT:b:4 eBFT:b:5 tie_SF_x_z:b:0 tie_SF_x_y:b:6
+p2_zzzyyyyyyzzz	-	tie_SF_y_z:f:3 tie_SF_x_z:b:0 tie_SF_x_z:b:6
+p2_zzzyyyzzzxxx	-	eFBT:f:5 eFBT:f:4 eFBT:f:3 tie_SF_x_z:b:0
+p2_zzzzzzxxxxxx	-	tie_SF_x_z:b:0
+p2_zzzzzzyyyyyy	-	tie_SF_x_z:b:0 tie_SF_x_y:b:6
+p2_zzzzzzzzzzzz	-	tie_SF_x_z:b:6 tie_SF_x_z:b:0
+scale_square_x_y	-	tie_SF_x_y:f:0 tie_SF_x_y:f:12 tie_SF_x_y:f:18 tie_SF_x_y:f:6 tie_SF_x_y:f:24
+scale_square_x_z	-	tie_SF_x_z:f:0 tie_SF_x_z:f:12 tie_SF_x_z:f:18 tie_SF_x_z:f:6 tie_SF_x_z:f:24
+scale_square_y_z	-	tie_SF_y_z:f:0 tie_SF_y_z:f:12 tie_SF_y_z:f:18 tie_SF_y_z:f:6 tie_SF_y_z:f:24
+scale_x_y	-	tie_SF_x_y:f:9 tie_SF_x_y:b:14 tie_SF_x_z:f:0 eBTF:f:5 tie_SF_x_y:b:8
+scale_x_z	-	tie_SF_x_y:f:0 eFTB:f:5 eBTF:f:8 eFTB:f:11 tie_SF_x_z:b:14
+scale_y_x	-	tie_SF_x_y:b:9 tie_SF_x_y:f:14 tie_SF_y_z:f:0 eBFT:f:5 tie_SF_x_y:f:8
+scale_y_z	-	tie_SF_x_y:b:0 eTFB:f:5 eBFT:f:8 eTFB:f:11 tie_SF_y_z:b:14
+scale_z_x	-	tie_SF_x_z:b:9 tie_SF_x_z:f:14 tie_SF_y_z:b:0 eFBT:f:5 tie_SF_x_z:f:8
+scale_z_y	-	tie_SF_x_z:b:0 eTBF:f:5 eFBT:f:8 eTBF:f:11 tie_SF_y_z:f:14
+square_central_y	-	eBTF:b:3 eFTB:b:0
+square_central_z	-	eFTB:b:3 eBTF:b:0
+square_y_central_x	-	eBFT:b:3 eTFB:b:0
+square_y_central_z	-	eTFB:b:3 eBFT:b:0
+square_z_central_x	-	eFBT:b:3 eTBF:b:0
+square_z_central_y	-	eTBF:b:3 eFBT:b:0
+theta_YP_XT	-	tie_SF_x_y:f:3 tie_SF_x_y:b:0
+theta_YP_XT_cube	-	tie_SF_x_y:f:15 tie_SF_x_y:f:9 tie_SF_x_y:b:6 tie_SF_x_y:b:12 tie_SF_x_y:b:0 tie_SF_x_y:f:21
+theta_YP_ZTp	-	eBFT:b:0 eBFT:b:1 eBFT:b:2
+theta_YP_ZTp_cube	-	tie_SF_x_y:f:12 tie_SF_y_z:f:0 eBFT:b:6 eBFT:b:7 eBFT:b:8
+tie_B_xxxy	flip:x	eBTF:b:0
+tie_B_xxxz	flip:x	eFTB:b:0
+tie_B_xyyy	flip:x	eTFB:f:0
+tie_B_xzzz	flip:x	eTBF:f:0
+tie_B_yxxx	flip:x	eFTB:f:0
+tie_B_yyyx	flip:x	eBFT:b:0
+tie_B_yyyz	flip:x	eTFB:b:0
+tie_B_yzzz	flip:x	eFBT:f:0
+tie_B_zxxx	flip:x	eBTF:f:0
+tie_B_zyyy	flip:x	eBFT:f:0
+tie_B_zzzx	flip:x	eFBT:b:0
+tie_B_zzzy	flip:x	eTBF:b:0
+tie_S12_y	-	tie_SF_x_y:b:6 tie_SF_x_y:b:0
+tie_S12_z	-	tie_SF_x_z:b:6 tie_SF_x_z:b:0
+tie_SB_x_y	flip:x	tie_SF_x_y:f:0
+tie_SB_x_z	flip:x	tie_SF_x_z:f:0
+tie_SB_y_x	flip:x	tie_SF_x_y:b:0
+tie_SB_y_z	flip:x	tie_SF_y_z:f:0
+tie_SB_z_x	flip:x	tie_SF_x_z:b:0
+tie_SB_z_y	flip:x	tie_SF_y_z:b:0
+trefoil_centre	-	tie_SF_x_y:f:6 tie_SF_x_y:b:3 tie_SF_x_y:b:9
+trefoil_half	-	eBFT:b:12 eBFT:b:13 eBFT:b:14 eFTB:b:9 eFTB:b:10 eFTB:b:11
+trefoil_mirror	-	eBFT:b:6 eBFT:b:7 eBFT:b:8 eFTB:b:3 eFTB:b:4 tie_SF_x_y:b:9 eFTB:b:5 tie_SF_x_y:b:0
+turn_T'_x	-	eBFT:b:0
+turn_T'_xxx	-	eBFT:b:0 eBFT:b:1 eBFT:b:2
+turn_T'_xxy	-	eBFT:b:0 eBTF:b:5 eBFT:b:1 eTFB:b:2
+turn_T'_xxz	-	eBFT:b:0 eBFT:b:1 eFTB:b:5
+turn_T'_xyx	-	eBFT:b:0 eBTF:b:4 eTFB:b:1 eBFT:b:2
+turn_T'_xyy	-	eBFT:b:0 eBTF:b:4 eTFB:b:1 eBTF:b:5 eTFB:b:2
+turn_T'_xyz	-	eBFT:b:0 eBTF:b:4 eTFB:b:1 eFTB:b:5
+turn_T'_xzx	-	eBFT:b:0 eFTB:b:4 eBFT:b:2
+turn_T'_xzy	-	eFTB:b:4 eBTF:b:5 eBFT:b:0 eTFB:b:2
+turn_T'_xzz	-	eBFT:b:0 eFTB:b:4 eFTB:b:5
+turn_T'_y	-	eBTF:b:3 eTFB:b:0
+turn_T'_yxx	-	eBTF:b:3 eTFB:b:0 eBFT:b:1 eBFT:b:2
+turn_T'_yxy	-	eBTF:b:3 eBTF:b:5 eTFB:b:0 eBFT:b:1 eTFB:b:2
+turn_T'_yxz	-	eBTF:b:3 eTFB:b:0 eFTB:b:5 eBFT:b:1
+turn_T'_yyx	-	eBTF:b:3 eBTF:b:4 eTFB:b:0 eTFB:b:1 eBFT:b:2
+turn_T'_yyy	-	eFTB:f:2 eFTB:f:1 eFTB:f:0 eBFT:f:5 eBFT:f:4 eBFT:f:3
+turn_T'_yyz	-	eBTF:b:3 eBTF:b:4 eFTB:b:5 eTFB:b:0 eTFB:b:1
+turn_T'_yzx	-	eBTF:b:3 eTFB:b:0 eFTB:b:4 eBFT:b:2
+turn_T'_yzy	-	eBTF:b:3 eFTB:b:4 eBTF:b:5 eTFB:b:0 eTFB:b:2
+turn_T'_yzz	-	eBTF:b:3 eTFB:b:0 eFTB:b:4 eFTB:b:5
+turn_T'_z	-	eFTB:b:3
+turn_T'_zxx	-	eFTB:b:3 eBFT:b:1 eBFT:b:2
+turn_T'_zxy	-	eFTB:b:3 eBTF:b:5 eBFT:b:1 eTFB:b:2
+turn_T'_zxz	-	eFTB:b:3 eBFT:b:1 eFTB:b:5
+turn_T'_zyx	-	eFTB:b:3 eBTF:b:4 eTFB:b:1 eBFT:b:2
+turn_T'_zyy	-	eFTB:b:3 eBTF:b:4 eBTF:b:5 eTFB:b:1 eTFB:b:2
+turn_T'_zyz	-	eFTB:b:3 eBTF:b:4 eTFB:b:1 eFTB:b:5
+turn_T'_zzx	-	eFTB:b:3 eFTB:b:4 eBFT:b:2
+turn_T'_zzy	-	eFTB:b:3 eFTB:b:4 eBTF:b:5 eTFB:b:2
+turn_T'_zzz	-	eFTB:b:3 eFTB:b:4 eFTB:b:5
+turn_T_x	-	eBFT:b:3 eFTB:b:0
+turn_T_xxx	-	eTFB:f:2 eTFB:f:1 eTFB:f:0 eBTF:f:5 eBTF:f:4 eBTF:f:3
+turn_T_xxy	-	eBFT:b:3 eBFT:b:4 eFTB:b:0 eFTB:b:1 eBTF:b:2
+turn_T_xxz	-	eBFT:b:3 eBFT:b:4 eFTB:b:0 eTFB:b:5 eFTB:b:1
+turn_T_xyx	-	eBFT:b:3 eBFT:b:5 eFTB:b:0 eBTF:b:1 eFTB:b:2
+turn_T_xyy	-	eBFT:b:3 eFTB:b:0 eBTF:b:1 eBTF:b:2
+turn_T_xyz	-	eBFT:b:3 eTFB:b:5 eFTB:b:0 eBTF:b:1
+turn_T_xzx	-	eBFT:b:3 eFTB:b:0 eTFB:b:4 eBFT:b:5 eFTB:b:2
+turn_T_xzy	-	eBFT:b:3 eTFB:b:4 eFTB:b:0 eBTF:b:2
+turn_T_xzz	-	eBFT:b:3 eTFB:b:4 eTFB:b:5 eFTB:b:0
+turn_T_y	-	eBTF:b:0
+turn_T_yxx	-	eBFT:b:4 eBTF:b:0 eFTB:b:1 eBFT:b:5 eFTB:b:2
+turn_T_yxy	-	eBFT:b:4 eBTF:b:0 eFTB:b:1 eBTF:b:2
+turn_T_yxz	-	eBFT:b:4 eTFB:b:5 eBTF:b:0 eFTB:b:1
+turn_T_yyx	-	eBTF:b:0 eBTF:b:1 eBFT:b:5 eFTB:b:2
+turn_T_yyy	-	eBTF:b:0 eBTF:b:1 eBTF:b:2
+turn_T_yyz	-	eBTF:b:0 eBTF:b:1 eTFB:b:5
+turn_T_yzx	-	eBTF:b:0 eTFB:b:4 eBFT:b:5 eFTB:b:2
+turn_T_yzy	-	eBTF:b:0 eTFB:b:4 eBTF:b:2
+turn_T_yzz	-	eBTF:b:0 eTFB:b:4 eTFB:b:5
+turn_T_z	-	eTFB:b:3
+turn_T_zxx	-	eTFB:b:3 eBFT:b:4 eBFT:b:5 eFTB:b:1 eFTB:b:2
+turn_T_zxy	-	eTFB:b:3 eBFT:b:4 eFTB:b:1 eBTF:b:2
+turn_T_zxz	-	eTFB:b:3 eBFT:b:4 eTFB:b:5 eFTB:b:1
+turn_T_zyx	-	eTFB:b:3 eBTF:b:1 eBFT:b:5 eFTB:b:2
+turn_T_zyy	-	eTFB:b:3 eBTF:b:1 eBTF:b:2
+turn_T_zyz	-	eTFB:b:3 eBTF:b:1 eTFB:b:5
+turn_T_zzx	-	eTFB:b:3 eTFB:b:4 eBFT:b:5 eFTB:b:2
+turn_T_zzy	-	eTFB:b:3 eTFB:b:4 eBTF:b:2
+turn_T_zzz	-	eTFB:b:3 eTFB:b:4 eTFB:b:5
+turn_cubed	-	eBTF:b:6 eBTF:b:7 eBTF:b:8 tie_SF_x_y:f:9 tie_SF_y_z:f:12 eTFB:b:3 eTFB:b:4 eTFB:b:5
+turn_cubed_P	-	eBFT:b:9 eBFT:b:10 eBFT:b:11 eFTB:b:6 eFTB:b:7 eFTB:b:8 tie_SF_x_y:b:3 tie_SF_x_y:b:12
+twine_x_yy	-	eBTF:b:0 eBTF:b:1
+twine_x_zz	-	eFTB:b:0 eFTB:b:1
+twine_y_xx	-	eBFT:b:0 eBFT:b:1
+twine_y_zz	-	eTFB:b:0 eTFB:b:1
+twine_z_xx	-	eFBT:b:0 eFBT:b:1
+twine_z_yy	-	eTBF:b:0 eTBF:b:1
+unnest3_x	-	
+unnest3_y	-	
+unnest3_z	-	
+unnest3b_x	flip:x	
+unnest3b_y	flip:x	
+unnest3b_z	flip:x	
+unnest5_x	-	
+unnest5_y	-	
+unnest5_z	-	
+unnest5b_x	flip:x	
+unnest5b_y	flip:x	
+unnest5b_z	flip:x	

@@ -1,0 +1,84 @@
+\subsection{The TriStar}\label{sec:core}\label{sec:core-act}
+
+The TriStars of the tree are forced. The tree \(T\) is forced (\cref{prop:forcedobjects}(1)), and its TriStars are the
+conjugates of \(S_3=\langle g_x^3,g_y^3,g_z^3\rangle\), the image modulo \(L\) of the cube level, which is derived
+(\cref{thm:cubesfifths}). As in \cref{sec:kthree}, at the host of a letter \(q\) its three TriStars are the levels
+\(q^j(x^3,y^3,z^3)\,q^{6-j}\), \(j=0,2,4\), each with its six clauses in front of every word; these are chains (\decl{Hosts.clause\_0\_F\_F\_B} and its kin). The
+turn \(x^3y^3\) closes at \(L^3\) (\cref{cor:turns}). In every model with the letters apart, two reflections of
+one TriStar have bond exactly \(3\) (\cref{prop:reflections}(1)). That \(T\) and its TriStars are forced is a metatheorem
+about the initial model, and these chains are the parts of it derived from the prelude.
+
+Three parts are not derived. The first is the typing. The self-dual role at residue three is forced, but which of the
+two other roles is \(X\) and which is \(Z\) is a typing, an orbit of two (\cref{prop:roles}(3)). The second is
+indivisibility. Its positive half, that a congruence of two loads gives the third, is a derived rule
+(\cref{rem:copiesgain}). Its other half, that the three legs are three, is a separation, which only a model can show
+(\cref{sec:positive}). The third is the drawing of the operation itself as a TriStar (\cref{fig:tristar}). This drawing
+is an identification, since no term is a centre: the operation is the centre, the two outer places are the dual legs,
+and the middle place is the self-dual leg. Reading a word backwards exchanges the outer places at every depth and keeps
+the middle ones. Each occurrence of the operation in a word has this shape. Its loads are the words in its places, and
+the word it forms is a load one depth out, never a load of its own occurrence. No clause is read there: at
+\(\tri{p}{q}{q}\), the clause \(\tri{p}{q}{\tri{q}{q}{w}}\tie\tri{q}{q}{\tri{q}{q}{w}}\) and right cancellation would
+give \(p\tie q\). The rules write six cube clauses at the letters, one at each ordered pair, and three clauses of one
+cyclic order give no other (\cref{thm:presentations}(1)). The TriStar of \cref{fig:tristar} is the letters with these
+six clauses, and this too is an identification. Its six typings are the six ways of giving its loads the dual roles of
+\(X\) and \(Z\) and the self-dual role of \(Y\) (\cref{def:substitution}), and they carry the same six clauses. In the
+tree of \cref{lem:roots}(5), a centre is hosted at its three leg ends, which its \(S_3\) permutes, fixing no host. This
+is a metatheorem: it is forced in the initial model, not derived. So the two ends of a leg are of two kinds, the
+operation and the word in it as a place, that is, a TriStar and a host, and no automorphism of \(G_0\) exchanges them (a metatheorem).
+That the arrows of \cref{fig:tristar} run from the centre is a convention. Whether every structure is an assembly of
+TriStars is open (\cref{prob:withdrawn}(1)). In this identification, the rules at a letter \(a\) are the operation with
+\(a\) in one, two and three of its places. With \(a\) in one place, the rule is the nesting at \(a\). With \(a\) in two
+places, \(\tri{a}{a}{\cdot}\) and \(\tri{\cdot}{a}{a}\), the rules are the cancellations (D) and (D\('\)). With \(a\) in
+all three places, the rule is the cube \(\tri{a}{a}{a}\), which keeps \(a\) and carries each of the two other letters to
+the other.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,>=stealth]
+  \coordinate (c) at (0,0);
+  \coordinate (x) at (210:1.6); \coordinate (y) at (90:1.6); \coordinate (z) at (330:1.6);
+  \draw[very thick,->,shorten >=2.5pt] (c) -- (x);
+  \draw[very thick,->,shorten >=2.5pt] (c) -- (z);
+  \draw[very thick,dashed,->,shorten >=2.5pt] (c) -- (y);
+  \fill (c) circle (2.4pt);
+  \foreach \p in {x,y,z} \fill (\p) circle (1.6pt);
+  \node[below left] at (x) {\(x\)}; \node[above] at (y) {\(y\)}; \node[below right] at (z) {\(z\)};
+  \node[above left=1pt] at (c) {\(\tri{\cdot}{\cdot}{\cdot}\)};
+  \draw[<->,thin] (215:1.25) to[bend right=35] node[below] {\small duality} (325:1.25);
+  \draw[<->,thin] (200:0.75) arc[start angle=200,end angle=420,radius=0.75];
+  \node[anchor=west] at (15:0.82) {\small rotation};
+\end{tikzpicture}
+\caption{The TriStar: a centre and three legs. The centre is the operation, drawn with its three places open. The dual
+legs, loaded with \(x\) and \(z\) (solid), are the outer places, and reading backwards exchanges them. The self-dual leg,
+loaded with \(y\) (dashed), is the middle place, and reading backwards keeps it. The cube of a leg's load keeps that leg
+and exchanges the loads of the two others (the cube clause). So \(y\) is self-dual in this typing only, and the
+rotation, which a turn realizes, carries the role from load to load in no forced sense (\cref{prop:views}(2)). The
+direction of the arrows is a convention, and the drawing has no metric.}
+\label{fig:tristar}
+\end{figure}
+
+\begin{derivedrule}[the cube clause at two depths]\label{prop:star}
+At every level, \(\tri{Y}{\tri{X}{X}{X}}{w}\tie\tri{\tri{X}{X}{X}}{Z}{w}\) holds in front of every term, and the same
+holds at every letter and every other letter, with no cancellation. It is the cube clause read at the word
+\(\tri{x}{x}{x}\) and regrouped once by (S2).
+\end{derivedrule}
+
+\begin{derivedrule}[short strings at two letters]\label{prop:shortstrings}
+At letters \(a\ne b\) the following hold. Take the string \(a\,b\), and follow it or precede it by itself read
+backwards with every letter raised to the fifth power; the result is congruent to \(L^2\) in front of every word. Each of
+the \(27\) strings of three letters, treated the same way, is congruent to \(L^3\). The cancellations along
+\(\tri{a}{b}{\cdot}\) and along \(\tri{\cdot}{a}{b}\) are derived rules. Finally, \(a^3\,b\,a^3\tie L\,\tau_a(b)\) holds
+in front of every word.
+\end{derivedrule}
+
+\begin{proof}
+Each statement is a derivation in the formalization, at each pair of letters (\cref{app:formal}).
+\end{proof}
+
+\begin{remark}[a congruence of two loads gives the third]\label{rem:copiesgain}
+From a congruence of two letters of a substitution the prelude there gives the third congruent to them: the clause
+\(\tri{z}{x}{\tri{x}{x}{x}}\tie\tri{x}{x}{\tri{x}{y}{x}}\) with \(x\tie y\) inside identifies \(zxxxx\) with \(xxxxx\),
+and the nesting and (D\('\)) twice give \(z\tie x\), as the twist at \(x\) does in one step
+(\cref{prop:copypremise}(1)); likewise \(y\,xxx\tie xxx\,z\) with \(z\tie x\) gives \(y\tie x\). The twin's rules
+(\cref{def:twin}) do not: \(\Z_3\), with the sum of the places and the letters \(0\), \(0\), \(1\), holds them.
+\end{remark}

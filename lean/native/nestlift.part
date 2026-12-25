@@ -1,0 +1,30 @@
+section nestlift
+variable {R : Word → Word → Prop} {c1 c2 c3 : Word}
+  (tie_refl : ∀ (w : Word), R w w)
+  (tie_meet : ∀ {s a c : Word}, R s a → R s c → R a c)
+  (tie_cong : ∀ {u u' c c' v v' : Word}, R u u' → R c c' → R v v' → R (Word.tri u c v) (Word.tri u' c' v'))
+  (n12_1 : ∀ (p q d e : Word), R (Word.tri (Word.tri p q c1) d e) (Word.tri p (Word.tri q c1 d) e))
+  (n12_3 : ∀ (p q d e : Word), R (Word.tri (Word.tri p q c3) d e) (Word.tri p (Word.tri q c3 d) e))
+  (n23_1 : ∀ (p q d e : Word), R (Word.tri p (Word.tri q c1 d) e) (Word.tri p q (Word.tri c1 d e)))
+  (n23_2 : ∀ (p q d e : Word), R (Word.tri p (Word.tri q c2 d) e) (Word.tri p q (Word.tri c2 d e)))
+  (n23_3 : ∀ (p q d e : Word), R (Word.tri p (Word.tri q c3 d) e) (Word.tri p q (Word.tri c3 d e)))
+
+include tie_refl tie_meet tie_cong n12_1 n12_3 n23_1 n23_2 n23_3 in
+theorem nest12_tri (a b d e : Word) :
+    R (Word.tri (Word.tri a b (Word.tri c1 c2 c3)) d e) (Word.tri a (Word.tri b (Word.tri c1 c2 c3) d) e) :=
+  (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_1 n23_1 a b c2 c3)) (tie_refl d) (tie_refl e))
+      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_3 n23_3 (Word.tri a b c1) c2 d e)
+      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_1 n23_1 a b c2 (Word.tri c3 d e))
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (n23_3 c1 c2 d e)))
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n23_1 a b (Word.tri c2 c3 d) e))
+      (tie_cong (tie_refl a) (tie_back tie_refl tie_meet (n23_2 b c1 c3 d)) (tie_refl e)))))))
+
+include tie_refl tie_meet tie_cong n12_3 n23_1 n23_2 n23_3 in
+theorem nest23_tri (a b d e : Word) :
+    R (Word.tri a (Word.tri b (Word.tri c1 c2 c3) d) e) (Word.tri a b (Word.tri (Word.tri c1 c2 c3) d e)) :=
+  (tie_trans tie_refl tie_meet (tie_cong (tie_refl a) (n23_2 b c1 c3 d) (tie_refl e))
+      (tie_trans tie_refl tie_meet (n23_1 a b (Word.tri c2 c3 d) e)
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (n23_3 c1 c2 d e))
+      (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_3 n23_3 c1 c2 d e))))))
+
+end nestlift

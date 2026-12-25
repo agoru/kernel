@@ -1,0 +1,234 @@
+\section{What the symmetries force}\label{sec:groupmodl}\label{sec:groupsym}
+
+\standing{the group \(G\) of \(\mathrm{Q}_6\) and \(G_0=G/\langle L\rangle\) (\cref{lem:roots}), read by ordinary
+mathematics; a model or a theory is named.}
+
+Layouts are data, and this section says what the rules force instead. The symmetries of the rules are the twelve maps of
+the letters, conjugation and \(\varphi\) (\cref{thm:autend}). A structure is \emph{forced} when a map that the rules force
+gives it (a level, a constant level, or the length), or when it is a whole orbit of these symmetries. It is
+\emph{canonical} when every automorphism of \(G_0\) keeps it and no such map gives it. One member of an orbit is a
+\emph{choice}, while the orbit, a permutation family, is forced. Each statement quantifies over the elements, the
+subgroups or the maps of \(G_0\), and the notation is that of \cref{sec:kthree}. In addition, \(N_{54}\) is the normal
+closure of \((tc)^3\), and \(G_0''\) is the second derived subgroup (\cref{prop:towerrules}(1)). The further statements on
+the group modulo \(L\), which only the open problems use, are in \cref{app:group}. \Cref{tab:subgroups} is a map of the
+subgroups that this section and \cref{app:group} read, with their layouts.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}l>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+\(\Gamma\) & index & \(G_0/\Gamma\) & the layout \(T/\Gamma\) & where\\
+\midrule
+\(G_0\) & \(1\) & \(1\) & one leg & \cref{lem:roots}\\
+\(G_0^+\) & \(2\) & \(\Z_2\) & one leg & \cref{prop:treelevels}(4)\\
+\(H\), the kernel of the colour map \(\pi\) & \(6\) & \(S_3\) & the closed star of one TriStar & \cref{prop:treelevels}(6)\\
+\(G_0'\), the kernel of \(\lambda\) & \(6\) & \(\Z_6\) & the closed star of one host & \cref{prop:treelevels}(6)\\
+\(F_4=H\cap G_0'\) & \(18\) & \(\Z_3\times S_3\) & \(K_{3,3}\) & \cref{rem:three}\\
+\(N_{54}\) & \(54\) & order \(54\) & the Pappus graph & \cref{prop:towerrules}(1)\\
+\(G_0''\) & \(162\) & order \(162\) & the Gray graph & \cref{lem:roots}(6), \cref{prop:towerrules}(1)\\
+\([F_4,F_4]\) & infinite & \(E\) & the maximal abelian cover of \(K_{3,3}\) & \cref{prop:ecover}\\
+\bottomrule
+\end{tabular}
+\caption{The subgroups of \(G_0\) read here, each normal, with their quotients and layouts. They nest:
+\(G_0\supset G_0^+\supset H,\,G_0'\supset F_4\supset N_{54}\supset G_0''\supset[F_4,F_4]\). In each layout the vertices are the
+TriStars and the hosts.}\label{tab:subgroups}
+\end{table}
+
+\begin{metatheorem}[what the symmetries force]\label{prop:forcedobjects}\leavevmode
+\begin{enumerate}
+\item The tree \(T\) is forced. Its vertices are the maximal finite subgroups of \(G_0\), namely the conjugates of \(S_3\)
+  and of \(\langle g_x\rangle\), and its legs are the pairs of them that meet non-trivially. A layout \(T/\Gamma\) is
+  indexed by \(\Gamma\); it is data, not one object.
+\item The shadow (\cref{def:shadow}), the residue (\cref{def:cycle}(2)) and the cycle of a host (\cref{def:cycle}(1)) are
+  each forced and unique. The residue is the load length modulo six, and \(\varphi\) exchanges \(1\) and \(5\). So the
+  split of \(1\) from \(5\) is the sign of the length, not a sense at a host. The cycle of a host is the subgroup of order
+  three of its stabilizer, and its step \(a^2\) is the one element over it whose cube is \(L\).
+\item \(R\) and \(R'\) are apart, and they form one orbit of the symmetries of the rules. So the pair \(\{R,R'\}\) is
+  forced, and neither one is. In \(G\), \(R=R'\) identifies the three letters by the clauses alone.\looseness=-1
+\item \(a^3\) and \(a^9\) are both forced, with no choice. \(a^3\) is the generator of the group of the leg over \(\tau_a\)
+  whose square is \(L\), and \(a^9\) is the element over \(\tau_a\) whose square is the cube of \(R\);
+  \((a^9)^2=(a^3)^6=a^{18}\tie R^3\) is one congruence. So the turn class closes with the cubes, \(\{a^3;R,R'\}\), at
+  \(L^3\) by six steps, and it closes with the half twists, \(\{a^9;R,R'\}\), by their orders (\cref{prop:helices}). Both
+  closings are forced, and the closing at one power of \(L\) is a choice of heights.
+\item The positions \(h\in G_0\) at a TriStar, that is, the elements carrying the TriStar \(S_3\) to it, form a torsor of
+  \(S_3\). They are forced as a family, and one of them is a typing.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) A finite subgroup fixes a vertex of \(T\) \cite{Serre1980}, and the stabilizers of vertices are maximal finite.
+(2) The symmetries of the rules keep the length, up to \(\varphi\), and they keep the heap and \(\mathrm{Q}_6\). The
+subgroup of order three of \(\langle g_a\rangle\) is \(\langle g_a^2\rangle\), and \(g_a^2\), \(g_a^4\) have the cubes
+\(L\) and \(L^2\) in \(G\). (3) A transposition of the letters carries \(R\) to \(R'\) (\cref{prop:views}(2)), and \(R\)
+and \(R'\) have different images in \(G_0\). If \(R=R'\), then \(y^3=z^3\), and with the clauses this identifies the three
+letters (computed by coset enumeration). (4) is \cref{prop:helices}(1),(2) with \cref{cor:turns}. (5) \(S_3\) is the stabilizer, and it acts
+simply transitively on the positions.
+\end{proof}
+
+\subsection{The tree under the levels}\label{sec:treelevels}
+
+\begin{metatheorem}[the levels on the tree]\label{prop:treelevels}\leavevmode
+\begin{enumerate}
+\item The map \(a\mapsto a^m\) is an endomorphism of \(G_0\) exactly when \(m\) is odd or \(6\mid m\). At odd \(m\) it
+  depends on \(m\) modulo six alone, and it is the identity, \(\varphi\) or \(\bar s_3\) at \(m\equiv1,5,3\). On \(T\),
+  the first is the identity. The second is the one map along \(\varphi\); it fixes the TriStar \(S_3\) and the host
+  \(\langle g_x\rangle\), and it reverses the order of the slots at every host. The third is the quotient \(T\to T/H\) onto
+  the closed star of the TriStar \(S_3\), which is the one map along \(\bar s_3\) that keeps the kinds of vertices. A
+  non-constant level composes these with an element of \(G_0\).
+\item No endomorphism of \(G_0\) rescales \(T\): no proper subtree is the image of \(T\) under a map along an
+  endomorphism. What a level of residue \(1\) or \(5\) multiplies by its load length is the length, beside \(T\). Under
+  \(w\mapsto(g_w,|w|)\), which embeds \(G\) in \(G_0\times\Z\) with an image of index six, \(s_m\) acts as
+  \(\mathrm{id}\times m\) or \(\varphi\times m\), up to an inner automorphism.
+\item No subgroup of finite index of \(G_0\), among them \(G_0\), \(H\) and \(F_4\), is isomorphic to a proper subgroup of
+  finite index of itself. So every scale is in the length.
+\item \(G_0^+=\langle t\rangle*\langle c\rangle\cong\Z_3*\Z_3\) acts simply transitively on the legs. It has injective
+  endomorphisms that are not onto, among them \(t\mapsto t\), \(c\mapsto(ct)\,c\,(ct)^{-1}\), whose map of \(T\) keeps
+  the kinds of vertices and triples every distance. None of them is a level, none extends to \(G_0\), and each is a
+  choice of a word that the symmetries of the rules move.
+\item Each half of \(T\) at a leg consists of one host, two TriStars, and four copies of itself two legs deeper. The
+  copies are moved there by the four even elements \(c^{\pm1}t^{\pm1}\), which translate axes of \(T\) by two legs, and
+  \(\tau\) and \(\varphi\) permute the four simply transitively. So the set of four is forced, and none of the four is.
+\item \emph{Orbits, colours and phases.} Let \(t=g_x^3g_y^3\) be the turn of the TriStar \(S_3\), and let \(c=g_x^2\) be
+  the cycle of the host \(\langle g_x\rangle\) (\cref{def:cycle}(1)). The three hosts of \(S_3\) are one orbit of \(t\),
+  and the three TriStars at \(\langle g_x\rangle\) are one orbit of \(c\) (\cref{prop:views}). So a TriStar is the orbit
+  of one of its hosts under its own turn, and a host is the orbit of one of its TriStars under its own cycle. Each is so
+  as an orbit only, since \(t\) and \(t^{-1}\) have one orbit, and so do \(c\) and \(c^{-1}\). The cube level reads the
+  colours. Modulo \(L\) its kernel is \(H\), and \(T/H\) is the closed star of one TriStar, whose three legs are the three
+  colours. The constant level at \(x\), which puts every letter to \(x\), reads the length modulo six, and its kernel
+  modulo \(L\) is \(G_0'\). The phase is the length modulo three, and its kernel \(\lambda^{-1}(3\Z/6)\) gives the same
+  quotient as \(G_0'\): \(T/G_0'\) is the closed star of one host, whose three legs are the three phases. Moreover
+  \(F_4=H\cap G_0'\), and \(T/F_4=K_{3,3}\) is the fibre product of the two stars over the one leg \(T/G_0\). Its nine legs
+  are the nine pairs of a colour and a phase; a host has one colour and three phases, and a TriStar has three colours and
+  one phase (\cref{prop:shell}(1)). The two orbits differ in length, \(\lambda(t)=0\) and \(\lambda(c)=2\). So every map of
+  \(G_0\) onto \(\Z_3\), which factors through \(\lambda\), sees the cycle and not the turn.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The clause \(b\,a^3=a^3\tau_a(b)\) goes to \(b^ma^{3m}=a^{3m}\tau_a(b)^m\). At odd \(m\), \(a^{3m}=a^3\) in \(G_0\). At
+even \(m\), \(a^{3m}=1\), and the clause asks \(b^m=\tau_a(b)^m\); this is true exactly when \(3\mid m/2\), because the
+squares of two letters generate different free factors of \(H\). At odd \(m\), \(g_a^m\) is \(g_a\), \(g_a^{-1}\) or
+\(\tau_a\). \(\varphi\) keeps \(S_3\) and \(\langle g_x\rangle\) (\cref{prop:shell}(4)), and \(\bar s_3\) has kernel \(H\)
+and image the stabilizer \(S_3\). (2) An endomorphism that is one to one on \(S_3\) and on \(\langle g_x\rangle\) carries
+them onto the stabilizers of a TriStar and a host that share a leg, so it is onto (\cref{thm:autend}(3)). A map of \(T\)
+along an endomorphism that is not one to one there is not an embedding. The rest is \cref{thm:autend}(4) in the
+coordinates of \cref{lem:roots}(1). (3) The Euler characteristic of a subgroup of index \(n\) is \(n\) times that of the
+group, and \(\chi(G_0)=-1/6\), \(\chi(H)=-1\) and \(\chi(F_4)=-3\) are not zero (\cref{prop:euler}). (4) The stabilizers
+in \(G_0^+\) are \(A_3\) at a TriStar, \(\langle c\rangle\) at a host and \(1\) at a leg, so
+\(G_0^+=A_3*\langle c\rangle\) \cite{Serre1980}. The map named is one to one, because \(t\) and the conjugate
+\((ct)c(ct)^{-1}\) generate a free product of two groups of order three. It misses \(c\), and its map of \(T\) triples
+distances (computed on the normal forms of the amalgam). It needs the word \(ct\), which \(\tau\) and \(\varphi\) move. By \cref{thm:autend}(3), an
+endomorphism of \(G_0\) either is onto \(G_0^+\) on it or is not one to one there, so none restricts to such a map.
+(5) The vertices beyond a host, other than the host itself, lie beyond its two other slots, and those beyond a TriStar lie
+beyond its two other legs. Substituting one description in the other gives the tile and its four copies,
+\(ct=c(tc)c^{-1}\), \(ct^{-1}=c(t^{-1}c)c^{-1}\), \(c^{-1}t=(t^{-1}c)^{-1}\), \(c^{-1}t^{-1}=(tc)^{-1}\), and each of these
+fixes no vertex. (6) The orbits are those of \cref{prop:views}, with \(c\) carrying \(g_x^jS_3\) to \(g_x^{j+2}S_3\). The
+cube level is the \(\bar s_3\) of (1), with kernel \(H\). The map \(\pi\) is onto on \(S_3\), and it has the image
+\(\langle\tau_x\rangle\) on the stabilizers of a host and of a leg. So \(T/H\) has one TriStar, three hosts and three legs,
+and the leg \(g\,e\) goes to the class of \(\pi(g)\) modulo \(\langle\tau_x\rangle\), that is, to its colour. The constant
+level sends \(g\) to \(g_x^{\lambda(g)}\), and \(\lambda\) is the abelianization of \(G_0\) (\cref{prop:shell}(4)), so its
+kernel is \(G_0'\). Since \(\lambda\) is onto on \(\langle g_x\rangle\) and has image \(\{0,3\}\) on \(S_3\) and on the
+stabilizer of a leg, \(T/G_0'\) has three TriStars, one host and three legs, and the leg \(g\,e\) goes to \(\lambda(g)\)
+modulo three, its phase. The same counts hold for \(\lambda^{-1}(3\Z/6)\). On \(H\), \(\lambda\) is even, being the sign of
+\(\pi\) modulo two, so \(H\cap\lambda^{-1}(3\Z/6)=H\cap G_0'\). This is the kernel of the map onto \(\Z_3\times S_3\) by
+\(\lambda\) modulo three and \(\pi\), which is \(F_4\) (\cref{rem:three}), and the leg \(F_4\,g\,e\) is given by its colour
+and its phase, which form nine pairs. Every map onto an abelian group factors through the abelianization.
+\end{proof}
+
+\subsection{The cover \(E\), and what an added rule can do}\label{sec:ecover}
+
+\begin{metatheorem}[the cover \(E\), and the one premise it costs]\label{prop:ecover}
+Let \(E=G_0/[F_4,F_4]\), read beside the length.
+\begin{enumerate}
+\item Its layer \(F_4/[F_4,F_4]\) is \(M=H_1(K_{3,3})\cong\Z[\omega]\otimes\Z[\omega]\cong\Z^4\), with \(c\) and \(t\) acting
+  by \(\omega\) on the two factors. So \(E\) is the group of the lifts of \(G_0/F_4\), acting on \(K_{3,3}\), to the
+  maximal abelian cover of \(K_{3,3}\), which is a crystal in the sense of Sunada \cite{Sunada2013}. The extension is not
+  split, already modulo \(N_{54}\). Between \(3M\) and \(M\) lie six normal layers. The model \(\Theta\) of
+  \cref{prop:notfinal} maps onto \(E\), since \((xyz)^2\) lies in \([F_4,F_4]\), and \(E\) maps onto \(G_0/G_0''\).
+\item \(E\) holds the prelude, and cube roots in it are not unique: \(xxxxy\) and \(xyxxz\) have one cube in \(E\) and are
+  apart there. On \(M\), the kernel of \(1+x+x^2\) is the lattice fixed by \(\tau_x\), which has rank two. Two elements of
+  one odd length with one cube are apart exactly at the pairs \((f\,x,x)\) with \(f\) of class in this lattice.
+\item Over the eleven rules, the one congruence \(z\,xxx\,z\tie y\,z\,x\,z\,y\) derives exactly the congruence of \(E\),
+  because its normal closure is \([F_4,F_4]\). No congruence of fewer letters separates \(E\) from \(\mathrm{Q}_6\). At
+  five letters, the six relabellings of this congruence, whose two sides are palindromes, are the only congruences that
+  derive it. Any other set of congruences that derives it has the same normal closure. Examples are the six commutation
+  relations of a free basis of \(F_4\), which say that the layer commutes, and the cubes of the elements of \(G_0^+\) off
+  the two diagonals \(\langle tc\rangle\), \(\langle t^{-1}c\rangle\) of \(G_0^+/F_4\cong\Z_3^2\); the cubes of all of
+  \(G_0^+\) give \(N_{54}\). A finite set of these cubes gives \([F_4,F_4]\): the cubes of the twelve classes, up to cyclic
+  permutation, of the cyclically reduced words of at most six syllables in \(t\) and \(c\) whose images in
+  \(G_0^+/F_4\) lie in \(\langle t\rangle\) or in \(\langle c\rangle\).
+\item \(E\) is not forced. No homomorphism of \(G_0\) into \(G_0\), \(G_0^+\) or \(G\) has kernel \([F_4,F_4]\), and the
+  closings of the diagonals at every \(m\), or at any infinite set of exponents, meet in \(1\). Its exponent three is
+  forced, since \(\langle tc\rangle\cap F_4\) is \(\langle(tc)^3\rangle\), and \([F_4,F_4]\) is the meet \(K_3\cap K_3'\)
+  of the normal closures in \(G_0^+\) of \((tc)^3\) and of \((t^{-1}c)^3\). What is not forced is the closing, that is,
+  that the layer commutes.
+\item As layout data, the closing gives \(E\). Indeed, \(K_3\) is normal in \(G_0^+\), its core in \(G_0\) is
+  \(K_3\cap K_3'\), and \(E\) is the group by which \(G_0\) acts on the vertices of the layout \(T/K_3\). This layout is a
+  honeycomb in which each face of the first rotation system holds three TriStars and three hosts. \(K_3'\) gives the mirror
+  honeycomb and the same group. As a premise, the same closing, \((tc)^3w\tie L^4w\), gives the normal closure
+  \(K_3K_3'=N_{54}\), which is the Pappus model.\looseness=-1
+\end{enumerate}
+The congruence of (3) and the commutation relations are closed congruences of written words that are apart in
+\(\mathrm{Q}_6\). Each step from the congruence to a commutation relation is a derived rule with that congruence as
+premise, not an internal theorem. The other statements quantify over models, subgroups or maps.
+\end{metatheorem}
+
+\begin{proof}
+(1) \(F_4\) acts freely on \(T\) (\cref{rem:three}), with the quotient \(K_{3,3}\), which has three TriStars, three hosts
+and nine legs. The rest is computed with the matrices of \(G_0/F_4\) on \(M\), the layers as its
+stable lattices. (2) \(E\) is a quotient of the group of \(\mathrm{Q}_6\)
+read beside the length, so it holds the prelude (\cref{thm:presentations}(4)). With \(c\) the conjugation by \(x^{-1}\),
+\((f\,x)^3=x^3\,(1+c+c^2)(f)\) on \(M\), and the pair and the kernel are computed with these matrices. (3) By \cref{hyp:group}(2), the premises
+derive equality modulo their normal closure. The element \((z\,xxx\,z)^{-1}y\,z\,x\,z\,y\) is a conjugate of
+\(\rho^{-1}\), where \(\rho=[h,\theta h\theta^{-1}]\) with \(h=x^2y^{-2}=[c,t]\) and \(\theta=tc\). Each of the six
+commutators of a free basis of \(F_4\) is a product of conjugates of \(\rho^{\pm1}\), as checked by multiplying normal
+forms in \(G_0\). The classes of \(E\) and of \(\mathrm{Q}_6\) agree up to four letters. The congruences of five letters are
+compared on their conjugates modulo \([F_4,[F_4,F_4]]\), and the normal closure of the twelve cubes is computed by coset enumeration. (4) Such a kernel would put \(\Z^4\) in \(G_0\), which is virtually free, or in \(G\le G_0\times\Z\), whose
+abelian subgroups are virtually cyclic or virtually \(\Z^2\). The closings are computed by coset enumeration, and their meet on the stable lattices of \(M\). (5) \(K_3\) and
+\(K_3'\) are exchanged by every element of odd length. The faces are the cycles of \(tc\) and \(t^{-1}c\), and the Pappus model, of order \(54\), is computed by coset enumeration
+(\texttt{layers.py}).
+\end{proof}
+
+\begin{metatheorem}[what an added rule can do]\label{prop:replacecc}\leavevmode
+\begin{enumerate}
+\item Let \(\ell\) be a Horn rule over the signature. If \(\ell\) holds in \(\mathrm{Q}_6\) at all written words, then the
+  eleven rules with \(\ell\) derive exactly the closed congruences of \(\mathrm{Q}_6\). If it fails there at written words,
+  they derive a closed congruence that is apart in \(\mathrm{Q}_6\). So no rule that holds in \(\mathrm{Q}_6\) makes \(E\),
+  or any model with a congruence apart in \(\mathrm{Q}_6\), the initial model; that needs a rule false in \(\mathrm{Q}_6\),
+  that is, a closing. The cube congruence along the host step, \((c\,v)^3\tie c^3\) at \(v\) in the layer, is such a
+  rule. It holds on every model \(G_0/N\) with \([F_4,F_4]\le N\le F_4\), and it fails in \(\mathrm{Q}_6\) at
+  \((xxyy)^3x\tie x^{13}\). Alone it does not give \(E\). Modulo \(\gamma_3(F_4)\), the normal closure of its instances is
+  the part of \(\Lambda^2M=\gamma_2(F_4)/\gamma_3(F_4)\) fixed by \(c\), which has rank four, while \([F_4,F_4]\) maps
+  onto \(\Lambda^2M\), which has rank six.
+\item Consider a rule \(\tri{u}{u}{u}\tie\tri{v}{v}{v}\Rightarrow W_1\tie W_2\), with \(W_1\), \(W_2\) words in \(u\) and
+  \(v\), that holds in \(\mathrm{Q}_6\) and in \(E\). Such a rule holds on every model \(G_0/N\) with
+  \([F_4,F_4]\le N\le F_4\). So no rule of this form admits \(E\) without the whole family.
+\item The family by primes. Every proper quotient of \(E\) is finite. Modulo a prime \(p\equiv2\pmod3\), the layers are
+  the quotients by \(p^kM\); they form one chain, and \(\varphi\) carries each to itself. Modulo \(p\equiv1\pmod3\), they
+  are the quotients by \(p^aM_\omega\oplus p^bM_{\bar\omega}\), where \(M_\omega\) and \(M_{\bar\omega}\) are the two
+  lattices on which \(c\) acts by the two cube roots of \(1\), and \(\varphi\) exchanges them. The model is then chiral
+  exactly when \(a\ne b\); the models of \(882\) elements at \(p=7\) have \((a,b)\) equal to \((1,0)\) and \((0,1)\). Only
+  at \(p=3\) can each \(\tau_a\) act on the layer as \(-1\), and there the layer has order nine or less: these are
+  \(G_0/G_0''\), \(G_0/N_{54}\) and the heap.
+\item With the eleven rules and the closing of \cref{prop:ecover}(3), which says that the layer commutes, \(E\) is the
+  initial model. Without a closing, \(\mathrm{Q}_6\) is the initial model.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof} (1) The eleven rules derive every congruence of \(\mathrm{Q}_6\) (\cref{thm:presentations}(3)). At a
+failing instance, the eleven rules derive the premises, and \(\ell\) gives the conclusion. The cube congruence holds
+since \(1+c+c^2=0\) on \(M\). The words \((xxyy)^3x\) and \(x^{13}\) differ in \(G_0\) and agree modulo \([F_4,F_4]\).
+The normal closure modulo \(\gamma_3(F_4)\) is computed in \(\Lambda^2M\) with the matrices of the action. (2) At odd \(\lambda\), congruent cubes put \(u\) and \(v\) in
+one coset of \(F_4\), so \(v=u\,m\). The conclusion then reads \(Q(T)\,m=1\) for a Laurent polynomial \(Q\), where \(T\)
+is the action of \(u\) on the layer. At \(\lambda\equiv\pm1\), the kernel of \(1+T+T^2\) on \(M\) is the lattice fixed
+by \(\tau_u\), of rank two, on which \(T\) acts as a primitive cube root of \(1\). Holding in \(E\) forces
+\(Q(\omega)=0\), so \(Q=(1+T+T^2)R\), and the conclusion holds wherever the premise does. At \(\lambda\equiv3\), the
+premise holds in \(E\) only at \(m=1\), since \(2+T\) is one to one on \(M\), and the same factor applies. (3) For
+\(p\equiv2\pmod3\), \(M/pM\) is irreducible under \(G_0/F_4\). Over the field of \(p^2\) elements, it splits into the
+two summands on which \(c\) acts by \(\omega\) and by \(\bar\omega\), and the Frobenius exchanges them. For
+\(p\equiv1\pmod3\), the reductions of \(M_\omega\) and \(M_{\bar\omega}\) are irreducible and not isomorphic. The
+submodules modulo small \(p\) and the summands are also computed, as the stable lattices containing \(pM\)
+(\texttt{layers.py}), and at \(p=2\), \(\det(1+T)=16\) at the identity
+class. (4) This is \cref{hyp:group}(2) with \cref{prop:ecover}(3).
+\end{proof}

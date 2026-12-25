@@ -1,0 +1,32 @@
+Collapse5C2: BFBFT ~ TFTFB; [U F U] ~ [W F W] at U = TTTTTTFFBBTTBBT, W = TBBTTBBTBBTTBBB
+  stage 1: 2 conjugates of the premise and its turn, 1 laps, strings of 37 letters
+  item 3: r' a' r a' r' a' r a r' a r' a r a' r' a' r a' r' a r a r a, the tie BFTBBTTBBBT ~ TFTBBTTBBTT; 2 conjugates over items [0, 2], 2 laps, strings of 23 letters
+  item 4: r' a' r a' r' a' r a r' a r' a r' a r a r' a' r a' r a' r' a, the tie BFBTTFBTT ~ TFBFBTTTT; 2 conjugates over items [0, 3], 6 laps, strings of 45 letters
+  item 5: a r a r' a r a r a r a' r' a' r a' r a' r' a r' a' r a' r', the tie FFBBTFBFT ~ TBFTTFFTT; 2 conjugates over items [0, 4], 4 laps, strings of 33 letters
+  item 6: a' r a r a r' a' r a' r' a r a r a' r' a' r a' r a' r', the tie TFFTTBFTT ~ BBTFTTFFT; 2 conjugates over items [0, 5], 7 laps, strings of 51 letters
+  item 7: r a r a r a r a r' a' r' a r' a' r' a' r a r' a r a', the tie BTTFTTTTT ~ TFTFTTBFT; 2 conjugates over items [0, 6], 5 laps, strings of 39 letters
+  item 8: r a r a r a r a' r' a' r a' r' a r a r a r' a' r' a, the tie TTFBTBBBT ~ BTBFFTBTT; 2 conjugates over items [5, 7], 4 laps, strings of 33 letters
+  item 9: r' a' r' a' r a r' a r a' r' a' r' a', the tie TFTFT ~ BFTTT; 2 conjugates over items [3, 8], 7 laps, strings of 47 letters
+  item 10: r a' r a' r a', the tie TTTTT ~ BBFFT; 2 conjugates over items [6, 9], 4 laps, strings of 29 letters
+  item 11: r' a' r a' r' a' r a r a', the tie FBTTT ~ TTFFT; 2 conjugates over items [0, 9], 3 laps, strings of 23 letters
+  item 12: a r' a' r a' r a r', the tie TBT ~ FTT; 2 conjugates over items [11], 3 laps, strings of 21 letters
+  item 13: r' a r a', the tie BBT ~ TTT; 2 conjugates over items [10, 12], 3 laps, strings of 21 letters
+  item 14: r, the tie TTTFFFT ~ TTTTTTT; 2 conjugates over items [11, 13], 2 laps, strings of 19 letters
+  letters: T ~ F by 2 conjugates of item 14, 2 laps, strings of 13 letters
+  the longest string 51 letters
+Collapse5C6: BFTFT ~ TFBFB; [U F U] ~ [W F W] at U = TTTTTTFTBBTTBBF, W = TTFTTFFTTFBBTTT
+  stage 1: 2 conjugates of the premise and its turn, 3 laps, strings of 49 letters
+  item 3: r a' r' a' r' a' r a r' a r a r' a' r a' r a' r' a r a r' a, the tie FBFTTFFBBBT ~ TBFTTFFBBFT; 2 conjugates over items [0, 2], 4 laps, strings of 35 letters
+  item 4: r a' r' a' r' a' r a r' a r a r a r a r' a' r a' r' a' r a, the tie TBFTTBFBT ~ FBFBTTTTT; 2 conjugates over items [0, 3], 8 laps, strings of 57 letters
+  item 5: a' r' a r' a r' a r a r' a r a' r' a' r a r a' r' a' r' a' r, the tie FBTTFBFTT ~ TBFTFTTTT; 2 conjugates over items [0, 4], 7 laps, strings of 51 letters
+  item 6: r a' r' a' r a r' a r' a' r a' r' a' r' a' r a' r' a r' a, the tie TBBTTFBTT ~ FFTBTTBBT; 2 conjugates over items [0, 5], 3 laps, strings of 27 letters
+  item 7: r a' r a r' a r' a r' a r' a' r' a r a r' a' r a' r a, the tie TBTTFTTTT ~ FBTTFTFTT; 2 conjugates over items [0, 6], 7 laps, strings of 51 letters
+  item 8: r a' r' a' r a' r' a r' a r' a r' a r a' r a r' a r' a, the tie FBTFFBBBT ~ TBTFFBTBT; 2 conjugates over items [5, 7], 3 laps, strings of 27 letters
+  item 9: r' a r' a r a' r' a' r a r' a r' a, the tie TTFBT ~ FTFTT; 2 conjugates over items [3, 8], 8 laps, strings of 53 letters
+  item 10: r' a' r' a' r' a', the tie TTTTT ~ FFBBT; 2 conjugates over items [6, 9], 4 laps, strings of 29 letters
+  item 11: r' a r' a' r a' r' a' r a', the tie BBFTT ~ TTBBT; 2 conjugates over items [0, 9], 6 laps, strings of 41 letters
+  item 12: r a' r a r a' r a, the tie FTTBT ~ TTTTT; 2 conjugates over items [10, 11], 3 laps, strings of 23 letters
+  item 13: a r' a r a r, the tie TTT ~ BFT; 2 conjugates over items [10, 12], 2 laps, strings of 15 letters
+  item 14: r, the tie TTTFFFT ~ TTTTTTT; 2 conjugates over items [10, 13], 3 laps, strings of 25 letters
+  letters: T ~ F by 2 conjugates of item 14, 2 laps, strings of 13 letters
+  the longest string 57 letters

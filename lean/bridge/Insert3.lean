@@ -3,7 +3,7 @@ module
 public import Free3
 
 /-!
-# Bridge: the normal strings of `M` and the insertion (Lemma `lem:insert`), cancellation (Corollary `cor:cancel`)
+# Bridge: the normal strings of `M` and the insertion, and cancellation
 
 **A bridge**, as `Free3`: Lean's core library and inductive types, facts of the model, no axiom.
 
@@ -15,13 +15,13 @@ string is the absent chain, the base of the recursion (the identity of `M`, whic
 `a δ = δ θ(a)`; at the chain it closes a writing with the chain's first generator, giving one more step, or continues
 (`ins`). `nf` inserts the generators of a string one after another, from the last.
 
-**What is proved** (`lem:insert`):
+**What is proved**:
 - (1) `ins_wr`: each writing `a1 a2` of `δ`, inserted `a2` first, puts one more step in front of every normal string.
 - (2) `nf_app_step`, `meq_nf`: strings equal in `M` have one `nf`; `nf_toG`: `nf` of a normal string's product is that
   string; `meq_toG_nf`: every string is equal in `M` to the product of its `nf`; so `meq_iff_nf`: two strings are equal
   in `M` exactly when they have one `nf`.
 - (3) `ins_inj`: two insertions of one generator into normal strings that give one result were into one string.
-- `cor:cancel`: `M` cancels on the left (`meq_cancel_left`) and, through `φ`, on the right (`meq_cancel_right`); so the
+- cancellation: `M` cancels on the left (`meq_cancel_left`) and, through `φ`, on the right (`meq_cancel_right`); so the
   free model cancels at the first, middle and last place of the act (`cancel_first`, `cancel_mid`, `cancel_last`).
 -/
 
@@ -171,7 +171,7 @@ theorem nrm_nf : ∀ (l : List G), Nrm (nf l)
   | [] => Nrm.chain Chn.nil
   | a :: l => nrm_ins (nrm_nf l) a
 
-/-- **Lemma `lem:insert` (1)**: a writing `a1 a2` of `δ`, inserted `a2` first and then `a1`, puts one more step in
+/-- **The insertion (1)**: a writing `a1 a2` of `δ`, inserted `a2` first and then `a1`, puts one more step in
 front of every normal string -/
 theorem ins_wr : ∀ {s : List S}, Nrm s → ∀ {a1 a2 : G}, cl a1 a2 = true → ins a1 (ins a2 s) = .d :: s
   | _, .d h, a1, a2, w => by
@@ -197,7 +197,7 @@ theorem nf_app_step {p q p' q' : G} (hp : Wr p q) (hq : Wr p' q') :
     rw [ins_wr (nrm_nf r) (wr_cl hp), ins_wr (nrm_nf r) (wr_cl hq)]
   | a :: l, r => congrArg (ins a) (nf_app_step hp hq l r)
 
-/-- **Lemma `lem:insert` (2)**, first half: strings equal in `M` have one normal string -/
+/-- **The insertion (2)**, first half: strings equal in `M` have one normal string -/
 theorem meq_nf {a b : List G} (h : MEq a b) : nf a = nf b := by
   induction h with
   | refl => rfl
@@ -216,7 +216,7 @@ theorem nf_chain : ∀ {c : List G}, Chn c → nf c = gs c
     rw [h]
     rfl
 
-/-- **Lemma `lem:insert` (2)**, second half: `nf` of a normal string's product is that string -/
+/-- **The insertion (2)**, second half: `nf` of a normal string's product is that string -/
 theorem nf_toG : ∀ {s : List S}, Nrm s → nf (toG s) = s
   | _, .chain hc => by rw [toG_gs]; exact nf_chain hc
   | _, .d h => by
@@ -285,7 +285,7 @@ theorem ins_mixed {a c1 : G} {c'' : List G} {s : List S} (hc : Chn (c1 :: c'')) 
     cases hc with
     | cons _ _ hf _ => rw [cl_next w] at hf; cases hf
 
-/-- **Lemma `lem:insert` (3)**: two insertions of one generator into normal strings that give one result were into
+/-- **The insertion (3)**: two insertions of one generator into normal strings that give one result were into
 one string -/
 theorem ins_inj : ∀ {s s' : List S}, Nrm s → Nrm s' → ∀ {a : G}, ins a s = ins a s' → s = s'
   | _, _, .d h, .d h', a, e => by
@@ -323,7 +323,7 @@ theorem ins_inj : ∀ {s s' : List S}, Nrm s → Nrm s' → ∀ {a : G}, ins a s
     · rw [cl_unique h h']
       exact congrArg (Tristar3.Bridge.S.g c1' :: ·) (List.cons.inj e).2
 
-/-! ## Corollary `cor:cancel` -/
+/-! ## Cancellation -/
 
 /-- `M` cancels a generator on the left -/
 theorem meq_cancel_cons {a : G} {u v : List G} (h : MEq (a :: u) (a :: v)) : MEq u v :=
@@ -363,7 +363,7 @@ theorem meq_cancel_right (l : List G) {u v : List G} (h : MEq (u ++ l) (v ++ l))
 section
 variable {gA gB gC : G} {x y z : Word}
 
-/-- **Corollary `cor:cancel`, the first place**: `[u c w] ~ [u' c w]` gives `u ~ u'`, at written words -/
+/-- **Cancellation, the first place**: `[u c w] ~ [u' c w]` gives `u ~ u'`, at written words -/
 theorem cancel_first (F : Frame gA gB gC x y z) {u u' c w : Word} (hu : Spelled x y z u) (hu' : Spelled x y z u')
     (h : TTie x y z (Word.tri u c w) (Word.tri u' c w)) : TTie x y z u u' := by
   have k : MEq ((ev gA gB gC u).1 ++ (ev gA gB gC c).1 ++ (ev gA gB gC w).1)
@@ -371,7 +371,7 @@ theorem cancel_first (F : Frame gA gB gC x y z) {u u' c w : Word} (hu : Spelled 
   rw [app_assoc, app_assoc] at k
   exact ev_tie F hu hu' (meq_cancel_right _ k)
 
-/-- **Corollary `cor:cancel`, the last place**: `[u c w] ~ [u c w']` gives `w ~ w'`, at written words -/
+/-- **Cancellation, the last place**: `[u c w] ~ [u c w']` gives `w ~ w'`, at written words -/
 theorem cancel_last (F : Frame gA gB gC x y z) {u c w w' : Word} (hw : Spelled x y z w) (hw' : Spelled x y z w')
     (h : TTie x y z (Word.tri u c w) (Word.tri u c w')) : TTie x y z w w' :=
   ev_tie F hw hw' (meq_cancel_left _ (tie_ev F h).1)

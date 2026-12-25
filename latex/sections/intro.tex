@@ -1,0 +1,279 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:motivation}
+
+This article studies a theory that is discrete and positive: a universal Horn theory of one ternary operation on the
+closed terms over three constants, with no empty term, no choice and no induction principle. The rules present a
+monoid whose group is well understood. We ask how much of that structure the rules alone derive, and where they stop.
+
+\emph{Why a ternary product.} A ternary operation forgets the identity of a group. The heap
+\(\tri{u}{c}{w}=uc^{-1}w\) of Pr\"ufer and Baer does so with an inverse, and its two Mal'cev identities
+\(\tri{c}{c}{w}=w=\tri{w}{c}{c}\) equate a term of three letters with a term of one, so they write an empty term. The
+prelude keeps D\"ornte's ternary associativity and, in place of these identities, cancellation along any two words. The
+result is a ternary operation with no unit, no inverse and no identity between two lengths (\cref{sec:related}).
+
+\emph{The monoid.} Let \(\tau_a\) be the exchange of the two letters other than \(a\). The relations \(b\,a=a\,\tau_a(b)\)
+present the structure monoid of the dihedral quandle of order three, the involutory quandle of the three reflections of
+\(S_3\) \cite{Joyce1982,Matveev1982,LebedVendramin2017}. The theory studied here states these relations with each
+generator acting through its cube, \(b\,a^3=a^3\,\tau_a(b)\), and it makes the three sixth powers equal. The monoid so
+presented is \(\mathrm{Q}_6\). Modulo its central sixth power, the group of \(\mathrm{Q}_6\) is the amalgam
+\(G_0=S_3*_{\Z_2}\Z_6\cong(\Z_3*\Z_3*\Z_3)\rtimes S_3\) (\cref{sec:quandle}). The dual braid monoid \(\M\) of three strands
+\cite{BKL1998,Bessis2003} embeds in \(\mathrm{Q}_6\) (\cref{thm:mergeinj}), and the twin of \(\mathrm{Q}_6\), with the
+cube on the other side, is exchanged with it on classes by a guitar map of the Yang--Baxter equation (\cref{sec:meet}).
+
+\emph{Why the cube.} The exponent three is not a free parameter. Written with the operation, the cube of a letter is
+the diagonal \(\tri{a}{a}{a}\), the one term of three letters that the exchange \(\tau_a\) fixes letter by letter. The
+cube clause is therefore the quandle relation with the acting letter replaced by the operation applied to three copies
+of itself (\cref{prop:apex}). Three is also singled out among the odd exponents \(k\). The power maps \(a\mapsto a^m\)
+that keep the relations, taken modulo \(a^{2k}\), are a constant map, the self-dual map \(a\mapsto a^k\), and pairs
+\(m\), \(2k-m\) exchanged by a duality. At \(k=3\) alone there is exactly one such pair (\cref{thm:quandlemonoids}(5)),
+and for \(G_0\) these four maps are, up to conjugation, all its endomorphisms (\cref{thm:autend}).
+
+\emph{Why no induction.} A positive Horn theory with no induction proves exactly the congruences that hold in every model
+of its rules \cite{Malcev1973}, so each theorem passes unchanged to every quotient and to every substitution at which
+the rules hold. On closed words this restriction costs nothing here: the eleven rules derive exactly the equalities of
+\(\mathrm{Q}_6\) (\cref{thm:lawclasses}), so every equation of the classical theory has a derivation. The two part ways
+at premises. A congruence \(u\tie v\) added to the rules asks which quotients of \(\mathrm{Q}_6\) hold it, and a
+statement true in the initial model alone, such as a cancellation, a normal form or a number of classes, is an inductive
+theorem in the sense of \cite[pp.~239--240]{HuetHullot1982} and fails in some model. There the Horn theory is subtle:
+from one congruence of two words the rules usually derive a congruence of two letters, but not always, and every model
+that resists has a group that is not residually solvable (\cref{sec:carries}). The article draws the line between the
+two kinds of statement at each result. With no empty term every quotient is again a structure of the same kind, the
+group of \(\mathrm{Q}_6\) enters only as a model (\cref{hyp:group}), and no result depends on a letter singled out.
+
+\subsection{The prelude and the tree}\label{sec:kernel}
+
+\emph{The rules.} The operation \(\tri{u}{c}{w}\), the \emph{product} of the title, acts on the closed terms, which we
+call \emph{words}, over three constants \(\cx\), \(\cy\), \(\cz\), which we call the \emph{letters}. The \emph{prelude},
+the axioms of the theory, consists of eleven Horn rules on one relation \(\tie\) (\cref{def:prelude}): compatibility in
+the middle place, the Euclidean rule, ternary associativity, left and right cancellation along any two words, and six
+\emph{cube clauses} \(b\,a^3\tie a^3\,\tau_a(b)\), each stated in front of the letter \(a\). A string of words stands
+for its bracketings by the operation, which the rules make congruent (\cref{thm:prelude}(1)); for example, \(b\,a^3\) in
+front of \(a\) is the word \(\tri{b}{a}{\tri{a}{a}{a}}\). The theory has five properties.
+\begin{itemize}
+\item It is \emph{Horn}, \emph{discrete} and \emph{positive}. Every rule is a Horn clause whose conclusion is a
+  congruence, and no rule writes a number. Hence no theorem separates two words; separations are read in named models
+  (\cref{sec:positive}).
+\item It has \emph{no empty term}. It writes no unit, no neutral element and no inverse, and no rule identifies words of
+  different lengths unless its premises do.
+\item It has \emph{no induction}. A theorem is a closed derivation from the rules. A statement about all derived
+  congruences at once, for instance that a rule derives no new congruence or that a pair has no derivation, is a
+  metatheorem (\cref{sec:conventions}).
+\item It \emph{makes no choice}. Every relabelling of the letters fixes the prelude (\cref{thm:presentations}(1)), and no
+  definition selects a representative, a least element or one presentation.
+\item It is \emph{self-similar}. Only the cube clauses name letters. A \emph{substitution} of three words \(X\), \(Y\),
+  \(Z\) for \(x\), \(y\), \(z\) keeps the core and turns the six clauses into six statements about \(X\), \(Y\),
+  \(Z\). At \((x^5,y^5,z^5)\) these are derived (\cref{thm:cubesfifths}, \cref{prop:levelmap}), so every theorem holds
+  there.
+\end{itemize}
+
+\emph{The tree.} Let \(L\) be the sixth power of a letter. The Bass--Serre tree \(T\) of \(G_0\) \cite{Serre1980} has
+two types of vertex, the cosets of \(S_3\) and the cosets of \(\Z_6\), and its edges are the cosets of \(\Z_2\); every
+vertex has three neighbours. Because the article reads these objects in the operation, it names them: a vertex of type
+\(S_3\) is a \emph{TriStar}, a vertex of type \(\Z_6\) a \emph{host}, an edge a \emph{leg}, and an end of a leg at a host
+a \emph{slot} (\cref{lem:roots}(5)). A \emph{layout} is a quotient graph \(T/\Gamma\), \(\Gamma\le G_0\), and an
+\emph{assembly} is a set of TriStars of a layout with their hosts (\cref{def:assembly}). Locally, the tree draws the
+operation (\cref{fig:tristar}): the centre of a TriStar is the operation and its three legs are the three places. The
+two outer places are dual to each other, since reading a term backwards exchanges them, and the middle place is
+self-dual. The TriStars of the tree are forced (\cref{sec:core-act}). The drawing, and the reading of every larger
+structure as an assembly of TriStars, are identifications on which no result rests (\cref{prob:withdrawn}). The
+geometry is an incidence geometry with no metric, and every word has odd length.
+
+\subsection{The results}\label{sec:results}
+
+Four claims organize the article. Part~I (\cref{sec:prelude,sec:general,sec:law,sec:selfsim}) proves the first three
+and Part~II (\cref{sec:carries,sec:closings,sec:groupmodl}) the fourth; \cref{sec:target} states the open problems, and
+there we claim nothing beyond what is known. The heap below is \(\mathcal H_\infty\): each letter read as a
+transposition of \(S_3\), a word as the product of its letters, beside its length (\cref{rem:prelude}).
+\begin{enumerate}
+\item[(A)] \emph{One shape} (\cref{sec:prelude,sec:general}). The eleven rules derive the twenty-one rules that the
+  proofs apply (\cref{thm:prelude}(1)). Any three cube clauses that are not an orbit of the rotation \(x\mapsto
+  y\mapsto z\mapsto x\) give the other three (\cref{thm:prelude}(2)), so the core with such a triple presents the
+  prelude by eight rules, and models show that these are independent (\cref{thm:presentations}). Every theory of Part~I
+  is the core with a table of clauses at three words, and its theorems are corollaries of four statements about
+  substitutions and eight general rules over the core (\cref{lem:general,lem:centre}). A substitution at which the six
+  clauses hold is a \emph{level}, and there every theorem holds again. The cubes and the fifth powers of the letters are
+  levels, their clauses chains (\cref{thm:cubesfifths,cor:levels}). At \(xxz\), \(yyx\), \(zzy\) the rules of the
+  ternary law of the dual braid monoid of three strands are chains (\cref{cor:merge}), and that monoid embeds in
+  \(\mathrm{Q}_6\) (\cref{thm:mergeinj}).
+\item[(B)] \emph{One invariant} (\cref{sec:law}; metatheorems). Over any involutory quandle and at any odd exponent,
+  the core with a total table of clauses derives exactly the congruences at which one invariant agrees, a map into a
+  free product of cyclic groups extended by the group of the quandle, beside the length
+  (\cref{thm:quandlemonoids}(6)). At the three letters, two words are congruent exactly when their strings are equal in
+  \(\mathrm{Q}_6\), a cancellative monoid with \(\tfrac12((1+\sqrt3)^{n+1}+(1-\sqrt3)^{n+1})-1\) elements of length
+  \(n\) (\cref{thm:lawclasses}). Its group modulo \(L\) is \(G_0\), whose tree carries the TriStars and the hosts
+  (\cref{lem:roots}). Finitely many premises added to the rules derive exactly the equalities of a quotient of the group
+  (\cref{hyp:group}).
+\item[(C)] \emph{Forced levels, and why three} (\cref{sec:selfsim}). On the classes, \(a\mapsto a^m\) is one to one when
+  \(m\equiv\pm1\pmod6\), and when \(m\equiv3\pmod6\) it identifies exactly what the heap identifies
+  (\cref{thm:quandlemonoids}(5)). Every \((x^m,y^m,z^m)\) with \(m\) odd is a level, reached in \(O(\log m)\) steps,
+  although no closed derivations of bounded size reach every one (\cref{prop:onestep}). Modulo \(L\) and up to
+  conjugation, every endomorphism of \(G_0\) is the identity, the fifth power, the cube or a constant
+  (\cref{thm:autend}(3)): a dual pair, a self-dual level, and the constants. This is the count of \cref{sec:motivation}
+  that singles out three, and through the diagonal the exponent is the arity of the operation (\cref{prop:apex}).
+\item[(D)] \emph{Where the rules stop} (Part~II). A positive theory never separates two words, since every rule holds in
+  the model with one point (\cref{sec:positive}). What the rules can do is derive, from a congruence \(u\tie v\), a
+  congruence of two letters: a \emph{collapse form} of \(u\tie v\). Take \(u\), \(v\) of equal length that the heap
+  separates. The prelude gives a collapse form at \(240\) of the \(243\) such pairs of length three and at
+  \(13{,}830\) of the \(14{,}283\) of length five, finite models refute it at \(438\) others, and a model that refutes a
+  collapse has a group modulo \(L\) that is not residually solvable (\cref{prop:finitecollapse}). The three pairs of
+  length three stay without one behind any even prefix (\cref{prop:carries}(4)). Reading a congruence backwards is
+  derived at a premise wherever a written context carries it (\cref{prop:mirrorfrag}), and fails at every odd length from
+  five on in a model of \(882\) elements, which also fails the admissible mirror cancellation (\cref{prop:m882}).
+  Infinite quotients of the group hold the prelude too: one keeps apart \(687\) pairs that the model of lengths and
+  vectors identifies (\cref{prop:notfinal}), and others fail the admissible cancellation of \(p\) copies, \(p\ge5\)
+  (\cref{prop:carries}(3), \cref{lem:thetan}).
+
+  Larger structures are data or premises (\cref{sec:closings,sec:groupmodl}). The \emph{closing at \(k\)} of a word
+  \(T\) of three letters is \(T^{2k}w\tie L^kw\) in front of every word. At the cubes it is derived, giving the Coxeter
+  relations of type \(A_2\) modulo \(L\), and at each of the other \(24\) words a model refutes every closing
+  (\cref{prop:closingletters}). Call a word whose square is a power of \(L\) a \emph{reflection}, and the order modulo
+  \(L\) of the product of two reflections their \emph{bond}, the label of a Coxeter graph. A tree carries reflections
+  with bond \(3\) on its edges and none finite off them exactly when each node has at most three neighbours, which gives among the finite types exactly \(A_n\), \(D_n\), \(E_6\) to \(E_8\), and excludes \(\tilde D_4\); a quotient of \(G_0\) with the letters apart holds the
+  Coxeter relations of such a tree on a layout of it only for \(A_1\) to \(A_4\) and \(D_4\) (\cref{prop:reflections}).
+  At a \(\Gamma\le G_0^+\) that acts freely and keeps the colours or the phases of the legs, each of the two maps of the
+  layout has faces of \(6k\) sides and genus at least one (\cref{prop:shell}(6)). In the tetrahedral gluing each far
+  pair commutes at the cube, while a model keeps the far pairs apart (\cref{thm:cubebonds,prop:tetrafold}). What the
+  symmetries of the rules force instead is the tree, its TriStars and the levels on it (\cref{prop:forcedobjects}).
+\end{enumerate}
+Whether a rule beyond the eleven is necessary is open (\cref{prob:replace}).
+
+\subsection{Related work}\label{sec:related}\label{sec:standard}
+
+\emph{Standard theory and the kernel.} The cube clause is the relation \(a^3\,b\,a^{-3}=a\triangleright b\) of the
+enveloping group of the dihedral quandle, with its generators cubed. Through \cref{thm:lawclasses}, every equality that
+the classical theory proves in \(\mathrm{Q}_6\) has a derivation from the rules. Cancellation and the separations hold
+in \(\mathrm{Q}_6\) but fail in a homomorphic image, so no set of congruences derives them \cite{Birkhoff1935}. The
+classical proofs rely on an orientation and on termination with Newman's lemma
+\cite{Huet1980,KnuthBendix1970,Newman1942}, on a normal form \cite{DDGKM2015,DehornoyParis1999}, on an induction on
+length \cite{Garside1969,Adian1960}, on a group of fractions \cite{Ore1931,CliffordPreston1961}, or on a faithful model.
+What they prove is stated here about a named model. We have not settled whether \(\mathrm{Q}_6\) or the prelude appears in
+the literature under another presentation, and we claim neither as new. As far as we know, the article adds four things:
+the presentation of the prelude as a positive Horn theory of one ternary operation, its TriStar reading, the general
+rules, and the ternary law of \(\M\) read inside the prelude.
+
+\emph{Garside monoids and dual braid monoids.} Garside solved the word and conjugacy problems of the braid groups
+through the positive braid monoid and its fundamental element \cite{Garside1969}. Adian's condition, that the left and
+right graphs of the relations have no cycle, makes a positive presentation define a cancellative monoid that embeds in
+its group \cite{Adian1960} (see also \cite[Remark~2.8]{BKL1998}); it applies to \(\M\) through the relations \(yx=xz\)
+and \(xz=zy\), whose two graphs are paths. Dehornoy and Paris abstracted Garside monoids and groups
+\cite{DehornoyParis1999,DDGKM2015}. Birman, Ko and Lee introduced the monoid of band generators of the braid group and
+its Garside element \cite[Proposition~2.1 and Lemma~2.3]{BKL1998}, after the cases of three and four strands
+\cite{Xu1992,KangKoLee1997}. The relations \(\sigma\tau=\tau\nu=\nu\sigma\) of three arcs bounding a triangle with no
+point inside already present the braid group \cite[Proposition~3.7]{Sergiescu1993}, and on three strands they are among
+Coxeter's presentations \cite[(1.3), p.~97]{Coxeter1959}. Bessis built the dual braid monoid of every finite Coxeter
+group, with the reflections as generators and a Coxeter element as Garside element, and recovered the monoid of Birman,
+Ko and Lee in type \(A\) \cite{Bessis2003}. Brady, and Brady and Watt, found it through the lattice of noncrossing
+partitions \cite{Brady2001,BradyWatt2002,Kreweras1972}, and Albenque and Nadeau gave its growth function
+\cite{AlbenqueNadeau2009}. The article uses \(\M\) at the merged substitution, where its ternary law lies inside the
+prelude (\cref{cor:merge}). The normal form, growth, cancellation and centre of \(\M\) are classical; as derivations of
+the kernel, they wait on the cancellation of the merge (\cref{prob:msub}).
+
+\emph{Twisted conjugation, quandles and the amalgam.}\label{sec:quandle} The cube clause says that conjugation by the
+cube of a letter permutes the letters as the dihedral quandle of order three acts on itself
+\cite{Joyce1982,Matveev1982}. In the group of fractions it reads \(a^3\,b\,a^{-3}=a\rhd b\), the relation
+\(t_a\,t_b\,t_a^{-1}=t_{a\rhd b}\) of the enveloping group \(\Z_3\rtimes\Z\cong\Z\times_{\Z_2}S_3\)
+\cite[Proposition~3.2]{BardakovNasybullovSingh2019} with the acting generator cubed. The relation \(a^6=b^6\) takes the
+place of \(a^2=b^2\) for the structure monoid: in both cases it is what cancellation adds, and \(a\mapsto a^3\) embeds
+the structure monoid in the monoid of the cube clauses and its cancellative quotient in \(\mathrm{Q}_6\). The group of
+\(\mathrm{Q}_6\) is the amalgam of the enveloping group and \(\langle x\rangle\) over \(t_x=x^3\), by \(y\mapsto
+t_z\,x\,t_z^{-1}\), \(z\mapsto t_y\,x\,t_y^{-1}\), so \(t_a\mapsto a^3\) embeds the enveloping group onto the group of the
+cubes; modulo \(L\), of infinite order, it is \(S_3*_{\Z_2}\Z_6\) (\cref{sec:law}). The move \(l^3\,m^3\tie
+\tau_l(m)^3\,l^3\) of the clause is the move of Hurwitz on tuples of transpositions, used at \(S_n\) by
+\cref{thm:quandlemonoids}(4). These metatheorems (the cancellative quotient rests on \cref{thm:lawclasses}(2)) are
+readings with a neutral and inverses; they place the prelude among known groups and are not steps of its proofs.
+
+\emph{Heaps, semiheaps and ternary associativity.} The heap is Pr\"ufer's Schar for abelian groups
+\cite[Section~3, p.~170]{Prufer1924} and Baer's for any group \cite[p.~199]{Baer1929}. Wagner's semiheaps keep only the
+para-associative laws \cite[(1.1), p.~551]{Wagner1953}, and they arise from involuted semigroups through
+\(\tri{a}{b}{c}=a\,b^*c\) \cite[(2.21), p.~569]{Wagner1953}, \cite[Section~2]{ZapataArsiwallaBeynon2022}. Monoids with an
+invertible switch and semiheaps with a biunit pair correspond one to one \cite{RybolowiczZapata2022}. D\"ornte's ternary
+associativity \cite[p.~1, postulate~\(P_2\)]{Doernte1929} is the nesting (N) of the law of \(\M\). The prelude keeps it as
+associativity at every word, while the cube law of \cref{app:listings} keeps it at a letter in the middle and proves it
+at each word by a step (\cref{rem:cubelaw}(1)). A ternary semigroup extends to one whose operation is \((u*c)*w\) for a
+binary semigroup \(*\) on a larger set \cite[Section~16]{Los1955}, which answers a question of Banach (see
+\cite[Section~1]{Zusmanovich2018}). A model of the cube law need not be ternary associative: \(\Z_9\) with the operation
+\(u+2c+w\) and the letters \(0\), \(3\), \(6\) is one (\cref{sec:cubelawapp}), and it therefore reads its operation in no
+binary semigroup. A model of the prelude is ternary associative.
+
+\subsection{Conventions}\label{sec:conventions}
+
+We write \(\tri{u}{c}{w}\) for the operation, \(\lvert u\rvert\) for the number of letters of a word, and \(u\tie v\) for
+a congruence derived by the rules named (\cref{def:words}). Three theories name the rules: the core and the prelude,
+\(\mathcal K_0\subset\mathcal K_{11}\) (\cref{def:prelude}), and the cube law \(\mathcal C\) (\cref{rem:cubelaw}). Each
+is read at the letters unless a substitution is named, and a section states once the theory it works over. The statement
+\(\mathcal K\vdash u\tie v\) says that \(\mathcal K\) derives \(u\tie v\), and \(\mathcal K,\Gamma\vdash u\tie v\) that
+\(\mathcal K\) derives it from the congruences \(\Gamma\) taken as premises, the form of a derived rule. The statement
+\(\mathcal M\models u\tie v\) says that \(u\) and \(v\) have one value in the model \(\mathcal M\). A congruence is
+\emph{derived} when a finite derivation reaches it, and a rule is \emph{admissible} when adding it derives no new
+congruence.
+
+\emph{Terms.} A \emph{term} may contain variables, each ranging over words; a \emph{word} is a closed term, built from the
+letters alone. A \emph{model} of a set of rules is a set with a ternary operation and three named elements in which the
+rules hold, the congruence read as equality unless we say otherwise. Two words are \emph{apart} in a model when their
+values differ, and a model \emph{separates} a pair when it holds the rules and keeps the pair apart; then the pair is no
+derived congruence. The \emph{initial model} is the set of words modulo the derived congruence. A \emph{context} is a word
+with one place left open, such as \(\tri{w}{\cdot}{e}\). A \emph{prefix} is two words written in front of a word; after
+regrouping, a written string of an even number of words is also a prefix (\cref{sec:general-lemmas}). A congruence
+\emph{in front of every word} is a congruence of two prefixes, \(P\,w\tie P'\,w\) at every word \(w\). A monoid
+presentation, marked \(\langle\cdots\rangle^+\), lists equations; in a group presentation a bare word \(r\) among the
+relations is a relator, \(r=1\). \Cref{tab:terms} collects the terms of the theory, each with the standard notion it
+names where there is one.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+term & meaning, and the standard notion & defined in\\
+\midrule
+word, letter, product & a closed term; a constant \(x\), \(y\), \(z\); the operation \(\tri{u}{c}{w}\) & \cref{def:words}\\
+prelude, core, pivot & the axioms, eleven Horn rules; the five that name no letter; \(a\) in the cube clause \(b\,a^3\tie a^3\,\tau_a(b)\) & \cref{def:prelude}\\
+\(\tau_a\), \(\iota\), \(\iota_a\) & the transposition of the two letters other than \(a\); reversal of a term with \(x\), \(z\) exchanged, an anti-automorphism; the same keeping \(a\) & \cref{def:words,def:substitution}\\
+cube law \(\mathcal C\) & the twenty-one derived rules of the prelude read as a law of their own & \cref{rem:cubelaw}\\
+substitution, level & an endomorphism of the term algebra, three words \((X,Y,Z)\) for the letters; one at which the six cube clauses hold & \cref{def:substitution}, (M2)\\
+\(s_m\), load length, residue, height & the power map \(a\mapsto a^m\); the common length of the three words of a level; that length modulo six; the power of \(L\) in \(s_m\) & \cref{sec:cubelaw}, \cref{def:cycle}\\
+typing, load & the roles dual, self-dual, dual given to three words; the word in a place of the operation & \cref{def:substitution}, \cref{sec:core-act}\\
+\(L\), \(\mathrm{Q}_6\), \(G_0\), \(\M\) & the word \(x^6\); the monoid of the cube clauses and \(x^6=y^6=z^6\); its group modulo \(L\), the amalgam \(S_3*_{\Z_2}\Z_6\); the dual braid monoid of three strands & \cref{sec:law,lem:roots,sec:dualbraid}\\
+heap \(\mathcal H_m\), beside the length & \(S_3\) at its transpositions with \(\tri{u}{c}{w}=uc^{-1}w\), beside the length modulo \(m\); a group \(\Gamma\) read in \(\Gamma\times\Z\), a word as its value and its length & \cref{rem:prelude}\\
+TriStar, host, leg, slot & a vertex of type \(S_3\) of the Bass--Serre tree of \(G_0\); a vertex of type \(\Z_6\); an edge; the end of an edge at a host & \cref{lem:roots}, \cref{sec:core-act}\\
+layout, assembly, gluing & a quotient graph \(T/\Gamma\), \(\Gamma\le G_0\); a set of TriStars of a layout with their hosts; words placed on its legs, their clauses read as premises & \cref{def:assembly}\\
+turn, cycle & \(x^3y^3\), which rotates the three legs of a TriStar; the rotation of the slots of a host by the square of its letter & \cref{prop:cubeclauses}, \cref{def:cycle}\\
+colour, phase & of a leg: a letter, its image under \(G_0\to S_3\); its length modulo three & \cref{prop:shell}\\
+collapse form & a derivation of a congruence of two letters from a premise & \cref{sec:positive}\\
+closing, reflection, bond & \(T^{2k}w\tie L^kw\) in front of every word; a word whose square is a power of \(L\); the order of the product of two reflections modulo \(L\), a Coxeter label & \cref{sec:closings,sec:reflections}\\
+shadow & two words apart in \(\mathrm{Q}_6\) whose images at the cubes are congruent & \cref{def:shadow}\\
+\bottomrule
+\end{tabular}
+\caption{Terms and symbols.}\label{tab:terms}
+\end{table}
+
+\emph{How statements are marked.} We keep object-level derivations apart from statements about them, and the environment
+of a numbered statement gives its kind.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\toprule
+environment & what each of its claims is\\
+\midrule
+Theorem, Proposition, Lemma, Corollary & A \emph{chain}, that is, an internal theorem. It is a congruence derived from
+the prelude alone, at written words and at variables that range over words. Its proof uses no axiom, no definition other
+than notation for a written word, no inductive type and no recursor (\cref{app:formal}). A congruence at a variable holds
+at every word without induction.\\
+Rule & A \emph{derived rule}. It is derived in the same way, from the prelude and finitely many congruences taken as
+premises; the collapse forms are among these rules. A derived rule derives its conclusion wherever its premises are
+derived, but it is not an internal theorem. A claim at every level is a rule whose premises are the six clauses at the
+level; at a written level it is a chain.\\
+Metatheorem & At least one claim is external to the kernel. Such a claim may be a theorem proved by ordinary mathematics
+about the rules or about all derivations at once (that a congruence is not derived, that a rule is independent or
+admissible, or that a list given by ``exactly when'' is complete), about the initial model or about a group. It may be a
+\emph{schema}, which gives one derivation for each member of a family; the written members are chains, and the family is
+not one. It may be a \emph{model statement}, or rest on a computation over finitely many words or over a finite model,
+named by its method or by the script of the folder \texttt{tests} of the repository that performs it
+(\hyperref[sec:code]{Code availability}). The parts of a metatheorem that are chains or derived rules
+say so.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{What the article assumes.}\label{prob:posits} Nothing beside the prelude: every claim is derived, a metatheorem or
+open, and standard results carry a citation. Three readings serve as names and no derivation uses them: the TriStar as
+the one atom, the gluing of layouts (\cref{def:assembly}) and the placement of the loads on the tetrahedral layout
+(\cref{sec:tetra}); each is an open claim (\cref{prob:withdrawn}).

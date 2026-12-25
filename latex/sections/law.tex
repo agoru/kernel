@@ -1,0 +1,458 @@
+\section{The classes and the tree}\label{sec:law}
+
+This section determines the congruence that the prelude derives at the letters (\cref{thm:quandlemonoids},
+\cref{thm:lawclasses}), reads it on the tree of \(G_0\) (\cref{lem:roots}), and gives the congruences from added premises
+(\cref{hyp:group}) and at word variables (\cref{prop:walls}). In \(\mathrm{Q}_6\) and its group, \(x\), \(y\), \(z\) also
+name the images of the letters (\cref{sec:substitutions}).
+
+\subsection{The sixth-power relation, and the classes}
+
+With the cancellation, the clauses behind every word and the sixth-power relation \(x^6\tie y^6\tie z^6\) are
+corollaries of \cref{sec:general} (\cref{cor:behind,cor:square}). We write \(L\) for the sixth power of a letter. With
+the cube clauses alone, read on strings, \(x^6\), \(y^6\) and \(z^6\) are central and \(x^6w\), \(y^6w\), \(z^6w\) are distinct up to length \(8\); at \(9\) the clauses give \(x^6z^3\tie y^6z^3\), so the sixth-power relation needs the cancellation. We write
+\[
+  \mathrm{Q}_6=\bigl\langle x,y,z\bigm| b\,a^3=a^3\,\tau_a(b)\ \text{for letters }a\ne b,\quad x^6=y^6=z^6\bigr\rangle^+
+\]
+for the monoid with this presentation, in which a word is read through its string of letters. With concatenation as the
+operation, it is a model of the prelude at the letters (\cref{thm:presentations}(3)).
+
+\begin{example}
+In \(\mathrm{Q}_6\), \(y\,xxx=xxx\,z\) and \(z\,xxx=xxx\,y\). A letter that moves across the cube of another letter
+\(a\) becomes its image under the exchange of the two letters other than \(a\). The strings \(xxxy\) and \(zxxx\) name
+one element, while \(xy\) and \(yx\) name two.
+\end{example}
+
+\(\mathrm{Q}_6\) is one member of a family of monoids, each read off the quandle of its letters (\cref{sec:quandle}).
+
+\begin{metatheorem}[the monoids of an involutory quandle at an odd power]\label{thm:quandlemonoids}
+Let \(X\) be a finite set with, at each \(a\in X\), an involution \(\tau_a\) of \(X\) that fixes \(a\), such that
+\(\tau_{\tau_a(b)}=\tau_a\tau_b\tau_a\). Then \(X\) is an involutory quandle, with \(a\rhd b=\tau_a(b)\). Let \(\Pi\) be a
+group containing elements \(t_a\) with \(t_a^2=1\) and \(t_a\,t_b\,t_a=t_{\tau_a(b)}\), which acts on \(X\) with \(t_a\)
+acting as \(\tau_a\). Let \(k\) be odd and \(M_k(X)=\langle X\mid b\,a^k=a^k\,\tau_a(b),\ a^{2k}=b^{2k}\rangle^+\); thus
+\(\mathrm{Q}_6\) is \(M_3\) of the three letters, with \(\Pi=S_3\). Let \(H\) be the free product of the cyclic groups
+\(\langle s_a\mid s_a^k\rangle\), \(a\in X\), on which \(\Pi\) acts by \(s_a\mapsto s_{\pi(a)}\). Let
+\(\Omega=(H\rtimes\Pi)\times\Z\), with \((h,\sigma)(h',\sigma')=(h\,\sigma(h'),\sigma\sigma')\) in the first factor.
+\begin{enumerate}
+\item \(\Psi(a)=(s_a^{-1},t_a,1)\) defines a homomorphism \(M_k(X)\to\Omega\).
+\item Every element of \(M_k(X)\) can be written \(u\,C\), where \(u\) is a string with no run of \(k\) equal letters and
+  \(C\) is a product of \emph{blocks} \(a^k\). The value \(\Psi(u\,C)\) determines \(u\), so \(u\) is unique.
+\item \(\Psi\) is one to one exactly when any two products of the same number of blocks, with the same product of the
+  \(t_a\) in \(\Pi\), are equal in \(M_k(X)\). In that case \(M_k(X)\) cancels on both sides, and \(C\) is fixed by its
+  number of blocks and its product in \(\Pi\). The number of elements of length \(n\) is then
+  \(\sum_{j\ge0}f_k(n-jk)\,\beta_j\), where \(f_k(m)\) is the number of strings of \(m\) letters with no run of \(k\),
+  \(\beta_0=1\), and \(\beta_j\) is the number of elements of \(\Pi\) that are products of \(j\) of the \(t_a\). Now take
+  for \(\Pi\) the group \(\Pi(X)=\langle t_a,\ a\in X\mid t_a^2,\ t_a\,t_b\,t_a=t_{\tau_a(b)}\rangle\). Then \(\Psi\) is
+  one to one exactly when \(M_k(X)\) cancels on one side. In that case \(M_k(X)\) embeds in its group of fractions, which
+  is the group with the same presentation; its elements are the \(w\,L^{-j}\), with \(w\) in \(M_k(X)\) and
+  \(L=a^{2k}\). \(\Psi\) is one to one on this group. Followed by the projection to \(H\rtimes\Pi(X)\), it maps the group
+  modulo \(L\) one to one onto \(H\rtimes\Pi(X)\). The condition holds at every odd \(k\) when \(B(X)=M_1(X)\), written
+  on letters \(c_a\), maps one to one into \(\Pi\times\Z\) by \(c_a\mapsto(t_a,1)\).
+\item \(B(X)\) maps one to one at the three letters, with \(\Pi=S_3\), and at the transpositions of \(S_n\) for every
+  \(n\), with \(\Pi=S_n\). At \(k=3\) the condition of (3) fails, for every \(\Pi\), for instance at two quandles: the four
+  reflections of the Coxeter group of type \(B_2\), and the dihedral quandle of order nine, \(\tau_a(b)=2a-b\) modulo
+  \(9\). It fails at length six, and for the first quandle, with \(\Pi\) the permutations of \(X\) that the \(\tau_a\)
+  generate, it fails at length three. There \(M_3(X)\) cancels on neither side.
+\item At odd \(m\), and at every \(m\) divisible by \(2k\), the map \(s_m\colon a\mapsto a^m\) carries the relations of
+  \(M_k(X)\) to relations. At every other even \(m\), it breaks each relation \(b\,a^k=a^k\,\tau_a(b)\) with
+  \(\tau_a(b)\ne b\). Since \(a^{2k}\) is central, \(s_{m+2k}(w)=s_m(w)\,a^{2k|w|}\). So, modulo \(a^{2k}\), the scale
+  maps that keep the relations are \(m=2k\) and the \(k\) odd \(m<2k\), and the duality \(m\mapsto2k-m\) fixes \(k\) and
+  pairs the rest. There are \(k+1\) of them: one constant, one self-dual \(s_k\), and \((k-1)/2\) dual pairs. So there is
+  one dual pair exactly at \(k=3\). Composition multiplies the indices, \(s_m\circ s_n=s_{mn}\). Modulo \(a^{2k}\), the
+  odd \(m\) prime to \(k\) are the units of \(\Z/2k\). There are \(\lvert(\Z/2k)^\times\rvert\) of them, so two exactly at \(k=3\), and at
+  \(k=5\) they form one cyclic group of order four, in which \(s_3\circ s_3=s_9\) is the dual of \(s_1\). Let \(m\) be
+  odd and \(d=\gcd(m,k)\). Then \(M_{k/d}(X)\) is a quotient of \(M_k(X)\) in which the letters are kept. Where \(\Psi\)
+  is one to one at \(k\) and at \(k/d\), \(s_m(u)=s_m(v)\) holds exactly when \(u=v\) in \(M_{k/d}(X)\); at \(d=k\), it
+  holds exactly when \(u\) and \(v\) have one length and one product of the \(t_a\) in \(\Pi\). Where \(\Psi\) is one to
+  one at \(k\) and \(X\) has two letters or more, \(s_m\) is one to one exactly when \(d=1\).
+\item \emph{With the cancellations, no condition on \(X\).} Let \(\Delta\) be the relations of \(M_k(X)\) read as
+  congruences: \(b\,a^k\tie a^k\,\tau_a(b)\) in front of every word at every ordered pair of letters, and
+  \(a^{2k}\tie b^{2k}\) in front of every word. Let \(X\) be any involutory quandle and \(k\) any odd number, and read the
+  letters of \(X\) as word variables. Two words over \(X\) are congruent under \(\mathcal K_0,\Delta\vdash\) exactly when
+  \(\Psi\), with \(\Pi=\Pi(X)\), agrees at their strings, and two prefixes are congruent in front of every word exactly
+  when \(\Psi\) agrees at them. The condition of (3) therefore says only whether \(M_k(X)\), which has no cancellation,
+  already has the classes of this congruence. At the two quandles of (4), the pairs of strings found apart in \(M_3(X)\),
+  \(0^3\,6^3\) and \(1^3\,7^3\), and \(s^3\,(tst)^3\) and \(t^3\,(sts)^3\), are congruent in front of every word. If the
+  congruences \(a^{2k}\tie b^{2k}\) are left out at letters of different orbits of the \(\tau_a\), the same holds with one
+  length for each orbit. The table must be total: \(\Delta\) must have a clause at every ordered pair. At the three
+  letters, with \(\Pi=S_3\), the prelude derives \(\Delta\) (\cref{cor:behind,cor:square}), and this statement is the
+  first statement of \cref{thm:lawclasses}(1). At the transpositions of \(S_4\), it is \cref{prop:sixload}(2).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Since \(t_a\) fixes \(s_a\) and \(k\) is odd, \(\Psi(a)^k=(1,t_a,k)\) and \(\Psi(a)^{2k}=(1,1,2k)\) at each \(a\).
+Moreover \(\Psi(b)\,\Psi(a)^k=(s_b^{-1},t_bt_a,k+1)=\Psi(a)^k\,\Psi(\tau_a(b))\), because \(t_a\) sends
+\(s_{\tau_a(b)}\) to \(s_b\) and \(t_a\,t_{\tau_a(b)}=t_b\,t_a\).
+
+(2) Suppose that \(u=p\,a^k\,q\). The relation \(a^k\,c=\tau_a(c)\,a^k\), applied at each letter \(c\) of \(q\), gives
+\(u\,C=p\,\tau_a(q)\,a^k\,C\), whose first part is shorter by \(k\). By induction on \(|u|\), every string is therefore
+equal to some \(u\,C\) with \(u\) free of runs of \(k\). Let \(u=a_1^{e_1}\cdots a_r^{e_r}\) with \(a_i\ne a_{i+1}\) and
+\(1\le e_i<k\), and put \(\pi_i=t_{a_1}^{e_1}\cdots t_{a_i}^{e_i}\) and \(b_i=\pi_{i-1}(a_i)\). The first part of
+\(\Psi(u\,C)\) is \(s_{b_1}^{-e_1}\cdots s_{b_r}^{-e_r}\). Here \(b_{i+1}\ne b_i\), since \(b_{i+1}=b_i\) would give
+\(\tau_{a_i}^{e_i}(a_{i+1})=a_i\) and so \(a_{i+1}=a_i\). The first part is therefore a reduced word of \(r\) syllables,
+which is unique by the normal form of a free product \cite[Ch.~IV]{LyndonSchupp1977}. From it, \(u\) is read back: first
+\(a_1=b_1\) and \(e_1\), then \(a_2=\pi_1^{-1}(b_2)\), and so on.
+
+(3) For \(C\) of \(j\) blocks with product \(\sigma_C\) of the \(t_a\), \(\Psi(u\,C)=(h_u,\pi_r\sigma_C,|u|+jk)\). So
+\(\Psi(u\,C)=\Psi(u'\,C')\) gives \(u=u'\) by (2), then \(j=j'\) and \(\sigma_C=\sigma_{C'}\): \(\Psi\) is one to one exactly
+under the condition, and the count follows. A monoid that embeds in a group cancels on both sides. In \(M_k(X)\),
+\(L=a^{2k}\) is one element, and it is central, since \(b\,a^{2k}=a^k\,\tau_a(b)\,a^k=a^{2k}\,b\). Every element has a
+complement: for \(w=a_1\cdots a_n\) put \(w^*=a_n^{2k-1}\cdots a_1^{2k-1}\), and then \(w\,w^*=w^*\,w=L^{n}\). Hence
+cancellation on one side gives cancellation on the other. If \(M_k(X)\) cancels, any two elements \(u\) and \(v\) have
+the common right multiple \(L^{|u|+|v|}=u\,u^*L^{|v|}=v\,v^*L^{|u|}\), so \(M_k(X)\) embeds in the group with the same
+presentation, its group of fractions \cite{Ore1931}, \cite[Thm.~1.23]{CliffordPreston1961}. That group modulo
+\(L\) is \(H\rtimes\Pi(X)\) by \(a\mapsto(s_a^{-1},t_a)\), with inverse \(s_a\mapsto a^{k-1}\), \(t_a\mapsto a^k\), and
+\(L\) has length \(2k\), so \(\Psi\) with \(\Pi=\Pi(X)\) is one to one on it. The blocks satisfy the relations of
+\(B(X)\): \(b^k\,a^k=a^k\,\tau_a(b)^k\), carrying each letter of \(b^k\), and \(a^{2k}=b^{2k}\); so \(c_a\mapsto a^k\) is a
+homomorphism \(B(X)\to M_k(X)\), and two products of blocks equal in \(B(X)\) are equal in \(M_k(X)\).
+
+(4) In \(B(X)\), \(L=c_a^2\) is one element and is central, as in (3). At the three letters,
+\(c_xc_y=c_yc_z=c_zc_x\) and \(c_yc_x=c_zc_y=c_xc_z\). By induction on \(j\), a product of \(j\ge1\) letters of \(B(X)\)
+is therefore \(L^{(j-1)/2}c_a\) for a letter \(a\) when \(j\) is odd, and one of \(L^{j/2}\), \(L^{(j-2)/2}c_xc_y\) and
+\(L^{(j-2)/2}c_yc_x\) when \(j\) is even. There are three such elements for each \(j\), with distinct products in
+\(S_3\). At the transpositions of \(S_n\), \(t_a=a\). Let \(\ell(g)\) be \(n\) less the number of cycles of \(g\), so
+that \(\ell(g\,a)=\ell(g)\pm1\) at each transposition \(a\). The moves of Hurwitz are the relations
+\(c_ac_b=c_{\tau_a(b)}c_a\) of \(B(X)\), and the factorizations of \(g\) into \(\ell(g)\) transpositions form one orbit
+under them. Indeed, each factor of such a factorization merges two cycles of the product before it, so its two points
+lie in one cycle of \(g\). Transpositions of different cycles commute, and a move exchanges two such transpositions. The
+moves therefore sort a factorization into blocks, one for each cycle of \(g\), in a fixed order of the cycles; the block
+of a cycle of \(m\) points is a factorization of that cycle into \(m-1\) transpositions. On each block the moves are
+transitive, because a cycle of \(m\) points is a Coxeter element of the symmetric group of those points
+\cite[Prop.~1.6.1]{Bessis2003}. We show by induction on \(j\) that a product of \(j\) letters with product \(g\) is
+\(L^{(j-\ell(g))/2}\) times a product of \(\ell(g)\) letters. Suppose that the first \(j-1\) letters, with product \(w\),
+are \(L^m\) times a product of \(\ell(w)\) letters, and let \(a\) be the last letter. If \(\ell(w\,a)=\ell(w)+1\), the
+claim holds. If \(\ell(w\,a)=\ell(w)-1\), then \(w\) has a factorization into \(\ell(w)\) transpositions that ends in
+\(a\), namely one of \(w\,a\) followed by \(a\); the moves carry the given factorization to this one, and
+\(c_ac_a=L\). Two products of \(\ell(g)\) letters with product \(g\) are equal by the moves. At type \(B_2\), with
+reflections \(s\), \(t\), \(sts\), \(tst\), the group \(\Pi(X)\) is the Coxeter group itself: it maps onto that group, and the relation
+\(t_st_{tst}t_s=t_{tst}\) gives \((t_st_t)^4=1\). In the dihedral quandle of order nine, \(\Pi(X)\) is the dihedral group
+of order \(18\), since \(t_{a+1}t_a=t_at_{a-1}\) is one rotation of order nine. Every \(\Pi\) receives \(\Pi(X)\) by
+\(t_a\mapsto t_a\), so a failure at \(\Pi(X)\) is a failure at every \(\Pi\). At \(B_2\), the strings \(s^3\,(tst)^3\)
+and \(t^3\,(sts)^3\) have the same product, \((st)^2\), and are apart. Since \(\tau_t=\tau_{sts}\), the strings \(t^3\) and
+\((sts)^3\), which are apart, have one image among the permutations. In the dihedral quandle of order nine, the strings
+\(0^3\,6^3\) and \(1^3\,7^3\) have one product, \(t_0t_6=t_1t_7\), and are apart (the apartness computed in \texttt{exchange.py}). By (3),
+\(M_3(X)\) cancels on neither side there.
+
+(5) At odd \(m\), \(a^{km}=L^{(m-1)/2}a^k\). Hence \(s_m(b\,a^k)=L^{(m-1)/2}\,b^m a^k=L^{(m-1)/2}\,a^k\,\tau_a(b)^m=
+s_m(a^k\,\tau_a(b))\), where each letter of \(b^m\) is carried across \(a^k\), and \(s_m(a^{2k})=L^m\). In \(M_{k/d}(X)\),
+\(a^k\) is a product of \(d\) blocks, with \(d\) odd, and \(a^{2k}\) is the \(d\)-th power of its \(L\), so the relations of \(M_{k/d}(X)\)
+give those of \(M_k(X)\). When \(2k\mid m\), each letter goes to a power of \(L\), the same power for every letter. At even \(m\) with
+\(2k\nmid m\), \(\Psi(a^{km})=(1,1,km)\) and \(\Psi(b^m)=(s_b^{-m},1,m)\). The two sides of the relation therefore go to
+the first parts \(s_b^{-m}\) and \(s_{\tau_a(b)}^{-m}\), which are distinct since \(k\nmid m\), and so the two sides
+differ in \(M_k(X)\). Also \(a^{m+2k}=a^m\,a^{2k}\) and \(b\,a^{2k}=a^{2k}\,b\). On a letter at odd \(m\),
+\(\Psi(a^m)=(s_a^{-m},t_a,m)=\Phi_m(\Psi(a))\), where \(\Phi_m\) is the endomorphism of \(\Omega\) that sends \(s_a\) to
+\(s_a^m\), fixes \(\Pi\) and multiplies the length by \(m\). So \(\Psi\circ s_m=\Phi_m\circ\Psi\). The map \(\Phi_m\) is
+the reduction \(\rho\) of each \(s_a\) modulo \(k/d\), into the \(\Omega\) of \(k/d\), followed by the map back that sends
+\(s_a\) to \(s_a^m\), fixes \(\Pi\) and multiplies the length by \(m\). That map back is one to one, because
+\(s\mapsto s^m\) is one to one from \(\Z_{k/d}\) into \(\Z_k\), and a free product of injective maps of the factors is
+one to one \cite[Ch.~IV]{LyndonSchupp1977}. Moreover, \(\rho\circ\Psi\) is the \(\Psi\) of \(k/d\) read on
+\(M_{k/d}(X)\). So \(s_m(u)=s_m(v)\) exactly when the \(\Psi\) of \(k/d\) agrees at \(u\) and \(v\), that is, exactly when
+\(u=v\) in \(M_{k/d}(X)\). At \(d>1\) and \(a\ne b\), \(s_m(a^{2k/d})=L^{m/d}=s_m(b^{2k/d})\), while the first parts
+\(s_a^{-2k/d}\) and \(s_b^{-2k/d}\) of their images differ. At \(d=k\), the \(H\) of \(1\) is trivial and
+\(M_1(X)=B(X)\). On a letter, \(s_m\circ s_n(a)=a^{mn}\). At odd \(k\), the units of \(\Z/2k\) number
+\(\lvert(\Z/k)^\times\rvert\), which is two only at \(k=3\), and \(3\) has order four modulo \(10\) (computed in \texttt{cube.py} at
+\(k=3,5,7,9\) in \(S_3*_{\Z_2}\Z_{2k}\), and the units up to \(k=31\)). At \(k=3\), the exponent of the prelude, the
+levels are one dual pair, one self-dual level and the constants. The claim that this shape needs \(k=3\) compares
+exponents; it is a reading, and it derives nothing from the prelude.
+
+(6) Let \(G\) be the group with the presentation of \(M_k(X)\). The isomorphism of \(G\) modulo \(L\) with
+\(H\rtimes\Pi(X)\) in the proof of (3) uses only that \(\tau_a\) is an involution, that \(\tau_a(a)=a\), and the law
+\(\tau_{\tau_a(b)}=\tau_a\tau_b\tau_a\); moreover \(L\) is central in \(G\) with length \(2k\). So \(\Psi\) is one to one
+on \(G\) at every involutory \(X\). \emph{Soundness.} Read \(G\) with the length, a word being read as the product of its
+letters. Like every group, \(G\) then holds \(\mathcal K_0\), and it also holds \(\Delta\). So congruent words, and
+prefixes congruent in front of every word, are equal in \(G\). \emph{Completeness.} Take the classes of the strings over
+\(X\): those of odd length under the congruence, and those of even length as prefixes congruent in front of every word
+(congruence in front of one word suffices, by the flip (S1)). Concatenation is well defined on these classes, by
+compatibility and (S1). The classes cancel one letter on each side. From \(a\,u\tie a\,v\), compatibility with
+\(a^{2k-1}\) in front gives \(L\,u\tie L\,v\), and \(k\) cancellations along \(aa\) take \(L\) off; behind, the argument
+is the same. The element \(L\) passes every letter, \(c\,L\tie a^k\,\tau_a(c)\,a^k\tie L\,c\), because \(\tau_a\) is an
+involution. By \(\Delta\), \(L\) is one class for all letters, and every letter divides it,
+\(a\,a^{2k-1}=L=a^{2k-1}\,a\). A semigroup that cancels on both sides and has a central element that every generator
+divides embeds in its localization at that element, which is a group \cite{Ore1931},
+\cite[Thm.~1.23]{CliffordPreston1961}. That group is generated by the letters and holds the relations of \(M_k(X)\), so
+\(G\) maps onto it, and two strings that are equal in \(G\) are congruent. The cancellations enter only in cancelling one
+letter, which \(M_k(X)\) cannot do in (4). At the two quandles of (4), \(c^3\,0^3\,6^3\) and \(c^3\,1^3\,7^3\) are equal
+in \(M_3(X)\) at every letter \(c\), and so are \(c^3\,s^3\,(tst)^3\) and \(c^3\,t^3\,(sts)^3\) (computed in \texttt{exchange.py}: on products of
+blocks, the moves of Hurwitz and \(c_ac_a=c_bc_b\) separate them at two blocks and reach every value of \(\Psi\) at
+three). Put \(c^3\) in front once more; then three cancellations along \(cc\) take \(c^6\) off. \emph{Orbits.} If
+\(b=\tau_c(a)\), then \(c^k\,a^{2k}\tie a^{2k}\,c^k\tie c^k\,b^{2k}\) by \(\Delta\) at the pivots \(a\) and \(c\), and
+the cancellations take \(c^k\) off, as above. So the powers \(a^{2k}\), the \emph{laps}, of the letters of one orbit are congruent without the congruences
+\(a^{2k}\tie b^{2k}\). Across orbits, nothing makes them congruent: send each letter to the generator of its orbit in
+the free abelian group on the orbits, and there \(\mathcal K_0\) and the clauses hold while the laps of two orbits
+differ. When the laps are equated within each orbit, the product of the orbit laps is central and every letter divides
+it, so the completeness argument above runs with it. \emph{Total.} In a partial table a lap need not pass every letter,
+and the completeness argument does not start. The statement is a metatheorem. Completeness says that no other
+congruence is derived, and no chain or derived rule states this. At written words, each congruence is a rule with premises in
+\(\Delta\), and it is a theorem only where \(\Delta\) is derived. For \(\Psi\) to decide a congruence, one needs the word
+problem of \(\Pi(X)\), which is a finite group for the tables of (4) and for \(S_n\). The letters are apart at \(k\ge3\),
+by the \(s_a\); this is a separation in \(\Omega\), a model statement.
+\end{proof}
+
+\begin{metatheorem}[the classes of the prelude]\label{thm:lawclasses}\leavevmode
+\begin{enumerate}
+\item At the letters, two words are congruent modulo the prelude exactly when their strings are equal in
+  \(\mathrm{Q}_6\), at every length. The sixth-power law and the cube law of \cref{app:listings} give the same
+  congruence. A word has an odd number of letters, so the classes of words are the elements of odd length of
+  \(\mathrm{Q}_6\). An element of even length is the string of a prefix, and two prefixes are congruent in front of
+  every word exactly when their strings are equal in \(\mathrm{Q}_6\).
+\item \(\mathrm{Q}_6\) is the \(M_3\) of \cref{thm:quandlemonoids} at the three letters, with \(\Pi=S_3\), and there
+  \(\Psi\) is one to one by (4) of that metatheorem. So \(\mathrm{Q}_6\) is cancellative on both sides. Every element is
+  a unique string with no run of three equal letters, followed by a product of cubes that is fixed by its number of
+  cubes and its product in \(S_3\), and every term is congruent to one such normal form. The cancellation of
+  \(\mathrm{Q}_6\) is a set of derived rules of the rules of \cref{thm:prelude}(1), each stated at word variables: a common pair of letters cancels in front and behind, and a common letter in front of two words, or behind
+  them, may be replaced by any other letter. At length \(n\ge1\), the number of elements is
+  \[
+  \tfrac12\bigl((1+\sqrt3)^{n+1}+(1-\sqrt3)^{n+1}\bigr)-1,
+  \]
+  which gives \(3\), \(9\), \(27\), \(75\), \(207\), \(567\), \(1551\), \(4239\), \(11583\) at the lengths \(1\) to
+  \(9\). At the odd lengths these count the classes of terms, \(3\), \(27\), \(207\), \(1551\), \(11583\), and at the
+  even lengths the classes of prefixes, \(9\), \(75\), \(567\), \(4239\).
+\item On the strings of odd length, the congruence generated by the form, (TA), the cube clauses in front and
+  (D\('\)), with or without (D), has the partition of \(\mathrm{Q}_6\) at every length up to \(9\). With (D) in place of
+  (D\('\)), two congruent terms have the same last letter. So (D\('\)) does not follow from the form, (TA), (SD) and
+  (D): the \emph{model of the last letter} holds those rules but not (D\('\)).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(2) We use the \(\Psi\) of \cref{thm:quandlemonoids} at the three letters, with \(k=3\) and \(\Pi=S_3\). Then
+\(H=\Z_3*\Z_3*\Z_3\), generated by \(s_x\), \(s_y\), \(s_z\), \(\Omega=(H\rtimes S_3)\times\Z\), and
+\(\Psi(a)=(s_a^{-1},\tau_a,1)\), with \(\Psi(a)^3=(1,\tau_a,3)\) and \(\Psi(a)^6=(1,1,6)\). Write \(c_a=a^3\). In the
+normal form \(u\,C\), the product \(C\) is one of the \(L^{(j-1)/2}c_a\) when the number \(j\) of cubes is odd, and one of
+\(L^{j/2}\), \(L^{(j-2)/2}c_xc_y\), \(L^{(j-2)/2}c_yc_x\) when it is even.
+
+\emph{The cancellation is derived.} At a common pair of letters, it is (D) and (D\('\)), read through (1). Consider a
+common letter in front of two strings \(w\) and \(w'\) of even length. From \(a\,w\tie a\,w'\), compatibility in front of
+\(b\,a^5\) gives \(b\,L\,w\tie b\,L\,w'\). Since \(L\) commutes with \(b\) (\cref{rem:count}), three uses of (D) take
+\(L\) off and give \(b\,w\tie b\,w'\). Behind, the argument is the same with (D\('\)).
+
+\emph{The count.} The classes of length \(n\) are the \(u\,C\) with \(|u|+3j=n\): there is one \(C\) for \(j=0\) and
+there are three for each \(j\ge1\). The generating function is \(1+3t/\bigl((1-t)(1-2t-2t^2)\bigr)\), and the closed
+form gives its coefficients.
+
+(1) The prelude derives the cube clauses in front of and behind every word (\cref{cor:behind}) and the sixth-power
+relation (\cref{cor:square}), and its six clauses are instances of these. So at the letters it has the congruence of
+\cref{thm:quandlemonoids}(6) at \(k=3\) and \(\Pi(X)=S_3\), and \(\Psi\) is one to one on \(\mathrm{Q}_6\) by (4) of that
+metatheorem. This gives (1) for words and for prefixes. A written pair is derived as follows. An equality of
+\(\mathrm{Q}_6\) is a finite chain of applications of its relations inside strings, and between two applications
+associativity rebrackets the term freely (\cref{thm:prelude}(1)). An application \(p\,(b\,aaa)\,q=p\,(aaa\,\tau_a(b))\,q\)
+is a cube clause in front of \(q\) when \(|p|\) is even, and behind \(p\) when \(|p|\) is odd (\cref{cor:behind});
+compatibility places it in its context, two letters at a time. The same holds for \(x^6=y^6=z^6\) (\cref{cor:square}).
+The rules of the sixth-power law and of the cube law hold in \(\mathrm{Q}_6\), and the chain is a chain of each law, with
+the rebracketing by the nesting at a letter carried along the term (\cref{rem:cubelaw}(1)). So each law gives the same
+congruence. (3) The relation of having the same last letter is closed under every rule except (D\('\)). The clause
+\(\tri{y}{x}{\tri{x}{x}{x}}\tie\tri{x}{x}{\tri{x}{z}{x}}\) between two letters \(x\), with two nestings and (D\('\)),
+identifies \(xyxxx\) and \(xxxxz\), which end in \(x\) and \(z\).
+\end{proof}
+
+The uniqueness of the normal form, the cancellation of \(\mathrm{Q}_6\), the counts and the partitions of (3) are
+statements about the set of derived congruences, proved through the normal form, so they are metatheorems. That equal
+strings are congruent is one derivation for each pair, written out in the proof of (1). The rules (PB) are admissible
+over the sixth-power law but not derived from it: the relation that identifies every two compound words holds every rule
+of the sixth-power law and fails (PB). If the cancellation along every context and the nesting at every word are written
+as rules, the cube law of \cref{app:listings} becomes the prelude, with the same classes at the letters
+(\cref{thm:presentations}(3)).
+
+By \cref{thm:quandlemonoids}(3),(4), \(\mathrm{Q}_6\) embeds in its group of fractions \(G\), which is the group with the
+same presentation \cite[Thm.~1.23]{CliffordPreston1961}, and \(\Psi\) is one to one on \(G\). We call \(G\) the
+\emph{group of \(\mathrm{Q}_6\)}. Below, statements about \(\mathrm{Q}_6\) are read in \(G\) unless another model is
+named.
+
+\begin{metatheorem}[the group modulo \(L\), and its roots]\label{lem:roots}
+Let \(G_0=G/\langle L\rangle\). We write \(g_w\) for the image of a word \(w\) in \(G_0\), and we let
+\(\lambda\colon G_0\to\Z/6\) be the homomorphism that sends each letter to \(1\).
+\begin{enumerate}
+\item \(G_0\cong H\rtimes S_3\), and \(G_0\) is the free product of \(S_3=\langle g_x^3,g_y^3,g_z^3\rangle\) and the
+  cyclic group \(\langle g_x\rangle\) of order six, amalgamated over \(\langle g_x^3\rangle\) of order two. The map
+  \(w\mapsto(g_w,|w|)\) is one to one from \(G\) onto the pairs \((g,n)\in G_0\times\Z\) with \(\lambda(g)\equiv n\pmod 6\).
+\item If \(g,h\in G_0\) have \(g^3=h^3\) and \(\lambda(g)=\lambda(h)\) odd, then \(g=h\).
+\item If \(g,h\in G_0\) have \(g^2=h^2\) and \(\lambda(g)=\lambda(h)\) even, then \(g=h\).
+\item At a prime \(p\ge5\), if \(g,h\in G_0\) have \(g^p=h^p\), then \(g=h\).
+\item \(G_0\) acts on the tree \(T\) of the amalgam. Its vertices are the cosets of \(S_3\), the \emph{TriStars}, and
+  those of \(\langle g_x\rangle\), the \emph{hosts}. Its edges are the cosets of \(\langle g_x^3\rangle\), the
+  \emph{legs}, and the end of a leg at a host is a \emph{slot}. A TriStar stands on three hosts, a host has three slots held by three TriStars, \(S_3\)
+  fixes no host, and in \(T/\Gamma\), \(\Gamma\le G_0\), a host keeps three slots or one.
+\item The \emph{model of lengths and vectors} reads a word as its length together with its image in \(G_0/G_0''\), which
+  has order \(162\); here \(G_0''\) is the second derived subgroup of \(G_0\). It holds the prelude with the letters
+  apart.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+\(\lambda\) is well defined, because every relation of \(\mathrm{Q}_6\) has sides of equal length and \(L\) has length
+six.
+
+(1) Let \(\Psi_0\) be \(\Psi\) followed by the projection to \(H\rtimes S_3\). By \cref{thm:quandlemonoids}(3),(4) at the
+three letters, where \(\Pi(X)=S_3\), \(\Psi_0\colon G_0\to H\rtimes S_3\) is an isomorphism and \(\Psi\) is one to one
+on \(G\). Since \(\Psi(w)=(\Psi_0(g_w),|w|)\), the map \(w\mapsto(g_w,|w|)\) is one to one. Let \(\kappa\colon
+H\rtimes S_3\to\Z/3\times\Z/2=\Z/6\) send \((h,\sigma)\) to minus the exponent sum of \(h\) modulo three, which \(S_3\)
+keeps, together with the sign of \(\sigma\). Then \(\kappa(\Psi_0(a))=1\) at each letter, so \(\lambda=\kappa\circ\Psi_0\).
+A pair \((g,n)\) with \(\lambda(g)\equiv n\) is the image of \(w\,L^{(n-|w|)/6}\) for any \(w\) with image \(g\).
+
+In \(H\rtimes S_3\), \(S_3\) permutes the three generators transitively, and the stabilizer of \(s_x\) is
+\(\langle\tau_x\rangle\). Write \(s_y\) and \(s_z\) as conjugates of \(s_x\) by elements of \(S_3\). Then every relation
+of \(H\) and of the action becomes a conjugate of \(s_x^3=1\) or of \(\tau_x s_x\tau_x=s_x\) (a Tietze transformation).
+So \(H\rtimes S_3\) is presented by \(S_3\) and \(s_x\), with the relations of \(S_3\), \(s_x^3=1\) and
+\(\tau_xs_x\tau_x=s_x\). This is the free product of \(S_3\) and \(\langle s_x,\tau_x\rangle\cong\Z_3\times\Z_2\cong\Z_6\),
+amalgamated over \(\langle\tau_x\rangle\). The generator \((s_x^{-1},\tau_x)\) of that \(\Z_6\) is \(\Psi_0(x)\), and its
+cube is \(\tau_x=\Psi_0(x^3)\).
+
+(5) The tree is the tree of the amalgam \cite[Ch.~I, Section~4]{Serre1980}. A TriStar stands on three hosts and a host
+has three slots, because \(\langle g_x^3\rangle\) has index three in each factor. Since \(S_3\) is not abelian, it lies in
+no conjugate of the cyclic group \(\langle g_x\rangle\), so it fixes no host. The stabilizer of a host in \(\Gamma\) acts
+on its three slots through \(\langle g_x\rangle/\langle g_x^3\rangle\cong\Z_3\), with one orbit or three, so the host
+keeps one slot or three in \(T/\Gamma\). The stabilizers of TriStars and of hosts are the conjugates of the two factors,
+the stabilizers of legs are the conjugates of \(\langle g_x^3\rangle\), and \(G_0\) acts without inversion. An element
+of \(G_0\) either fixes a TriStar or a host, or it is \emph{hyperbolic}. In the first case it has finite order and lies
+in a conjugate of \(S_3\) or of \(\langle g_x\rangle\) \cite[Ch.~I, Section~4.3]{Serre1980}. In the second case it
+translates one line of \(T\), its \emph{axis}, by a positive length, and each power \(g^m\), \(m\ne0\), translates the
+same axis by \(|m|\) times that length \cite[Ch.~I, Section~6.4]{Serre1980}. The elements that fix a line pointwise lie
+in an edge stabilizer, so they form a group \(F\) of order at most two; an element that preserves the line normalizes
+\(F\) and therefore commutes with it. On \(S_3\), \(\lambda\) is \(0\) at the even permutations and \(3\) at the
+transpositions, since \(\lambda(g_a^3)=3\); on \(\langle g_x\rangle\), \(\lambda(g_x^m)=m\). So every involution of
+\(G_0\), being a conjugate of a transposition or of \(g_x^3\), has \(\lambda=3\).
+
+(2) Let \(c=g^3=h^3\). If \(g\) is hyperbolic, then so are \(c\) and \(h\), and all three have the axis of \(c\). Both
+\(g\) and \(h\) translate it by a third of the translation of \(c\), in its direction. So \(k=g^{-1}h\) fixes the axis
+pointwise. Hence \(k\) lies in \(F\) and commutes with \(g\), and \(c=h^3=g^3k^3=c\,k\) gives \(k=1\). Otherwise \(g\) and \(h\) each
+fix a TriStar or a host. An element of odd \(\lambda\) in a conjugate of \(S_3\) is a transposition, which equals its
+cube. An element of odd \(\lambda\) in a conjugate of \(\langle g_x\rangle\) is a conjugate of \(g_x\), \(g_x^3\) or
+\(g_x^5\), whose cube is the conjugate of \(g_x^3\). So \(c\) is a conjugate of \(g_x^3\), and after conjugating we may
+take \(c=g_x^3\). The fixed points of \(g_x^3\) in \(T\) are the host \(v=\langle g_x\rangle\), the three legs at
+\(v\), and their other ends; \(g_x^3\) fixes the three legs because it is central in \(\langle g_x\rangle\). At each of
+those other ends, whose stabilizer is a conjugate of \(S_3\) in which \(g_x^3\) is a transposition, it fixes one leg of
+three. Since \(g\) and \(h\) commute with \(c\), they preserve this star and fix its host \(v\), so they lie in
+\(\langle g_x\rangle\). There the elements with cube \(g_x^3\) are \(g_x\), \(g_x^3\) and \(g_x^5\), with
+\(\lambda=1,3,5\), so \(\lambda(g)=\lambda(h)\) gives \(g=h\).
+
+(3) Let \(c=g^2=h^2\). If \(g\) is hyperbolic, then, as in (2), \(k=g^{-1}h\) lies in \(F\), commutes with \(g\) and has
+\(\lambda(k)=0\). An element of order two has \(\lambda=3\), so \(k=1\). Otherwise \(g\) and \(h\) each fix a TriStar or
+a host and have even \(\lambda\). In a conjugate of \(S_3\) such an element is an even permutation, and in a conjugate of
+\(\langle g_x\rangle\) it is a conjugate of \(1\), \(g_x^2\) or \(g_x^4\). So \(g^3=1\) and \(g=g^4=(g^2)^2=c^2\).
+Likewise \(h=c^2\), and so \(g=h\).
+
+(4) Let \(c=g^p=h^p\). If \(g\) is hyperbolic, then, as in (2), \(k=g^{-1}h\) lies in \(F\) and commutes with \(g\). Since
+\(p\) is odd, \(c=h^p=c\,k^p=c\,k\) gives \(k=1\). Otherwise \(c\) is not hyperbolic, so neither is \(h\), and \(g\) and
+\(h\) have finite order. That order divides six, so it is prime to \(p\), and each of \(g\) and \(h\) has the order \(n\)
+of \(c\). With \(p\,q\equiv1\pmod n\), we get \(g=c^q=h\).
+
+(6) A quotient of \(G_0\) read beside the length holds the prelude (\cref{thm:presentations}(4)). With \(\tau=g_x^3\),
+\(a=g_x^4\) and \(s=g_x^3g_y^3\), we have \(G_0=P\rtimes\langle\tau\rangle\), where
+\(P=\langle a\rangle*\langle s\rangle\cong\Z_3*\Z_3\) (the proof of \cref{prop:finitecollapse}). So \(G_0'=\ker\lambda\) is the normal
+closure of \(s\) in \(P\), which is the free product of the three copies of \(\Z_3\) generated by \(s\), \(a\,s\,a^{-1}\)
+and \(a^2s\,a^{-2}\) \cite{Serre1980}, and \(G_0/G_0''\) has order \(6\cdot27=162\). The element
+\(g_xg_y^{-1}=(a\,s^2a^{-1})\,s^2\) is not trivial in \(G_0'/G_0''\cong\Z_3^3\), and by the relabellings the three
+letters are apart.
+\end{proof}
+
+Several statements below obtain the congruences that the rules derive once some pairs are added as premises by computing
+in a group, in place of writing a derivation. That step rests on the following metatheorem.
+
+\begin{metatheorem}[the group reading]\label{hyp:group}
+Let \(G\) be the group of \(\mathrm{Q}_6\), in which a word is read as the product of its letters.
+\begin{enumerate}
+\item Let \(\tie\) be a relation on the words that holds \(\mathcal K_{11}\), and let \(N\) be the normal subgroup of
+  \(G\) generated by the \(u\,v^{-1}\) with \(u\tie v\). Two words are congruent exactly when they are equal in \(G/N\),
+  and every element of \(N\) has even length.
+\item Take finitely many pairs of words \(u_i\), \(v_i\), and let \(N\) be the normal closure of the \(u_i\,v_i^{-1}\).
+  The eleven rules with the premises \(u_i\tie v_i\) derive a congruence of two words exactly when the two words are
+  equal in \(G/N\).
+\item \(\mathcal K_{11}\) derives \(p\tie q\) from one premise \(u\tie v\), used at a single leaf of the derivation,
+  exactly when \(p\,q^{-1}\) is conjugate in \(G\) to \(u\,v^{-1}\) or to its inverse.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(2) \(G/N\) is a group that holds the six clauses, so it holds the eleven rules (\cref{thm:presentations}(4)); it also
+holds the premises. So every derived congruence is an equality in \(G/N\). Conversely, let \(p=q\) in \(G/N\). Then
+\(p=c_m\cdots c_1\,q\) in \(G\), where each \(c_j\) is a conjugate \(h\,(u\,v^{-1})^{\pm1}h^{-1}\) of a premise relator.
+Put \(w_0=q\) and \(w_j=c_j\,w_{j-1}\), so that \(w_m=p\) in \(G\). Every \(w_j\) has odd length, since \(|u|\) and
+\(|v|\) are odd. For a step with exponent \(+1\), \(y=v^{-1}h^{-1}w_{j-1}\) gives \(w_j=h\,u\,y\) and
+\(w_{j-1}=h\,v\,y\); for a step with exponent \(-1\), the same holds with \(u\) and \(v\) exchanged. Since \(L\) is central
+and \(a^{-1}=a^5L^{-1}\), every element of \(G\) is a string of letters times a power of \(L^{-1}\). Write \(h\) and \(y\)
+in this way, and take one \(K\ge0\) large enough for all steps. This gives strings \(P_j\), \(Y_j\) of letters with
+\(L^K w_j=P_j\,u\,Y_j\) and \(L^Kw_{j-1}=P_j\,v\,Y_j\) in \(G\). Since \(|L^Kw_j|\) and \(|u|\) are odd, \(|P_j|\) and
+\(|Y_j|\) have the same parity. A string \(\alpha\,u\,\beta\) with \(|\alpha|\equiv|\beta|\pmod 2\) has a bracketing in
+which \(u\) is a subterm: take \(\tri{a'}{u}{b'}\) with the last letter of \(\alpha\) and the first of \(\beta\) while
+both lengths are odd, and then add the remaining letters two at a time. Compatibility in that context gives
+\(P_j\,u\,Y_j\tie P_j\,v\,Y_j\), and terms with equal strings in \(\mathrm{Q}_6\) are congruent by the eleven rules
+(\cref{thm:presentations}(3)). So the chain gives \(L^Kp\tie L^Kq\), and (D) along \(xx\), used \(3K\) times, gives
+\(p\tie q\). (1) follows from (2). If \(p=q\) in \(G/N\), then \(p\,q^{-1}\) is a product of finitely many conjugates of
+the generators, and \(\tie\) holds the eleven rules and those premises. Every \(u\,v^{-1}\) with \(u\tie v\) has even
+length. (3) By induction on the derivation, the congruence derived below the leaf has \(p\,q^{-1}\) a conjugate of
+\(u\,v^{-1}\) or of its inverse. Compatibility conjugates it, and a cancellation conjugates it back. The Euclidean rule,
+applied with a congruence derived without the premise (an equality of \(G\), by (2)), inverts it or keeps it. The nesting
+and the clauses take no congruence as premise. Conversely, the construction of (2) at \(m=1\) uses the premise once.
+\end{proof}
+
+\begin{metatheorem}[congruences at word variables]\label{prop:walls}
+Let \(A\) and \(B\) be terms in the letters and in variables for words, read as strings. The \emph{gaps} of a string are
+its runs of letters before, between and after the variables, including the empty runs.
+\begin{enumerate}
+\item The prelude derives \(A\tie B\), by one derivation at the variables, exactly when \(A\) and \(B\) hold the same
+  variables in the same order and their gaps, taken one by one, have the same length and are congruent. Gaps of odd
+  length must be congruent as words, and gaps of even length as prefixes in front of every word.
+\item \(A\tie B\) holds in \(\mathrm{Q}_6\) at all words in place of the variables exactly when \(A\) and \(B\) have the
+  same length and hold the same variables in the same order, and their gaps, taken one by one, have the same image in
+  \(G_0\); that is, the gaps are congruent up to powers of \(L\).
+\end{enumerate}
+So the congruences that hold in \(\mathrm{Q}_6\) at all words are generated by the derivations of (1) together with
+\(L\,v\tie v\,L\). The prelude derives each of them from \(L\,v\tie v\,L\) at its variables, and that congruence is a
+derivation at each written word but none at a variable. A rule with premises that holds in \(\mathrm{Q}_6\) at all words
+need not be generated in this way. For instance, the rule that \(u^5\tie v^5\) gives \(u\tie v\) holds there, but it
+fails in \(\Z_5\) with \(\tri{a}{b}{c}=a+b+c\) and every letter \(1\), where the prelude and \(L\,v\tie v\,L\) hold at
+every value. A derivation at the variables holds a family of words, such as the powers of one word, only as the values
+of a variable that stands at the same place on its two sides.
+\end{metatheorem}
+
+\begin{proof}
+(1) Let the gaps be congruent. A congruence of two gaps is a derivation at written words (\cref{thm:presentations}(3)).
+A congruence of prefixes holds in front of and behind every word (\cref{lem:general}(S1)), and hence at its place in the
+string, and compatibility carries a congruence of words to its place. Conversely, let \(\hat G\) be the free product of
+the group \(G\) of \(\mathrm{Q}_6\) and the free group \(\Phi\) on the variables, with the length of \(G\) on \(G\) and
+the length \(1\) at each variable. Its elements of odd length, with the product of three, hold the prelude
+(\cref{thm:presentations}(4)), because the six clauses hold in \(G\). In this model, at the variables themselves, a
+derived \(A\tie B\) is an equality in \(\hat G\) of two products of elements of \(G\) and variables. The normal form of
+the free product then gives the same variables in the same order and the gaps equal in \(G\).
+
+(2) \(L\) commutes with every word, so the condition suffices. Conversely, let \(A\tie B\) hold at all words, and let
+\(W=A\,B^{-1}\) in the free product of \(G_0\) and \(\Phi\). The images of the words are the elements of \(G_0\) of odd
+\(\lambda\), so \(W\) is \(1\) at all of them in place of the variables. Hence \(W\), with \(v^2g_x\) written for each
+variable \(v\), is \(1\) at all elements of \(G_0\). It is thus a \emph{mixed identity} of \(G_0\), a word with constants
+that vanishes on \(G_0\). Now \(G_0\) is hyperbolic and not virtually cyclic, since \(H\) has finite index in it, so it
+is acylindrically hyperbolic \cite{Osin2016}. A finite normal subgroup of \(G_0\) fixes a vertex of \(T\), hence the orbit
+of that vertex, hence \(T\) pointwise, so it is trivial. Such a group has no mixed identity other than the trivial word
+\cite[Corollary~1.7]{HullOsin2016}. Writing \(v^2g_x\) for \(v\) is one to one on the free product, because \(G_0\) and
+the squares \(v^2\) generate their free product, and \(v^2\mapsto v^2g_x\) is an automorphism of it. So \(W=1\), and the
+normal form gives the variables in order and the gaps equal in \(G_0\); the lengths agree at any one word. For the last
+statements, assume \(L\,v\tie v\,L\) at the variables. Write \(L^N\) behind \(A\) and behind \(B\), pass its factors into
+the gaps until the gaps are congruent one by one, apply (1), and cancel \(L^N\). For the rule, \(u^5\tie v^5\) at two
+words gives \(g_u=g_v\) and \(|u|=|v|\), so \(u\tie v\) (\cref{lem:roots}(4,1)). In \(\Z_5\), an abelian group with the
+sum of three, compatibility, the two cancellations, the Euclidean rule, associativity and \(L\,v\tie v\,L\) hold. Each
+clause reads \(5=5\), and \(u^5\) has the value \(5u=0\) at every \(u\).
+\end{proof}
+
+The proof of \cref{hyp:group}(2) is constructive. From an expression of \(p\,q^{-1}\) as a product of conjugates of the
+premise relators, it writes the derivation of \(p\tie q\) step by step. A statement that reads derived congruences off a
+computation in such a quotient, for instance a coset enumeration, is not an internal theorem: it rests on this
+metatheorem and on that computation.
+
+\subsection{The length}\label{sec:length}
+
+The rules of (TA), (SD) and the sixth-power law have no premise. The two cancellations and (PB) have one premise each;
+each is a Horn rule, the positive form of the injectivity of the translations of the operation. No rule identifies a word
+with a shorter one (\cref{sec:signature}), and every congruence that the prelude derives keeps the length, because the
+model of the lengths (\cref{rem:count}) holds the prelude and reads each word as its length.
+
+\begin{remark}[the length at a constant level and at \(L\)]\label{rem:count}
+At the constant level \((a,a,a)\), each cube clause identifies a word with itself, and the length of a word is its image
+at that level; this is a schema, and it is not claimed at a variable word. The \emph{model of the lengths} is the
+positive integers, with the sum of the three places as the operation and each letter of length one. It holds the
+prelude, because the clauses and the nesting have sides of equal length and the cancellations hold in the integers. The
+sixth power \(L\) of a letter commutes with each letter (the clauses applied twice give \(b\,L=L\,b\)), and so with every
+word. On powers of \(L\) the operation adds the lengths. One step up the tower cubes \(L\), \(L_{n+1}\tie L_n^3\), at the
+levels \(1\) to \(3\), and each step is one application of (S2) (\cref{cor:levels}).
+\end{remark}
+
+A congruence of two letters of a substitution gives the third letter congruent to them, a derived rule; a congruence
+across two lengths gives a neutral at some pairs and not at others (\cref{rem:copiesgain,rem:twolengths}).

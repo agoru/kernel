@@ -1,0 +1,457 @@
+\section{Collapse, cancellation and the mirror}\label{sec:carries}
+
+A positive theory never separates two words (\cref{sec:positive}); this section maps where the rules stop: what the
+cancellations carry back (\cref{sec:carries-back}), how often a congruence of two words gives one of two letters
+(\cref{sec:final-known}), and what the push, the pull and reading backwards carry at a premise
+(\cref{sec:copypremise,sec:core-posits}). A \emph{pair} of length \(n\) is a pair of distinct elements of
+\(\mathrm{Q}_6\) of length \(n\); there are \(\binom{27}{2}=351\) of length three.
+
+\subsection{What a positive theory can say}\label{sec:positive}
+
+Every rule of the kernel is an identity or a quasi-identity whose conclusion is a congruence, so every rule holds in the
+model with one point. Indeed, a class defined by such clauses is a quasivariety, and a quasivariety contains the system
+with one element \cite{Malcev1973,Makowsky1987}. A positive theory therefore never proves that two words are apart. It
+does not even prove that the three letters are three, and no extension of its rules does.
+
+A model (\cref{sec:conventions}) satisfies the rules at all of its elements, and these need not be values of words. So a
+statement that is true at every word can fail in a model at elements that no word reaches, and such a failure says
+nothing about the words (the model \(\Z_9\) of \cref{sec:cubelawapp}, and the model of \cref{prop:nofree}). A named
+model, such as \(\mathrm{Q}_6\) or a quotient of it, may hold two words apart. Such a separation, a number of classes, or
+the independence of a rule is a property of that model; at \(\mathrm{Q}_6\) it is a metatheorem (\cref{thm:lawclasses}).
+No step of a proof of the kernel rests on one.
+
+Many models below read a word in a group \(\Gamma\), with three elements for the letters, the operation as the product
+\(u\,c\,w\) and the relation as equality, beside the length or beside the length modulo \(m\) (\cref{rem:prelude}).
+Read on the transpositions of \(S_3\), where \(u\,c\,w=u\,c^{-1}w\), and beside the length, this is the heap
+\(\mathcal H_\infty\), or \emph{the heap} for short.
+A model \emph{keeps the length} when its elements have lengths in \(\Z\) that add under the operation, each letter has
+length one, and related elements have equal lengths. In such a model, congruent words have the same length.
+
+Where a \emph{collapse form} is known, that is, a derivation of \(x\tie y\) from \(u\tie v\), we state it beside the
+property of a model. A collapse form is positive, and it reads as a separation only in a model that holds two letters
+apart. Where a model identifies the pair and keeps its letters apart, there is no collapse form. The separation is then
+stated at its \emph{equivalent congruence} \(C\): \(u\tie v\) holds exactly when \(C\) does, and each direction is a
+derivation. That the TriStar is indivisible is read in the same way, as a derived rule and a separation
+(\cref{sec:core}).
+
+\begin{remark}[what a derivation cannot reach]\label{rem:boundary} Let a statement hold in \(\mathrm{Q}_6\) at all words
+and have no derivation over the prelude. Then a model refutes it \cite{Malcev1973}, and in a model the values of the
+words form a quotient of \(\mathrm{Q}_6\) (\cref{thm:presentations}(3)). (i) A congruence is refuted only at a value
+that no word has, and it is derived from \(L\,v\tie v\,L\) (\cref{prop:walls}(2)). (ii) A rule at written words
+is refuted only in a proper quotient, because one of its premises is apart in \(\mathrm{Q}_6\); the refutation is then a
+separation. The rule \(A\,x\,w\tie x\,A\,w\Rightarrow y\,A^3w\tie A^3z\,w\) is refuted as in (i). In \(\mathrm{Q}_6\) a
+word that commutes with \(x\) is an odd power of \(x\), as \(x\) fixes one host of the tree of \(G_0\) and no TriStar
+and no leg. The rule fails at \(A=x\,s\) in \(G*_{\langle x\rangle}(\langle x\rangle\times\langle s\rangle)\), with
+\(s\) of length \(0\). This group holds \(G\) \cite[I.1.2]{Serre1980}, and its elements of odd length hold the prelude.
+A schema whose instance at each written count is derived, read with a sort of counts, is refuted only at a count that no
+written count reaches. A separation, an ``exactly'' or a number of classes says that a congruence is not derived. A
+derived rule fails to be an internal theorem only because of its premises.
+\end{remark}
+
+\begin{remark}[a congruence across two lengths]\label{rem:twolengths}
+\(S_3\), with the transpositions as letters and the product of the places, holds the prelude
+(\cref{thm:presentations}(4)) with the letters apart, a doubled letter a neutral and every word congruent to its value;
+it is the heap on the letters, so the separations that the heap identifies have no collapse form.
+
+A congruence across two lengths gives a neutral at two pairs, \(\tri{a}{a}{a}\tie a\) and \(a^7\tie a\), but not always:
+the group of \(\mathrm{Q}_6\) with \(t^{10}=L^6\), \(t=xxz\), or with \(h^{10}=L^8\), \(h=xxyyz\), a change of length by six or two, hold the prelude with the letters apart and no string equal to \(1\), \(L\) of infinite order in the second, by small cancellation \(C'(1/6)\) over
+\(\Z_3*\Z_3\), relators of forty and sixty syllables with pieces of at most four
+\cite[Sections~3.3 and~3.4]{BogleyPride1992}, \cite[Section~2.2]{MartinSteenbock2017}, \cite[Theorem~2.3]{Jankiewicz2017},
+\cite[Theorem~A.6]{MartinSteenbock2017}, \cite[Theorem~9.4]{McCammondWise2002} (\cref{prob:mergeback}(2)).
+
+The \emph{length split}, that congruent powers of one letter have one length, holds in the initial model, not over the
+prelude (\(\mathcal H_{10}\), \cref{rem:prelude}); its collapse form is a neutral: from \(a^n\tie a^{n+d}\), \(n\) odd,
+\(d\) even, compatibility and (D) make \(a^d\) a neutral in front of every word and (D\('\)) behind, a schema, and each
+neutral gives the congruence back. In \(\mathcal H_N\), \(N\) odd, \(a\tie a^{1+d}\) and the neutral \(a^d\) hold at the
+same \(d\), the multiples of \(2N\); adding \(x\tie y^3\) or \(x\tie y^5\) to the prelude leaves a group of order \(2\) or \(4\) in which a cube clause identifies two
+letters, so each collapses the letters, read in the group (\cref{hyp:group}).
+
+With \(\sigma(w)\) the alternating sum of the letters read as \(0\), \(1\), \(2\) modulo three, kept by \(\mathrm{Q}_6\),
+\(S_3\) keeps apart the nine pairs within \(x^6\), \(xxx\,yyy\), \(yyy\,xxx\); \(x^9\), \(y^9\), \(z^9\); and
+\(x^{12}\) with the squares of the turns, as \(\sigma\) does; each has a collapse form, a closed derivation bare or in a
+context of one letter (the cancellations take off the context and the common powers of \(L\), the clauses and the
+sixth-power relation bring the sides to \(aaa\tie bbb\), and a clause with the cancellations gives two letters; within
+seven letters at six, eleven at nine, a pair of six at twelve), and with a written letter behind, one member at a time.
+\end{remark}
+
+\subsection{Congruences carried back by cancellation}\label{sec:carries-back}
+
+\begin{metatheorem}[what the prelude carries]\label{prop:carries}\leavevmode
+\begin{enumerate}
+\item \emph{Congruences, pair by pair}, a schema. At the letters, any two words that are equal in \(\mathrm{Q}_6\) are
+  congruent by a closed derivation of \(\mathcal K_{11}\), written by one normal form with no search. Among these
+  congruences are the sixth-power relation, \(L\) commuting with each letter, the clauses at the cubes and at the fifth
+  powers, and the trefoil relation of \cref{sec:mergeinj} (\cref{thm:presentations}(3)).
+\item \emph{The cancellations.} The cancellation through the middle place is (S4). Consider the scale map \(s_k\) of the
+  \(k\)-th powers. At \(k=6m+1\), at each written \(m\) and each pair of equal length, \(s_k(u)\tie s_k(v)\) gives
+  \(u\tie v\); this is a schema (\cref{prop:scale}(2)). At \(3\mid k\) the cancellation fails: the clause gives
+  \(s_3(xxz)\tie s_3(xyx)\), and these are apart in the model of lengths and vectors. At a pair of equal length that the
+  heap separates, \(s_3(u)\tie s_3(v)\) gives \(x\tie y\), at every length. At \(k=6m+5\) the cancellation is
+  \emph{mirror cancellation} (\cref{prob:mirror}). Over the rules it is equivalent, pair by pair, to the reversal rule
+  \(u\tie v\Rightarrow\bar u\tie\bar v\). The equivalence goes through \(s_5(r)\,\bar r\,w\tie L^{|r|}w\) at each written
+  string \(r\), which is a derivation built along \(r\), and at length three mirror cancellation is a derivation at each
+  of the \(351\) pairs. Over the eleven rules, it fails at each \(k\equiv3,5\pmod6\) with \(k\le23\) in models in
+  \(\mathrm{P\Gamma L}(2,8)\), and at a pair of length five in a model of \(882\) elements, finite modulo
+  \(L\) (\cref{prop:m882}).
+\item \emph{The cancellation of \(p\) copies.} At a prime \(p\ge5\), \(u^p\tie v^p\Rightarrow u\tie v\) is admissible at
+  every pair, since \(p\)-th roots are unique in the group of \(\mathrm{Q}_6\) (\cref{lem:roots}(1,4)), but it is not a derived rule:
+  in the model \(\Theta_p\), which is \(G_0\) modulo \((xyz)^{2p}\) beside the length (\cref{lem:thetan}), the closing at
+  \(xyz\) holds at \(p\), \((xyz)^{2p}\,W\tie L^pW\), and
+  not at \(1\). At three copies, \(u^3\tie v^3\Rightarrow u\tie v\) is admissible at every pair of odd length, since cube
+  roots of odd length are unique (\cref{lem:roots}(2)), but it is not a derived rule: \(xxxxy\) and \(xyxxz\) have one cube in
+  the model \(E\) of \cref{prop:ecover}(2) and are apart there. At the letters a closing holds at the cubes alone
+  (\cref{prop:closingletters}), and at the cubes the closing at each written \(k\) is a derivation.
+\item \emph{Separations, in collapse form.} Suppose that every model that holds \(u\tie v\) identifies two letters. Then
+  a derivation from \(u\tie v\) identifies them too, by the completeness of Horn logic \cite{Malcev1973}, and this
+  derivation is the \emph{collapse form} of the pair. A pair that the heap \(\mathcal H_\infty\) (\cref{sec:positive})
+  identifies has no collapse form, because the heap holds the prelude with the letters apart. Of the \(351\) pairs of
+  three letters that are apart in \(\mathrm{Q}_6\), \(240\) have a collapse form, each of which is a derived rule, and
+  \(111\) have none, each of these holding in a model with the letters apart. Of the \(111\), three are separated by the
+  heap, namely \(xyx\tie zyz\) and its relabellings, and \(108\) are identified by it; these are the pairs whose images
+  at the cubes are equal in \(\mathrm{Q}_6\). Each of the \(108\) is equivalent by derivations to one of
+  \(yy\,w\tie zz\,w\), \(yyy\tie zxz\), \(yzy\tie zyz\) and \(yzx\tie xzy\). The heap separates \(14{,}283\) pairs of
+  length five, and these fall into three sets. At \(13{,}830\) of them a collapse form is found within
+  seventeen letters. At \(438\) a finite group of permutations holds the pair with the letters apart, and at \(15\)
+  neither is known. The \(15\) form three classes under relabelling, exchange of the two words and reversal: the classes
+  of \(xyxyz\tie zyzyx\), \(xyxzx\tie yxyzy\) and \(xyzyx\tie yxzxy\). At \(xyxyz\tie zyzyx\) and at its reverse, the
+  premise gives \([U\,y\,U]\tie[W\,y\,W]\) for two written words \(U\), \(W\) of length \(15\), and each of these is a
+  derived rule (\decl{Collapse5.stage1\_c2}, \decl{Collapse5.stage1\_c6}). With \(U\tie W\) beside the premise, the
+  letters follow, by a collapse rule. So a model that refutes this class holds \([U\,y\,U]\tie[W\,y\,W]\) and keeps
+  \(U\) and \(W\) apart. The three pairs of \(xyx\tie zyz\) have no collapse form at any odd length. To see this, put a
+  written string \(r\) of even length in front of both words of a pair. Every model that holds \(u\tie v\) holds
+  \(r\,u\tie r\,v\), by compatibility, and left cancellation along \(r\) gives the converse. The heap, which is a group,
+  still separates the two words, and \(\mathrm{Q}_6\), which cancels, keeps them apart. The model that \(xyx\tie zyz\)
+  forces is \(\mathrm{GL}(2,7)\), of order \(2016\), beside the length, with the letters apart. So
+  \(r\,xyx\tie r\,zyz\) has no collapse form, at every odd length from three on. \Cref{tab:premise} gives the counts and
+  the lengths, and \cref{prob:collapse} asks for the rest.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Each derivation brings both words to the normal form of \cref{thm:lawclasses}. (2) At \(3\mid k\), the clause gives
+\(y^3x^3\tie x^3z^3\). Modulo \(L\), the cubes generate the \(S_3\) of the heap (\cref{lem:roots}), and \(s_3(w)\) goes
+to the heap's value of \(w\). So at a pair of equal length that the heap separates, \(s_3(u)^{-1}s_3(v)\) is
+\(x^3y^{-3}\) or its inverse in \(G\). The premise \(s_3(u)\tie s_3(v)\) then gives \(x^3\tie y^3\)
+(\cref{hyp:group}(2)), and hence \(x\tie y\) (\cref{prop:closings}(3)). At \(k=5\) and length three, the \(240\)
+collapse derivations, read at the fifth powers, give the pair. At the other pairs, the equivalence gives the pair or its
+reversal, and from the reversal the rules derive the pair. (3) Two elements of \(G\) with equal \(p\)-th powers have
+equal lengths and equal images in \(G_0\) (\cref{lem:roots}(1,4)), so they are equal. \(\Theta_p\) is
+\cref{lem:thetan}. At three copies and odd length, the argument is the same, with \cref{lem:roots}(2).
+(4) The closure with the premise finds the \(13{,}830\) derivations. At the \(438\) others, the group of
+\(\mathrm{Q}_6\) modulo the pair (\cref{hyp:group}(2)) acts on \(7\) to \(15{,}000\) cosets with the letters apart.
+\end{proof}
+
+The models \(\Theta_n\) show that the cancellation of \(p\) copies is not a derived rule (\cref{prop:carries}(3)). Let \(a\),
+\(b\), \(c\) be the generators \(s_x\), \(s_y\), \(s_z\) of \(\Z_3*\Z_3*\Z_3\) (\cref{lem:roots}).
+
+\begin{metatheorem}[the models \(\Theta_n\)]\label{lem:thetan}
+Let \(n\ge5\) be prime to six, and let \(\Theta_n\) be \(G_0\) modulo \((xyz)^{2n}\). Beside the length, \(\Theta_n\) is a
+model of the prelude, and in it \((xyz)^2\) has order \(n\).
+\end{metatheorem}
+
+\begin{proof}
+By \cref{lem:roots}(1), \(xyz\) is \((a^{-1}c^{-1}a^{-1},\tau_y)\) and \((xyz)^{2n}=(ca)^{-3n}\); its conjugates by \(S_3\)
+are the \((uv)^{-3n}\) at the six ordered pairs of generators, so \(\Theta_n=K_n\rtimes S_3\) with
+\(K_n=\langle a,b,c\mid a^3,b^3,c^3,(ab)^{3n},(bc)^{3n},(ca)^{3n}\rangle\). As a quotient of \(G_0\) it holds the six
+clauses, so beside the length it holds the prelude (\cref{thm:presentations}(4)). \(K_n\) is the fundamental group of the
+triangle of groups with vertex groups \(D_{ab}=\langle a,b\rangle\), \(D_{bc}\), \(D_{ca}\), each
+\(\langle u,v\mid u^3,v^3,(uv)^{3n}\rangle\), the rotation group of the tiling of the hyperbolic plane by triangles of
+angles \(\pi/3\), \(\pi/3\), \(\pi/(3n)\); edge groups \(\langle a\rangle\), \(\langle b\rangle\), \(\langle c\rangle\); and
+trivial face group. Colour the vertices of the tiling with three colours so that each triangle has one vertex of each,
+and let \(a\) and \(b\) be the rotations by \(2\pi/3\) about the vertices \(p_a\), \(p_b\) of one triangle, of the first two
+colours. The stabilizers of \(p_a\) and \(p_b\) are \(\langle a\rangle\) and \(\langle b\rangle\), so \(g\langle a\rangle\mapsto
+g\,p_a\), \(g\langle b\rangle\mapsto g\,p_b\) and \(g\mapsto g\,[p_a,p_b]\) identify the graph of the cosets of \(\langle
+a\rangle\) and \(\langle b\rangle\) in \(D_{ab}\), the cosets \(g\langle a\rangle\) and \(g\langle b\rangle\) joined by the
+element \(g\), with the graph of the vertices of the first two colours and the edges between them: the tiling by
+\(6n\)-gons, three at each vertex, round the vertices of the third colour, whose shortest cycles are its faces. The angle
+of the triangle of groups at a corner is \(2\pi\) divided by the girth of the coset graph there \cite{Stallings1991}, so
+each corner has angle \(\pi/(3n)\); the angles sum to \(\pi/n<\pi\), so the triangle of groups is nonpositively curved and
+developable, its vertex groups embedded in \(K_n\) \cite{Stallings1991}, \cite[II.12]{BridsonHaefliger1999}. As \(D_{ca}\)
+embeds, \(ca\) has order \(3n\), so \((xyz)^2\) has order \(n\).
+\end{proof}
+
+What the prelude does not carry back are the metatheorems that are true in \(\mathrm{Q}_6\) but fail in a model with the
+letters apart. There are six of them: that \(x\) and \(xxx\) are apart; that \(yyy\) and \(zxz\) are apart; that \(xxz\)
+closes at no \(k\); the periods of the words modulo \(L\); that \(x^3\) and \(z^2\) satisfy no relation of equal length
+beyond those of the braid group of three strands; and mirror cancellation. To carry one of them back, one needs a rule
+that \(\mathrm{Q}_6\) satisfies only because its premise holds at no pair of words there (\cref{prob:backward}). An
+apartness with the dual rules does no more:
+
+\begin{metatheorem}[an apartness reaches only collapse forms]\label{prop:apartcollapse}
+Beside \(\mathcal K_{11}\), let \(\#\) hold \(x\#y\) and the duals of the cancellations, of compatibility and of the
+Euclidean rule. That is, \(u\#v\) gives \(\tri{a}{b}{u}\#\tri{a}{b}{v}\) and \(\tri{u}{a}{b}\#\tri{v}{a}{b}\);
+\(\tri{a}{u}{c}\#\tri{a}{v}{c}\) gives \(u\#v\); and \(a\#b\) and \(a\tie c\) give \(b\#c\).
+\begin{enumerate}
+\item Take a derivation of \(u'\#v'\) from \(u\#v\), read it backwards, and replace each step by the rule to which it is
+  dual. The result derives \(u\tie v\) from \(u'\tie v'\) over the eleven rules. So a pair of words with \(u\#v\) has a
+  collapse form.
+\item At words, \(u\#v\) is derived exactly when \(u\,v^{-1}\) is conjugate in \(G\) to \(x\,y^{-1}\). This happens at
+  the \(3\) pairs of letters and at the pairs of lengths \(3\), \(5\) and \(7\) counted in \cref{tab:premise}. The pair \((xxx,yyy)\) has a collapse form over the eleven rules but is not reached, because
+  \(x^3y^{-3}\) has order three.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The proof is by induction on the derivation. The premise \(x\#y\) becomes the target \(x\tie y\), and from
+\(a\tie c\) and \(b\tie c\) the Euclidean rule gives \(a\tie b\). The formalization writes derivations for \(\#\) at the
+five other ordered pairs of letters, at the step across a cube, and at the pair \(xz^4\), \(z^3xz\); these are compiled
+read backwards. (2) The converse of (1) also holds. Take a derivation of \(x\tie y\) from \(u\tie v\) with the premise at
+one leaf, read it from its root to that leaf, and replace each step by its dual; the result derives \(u\#v\) from
+\(x\#y\). The steps on that path are compatibility, a cancellation, or the Euclidean rule beside a congruence of the
+eleven rules, and their duals are rules of \(\#\). Moreover, \(\#\) is symmetric, by its Euclidean rule at \(a\tie a\).
+Each rule of \(\#\) has one premise with \(\#\), so the reading of (1) carries a derivation of \(u\#v\) to one of
+\(x\tie y\) with the premise \(u\tie v\) at one leaf. So \(u\#v\) is derived exactly when such a derivation exists. By
+\cref{hyp:group}(3), this happens exactly when \(x\,y^{-1}\) is conjugate in \(G\) to \(u\,v^{-1}\) or to its inverse.
+The six ratios \(a\,b^{-1}\) are conjugate, so the inverse adds nothing. The counts are read by deciding conjugacy in
+\(G_0\) \cite[Thm.~4.6]{MKS1966}.
+\end{proof}
+
+\subsection{The prelude at a premise}\label{sec:final-known}
+
+Take a premise \(u\tie v\) of two words of equal length that are apart in \(\mathrm{Q}_6\). Where the heap separates the
+pair, whether the prelude derives the collapse is \cref{prob:collapse}. Where the heap identifies the pair, the rules
+need not derive the congruences of the named models that hold it. At nine pairs of length five they do not. This is
+shown by the model \(\Theta\) below.
+
+\begin{metatheorem}[the prelude at a premise of length five, in the model \(\Theta\)]\label{prop:notfinal}
+Let \(a\), \(b\), \(c\) generate the three factors of \(G_0\), and
+\[
+K=\langle a,b,c\mid a^3,\ b^3,\ c^3,\ (ab)^3,\ (bc)^3,\ (ca)^3\rangle,\qquad \Theta=K\rtimes S_3,
+\]
+the quotient of \(G_0\) by the normal closure of \((xyz)^2\).
+\begin{enumerate}
+\item \(\Theta\) beside the length is a model of the prelude with the letters apart.
+\item At length five the model of lengths and vectors identifies \(696\) pairs of distinct elements of \(\mathrm{Q}_6\).
+  \(\Theta\) identifies nine, the pairs within \(\{zzzzz,yxzyx,xyzxy\}\) and its two relabellings, and keeps the other
+  \(687\) apart, among them the eighteen square closings of \cref{prop:closingletters} at length five. \(\Theta\) holds
+  the six closings at the words of three different letters, each a conjugate of \((xyz)^2\).
+\end{enumerate}
+So at each of the nine, the prelude with the pair added derives none of the other \(687\).
+\end{metatheorem}
+
+\begin{proof}
+(1) The proof of \cref{lem:thetan} at \(n=1\) gives \(\Theta=K\rtimes S_3\), which beside the length holds the
+prelude. It maps onto \(\Z_3\times S_3\), where the letters are apart. (2) The six pairs with a fifth power differ in \(G_0\) by a conjugate of a relator of
+\(K\), the three others by a product of two; each of the other \(687\) differences acts nontrivially on the cosets of
+a subgroup of \(K\) of index at most nine.
+\end{proof}
+
+At the six pairs with a fifth power the model that the prelude forces from the pair is \(\Theta\), the normal closure of
+one relator being the kernel of \(G_0\to\Theta\); at the three others it maps onto \(\Theta\), and whether it is
+\(\Theta\) is open.
+
+\begin{metatheorem}[finite and residually solvable models of a separated pair]\label{prop:finitecollapse}\leavevmode
+\begin{enumerate}
+\item Let a model of the prelude on the words be finite modulo \(L\), keep the letters apart, and hold \(u\tie v\) at two
+  words of equal length that the heap separates. Then it has a nonabelian simple section.
+\item Let a model of the prelude on the words have a group modulo \(L\) that is residually solvable, as every solvable
+  group and \(G_0\) are, and let it hold such a \(u\tie v\). Then it identifies the letters. So these models identify the
+  letters at a pair of equal length exactly where the heap separates the pair, at every length. Indeed, a pair that the
+  heap identifies holds in the heap, whose group modulo \(L\) lies in \(S_3\times\Z_6\), with the letters apart.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+Let \(\tau=x^3\),
+\(a=x^4\) and \(s=x^3y^3\) in \(G_0\). The amalgam of \cref{lem:roots} is \(S_3*_{\langle\tau\rangle}\Z_6\) with
+\(S_3=\langle s,\tau\rangle\) and \(\Z_6=\langle x\rangle=\langle a,\tau\rangle\), so its subgroup \(P\) of even \(\lambda\) is
+\(\langle a\rangle*\langle s\rangle\cong\Z_3*\Z_3\), and \(G_0=P\rtimes\langle\tau\rangle\), \(\tau\) fixing \(a\) and inverting
+\(s\); then \(x=a\tau\), \(y=s\,a\,s\,\tau\), \(z=s^2a\,s^2\tau\), \(\lambda(a)=4\), \(\lambda(s)=0\). The heap sends \(a\) to
+\(1\) and \(s\) to a \(3\)-cycle. So for words \(u\), \(v\) of equal length, \(r=u^{-1}v\) lies in \(P\), its exponent sum
+in \(a\) is \(0\) modulo three, and the heap separates the pair exactly when its exponent sum in \(s\) is not. By
+\cref{hyp:group}(1) a model of the prelude on the words that holds \(u\tie v\) is a quotient of \(G\) in which \(r\) is
+trivial.
+
+Work modulo \(L\), in the quotient of \(G_0\) that the model is; let \(A\) be
+the image of \(P\) and \(D\) the normal closure of \(s\) in \(A\), generated by \(s\), \(a\,s\,a^{-1}\) and \(a^2s\,a^{-2}\), all of
+length zero. The normal closure \(W\) of \(a\) in \(P\) is the kernel of the exponent sum in \(s\), and \(r=w\,s^k\) with
+\(w\in W\) and \(3\nmid k\), so \(s^k=w^{-1}\) there and \(A\) is the image of \(W\). So \(A/D'\) is a finite \(3\)-group, hence nilpotent (\(A/D\) is generated by \(a\), and \(D/D'\) by three elements of order dividing three), and it is the normal closure of \(a\), as \(A\) is the image of \(W\); so it is generated by \(a\), since in a nilpotent group a subgroup whose normal closure is the whole group is the whole group. As \(\tau\) fixes \(a\), it acts on \(A/D'\) trivially; as it inverts
+\(s\), the image of \(s\) is its own inverse and, of order dividing three, trivial. So \(D=D'\) is perfect, and it holds
+\(x\,y^{-1}=a\,s^2a^2s^2\); no step so far reads the finiteness of the model. Modulo \(L\) suffices: if \(x=y\,c\)
+with \(c\) a power of \(L\), central, the clause \(z\,x^3\tie x^3y\) gives \(z=y\), and then \(x\,y^3\tie y^3z\) gives
+\(x=y\). (1) If the letters stay apart, \(D\) is finite, perfect and not trivial, so it has a nonabelian simple
+quotient. (2) In a solvable group a perfect subgroup is trivial, and so in a residually solvable one, whose solvable
+quotients each kill it; so \(x\,y^{-1}\) is trivial modulo \(L\), and the letters are equal. \(G_0\) is residually solvable: its subgroup \(F_4\) of
+\cref{tab:subgroups} is free, so residually nilpotent \cite[Ch.~5]{MKS1966}, and \(G_0/F_4\cong\Z_3\times S_3\) is solvable. The heap's group lies in \(S_3\times\Z\), each word read as its
+product and its length, and \(L\) goes to \((1,6)\); so modulo \(L\) it lies in \(S_3\times\Z_6\), which is solvable.
+\end{proof}
+
+\noindent Item (2) is a statement
+about a family of models, which no rule of the prelude selects; the derived rules are those of
+\cref{prop:carries}(4). A finite group of permutations refutes the collapse at \(438\) pairs of five letters
+(\cref{prop:carries}(4)), and each such group is a model of this kind. \Cref{tab:premise} sums up what the pair derives
+and the model it forces.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+length & pairs the heap separates: the collapse; those an apartness reaches (\cref{prop:apartcollapse}) & pairs the heap identifies and \(\mathrm{Q}_6\) separates: the model forced & mirror cancellation; a written context (\cref{prop:mirrorfrag}(4))\\
+\midrule
+three & \(243\) of \(351\): \(240\), derived rules within words of seven letters; three held in a model with the letters apart; \(81\) reached & \(108\): the heap at \(78\), order \(54\) at \(18\), \(162\) at \(9\), not closed at \(3\) & derived at each pair; a context at \(189\) of the \(243\) and \(96\) of the \(108\)\\
+five & \(14{,}283\) of \(21{,}321\): found at \(13{,}830\), within \(17\) letters, refuted by a finite group of permutations at \(438\), open at \(15\), none within \(17\) letters; \(1{,}092\) reached & \(7{,}038\): the heap at \(4{,}143\), order \(54\) at \(948\), \(162\) at \(966\) (lengths and vectors at \(456\)), other finite orders at \(702\), not closed at \(279\), the nine \(\Theta\) identifies among them & fails at a pair (\cref{prop:m882}); a context at \(4{,}719\) of the \(14{,}283\) and \(3{,}294\) of the \(7{,}038\)\\
+seven & \(801{,}867\), in \(67{,}237\) classes: a collapse at \(8{,}885\) through the group reading, a model finite modulo \(L\) at \(216\), the others open; \(11{,}808\) pairs reached & \(400{,}158\): open & open; a context at \(64{,}704\) of the \(400{,}158\)\\
+\bottomrule
+\end{tabular}
+\caption{Separations in collapse form, and the prelude at a premise of two words of equal length. A pair the heap
+identifies has no collapse form. At length five the derivations counted are found by a closure search under the
+rules. At length seven the classes are taken up to relabelling, reversal and exchange of
+the two words, and the collapse is read in the group of \(\mathrm{Q}_6\) modulo the pair (\cref{hyp:group}(2)). At the \(216\) this quotient is finite modulo \(L\) and keeps the letters
+apart.}\label{tab:premise}\label{tab:collapse}
+\end{table}
+
+\subsection{The copy at a premise}\label{sec:copypremise}
+
+Recall that \(s_5(w)\) is the word \(w\) with each letter \(a\) written as \(a^5\). The level map carries the law to the
+fifth powers (\cref{prop:levelmap}). Read at a congruence taken as a premise, it gives the statements below. None of
+them is a rule of the law. Where one of them is derived, it is a derived rule, and no statement of the article assumes
+one.
+
+\begin{definition}[the push, the pull and the twist rules]\label{def:copypremise}
+At two words \(u\) and \(v\), the \emph{push} along \(a\mapsto a^5\) is the statement that \(u\tie v\) gives
+\(s_5(u)\tie s_5(v)\), that is, that \(s_5\) preserves the congruence. The \emph{pull} is the statement that
+\(s_5(u)\tie s_5(v)\) gives \(u\tie v\), that is, that \(s_5\) reflects it. The \emph{copy at a premise} is the two
+together. The \emph{twist rule} at a letter \(a\) is the statement that \(u\tie v\) gives \(\tau_a(u)\tie\tau_a(v)\),
+where the twist \(\tau_a\) exchanges the two letters other than \(a\) in a word.
+\end{definition}
+
+For example, the push at \(u=xyx\), \(v=zyz\) is the rule \(xyx\tie zyz\Rightarrow x^5y^5x^5\tie z^5y^5z^5\), and the
+twist rule at \(x\) there is \(xyx\tie zyz\Rightarrow xzx\tie yzy\).
+
+\begin{metatheorem}[what the prelude carries along the copy]\label{prop:copypremise}\leavevmode
+\begin{enumerate}
+\item \emph{The twist rules.} The twist rule of each letter holds over the prelude.
+\item \emph{A derived congruence.} Each of the eleven rules, read at the level \((x^5,y^5,z^5)\), is a theorem of the
+  prelude. So a derivation read at that level is a derivation: it is the derivation, one closed term over the rules with
+  the letters as variables, applied at the level to those theorems (M2). The push therefore holds at each derived
+  \looseness=-1 congruence, by one application at the level, with no induction.
+\item \emph{Within equal lengths.} At two words \(u\) and \(v\) of equal length, \(s_5(u)\tie s_5(v)\) and
+  \(\bar u\tie\bar v\) give each other, at each written pair by a derivation. So there the pull at \((u,v)\) is mirror
+  cancellation, and the push at \((u,v)\) is the pull at \((\bar u,\bar v)\). At each written pair of equal length, the
+  push, the pull and mirror cancellation are therefore one statement, which is a schema (\cref{prob:mirror}). It holds at
+  length three (\cref{prop:carries}(2)) and fails at length five, in the model of \(882\) elements (\cref{prop:m882}).
+\item \emph{Across lengths.} The pull fails: \(\mathcal H_{10}\) (\cref{rem:prelude}) holds the prelude, identifies \(x^5\)
+  with \(x^{15}\), and keeps \(x\) and \(xxx\) apart. The push holds in every heap \(\mathcal H_{2k}\) and in every model
+  that identifies its letters, and at a premise between two powers of one letter it is a derived rule. It does not hold
+  at every pair of words of two lengths, since a congruence across two lengths can force a model with \(L\) of infinite
+  order (\cref{rem:twolengths}).
+\item \emph{Three models.} The three models of \cref{app:models} keep the letters apart. On thirteen points,
+  the push, the pull and the mirror fail within equal length. With \(L\) of order four, the push and the pull hold at
+  every pair, and the mirror fails across lengths. In \(\mathrm{SL}(3,\mathbb{F}_{19})\), the mirror holds, and the push
+  and the pull fail across lengths.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) We use conjugation as defined in \cref{lem:general}(S3). The cube \(c=\tri{a}{a}{a}\) conjugates \(a\) to itself, by
+the nesting, and it conjugates each other letter to its image under \(\tau_a\), by the cube clause at \(\tau_a(b)\) read
+from right to left. If \(c\) conjugates \(p\), \(q\) and \(r\) to \(p'\), \(q'\) and \(r'\), then it conjugates
+\(\tri{p}{q}{r}\) to \(\tri{p'}{q'}{r'}\) (\cref{lem:general}(S3)). So \(c\) conjugates \(u\) and \(v\) to
+\(\tau_a(u)\) and \(\tau_a(v)\), along their writing. From \(u\tie v\) we get
+\(\tri{\tau_a(u)}{c}{c}\tie\tri{c}{u}{c}\tie\tri{c}{v}{c}\tie\tri{\tau_a(v)}{c}{c}\), and the cancellation behind along
+\(c\,c\) gives \(\tau_a(u)\tie\tau_a(v)\).
+(2) The five rules that name no letter are their own reading at the level, and the six cube clauses there are theorems
+(\cref{prop:levelmap}(1)).
+(3) The congruence \(s_5(q)\,\bar q\,w\tie L^{|q|}\,w\) is a derivation at each written word \(q\)
+(\cref{prop:carries}(2)). At \(q=u\) and \(q=v\) of equal length, the two right sides are one word. From
+\(s_5(u)\tie s_5(v)\), compatibility and these two congruences give
+\(\tri{s_5(v)}{\bar u}{\bar u}\tie\tri{s_5(u)}{\bar u}{\bar u}\tie\tri{s_5(v)}{\bar v}{\bar u}\), and the cancellation
+through the middle place gives \(\bar u\tie\bar v\). From \(\bar u\tie\bar v\), the same congruences give
+\(\tri{s_5(u)}{\bar u}{\bar u}\tie\tri{s_5(v)}{\bar u}{\bar u}\), and the cancellation behind gives
+\(s_5(u)\tie s_5(v)\).
+(4) In \(\mathcal H_{2k}\), \(s_5\) multiplies the length by five, so the pull holds across lengths exactly when
+\(5\nmid k\), and the push holds at every pair. In a model that identifies its letters, every word is congruent to the
+power \(a^n\) of one letter, where \(n\) is its length, and the push holds there too: from \(a^n\tie a^{n+d}\), \(a^d\)
+is a neutral (\cref{rem:twolengths}), and this gives \(a^{5n+5d}\tie a^{5n}\). For the last claim, read through
+\cref{hyp:group}, let the model \(G/N\) forced by a congruence across two lengths have \(L\) of infinite order, as at
+\(h^{10}w\tie L^8w\) of \cref{rem:twolengths}. Then \(N\) meets \(\langle L\rangle\) in the unit, so the length is a
+homomorphism \(\lambda\) on the image \(N_0\) of \(N\) in \(G_0\), and \(\lambda\) is not zero. The map \(s_5\) is an
+endomorphism of \(G\), and on \(G_0\) it is the automorphism of order two that inverts the letters
+(\cref{prop:scale}(2)). Suppose that the push held at every pair of two lengths. Since every element of \(N_0\) is a
+quotient of images of pairs of words, \(s_5\) would carry \(N_0\) into itself with \(\lambda\circ s_5=5\lambda\). Then
+\(\lambda=\lambda\circ s_5^2=25\lambda\), and \(\lambda\) would be zero.
+(5) is computed in \texttt{models.py}, on the data of \cref{app:models}.
+\end{proof}
+
+At equal length, the reversal of a premise and the congruence of its images give each other, by (3), so there the mirror
+at a premise and the copy are one statement (\cref{prop:mirrorfrag}). Across lengths they part: the heap of (4) is closed
+under reading backwards, and it fails the pull.
+
+\subsection{Reading backwards, and the mirror at a premise}\label{sec:core-posits}
+
+Reading backwards carries each derivation to a derivation, with no induction. A derivation is one closed term over the
+rules, with its operation a variable. Read at the reversed operation, it is that term applied to the rules read
+backwards, and each of these is a rule or a theorem (\cref{cor:behind}, \cref{rem:patterns}(2)). At a congruence taken
+as a premise, however, the \emph{mirror}, the statement that \(u\tie v\) gives \(\bar u\tie\bar v\), is not a theorem of
+the prelude. It fails across two lengths in the model of \cref{app:models} whose \(L\) has order four. It fails within
+equal length both in the model by permutations of thirteen points (\cref{prop:copypremise}(5)) and in the models of
+\(882\) elements of \cref{prop:m882}, which are quotients of \(G_0\) in which mirror cancellation fails at a pair of
+length five. These models hold the prelude. A gluing is read over the prelude (\cref{def:assembly}), so in a gluing the
+mirror at a premise can fail, both within equal lengths and across lengths. The heaps \(\mathcal H_m\) hold it at every
+premise. At a premise, the mirror is derived wherever a written context carries it (\cref{prop:mirrorfrag}).
+The rest is \cref{prob:mirror}, and no statement assumes it.
+
+\begin{metatheorem}[the reversal of a premise, where a written context carries it]\label{prop:mirrorfrag}
+Let \(u\tie v\) be a premise. Its reversal \(\bar u\tie\bar v\) follows in each of these cases:
+\begin{enumerate}
+\item when \(u\) and \(v\) are palindromes, since it is then the premise itself;
+\item when \(u\) and \(v\) are self-dual at one letter \(a\), that is, kept by \(\iota_a\), at each written pair. There,
+  reading backwards is the twist at \(a\), which conjugation (S3) carries, at each pair by the same derivation; this is a
+  schema;
+\item when \(u\) and \(v\) have the same length and \(s_5(u)\tie s_5(v)\) holds as well, where \(s_5\) writes each letter
+  \(a\) as \(a^5\) (\cref{prop:copypremise}(3)); this is a schema;
+\item when a written context \(a\,\cdot\,b\), with \(a\) and \(b\) strings of the same parity, and a written string \(r\)
+  of even length give \(a\,u\,b\tie\bar u\,r\) and \(a\,v\,b\tie\bar v\,r\), or the same with \(\bar u\) and \(\bar v\)
+  exchanged; this is a schema. Such a context exists exactly when, in the group \(G_0\) of \(\mathrm{Q}_6\) modulo \(L\),
+  \(\bar u\,\bar v^{-1}\) is conjugate to \(u\,v^{-1}\), or, when \(u\) and \(v\) have the same length, to its inverse.
+  Case (2) is the context of the cube of \(a\), and case (1) needs no context.
+\end{enumerate}
+Among the relabellings of the letters there is no other case, because a rotation of the letters keeps no term. The pairs
+of equal length, apart in \(\mathrm{Q}_6\), at which a context as in (4) exists are counted at lengths three, five and
+seven in \cref{tab:premise}.
+\end{metatheorem}
+
+\begin{proof}
+(1) is clear. (2) Apply conjugation (S3) at each compound term, and then its second part, at each pair by the same
+derivation; this is the instance of (4) whose context is the cube. (3) is \cref{prop:copypremise}(3). (4) Compatibility
+in the middle place, used once if \(a\) and \(b\) are words and twice if they have even length, carries the premise to
+\(a\,u\,b\tie a\,v\,b\). The two given congruences turn this into \(\bar u\,r\tie\bar v\,r\), and right cancellation
+along \(r\) gives \(\bar u\tie\bar v\). In the exchanged case, the same steps give \(\bar v\tie\bar u\). Read in the
+group, the two congruences say that \(a\,(u\,v^{-1})\,a^{-1}=\bar u\,\bar v^{-1}\), or \(\bar v\,\bar u^{-1}\) in the
+exchanged case. Conversely, let \(a\) be a string whose image conjugates \(u\,v^{-1}\) to \(\bar u\,\bar v^{-1}\), or to
+its inverse in the exchanged case, with each inverse letter written as its fifth power and the identity as \(L\). Let
+\(b\) be a string whose image is \((a\,u)^{-1}\bar u\), or \((a\,u)^{-1}\bar v\) in the exchanged case, up to a power of
+\(L\). This \(b\) has the parity of \(a\), since \(u\), \(v\) and their reversals have odd length. Let \(r\) be a power of
+\(L\) that makes the lengths agree. Then \(a\,u\,b=\bar u\,r\) and \(a\,v\,b=\bar v\,r\) hold in \(\mathrm{Q}_6\), or the
+same with \(\bar u\) and \(\bar v\) exchanged; the exchanged case arises when \(u\) and \(v\) have the same length. So
+each is a derivation of \(\mathcal K_{11}\) (\cref{prop:carries}(1)). Conjugacy in the amalgam \(G_0\) is decided by
+cyclic reduction \cite{MKS1966}.
+\end{proof}
+
+\begin{metatheorem}[the models of \(882\) elements]\label{prop:m882}
+Let \(E(7)=G_0/[F_4,F_4]F_4^7\), with layer \(M/7M\cong\mathbb F_7^4\), where \(M=F_4/[F_4,F_4]\cong\Z^4\)
+(\cref{prop:ecover}(1), \cref{rem:three}).
+\begin{enumerate}
+\item On \(M/7M\) the host step \(c\) satisfies \(1+c+c^2=0\); its eigenspaces for \(2\) and \(4\) have order \(49\),
+  are the only normal subgroups of order \(49\) of \(E(7)\) in its layer, and \(\varphi\) exchanges them.
+\item With \(N\) the preimage in \(G_0\) of either, \(G_0/N\), of \(882\) elements, beside the length holds the prelude
+  with the letters apart.
+\item Mirror cancellation fails there at length five, in opposite directions in the two models: in one, \(xxxxy\) and
+  \(yzxxz\) are apart and their mirrors \(yxxxx\) and \(zxxzy\) equal; in the other, the reverse.
+\item For a written string \(r\) of even length: where \(u\tie v\) holds and \(\bar u\tie\bar v\) does not, \(r\,u\tie
+  r\,v\) holds and \(\bar u\,\bar r\tie\bar v\,\bar r\) does not; where \(s_5(p)\tie s_5(q)\) holds and \(p\tie q\) does
+  not, \(s_5(r\,p)\tie s_5(r\,q)\) holds and \(r\,p\tie r\,q\) does not. So both forms of the mirror fail at every odd
+  length from five on; at length three both are derived (\cref{prop:carries}(2)).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+\(G_0/N\) is a quotient of \(G_0\), so beside the length it holds the prelude (\cref{thm:presentations}(4)). The
+subgroups of (1) are computed by linear algebra over \(\mathbb F_7\), as the subspaces of \(M/7M\) kept by \(G_0/F_4\),
+and the pairs of (3) by normal forms in \(G_0/N\) (\texttt{m882.py}). (4) Compatibility carries a congruence to the
+same with \(r\) in front, and right cancellation along \(\bar r\), or left cancellation along \(r\), carries it back.
+\end{proof}
+
+That the derived congruence as a whole is closed under reversal, beyond each derivation read backwards, is a statement
+about every derivation at once. It is a metatheorem, not a theorem of the kernel.

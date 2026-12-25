@@ -1,0 +1,50 @@
+% Environments and macros of the article.
+\usepackage{aliascnt}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}\newtheorem{lemma}[lemma]{Lemma}\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}\newtheorem{proposition}[proposition]{Proposition}\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}\newtheorem{corollary}[corollary]{Corollary}\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}\newtheorem{conjecture}[conjecture]{Conjecture}\aliascntresetthe{conjecture}
+\newaliascnt{computation}{theorem}\newtheorem{computation}[computation]{Computation}\aliascntresetthe{computation}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}\newtheorem{definition}[definition]{Definition}\aliascntresetthe{definition}
+\newaliascnt{example}{theorem}\newtheorem{example}[example]{Example}\aliascntresetthe{example}
+\newaliascnt{remark}{theorem}\newtheorem{remark}[remark]{Remark}\aliascntresetthe{remark}
+\newaliascnt{question}{theorem}\newtheorem{question}[question]{Question}\aliascntresetthe{question}
+\crefname{computation}{Computation}{Computations}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{question}{Question}{Questions}
+\newaliascnt{problem}{theorem}\newtheorem{problem}[problem]{Problem}\aliascntresetthe{problem}
+\crefname{problem}{Problem}{Problems}
+\newaliascnt{hypothesis}{theorem}\newtheorem{hypothesis}[hypothesis]{Hypothesis}\aliascntresetthe{hypothesis}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\newaliascnt{metatheorem}{theorem}\newtheorem{metatheorem}[metatheorem]{Metatheorem}\aliascntresetthe{metatheorem}
+\crefname{metatheorem}{Metatheorem}{Metatheorems}
+\newaliascnt{derivedrule}{theorem}\newtheorem{derivedrule}[derivedrule]{Rule}\aliascntresetthe{derivedrule}
+\crefname{derivedrule}{Rule}{Rules}
+
+
+
+% words and congruences
+\newcommand{\tri}[3]{[#1\,#2\,#3]}                      % the act
+\newcommand{\cx}{x}                                    % the letters, the constants of the signature; a frame is written (X,Y,Z)
+\newcommand{\cy}{y}
+\newcommand{\cz}{z}
+\newcommand{\tie}{\sim}                                 % the congruence
+\newcommand{\cen}{\delta}                               % the centre (a step, not a word)
+\newcommand{\lap}{{\delta^{3}}}                           % the lap
+\newcommand{\rs}{\rho}                                  % a right step of the centre
+\newcommand{\dual}[1]{#1^{*}}                           % the duality of a frame
+\newcommand{\decl}[1]{\texttt{#1}}                      % a Lean declaration
+\newcommand{\M}{B_3^{*}}                                % the dual braid monoid of three strands
+\newcommand{\Bthree}{B_{3}}
+\newcommand{\Bfour}{B_{4}}
+\newcommand{\standing}[1]{\par\noindent\emph{Standing assumption:} #1\par}  % the rules a section assumes unless a statement names others
+\newcommand{\Atilde}{\tilde A_{2}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+% the public repository of the Lean sources and the checks
+\newcommand{\coderepo}{\url{https://github.com/agoru/kernel}}

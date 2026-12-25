@@ -7,9 +7,9 @@ public import NF3Steps
 /-!
 # The moves of the presentation are ties: the one-step part of Move3 that the bridge reads
 
-Not kernel. `lean/steps/` holds exactly the one-step theorems that `lean/bridge/` imports or that the article cites,
+Not kernel. `lean/steps/` holds exactly the one-step theorems that `lean/bridge/` imports,
 with the one-step theorems and definitions they use; here those of the part of `Move3` that the kernel leaves out.
-Each rests on a least predicate classed `ONESTEP` by `lean/axioms/AuditDeep.lean`: `Move`, which carries an
+Each rests on a least predicate whose induction goes one step at a time: `Move`, which carries an
 exchange into the third place of an act, one act at a time.
 
 - `Move`: the least relation that holds the exchanges of the front pairs and of the back pairs (`FPair`, `BPair` of
@@ -21,8 +21,8 @@ exchange into the third place of an act, one act at a time.
 What is not here is the reading of the presentation itself, that equal evaluations of two right combs are joined by
 moves; it is the definition of a presented monoid, read through the places, and the bridge reads it.
 
-Under `prelude`, no inductive type, no recursor, no axiom. Imported by `lean/bridge/` alone, outside
-`lean/steps/`, and never by `lean/ternary/` or `lean/letters/`, whose files import only files of their own folder
+Under `prelude`, no inductive type declared, no recursor named, no axiom. Imported by `lean/bridge/` alone, outside
+`lean/steps/`, and never by `lean/ternary/`, whose files import only files of their own folder
 (`lean/check.sh` checks both).
 -/
 
@@ -73,7 +73,7 @@ theorem joined_meet {s a c : Word} (h : Joined x y z s a) (k : Joined x y z s c)
 theorem joined_move {u v : Word} (h : Move x y z u v) : Joined x y z u v := fun _ _ _ g => g h
 
 /-- two words tied to joined words are tied -/
-theorem tied_of_joined {u v C D : Word} (hu : TTie x y z u C) (hv : TTie x y z v D) (h : Joined x y z C D) :
+theorem tied_of_joined {u v Ch D : Word} (hu : TTie x y z u Ch) (hv : TTie x y z v D) (h : Joined x y z Ch D) :
     TTie x y z u v :=
   ttrans hu (ttrans (joined_tie h) (tback hv))
 

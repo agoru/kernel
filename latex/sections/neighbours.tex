@@ -1,0 +1,189 @@
+\section{Neighbouring laws}\label{app:neighbours}
+
+This appendix reads three laws near the prelude: the cube law, which states one word at a time what the prelude states
+at every word; the sixth-power law, with no cancellation; and the twin law, with the cube on the other side. No result
+over the prelude rests on them. The proofs are sketches.\looseness=-1
+
+\subsection{The cube law}
+
+\begin{remark}[the cube law]\label{rem:cubelaw}\label{app:listings}\label{sec:cubelawapp}
+Read as a law of their own, the twenty-one rules of \cref{thm:prelude}(1) form the \emph{cube law} \(\mathcal C\), which
+makes the nesting and the cancellation one word at a time.
+\begin{enumerate}
+\item At written words the two laws derive the same congruences and the same derived rules with written premises:
+  associativity with \(\tri{c_1}{c_2}{c_3}\) in the middle follows from associativity at \(c_1\), \(c_2\), \(c_3\) by
+  three nestings, so at each written word it follows from the nesting at the letters, a schema, and at
+  \(\tri{a}{a}{a}\) and \(a^5\) it is a theorem; the cancellation along a written context follows from those along a
+  doubled letter by four derived rules. At every word at once each needs an induction on terms. A level of the cube law
+  is a substitution at which its eighteen rules hold (the nesting at its letters, its six clauses in front, its six
+  cancellations along a doubled letter), and the cubes and the fifth powers are levels of it, by the above and by
+  derivations over the twenty-one rules (\cref{app:formal}).
+\item It has more models. \(\Z_9\), with the letters \(0\), \(3\), \(6\) and \(\tri{u}{c}{w}=u+2c+w\), holds every rule of
+  the cube law, with the reading backwards and the copies, and fails associativity at \(a=b=d=e=0\), \(c=1\), a value no
+  word writes.
+\item Its five parts, the congruence, the cube clauses, the nesting at the letters, the cancellations along a doubled
+  letter and the Euclidean rule, each fail alone in a model of the others: \(\mathrm{Q}_6\) with \(x\tie y\); plain
+  strings; \(\Z_9\) with the letters \(1\), \(4\), \(7\); one more element as the value of every compound term; and
+  \(\lvert u\rvert\le\lvert v\rvert\). The nesting at the letters does not follow even with the sixth-power relation,
+  the twin clauses, (D), (D\('\)) and the twelve congruences of \cref{prop:xpres}: equal shapes of bracketing keep
+  \(\tri{\tri{a}{a}{a}}{a}{a}\) and \(\tri{a}{\tri{a}{a}{a}}{a}\) apart.
+\item (D\('\)) does not follow from (D) and the rest (\cref{thm:lawclasses}(3)). (D) follows from (D\('\)) and the rest
+  at each pair of written words, carrying \(c^6\) across \(u\) and cancelling behind four times, but not at bare
+  variables: the \emph{model of the first letter} holds every other rule at a substitution whose words begin with one
+  letter. The one-load statement
+  \(\tri{\tri{x}{b}{c}}{d}{x}\tie\tri{x}{\tri{b}{c}{d}}{x}\tie\tri{x}{b}{\tri{c}{d}{x}}\) at one letter gives, with the
+  cube law, associativity at every term, and fails in \(\Z_9\) at \(b=d=0\), \(c=1\). One link of associativity at every
+  term gives the other; full associativity gives the middle cancellation (S4) at a letter, not a rule of the cube law;
+  the nesting at two letters re-brackets them with a term that is not a letter in the middle place.
+\item \emph{Twelve rules at three typings.} The \emph{base} is the congruence with the cancellations along \(xx\) in front
+  and \(yy\) behind, each with the Euclidean rule; the \emph{triplet} at a typing \((X;Y,Z)\) is the nesting at \(X\)
+  from both sides with the clause \(\tri{Z}{X}{\tri{X}{X}{w}}\tie\tri{X}{X}{\tri{X}{Y}{w}}\). The base and the triplets
+  at \((x;y,z)\), \((y;x,z)\), \((z;x,y)\) are twelve rules that give the cube law and are theorems of it, and each fails
+  alone in a model of the other eleven: \(\{0,1\}\), the operation \(1\) when a place is \(1\), \(x=z=1\), \(y=0\); the
+  last place; \(S_5\) with \(x=(2\,3\,4\,5)\), where \(z\,xxx\tie xxx\,y\) fails alone at \(y=(1\,2\,5\,3)\),
+  \(z=(1\,4\,3\,5)\), \(z\,yyy\tie yyy\,x\) at \(y=(2\,3\,5\,4)\), \(z=(2\,5\,3\,4)\), and \(y\,zzz\tie zzz\,x\) at
+  \(y=(1\,2\,4\,3)\), \(z=(1\,3\,5\,4)\); the \emph{odd pairs} \((n,t)\) of an odd number and a transposition of \(S_3\),
+  adding the numbers and composing the transpositions, \(a\) read as \((3,t_a)\), with the operation moved to \((1,t_z)\) at
+  the one triple \(((1,t_x),(1,t_y),X)\), or at \((X,(1,t_x),(1,t_y))\), for the nesting from the left or the right at a
+  letter \(X\); and \(\mathrm{Q}_6\) with \(x\tie y\). Under the map \(g\) of typings that turns the letters and
+  reads the operation backwards, of order six, three typings in a row with the base give the clause of the next typing and the next cancellations, and six steps
+  return to the first; one typing does not give the next, nor two the third, and the three typings of \(g^2\) do not give
+  the cube law. \(S_4\), with \(x\), \(y\), \(z\) sending \(0,1,2,3\) to \(1,2,3,0\), \(1,3,0,2\) and \(3,2,0,1\), holds
+  \(z\,xxx\tie xxx\,y\), \(x\,yyy\tie yyy\,z\), \(y\,zzz\tie zzz\,x\) and fails the other three clauses.
+\item \emph{Thirteen and eleven rules.} Thirteen of the twenty-one rules derive the other eight: the Euclidean rule, the
+  congruence, the six nestings, \(z\,xxx\tie xxx\,y\), \(x\,yyy\tie yyy\,z\) and \(x\,zzz\tie zzz\,y\) in front of every
+  word, (D) along \(xx\) and (D\('\)) along \(yy\). The \emph{listing in eleven} is the congruence, the six nestings, the
+  clauses \(z\,xxx\tie xxx\,y\) and \(x\,yyy\tie yyy\,z\) in front of every word, the rule that \(x^6u\tie y^6v\) gives
+  \(u\tie v\), and the cancellation behind along \(yy\) with the Euclidean rule folded in; each is a theorem of the cube
+  law and fails alone in a model of the other ten, and the eleven derive the twenty-one (\cref{prob:cubetie}(2)).
+\end{enumerate}
+Over the prelude each rule above is an instance or a theorem, and no result over the prelude rests on the cube law.
+\end{remark}
+
+\subsection{The sixth-power law}
+
+\begin{definition}[the sixth-power law]\label{def:sixthlaw}
+The \emph{sixth-power law} at \((X,Y,Z)\) is derived by (form) and (TA) of \cref{thm:prelude}(1), the six cube clauses
+(SD) in front of every word, the six behind every word, \(\tri{\tri{w}{b}{a}}{a}{a}\tie\tri{\tri{w}{a}{a}}{a}{\tau_a(b)}\),
+and \(X^6\,w\tie Y^6\,w\tie Z^6\,w\), \(w\,X^6\tie w\,Y^6\tie w\,Z^6\) at every word. It has no cancellation: every rule
+but the Euclidean rule and compatibility is an identity.
+\end{definition}
+
+The prelude derives every rule of the sixth-power law (\cref{cor:behind,cor:square}), and the two derive the same
+congruences at the letters (\cref{thm:lawclasses}(1)); the sixth-power law has more models, among them the relation that
+identifies every two compound words.
+
+\subsection{The twin law and cancellativity}\label{sec:meet}
+
+\standing{the monoids \(\mathrm{Q}_6\), \(\mathrm{Tw}\), \(\mathrm{X}\) and their models, read by \(\models\); a derivation names its theory.}
+
+A letter \(b\) can pass a letter \(a\), turning into \(c=\tau_a(b)\), in four ways: past a letter, \(a\,b\tie c\,a\), the
+fold; past a cube, \(aaa\,b\tie c\,aaa\), the cube clauses; a cube past a letter, \(a\,bbb\tie c^3\,a\), the twin
+clauses; and a cube past a cube, which both give. This subsection compares the cube and the twin clauses as monoids on
+strings; none of its statements is a congruence of the kernel or is used by one.\looseness=-1
+
+\begin{definition}[the twin and the intersection]\label{def:twin}
+The \emph{twin monoid} is \(\mathrm{Tw}=\langle x,y,z\mid a\,b^3=c^3\,a,\ x^6=y^6=z^6\rangle^+\), at every letter \(a\) and
+other letter \(b\). The \emph{intersection} \(\mathrm{X}\) is equality both in \(\mathrm{Q}_6\) and in \(\mathrm{Tw}\), a
+congruence on strings.
+\end{definition}
+
+For a string \(w=a_1\cdots a_n\), let \(\pi(w)=\tau_{a_1}\cdots\tau_{a_n}\); the \emph{crossing map} is
+\(\chi(w)=b_1\cdots b_n\), \(b_i=\pi(a_1\cdots a_{i-1})(a_i)\), each letter twisted by those before it.
+
+\begin{metatheorem}[the crossing map on the monoids]\label{prop:chi}\leavevmode
+\begin{enumerate}
+\item \(\chi\) is an involution on the strings of each length, and it carries equality in \(\mathrm{Q}_6\) onto equality
+  in \(\mathrm{Tw}\) and back, at every length. It is not a map of monoids.
+\item \(\mathrm{Q}_6\) and \(\mathrm{Tw}\) are neither isomorphic nor anti-isomorphic.
+\item \(\mathrm{Tw}\) is cancellative on both sides, and so is \(\mathrm{X}\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}[Sketch]
+(1) \(\chi(uv)=\chi(u)\cdot\pi(u)(\chi(v))\), and \(\chi(b\,aaa)=b\,ddd\), \(d=\tau_b(a)\), so each step goes to a step;
+\(\pi(\chi(w))=\pi(w)^{-1}\). (2) \(\mathrm{Tw}\) keeps the number of each letter modulo three, \(\mathrm{Q}_6\)
+does not. (3) Cancel in \(\mathrm{Q}_6\) and carry through \(\chi\) (\cref{thm:lawclasses}(2)).
+\end{proof}
+
+\begin{remark}[the crossing map in general]\label{rem:chigeneral}
+For a quandle \(Q\) and \(k\ge1\), \(\chi\) carries equality in \(M_k(Q)=\langle Q\mid b\,a^k=a^k\tau_a(b),\
+a^{2k}=b^{2k}\rangle^+\) onto equality in \(\mathrm{Tw}_k(Q)=\langle Q\mid a\,b^k=\tau_a^{-1}(b)^k\,a,\
+a^{2k}=b^{2k}\rangle^+\) when every \(\tau_a^{k+1}\) is the identity and \(\tau_a^{2k}\) one permutation, for an
+involutory quandle when \(k\) is odd (checked at \(k=5\) over the transpositions of \(S_4\), \(S_5\) and the dihedral
+quandle of order five; no such map at \(k=2\), \(4\)). It is the guitar map of the Yang--Baxter equation
+\cite[Definition~6.1]{LebedVendramin2017}. For an involutory quandle and odd \(k\), with \(\pi\) read in \(\Pi\),
+\(\Psi(w)=(\eta(\chi(w)),\pi(w),|w|)\) with \(\eta(b)=s_b^{-1}\) (\cref{thm:quandlemonoids}), so \(\mathrm{Tw}_k(Q)\) keeps the number of each letter modulo \(k\) and cancels where
+\(M_k(Q)\) does. In the kernel \(\chi\) is read instance by instance: each twin step on five and seven letters is one cube
+clause or sixth-power relation, \(\chi\) is reading backwards at the \(36\) strings of two and three letters, and each
+written derivation on strings but those behind a word is carried to the twin, a schema. As \(\chi\) maps the classes of each length onto those of \(\mathrm{Tw}\), the two partitions have the same invariants, and in this sense the eleven rules cannot tell the two sides
+apart.
+\end{remark}
+
+Over the cube clauses each of three rules gives the classes of \(\mathrm{Q}_6\): the sixth-power relation, the
+cancellation of a letter at either end, and the rule that identifies the central words of equal length. Over the
+congruence of both monoids the cancellation of a letter gives \(\mathrm{X}\), and the sixth-power relation does not
+(\cref{prop:demand,prop:xpres}).
+
+\begin{metatheorem}[no cancellation from identities]\label{prop:nofree}
+Let a relation be derived by the congruence rules and by identities neither side of which is the bare variable. The terms
+over the three letters and two more, \(g\) and \(h\), modulo the congruence generated by the rules and \(L\,g=L\,h\),
+satisfy each identity, relate \(L\,g\) to \(L\,h\), and keep \(g\) and \(h\) apart. So such rules do not derive the
+cancellation \(L\,g\tie L\,h\Rightarrow g\tie h\) as a rule that holds in every model.
+\end{metatheorem}
+
+\begin{proof}[Sketch]
+No side of a generating pair is \(g\), so no replacement applies to \(g\), and its class is \(\{g\}\).
+\end{proof}
+
+\begin{remark}[the side and the cancellation rules]\label{rem:meetopen}
+The prelude's \emph{side} is the cube clauses, not the twin's nor the intersection's, and its cancellation is a rule
+along any two words, not a result; at the letters the forms give one congruence, the equality of \(\mathrm{Q}_6\).
+\end{remark}
+
+\subsection{The intersection presented, and the three completing rules}\label{sec:xpres}
+
+At length \(9\) the intersection holds twelve congruences, \(bb\,A\,b\,A\tie A\,cc\,A\,c\) and
+\(A\,b\,A\,bb\tie c\,A\,cc\,A\) with \(A=aaa\), one for each letter \(a\), other letter \(b\) and form; each is derived by
+clauses in front and behind once the sixth-power relation is followed by any two words.
+
+\begin{metatheorem}[the intersection presented]\label{prop:xpres}
+Let \(\approx\) be the congruence on strings derived from the cube with the cube, \(aaa\,bbb\approx ccc\,aaa\), the
+sixth-power relation and the twelve congruences, with the cancellation of a letter at either end as a rule. Then
+\(u\approx v\) exactly when \(u\) and \(v\) are equal in \(\mathrm{X}\), at every length.
+\end{metatheorem}
+
+\begin{proof}[Sketch]
+The relations hold in \(\mathrm{Q}_6\) and \(\mathrm{Tw}\), and \(\mathrm{X}\) cancels (\cref{prop:chi}(3)). Conversely,
+\(L\) is central and divides every string, so the monoid embeds in its group \(G'\) \cite{Ore1931},
+\cite[Thm.~1.23]{CliffordPreston1961}. With \(H=\Z_3*\Z_3*\Z_3\), the map \(a\mapsto((s_a^{-1},s_a^{-1}),\tau_a)\) into
+\((H\times_{\Z_3}H)\rtimes S_3\) is constant on the classes of \(\mathrm{X}\), and it is one to one on
+\(G'/\langle L\rangle\): modulo \(L\) the relations present \(K\rtimes S_3\), \(K\) free on nine \(\Z_3\), and the twelve
+congruences cut \(K\) down to \((F\times F')\rtimes\Z_3\), \(F\), \(F'\) free of rank four, matching
+\(H\times_{\Z_3}H\).
+\end{proof}
+
+\begin{metatheorem}[the three completing rules, on strings]\label{prop:demand}\leavevmode
+\begin{enumerate}
+\item Without cancellation and without the sixth-power relation, every relation of the cube clauses, of the twin clauses
+  and of a cube past a cube has two different letters on each side, so each power \(a^n\) is alone in its class.
+\item With the cancellation of a letter, the sixth-power relation follows from the relations of a cube past a cube:
+  \(zzz\,x^6\tie xxx\,yyy\,xxx\tie xxx\,zzz\,yyy\tie zzz\,y^6\), then cancel \(z\) three times; its form in the law is
+  \cref{cor:square}.
+\item Over the cube clauses each of the three rules of \cref{sec:meet} gives the classes of \(\mathrm{Q}_6\) at every
+  length. The sixth-power relation does not give the cancellation as a rule that holds in every model
+  (\cref{prop:nofree}).
+\item Let \(\mathrm{U}\) be equality both in the monoid of the cube clauses and in that of the twin clauses, neither with
+  the sixth-power relation. Over \(\mathrm{U}\) the cancellation of a letter gives \(\mathrm{X}\) at every length, and the
+  sixth-power relation does not: \(496779\) classes at length \(12\) against \(496755\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}[Sketch]
+(3) With the cancellation, the cube clauses give a cube past a cube (\cref{lem:centre}(C1)), hence the sixth-power
+relation by (2); the third rule identifies the central words of one length, among them \(x^6\), \(y^6\), \(z^6\), which
+are one power of \(L\) since \(G_0\) has trivial centre \cite{MKS1966}. So the three rules give the classes of
+\(\mathrm{Q}_6\). (4) \(\mathrm{U}\) lies in \(\mathrm{X}\), which cancels, and holds a cube past a cube and the twelve congruences
+(computed in \texttt{cube.py} to length \(9\)), so with the cancellation it closes to \(\mathrm{X}\) (\cref{prop:xpres}); without it the class
+counts at length \(12\) differ (computed in \texttt{cube.py}).
+\end{proof}

@@ -1,0 +1,150 @@
+\section{The prelude and its derived rules}\label{sec:prelude}
+
+This section defines the kernel and its prelude of eleven Horn rules, states the twenty-one rules that the proofs apply
+(\cref{thm:prelude}), and gives its presentations, classes and groups (\cref{thm:presentations}).
+
+\subsection{The kernel}
+
+\begin{definition}[a term algebra of one ternary operation on three constants (the kernel)]\label{def:words}\leavevmode
+\begin{enumerate}
+\item The \emph{signature} has one sort, one ternary operation, written \(\tri{u}{c}{w}\), and three constants \(\cx\),
+  \(\cy\) and \(\cz\), called the \emph{letters}. The closed terms of this signature are the \emph{words}. Each letter is
+  a word, and \(\tri{u}{c}{w}\) is a word whenever \(u\), \(c\) and \(w\) are words. Every word contains a letter,
+  because the letters are the only constants.
+\item The \emph{duality} \(\iota\) is the involution of the terms with \(\iota\cx=\cz\), \(\iota\cz=\cx\),
+  \(\iota\cy=\cy\) and \(\iota\tri{u}{c}{w}=\tri{\iota w}{\iota c}{\iota u}\). It is an anti-automorphism of the
+  operation, since it reverses the three places.
+\item A \emph{congruence} is an equivalence relation \(\tie\) on words that is compatible with the operation in each of
+  its three places, and \(u\tie v\) says that \(u\) and \(v\) are congruent. Under a set of Horn rules, \(u\tie v\) is
+  \emph{derived} when a finite derivation from the rules reaches the pair. A theorem says that every relation that holds
+  the rules relates its pair.
+\end{enumerate}
+\end{definition}
+
+The kernel assumes the prelude of \cref{sec:signature} on the words of (1). Its \emph{law} is the prelude, read at the
+letters or at a substitution. Its congruence has no rule of closure under \(\iota\) (\cref{thm:prelude}(1)); the ternary
+law of \(\M\), which \cref{sec:dualbraid} reads inside it, adds that rule.
+
+We call \(u\), \(c\) and \(w\) the first, middle and last place of \(\tri{u}{c}{w}\). The \emph{string} of a word is its
+letters in order. Every place holds a word. The operation is read as a TriStar in \cref{sec:core-act}.
+
+\emph{Strings in front of a word and behind it.} For terms \(u_1,\dots,u_{2m}\) and a term \(w\), we write
+\(u_1u_2\cdots u_{2m}\,w\) for the right comb \(\tri{u_1}{u_2}{\tri{u_3}{u_4}{\cdots\tri{u_{2m-1}}{u_{2m}}{w}\cdots}}\),
+and \(w\,u_1u_2\cdots u_{2m}\) for the left comb
+\(\tri{\cdots\tri{\tri{w}{u_1}{u_2}}{u_3}{u_4}\cdots}{u_{2m-1}}{u_{2m}}\). Where a binary semigroup writes a
+product of five elements, \(u_1\cdot u_2\cdot u_3\cdot u_4\cdot w\), the ternary operation writes a comb of two
+operations, with the string in front of \(w\) or behind it:
+\[
+  u_1u_2u_3u_4\,w=\tri{u_1}{u_2}{\tri{u_3}{u_4}{w}},\qquad w\,u_1u_2u_3u_4=\tri{\tri{w}{u_1}{u_2}}{u_3}{u_4}.
+\]
+A string of even length, such as \(b\,a^3\) or
+\(x^6\), can thus stand in front of a word or behind it. A congruence of two such strings \emph{in front of every word}
+is the congruence of their right combs at every term \(w\). For instance, \(b\,aaa\,w\) is
+\(\tri{b}{a}{\tri{a}{a}{w}}\), and \(w\,b\,aaa\) is \(\tri{\tri{w}{b}{a}}{a}{a}\). A string of odd length that stands
+alone is the right comb ending in its last letter; for instance, \(xxxz\,y\) stands for \(\tri{x}{x}{\tri{x}{z}{y}}\).
+Where a statement reads strings as elements of a monoid, it says so, and then it reads no term. For example, the cube
+clause \(z\,xxx\tie xxx\,y\) in front of every word is \(\tri{z}{x}{\tri{x}{x}{w}}\tie\tri{x}{x}{\tri{x}{y}{w}}\) at
+every term \(w\). Up to congruence, the bracketing does not matter. Associativity,
+\(\tri{\tri{a}{b}{c}}{d}{e}\tie\tri{a}{\tri{b}{c}{d}}{e}\), and its second link,
+\(\tri{a}{\tri{b}{c}{d}}{e}\tie\tri{a}{b}{\tri{c}{d}{e}}\) (\cref{def:prelude}, \cref{thm:prelude}(1)), make any two
+bracketings of one string of odd length congruent. They do so by one derivation for each written string, as for the
+\(n\)-ary associativity of Post \cite{Post1940}. Thus \(\tri{\tri{x}{y}{z}}{x}{y}\), \(\tri{x}{\tri{y}{z}{x}}{y}\) and
+\(\tri{x}{y}{\tri{z}{x}{y}}\) are congruent, and the string \(xyzxy\) names their class.
+
+\begin{remark}[the identities of a heap]\label{rem:prelude}
+The identities \(\tri{c}{c}{w}=w\) and \(\tri{w}{c}{c}=w\) are the two Mal'cev identities that make a semiheap a heap
+\cite[Section~2]{ZapataArsiwallaBeynon2022}, and \(\tri{a}{a}{a}=a\) is idempotence. These identities shorten words, and
+the prelude has none of them. Instead it keeps the cancellation rules of the same shape, left and right cancellation,
+together with the cube clause, in which the diagonal \(\tri{a}{a}{a}\) acts (\cref{sec:core-act}).
+
+The heap of a group is the operation \(\tri{u}{c}{w}=uc^{-1}w\). Let \(\Gamma\) be a group with three elements for the
+letters. We read \(\Gamma\) \emph{beside the length} in \(\Gamma\times\Z\), with the letter \(a\) read as \((a,1)\), and
+\emph{beside the length modulo \(m\)} in \(\Gamma\times\Z/m\). For \(m\ge1\), the \emph{heap beside the length modulo
+\(m\)}, written \(\mathcal H_m\), reads a word as a pair. Its first entry is the product in \(S_3\) of the
+transpositions of the letters of the word, with \(x=(2\,3)\), \(y=(1\,3)\) and \(z=(1\,2)\), and its second entry is the
+length of the word modulo \(m\). The heap \(\mathcal H_\infty\) keeps the whole length. On words, \(\mathcal H_N\) and
+\(\mathcal H_{2N}\) agree for odd \(N\), because the sign of the product is the parity of the length. Each of these heaps
+holds the eleven rules with the letters apart (\cref{thm:presentations}(4)).
+\end{remark}
+
+\subsection{Substitutions, typings and their duality}\label{sec:substitutions}
+
+\begin{definition}[three words put for the letters, their roles, and the reversing involution (substitution, typing, duality)]\label{def:substitution}
+A \emph{substitution} is a triple \((X,Y,Z)\) of words put for the three constants \(x\), \(y\), \(z\). It is an
+endomorphism of the term algebra, and it carries every word, and every rule, to its image. Its invertible cases are the
+six relabellings. A \emph{typing} gives \(X\) and \(Z\) the role dual and \(Y\) the role self-dual; a typing is an
+identification. The six orders of three words are their six typings. The \emph{duality} of a typing is the involution
+\(u\mapsto u^*\) of the terms in \(X\), \(Y\), \(Z\) that exchanges \(X\) and \(Z\), keeps \(Y\), and reads every
+triplet backwards: \(\tri{u}{c}{w}^*=\tri{w^*}{c^*}{u^*}\). Read on words, the duality is a relation, because two terms
+may name one word. At the letters it is the duality \(\iota\) of \cref{def:words}, that is, \(u^*=\iota u\). For a
+letter \(a\), we write \(\iota_a\) for the duality of the typing whose self-dual load is \(a\) (\cref{sec:core}). It
+keeps \(a\) and exchanges the two other letters, so that \(\iota=\iota_{\cy}\).
+\end{definition}
+
+\emph{Notation.} We write the letters as \(x\), \(y\), \(z\), and a substitution as \((X,Y,Z)\), where \(X\),
+\(Y\) and \(Z\) stand for any three words. The six orders of the letters are the six relabellings, and they are also the six typings of the
+letters. A \emph{level} is a substitution at which the six cube clauses hold ((M2) of \cref{sec:general}). By (M2), a
+statement made at the letters holds at every level, and a statement that names one substitution says so. The three
+loads of a level have one length, its load length. The non-constant levels fall into three classes according to the
+\emph{residue} of their load length modulo six (\cref{def:cycle}). A subscript that is a number names a scale map,
+\(s_m\colon a\mapsto a^m\) (\cref{sec:cubelaw}), and a subscript that is a letter names a generator \(s_a\) of a free
+product of cyclic groups (\cref{thm:quandlemonoids,lem:roots}). At the letters, \((X,Y,Z)=(x,y,z)\), and the strings of
+the monoids \(\mathrm{Q}_6\) and \(\M\) are written in their generators \(x\), \(y\), \(z\), the images of the letters. A
+word is \emph{written from} \(X\), \(Y\), \(Z\) when the operation builds it from them.
+
+\subsection{The prelude}\label{sec:signature}
+
+The kernel assumes eleven rules and nothing else. Each is a Horn rule on a relation \(\tie\) between words. The core is
+stated at all words, and the cube clauses are stated at the letters.
+
+\begin{definition}[eleven Horn rules on one relation (the prelude)]\label{def:prelude}
+The \emph{core} consists of five rules, none of which names a letter:
+\[
+\frac{u\tie v}{\tri{a}{u}{c}\tie\tri{a}{v}{c}}\ \text{(compatibility)}\qquad
+\frac{a\tie c\qquad b\tie c}{a\tie b}\ \text{(Euclidean rule)}
+\]
+\[
+\tri{\tri{a}{b}{c}}{d}{e}\tie\tri{a}{\tri{b}{c}{d}}{e}\ \text{(associativity)}
+\]
+\[
+\frac{\tri{a}{b}{u}\tie\tri{a}{b}{v}}{u\tie v}\ \text{(left cancellation)}\qquad\qquad
+\frac{\tri{u}{a}{b}\tie\tri{v}{a}{b}}{u\tie v}\ \text{(right cancellation)}
+\]
+The \emph{cube clauses} are six congruences of words, one for each letter \(a\) and each other letter \(b\), at the
+\emph{pivot} \(a\):
+\[
+\tri{b}{a}{\tri{a}{a}{a}}\tie\tri{a}{a}{\tri{a}{\tau_a(b)}{a}},\qquad\text{the strings }b\,a^3\cdot a\text{ and }a^3\,\tau_a(b)\cdot a,
+\]
+where \(\tau_a\) exchanges the two letters other than \(a\). The \emph{prelude} is the eleven rules, that is, the core
+together with the six cube clauses. We write \(\mathcal K_0\) for the core and \(\mathcal K_{11}\) for the prelude. A
+triple of cube clauses is \emph{cyclic} when it is the orbit of one clause under the rotation \(x\mapsto y\mapsto
+z\mapsto x\) of the letters. Of the twenty triples, two are cyclic and eighteen are not.
+\end{definition}
+
+Together with associativity and the two cancellations, compatibility and the Euclidean rule make \(\tie\) a congruence
+(\cref{thm:prelude}(1)). Associativity here is ternary associativity with any word in the middle, and each cancellation
+cancels along any two words. The cube clauses are the twisted commutations \(b\,a^3\tie a^3\,\tau_a(b)\) of
+\cref{thm:prelude}(1), stated in front of the pivot.
+
+Over \(\mathcal K_0\), each cube clause is equivalent to the same commutation in front of every word,
+\(\tri{b}{a}{\tri{a}{a}{w}}\tie\tri{a}{a}{\tri{a}{\tau_a(b)}{w}}\). The clause is the instance at \(w=a\). Conversely,
+if a congruence of two prefixes (strings written in front of a word) holds in front of one word, then it holds in front
+of every word by the flip, which is derived in the proof of \cref{thm:prelude}(1). The closed and the open forms of the
+clauses are thus equivalent over the five rules of \(\mathcal K_0\), and three of these rules are needed for that. For
+each of compatibility, the Euclidean rule and associativity, some model of the other ten rules satisfies the closed
+clauses but fails a clause in front of some word. Below, \emph{the cube clause} also names that commutation,
+which is a theorem. The sixth power \(L=x^6\) commutes with each letter: \(a\,L\,P\,W\tie L\,a\,P\,W\) at all words
+\(P\), \(W\), by the clauses applied twice (\cref{rem:count}). It therefore commutes with every word, by one derivation
+for each word. It need not commute with an element that is the value of no word. In \(\Z_{11}\rtimes\Z_5\), with all the
+letters equal to \((0,1)\), the rules hold, and \(L\) commutes with every letter but not with the element \((1,0)\). So
+\(L\,v\tie v\,L\) has no derivation at a variable \(v\) for words, and every congruence of \(\mathrm{Q}_6\) at all words
+that is not derived at the variables follows from it (\cref{prop:walls}).
+
+\emph{An example.} At the pivot \(x\), with \(b=y\), the cube clause is
+\(\tri{y}{x}{\tri{x}{x}{x}}\tie\tri{x}{x}{\tri{x}{z}{x}}\), and its strings are \(y\,xxx\,x\) and \(xxx\,z\,x\). The
+letter \(y\) crosses the cube \(xxx\) and becomes \(z\). In front of every word the clause reads \(y\,xxx\,w\tie
+xxx\,z\,w\). Used three times, each time at its place in the string, it gives \(yyy\,xxx\,w\tie yy\,xxx\,z\,w\tie
+y\,xxx\,zz\,w\tie xxx\,zzz\,w\) (\cref{lem:centre}(C1)). In \(\mathrm{Q}_6\) the clause is the relation \(y\,x^3=x^3\,z\).
+
+Seven rules have no premise, and four have premises. No relation is taken as the least one that holds the rules.
+\Cref{thm:prelude} states what the prelude gives.

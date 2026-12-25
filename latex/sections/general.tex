@@ -1,0 +1,237 @@
+\section{One shape: the core with a table of clauses}\label{sec:general}
+
+\standing{\(\mathcal K_0\) for the general and turn rules, the prelude at a level for the corollaries; any other theory is named.}
+
+Every theory read in Part~I has one shape: the core \(\mathcal K_0\) together with a table \(\Delta\) of cube
+clauses at three words. The prelude is this shape at the letters. The shape recurs at the cubes and at the fifth powers,
+where the clauses are derived again ((M2), \cref{cor:levels,prop:levelmap}); at \(xxz\), \(yyx\), \(zzy\), where it
+gives the ternary law of the dual braid monoid (\cref{cor:merge}); and in the tetrahedral gluing at six words
+(\cref{sec:tetra}). One invariant reads off the classes of every such theory (\cref{thm:quandlemonoids}(6)).
+
+This section gives the tools that the proofs share: four statements about substitutions, (M1) to (M4) below; eight
+general rules over the core (\cref{sec:general-lemmas}); and six patterns of proof (\cref{sec:patterns}). A result of a
+few applications of the general rules is stated as a corollary or a rule, and one that applies (M1) or (M2) is a
+metatheorem.
+
+The law at one substitution gives the law at a second when each rule of the second is a theorem of the first; each
+theorem of the second then holds at the first by one application. The core names no letter and holds at every
+substitution. The prelude therefore holds at a substitution once its six cube clauses hold there, and three non-cyclic
+clauses give the other three (\cref{thm:prelude}(2)). With the core, the clauses at a substitution give the derived rules
+of \cref{thm:prelude}(1) at that substitution.
+\begin{enumerate}
+\item[(M1)] \emph{The relabelling}, a schema. Each rule, read at each of the five other orders of the substitution, is
+  again a rule. Each theorem at \((X,Y,Z)\) therefore holds at the five other orders by one application. A new order
+  turns the typing about the centre: a transposition keeps one load, and a 3-cycle turns all three. An orbit is one
+  statement written at up to six orders. Over the prelude, a relabelling keeps the core and permutes the six clauses
+  (\cref{sec:signature}).
+\item[(M2)] \emph{The level theorem}, a schema. If the six cube clauses hold at a substitution, then every theorem of the
+  kernel holds there by one application, because each step of the core is a step there and each clause is a clause
+  there. At the cubes and at the fifth powers, the
+  clauses are theorems (\cref{cor:levels}).
+\item[(M3)] \emph{The sixth-power step}, a derived rule. Suppose that the prelude holds at \((X,Y,Z)\), that the six
+  clauses hold at \((X',Y',Z')\), and that \(X^6\) commutes with \(X'\), \(Y'\) and \(Z'\) in front of every word. Then
+  the six clauses hold at \((X^6X',Y^6Y',Z^6Z')\). The step is one derivation over the word variables of the two
+  substitutions. A substitution of a written length is reached by written applications of it, and no statement here
+  covers every length at once.
+\item[(M4)] \emph{The round trip}: push a context in, apply a rule, and cancel the context. Over the rules, the round
+  trip is the flip and conjugation, (S1) and (S3) of \cref{lem:general}.
+\end{enumerate}
+
+\subsection{The general rules}\label{sec:general-lemmas}
+
+The general rules and the turn rules are stated at prefixes of two words. Each is one closed derivation over word
+variables, with no induction on the length. A prefix of more words becomes a prefix of two words after regrouping (see
+below), so a rule reads at it by one application. Each statement below is one derived rule over \(\mathcal K_0\), the
+rules of the prelude that name no letter. Its parameters are words, and its premises are congruences at named words or
+in front of every word. No statement names a cube clause. The clauses enter only where a corollary applies a rule, so a
+family of results is the rule applied at each member. The flip and conjugation also hold when they are stated rule by
+rule, with two kinds of hypotheses: the nestings at the words written, and the cancellation along the common factor that
+the proof cancels. In that form they hold over a gluing (\cref{def:assembly}), the tetrahedral one among them.
+
+Two conventions keep the statements short. By \cref{thm:prelude}(1), any two bracketings of one string of words are
+congruent, so we write a word as its string, for instance \(\tri{p}{q}{t}\) as \(p\,q\,t\). A \emph{prefix} is two
+words written in front of a word, such as \(p\,q\) in \(p\,q\,t\). A written string of \(2m\) words in front of a word
+becomes a prefix once its first \(2m-1\) words are regrouped into one; this takes \(m-1\) regroupings at that string,
+each a nesting and its second link. Two prefixes \(P\) and \(P'\) are \emph{congruent in front of every word} when
+\(P\,W\tie P'\,W\) at every word \(W\), and \emph{behind every word} when \(W\,P\tie W\,P'\) at every \(W\). A congruence
+of prefixes in front of every word may be used at any place of a string. If \(P\,W\tie P'\,W\) at every \(W\), then
+\(S\,P\,W\tie S\,P'\,W\) for every prefix \(S\), by compatibility in the right place.
+
+\begin{derivedrule}[the general rules]\label{lem:general}
+For all words:
+\begin{enumerate}
+\item[(S1)] \emph{The flip} (from front to behind). Two prefixes that are congruent in front of one word are congruent
+  behind every word: \(P\,t\tie P'\,t\) at one \(t\) gives \(w\,P\tie w\,P'\) at every \(w\). The converse also holds,
+  from one \(w\) to every \(t\), so the two prefixes are congruent in front of every word. More generally, if
+  \(\tri{A}{t}{t}\) and \(\tri{B}{t}{t}\) regroup to \(\tri{w}{F}{t}\) and \(\tri{w}{F'}{t}\), then \(F\tie F'\) gives
+  \(A\tie B\).
+\item[(S2)] \emph{Prefixes in front.} Congruences in front of every word compose: \(p\,q\tie p'\,q'\) and \(r\,s\tie
+  r'\,s'\) give \(p\,q\,r\,s\tie p'\,q'\,r'\,s'\). If \(X_3\,a\tie b\,X_3\), \(X_2\,b\tie c\,X_2\) and \(X_1\,c\tie
+  d\,X_1\), then \(\tri{X_1}{X_2}{X_3}\,a\tie d\,\tri{X_1}{X_2}{X_3}\). If \(a\,W\tie W\,b\), then
+  \(\tri{a}{a}{a}\,W\tie W\,\tri{b}{b}{b}\). If \(A\,A\tie B\,B\), then
+  \(\tri{A}{A}{A}\,\tri{A}{A}{A}\tie\tri{B}{B}{B}\,\tri{B}{B}{B}\). A clause \(b\,a\,a\,a\tie a\,a\,a\,c\) is the
+  congruence \(b\,\tri{a}{a}{a}\tie\tri{a}{a}{a}\,c\). If \(Y\,X\tie X\,Z\) and \(Z\,X\tie X\,Y\), then the cube clause
+  \(Y\,X\,X\,X\tie X\,X\,X\,Z\) holds at the words \(X\), \(Y\), \(Z\), with \(X\) as the pivot. All these congruences
+  are in front of every word.
+\item[(S3)] \emph{Conjugation} by a word. We say that a word \(t\) \emph{conjugates} \(u\) to \(u'\) when
+  \(t\,u\,W\tie u'\,t\,W\) at every word \(W\). If \(t\) conjugates \(u\), \(c\), \(w\) to \(u'\), \(c'\), \(w'\), then
+  it conjugates \(\tri{u}{c}{w}\) to \(\tri{u'}{c'}{w'}\). If it conjugates \(u\) to \(u'\) and \(v\) to \(v'\), then
+  \(u\tie v\) gives \(u'\tie v'\). The case used most often is the cube \(t=a\,a\,a\) of a letter.
+\item[(S4)] \emph{The middle cancellation.} \(\tri{a}{u}{b}\tie\tri{a}{v}{b}\) gives \(u\tie v\).
+\end{enumerate}
+\end{derivedrule}
+
+\begin{proof}
+(S1) The two directions are the derivation written in the proof of \cref{thm:prelude}(1), taken at any prefixes and with
+any word in place of \(a\). For the general form, compatibility gives \(w\,F\,t\tie w\,F'\,t\), which is \(A\,t\,t\tie
+B\,t\,t\), and right cancellation along \(t\,t\) gives \(A\tie B\). Conversely, the general form at one \(t\), with the
+two regroupings read as congruences, gives the right cancellation along \(t\,t\). Indeed, at \(w=A\) and \(F=F'=t\), the
+first congruence is reflexivity and the second is the premise. So, in that form, the flip holds at \(t\) exactly when the
+right cancellation along \(t\,t\) does.
+(S2) For the first, \(p\,q\,r\,s\,W\tie p'\,q'\,r\,s\,W\tie p'\,q'\,r'\,s'\,W\); the first congruence is used at the word
+\(r\,s\,W\), and the second behind the prefix \(p'\,q'\). For the second, \(X_1X_2X_3\,a\,W\tie X_1X_2\,b\,X_3\,W\tie
+X_1\,c\,X_2X_3\,W\tie d\,X_1X_2X_3\,W\), with one hypothesis at each step, used at its place in the string. For the
+third, \(aaa\,W\,V\tie aa\,W\,b\,V\tie a\,W\,bb\,V\tie W\,bbb\,V\), where \(V\) is the rest of the string. For the
+fourth, \(AA\,AA\,AA\,W\tie BB\,AA\,AA\,W\tie BB\,BB\,AA\,W\tie BB\,BB\,BB\,W\). The fifth is the same string written
+twice. For the last, \(Y\,XXX\tie X\,Z\,XX\tie XX\,Y\,X\tie XXX\,Z\), using the two hypotheses in turn.
+(S3) For the first, \(t\,u\,c\,w\,W\tie u'\,t\,c\,w\,W\tie u'\,c'\,t\,w\,W\tie u'\,c'\,w'\,t\,W\); each step is one
+conjugation, used at its place. For the second, compatibility gives \(t\,u\,W\tie t\,v\,W\). By the conjugation, the two
+sides are congruent to \(u'\,t\,W\) and \(v'\,t\,W\), and right cancellation along \(t\,W\) gives \(u'\tie v'\). (At
+\(t=aaa\) and \(W=a\), this is right cancellation along \(a\,a\), twice.)
+(S4) Compatibility gives \(\tri{w}{\tri{a}{u}{b}}{e}\tie\tri{w}{\tri{a}{v}{b}}{e}\), whose strings are
+\(w\,a\,u\,b\,e\) and \(w\,a\,v\,b\,e\). Left cancellation along \(w\,a\) gives \(u\,b\,e\tie v\,b\,e\), and right
+cancellation along \(b\,e\) gives \(u\tie v\).
+\end{proof}
+
+\begin{derivedrule}[the turn rules]\label{lem:centre}
+Over the same rules and at words \(p\), \(q\), \(r\), we call a congruence \(p\,q^3\tie q^3\,r\) in front of every word
+a \emph{twisted commutation}; it has the shape of a cube clause.
+\begin{enumerate}
+\item[(C1)] \emph{The turns.} The twisted commutation \(p\,q^3\tie q^3\,r\) gives \(p^3q^3\tie q^3r^3\). Given the three
+  twisted commutations of one orientation, \(p\,q^3\tie q^3\,r\), \(q\,r^3\tie r^3\,p\) and \(r\,p^3\tie p^3\,q\), the
+  \emph{turns} \(p^3q^3\), \(q^3r^3\) and \(r^3p^3\) are congruent, so the three pairs of loads share one word.
+\item[(C2)] \emph{The pass.} The twisted commutations \(p\,q^3\tie q^3\,r\) and \(r\,q^3\tie q^3\,p\) give \(p\,q^6\,P\,W\tie
+  q^6\,p\,P\,W\) at all words \(P\), \(W\).
+\item[(C3)] \emph{The sixth powers.} The twisted commutations \(r\,q^3\tie q^3\,p\), \(r\,p^3\tie p^3\,q\) and \(q\,r^3\tie r^3\,p\)
+  give \(q^6\tie p^6\).
+\item[(C4)] \emph{The turn on cubes.} The twisted commutation of (C1) gives
+  \(\tri{\tri{p}{p}{p}}{\tri{q}{q}{q}}{W}\tie\tri{\tri{q}{q}{q}}{\tri{r}{r}{r}}{W}\).
+\end{enumerate}
+All except (C2) are congruences in front of every word.
+\end{derivedrule}
+
+\begin{proof}
+(C1) The twisted commutation, used three times, each time at its place in the string, gives
+\(ppp\,qqq\,W\tie pp\,qqq\,r\,W\tie p\,qqq\,rr\,W\tie qqq\,rrr\,W\). In the same way the three commutations of one
+orientation give \(p^3q^3\tie q^3r^3\) and \(q^3r^3\tie r^3p^3\).
+(C2) Two uses of the twisted commutations give \(p\,qqq\,qqq\,P\,W\tie qqq\,r\,qqq\,P\,W\tie qqq\,qqq\,p\,P\,W\). Each
+side is a string of seven words, an odd number, so it is written in front of two words \(P\), \(W\) rather than one.
+Neither (C1) nor (C2) cancels a common factor.
+(C3) By (C1) the three twisted commutations give the turns \(r^3q^3\tie q^3p^3\), \(r^3p^3\tie p^3q^3\) and
+\(q^3r^3\tie r^3p^3\). We write them behind the prefix \(r^3\) and use the first turn, then the second read from right to
+left, and then the third:
+\[
+r^3\,r^3q^3\,q^3\,W\tie r^3\,q^3p^3\,q^3\,W\tie r^3\,q^3\,r^3p^3\,W\tie r^3\,r^3p^3\,p^3\,W.
+\]
+Both ends begin with \(r^6\). Left cancellation along \(r\,r\), used three times, takes it off and leaves
+\(q^6\,W\tie p^6\,W\).
+(C4) This is (C1) read through the regrouping \(\tri{\tri{p}{p}{p}}{\tri{q}{q}{q}}{W}\tie p^3q^3\,W\).
+\end{proof}
+
+The general and turn rules name no letter, so each holds at every load, and the relabellings of the letters are
+instances of them. Over the rules, the theorems of the kernel are corollaries of \cref{lem:general,lem:centre} and of the
+two cancellations.
+
+\subsection{The patterns of proof}\label{sec:patterns}
+
+The rules and the corollaries are applications of six patterns, and each instance of a pattern is one derivation. No
+pattern adds an assumption, so each instance holds over the prelude. Three of the patterns are schemas over theorems, and
+only their instances are derivations.
+
+\begin{remark}[the six patterns]\label{rem:patterns}\leavevmode
+\begin{enumerate}
+\item \emph{Cancelling a common factor.} A congruence is carried into the middle place of \(\tri{w}{\cdot}{e}\), its two
+  sides are regrouped in front of a common factor \(t\,e\), and the common factor is then cancelled behind. Every
+  cancellation except the two of (S3) has this shape.
+\item \emph{The mirror.} A rule over any ternary operation can be read at the reversed operation \(\tri{c}{b}{a}\). Each
+  of the eleven rules, written there, is a theorem at the operation; the cube clause of \(b\) at \(a\) goes to that of
+  \(\tau_a(b)\), read behind. A theorem read at the reversed operation therefore gives its mirror behind every word, with
+  no proof rewritten. This is a schema over compound terms, and each instance is a theorem.
+\item \emph{The calculus of compatibility.} The regroupings of (S2) are of two kinds: a prefix passed across three words,
+  and the square of a prefix.
+\item \emph{Relabellings are levels.} A permutation of the letters carries the six clauses onto the six, so (M1) is a case
+  of (M2), and each orbit of the corollaries is proved once.
+\item \emph{Theorems as rules.} A congruence of prefixes in front of every word holds at every place of a string. A
+  congruence of strings is therefore a derivation from congruences proved before it, ranked by the length of the
+  string. Most orbits of strings are proved in this way, in one to five steps, from a few generating congruences and the
+  twists.
+\item \emph{The loops up to \(L\).} Under a relabelling that swaps two letters, a loop of turns at a host
+  (\cref{cor:turns}) becomes another written loop. Under a rotation, it closes on the sixth power of another letter,
+  which (C3) carries back to \(x^6\). So the loops reduce to a few representatives.
+\end{enumerate}
+\end{remark}
+
+
+\subsection{The corollaries}\label{sec:general-cor}
+
+The general and turn rules are stated over \(\mathcal K_0\), whose cancellations cancel along any two words. Each
+corollary below applies them at a level, using the cube clauses there.
+
+\begin{corollary}[the turns at the letters]\label{cor:turns}
+The following congruences hold in front of every word: the turns \(x^3y^3\tie y^3z^3\tie z^3x^3\) and \(x^3z^3\tie
+z^3y^3\tie y^3x^3\); the six turns on cubes; \(y^6\tie x^6\) and \(z^6\tie x^6\); and \(x^3y^3\,x^3z^3\tie x^{12}\),
+\((x^3y^3)^2\tie x^6\,x^3z^3\), \((x^3y^3)^3\tie x^{18}\). Let \(T\) be a word of three letters other than a cube. Then
+the square of \(T\) is a \emph{loop of turns at a host}: \(T\,T\,V_2V_1w\tie V_1V_2L\,w\) at the \(18\) words with a
+repeated letter, and \(T\,T\,V_3V_2V_1w\tie V_1V_2V_3L\,w\) at the \(6\) words of three different letters. Here \(V_1\), \(V_2\), \(V_3\) are turns of the TriStars at that host. Each of them is a turn \(a^3b^3\) conjugated by a word \(g\) of at
+most two letters, written as the positive word \(g\,a^3b^3\,s_5(\bar g)\). Such turns were found by trying every \(g\) of at
+most two letters at each of the \(24\) words; for \(T=xxy\), one may take \(V_2=x^3y^3\) and \(V_1=xx\,x^3y^3\,x^{10}\).
+\end{corollary}
+
+\begin{proof}
+The cube clauses are twisted commutations in the sense of \cref{lem:centre}, with the pivot as \(q\). The two cyclic
+triples of clauses are the two orientations, so (C1) gives the turns of each, (C4) gives the turns on cubes, and (C3)
+gives the sixth powers. The three
+products follow by rewriting one turn at a time inside the string: \(x^3y^3\,x^3z^3\tie x^3y^3\,y^3x^3\tie x^{12}\);
+\((x^3y^3)^2\tie x^3y^3\,y^3z^3\tie x^6\,x^3z^3\); and \((x^3y^3)^3\tie x^6\,x^3z^3\,x^3y^3\tie x^6\,x^3z^3\,z^3x^3\tie
+x^{18}\), each middle sixth power read as \(x^6\) by (C3). Each loop is a chain, \decl{Loops.square\_*} at the \(18\) and \decl{Loops.hexagon\_*} at the \(6\).
+\end{proof}
+
+\begin{derivedrule}[the clauses behind]\label{cor:behind}
+At every level, \(\tri{\tri{w}{b}{a}}{a}{a}\tie\tri{\tri{w}{a}{a}}{a}{\tau_a(b)}\) at every word \(w\), for each letter
+\(a\) of the level and each other letter \(b\).
+\end{derivedrule}
+
+\begin{proof}
+The cube clause \(b\,aaa\tie aaa\,\tau_a(b)\) holds in front of every word. The flip (S1), with the doubled \(a\) as the
+common factor, carries it behind every word.
+\end{proof}
+
+\begin{derivedrule}[the sixth-power relation]\label{cor:square}
+At every level, \(X^6\tie Y^6\tie Z^6\) in front of every word and behind every word.
+\end{derivedrule}
+
+\begin{proof}
+In front of every word the relation is (C3), with the cube clauses as the twisted commutations. Behind every word it
+follows from the relation in front by the flip (S1).
+\end{proof}
+
+\begin{metatheorem}[the levels of the tower, and their residues]\label{cor:levels}\leavevmode
+\begin{enumerate}
+\item Every theorem of the kernel that is stated at the letters holds at the cubes and at the fifth powers, by (M2), which is
+  a schema. The law at a substitution gives the law at its cubes by one derivation over its three words, so each written
+  level of the tower of cubes is a level.
+\item Modulo \(L\), the scale map \(s_m\) at a written odd \(m\) is \(s_1\), \(s_3\) or \(s_5\) as \(m\) is \(1\), \(3\)
+  or \(5\) modulo six, and its residue is the residue of that map. Moreover \(s_5\circ s_5=s_1\), and \(s_3\circ s_m=s_3\)
+  at each written odd \(m\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) By (M2) it suffices that the six clauses hold at the substitution. At the cubes, and at the fifth powers, the
+clauses follow by the regroupings of (S2), as in \cref{prop:levelmap}(1), and no derivation of the kernel is read
+again. These steps take the six clauses at a substitution, taken as hypotheses over its three words, to the six clauses
+at its cubes. So the step up the tower is one derivation over word variables, and a written level of the tower is that
+step applied once for each level below it. (2) At a written \(m=6j+r\), \(j\) uses of \(a^6\tie L\), with \(L\) central,
+give \(a^m\tie a^r\,L^j\). So modulo \(L\) the scale map \(s_m\) is \(s_r\), and its residue is that of \(s_r\). Finally
+\(s_5\circ s_5=s_{25}\) with \(25\equiv1\), and \(3m\equiv3\pmod6\) at odd \(m\).
+\end{proof}

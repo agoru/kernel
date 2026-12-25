@@ -1,10 +1,7 @@
-# The checks of this repository: on every push to its default branch, on every proposed change, and by hand.
-#
-# checks: the exact computations that the article cites (checks/run.py); every check ends in `ALL True`.
-# lean: the Lean built and audited (lean/check.sh: every file built, every constant audited, the gate of the kernel
-#   folders; its last line is `ALL GOOD`), and Palomar's mechanical check of the entry of lean/: `lake comparator`
-#   judges the Challenge lean/palomar/Challenge.lean against the Solution under lean/palomar/comparator.json, in Lean's
-#   kernel, NanoDa and con-ron. The workflow Palomar preflight runs Palomar's own pipeline, by hand.
+# The checks of this repository, on every push to `main`, on every change proposed to it, and by hand:
+# checks: the exact computations (tests/run.py), which end in `ALL True`;
+# lean: the Lean built and audited (lean/check.sh, which ends in `ALL GOOD`), and the Palomar entry checked by
+#   `lake comparator` (lean/palomar/comparator.json) in Lean's kernel, NanoDa and con-ron.
 
 name: Checks
 
@@ -35,9 +32,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Every exact computation (checks/run.py)
+      - name: Every exact computation (tests/run.py)
         run: |
-          python3 checks/run.py 2>&1 | tee "$RUNNER_TEMP/checks.txt"
+          python3 tests/run.py 2>&1 | tee "$RUNNER_TEMP/checks.txt"
           last=$(grep -v '^[[:space:]]*$' "$RUNNER_TEMP/checks.txt" | tail -n 1)
           [ "$(echo $last)" = "ALL True" ]
 
@@ -51,9 +48,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: elan, with the toolchain of lean/lean-toolchain installed as its default
-        # elan-init names the default toolchain and installs it on the first call of `lean`. That call is made here, so
-        # that elan's download messages stay in this step and out of the output of the first file that lean/check.sh
-        # compiles, whose every line the gate reads.
+        # elan installs the toolchain on the first call of `lean`; that call is made here, so that its download
+        # messages stay out of the output that lean/check.sh reads.
         run: |
           curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" \
             https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz
@@ -61,7 +57,7 @@ jobs:
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain "$(cat lean/lean-toolchain)"
           "$HOME/.elan/bin/lean" --version
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: The Lean built and audited, and the gate of the kernel folders (lean/check.sh)
+      - name: The Lean built and audited (lean/check.sh)
         run: |
           bash lean/check.sh "$RUNNER_TEMP/check" 2>&1 | tee "$RUNNER_TEMP/check.txt"
           last=$(grep -v '^[[:space:]]*$' "$RUNNER_TEMP/check.txt" | tail -n 1)
@@ -74,8 +70,8 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: lake comparator on the entry of lean/ (Lean's kernel, NanoDa and con-ron)
         # The configuration of palomar/comparator.json, with the NanoDa and con-ron kernels of the toolchain registered
-        # as Palomar's configuration registers them. The Challenge states each theorem of the configuration with
-        # `sorry`, by design: one warning each, and a warning of `sorry` anywhere else fails the step.
+        # as Palomar registers them. The Challenge states each selected theorem with `sorry`, one warning each; a
+        # warning of `sorry` anywhere else fails the step.
         working-directory: lean
         run: |
           python3 - <<'PYTHON'
