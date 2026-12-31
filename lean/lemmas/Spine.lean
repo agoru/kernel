@@ -5,8 +5,8 @@ prelude
 /-! The spine, rule-level: general lemmas over a tie `K` and the act `tri`, each a single theorem whose parameters
 are words and whose hypotheses are the rules its chain applies, each rule stated at the words where it is applied (a
 nesting at one word, a pull along one pad). No statement quantifies over a proposition or a relation other than `K`.
-The same lemma is read over the prelude's lines (`SpineSix`, every rule an instance of a line) and over the cube law
-(the nesting at a load, the pull along a doubled load: the shell of four, `ShellBonds`), so one proof serves both. No axiom.
+The same lemma is read over the prelude's lines (`SpineSix`, every rule an instance of a line) and over any law that
+holds the rules it states (the nesting at a load, the pull along a doubled load), so one proof serves each. No axiom.
 
 - `flip2FB`, `flip4FB`, `flip6FB`: a row of two, four or six words tied to another in front of one word `t` is tied
   to it behind every word. The word `t` is a catalyst: it is put behind, the row is nested onto it, the tie is
@@ -25,8 +25,7 @@ Every pull of the spine has one shape, the pad.
   front, and whose nesting is the middle nesting read backwards. `padF` (the pull in front) is the pad at the mirror,
   written out at the act itself, with no act passed as a function of words: the carry with its outer places exchanged
   and the pull in front. `flip2BF`, `flip4BF`, `flip6BF` are `padF` with the regroupings written as middle nestings:
-  the mirror images of `flip2FB`, `flip4FB`, `flip6FB`, step for step. The mirror adds no hypothesis: it is a reading
-  of the same act, as the shell of four reads these lemmas at the cube law. -/
+  the mirror images of `flip2FB`, `flip4FB`, `flip6FB`, step for step. The mirror adds no hypothesis. -/
 
 @[expose] public section
 

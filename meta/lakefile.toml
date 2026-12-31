@@ -1,0 +1,40 @@
+name = "metatheorems"
+defaultTargets = ["Base", "Monoid", "Models"]
+
+# The words and the two laws that the monoids read (the cube law, the dual braid monoid's), and the prelude's twelve laws
+# as one structure with the eleven that the files here read, each derived from the other.
+[[lean_lib]]
+name = "Base"
+srcDir = "base"
+roots = [
+  "Move3", "Move3Steps", "NF3", "NF3Steps", "Pairs3", "Pairs3Steps", "Prelude3", "Q6", "Tri3", "Twelve"
+]
+
+# The monoids and the groups: what the prelude derives, with premises too, and the family over a quandle.
+[[lean_lib]]
+name = "Monoid"
+srcDir = "monoid"
+roots = [
+  "Amalgam", "Count3", "Endo", "Free3", "Group0", "Insert3", "Invariant", "Least11", "Least12", "Least3",
+  "MergeInj", "OStr", "Path3", "Perms", "Premise", "Q6Cancel", "Q6Count", "Q6Free", "Q6Model", "Q6Number",
+  "Quandle", "Scales", "Solvable", "String3", "Three"
+]
+
+# The models of the laws: what no chain and no derived rule gives.
+[[lean_lib]]
+name = "Models"
+srcDir = "models"
+roots = [
+  "Meta882", "MetaAffine", "MetaBonds", "MetaChi", "MetaCox", "MetaDynkin", "MetaEngine", "MetaEuler",
+  "MetaForm", "MetaFour", "MetaHold", "MetaInt", "MetaLengths", "MetaLines", "MetaMate",
+  "MetaNoFree", "MetaPerm", "MetaPulls", "MetaQuat", "MetaRank", "MetaRoles", "MetaSecond", "MetaSheets",
+  "MetaTheta", "MetaThetaP", "MetaTower", "MetaTwelve", "MetaVars"
+]
+
+# The two Palomar entries of the metatheorems: each Challenge states the selected metatheorems with `sorry`, over its own
+# definitions, and its Solution proves each by the theorems of the folders above, by induction: the first by those of
+# base/ and monoid/, the second by those of base/ and models/.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Challenge", "Solution", "Second.Challenge", "Second.Solution"]

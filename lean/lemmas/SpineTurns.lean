@@ -19,14 +19,7 @@ a lemma at every word by `Base6.exch_of`.
   (`R1^2 ~ T^6 R2`), `cube1` (`R1^3` is three laps).
 
 Every statement is over the core lines (`carry`, `pullF`, `pullB`, `meet`, `nest`) and the exchanges it names, with no
-other hypothesis. No axiom.
-
-A theorem whose statement is that of a theorem before it (in this file or in one it imports) read at a
-relabelling of the letters `F`, `B`, `T`, its word variables put to words and its sides possibly exchanged, over
-lines among its own, is that theorem applied (one application: the letters relabelled, each exchange as its
-image, each word variable as its word, under `Base6.symm` when the sides are exchanged), unless its own proof
-is as short or shorter; where it has a doc comment, that comment names the theorem it is read from.
--/
+other hypothesis. No axiom. -/
 
 @[expose] public section
 

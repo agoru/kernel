@@ -1,9 +1,9 @@
-"""The apartness of lean/results/Apart.lean read in the group of Q6, and a model where a word passing x is no power of x
+"""The apartness Ap read in the group of Q6, and a model where a word passing x is no power of x
 (python3 -I apart.py [--full]; standard library only).
 
-The lines of Apart.lean: the seed x # y (Lean's T, F) and its duals of the pulls in front and behind, of the carry and
-of the meet: u # v gives [a b u] # [a b v] and [u a b] # [v a b]; [a u c] # [a v c] gives u # v; a # b and a ~ c give
-b # c. A pair is two classes of Q6 of one length. G is the group of Q6, (H x| S3) x Z with H = Z3 * Z3 * Z3 and the
+The lines of Ap, a relation of its own that the formalization does not declare: the seed x # y (Lean's T, F) and its
+duals of the pulls in front and behind, of the carry and of the meet: u # v gives [a b u] # [a b v] and
+[u a b] # [v a b]; [a u c] # [a v c] gives u # v; a # b and a ~ c give b # c. A pair is two classes of Q6 of one length. G is the group of Q6, (H x| S3) x Z with H = Z3 * Z3 * Z3 and the
 letter a read as (s_a^-1, tau_a, 1), as in the article; G0 = G/<L> is the amalgam S3 *_Z2 Z6, where conjugacy is decided
 on cyclically reduced forms (Magnus, Karrass and Solitar, Thm 4.6).
 
@@ -17,16 +17,14 @@ on cyclically reduced forms (Magnus, Karrass and Solitar, Thm 4.6).
     here at every pair of at most 7 letters reached in A2). The pairs of one length with u v^-1 conjugate to x y^-1 in
     G0 are 3, 81 and 1,092 at the lengths 1, 3, 5, and with --full (run by hand) 11,808 at 7: the reach of A2, so A2 is
     exact there.
- A4 The pairs of the six closed theorems of Apart.lean (the five other ordered pairs of letters, and x z^4 # z^3 x z)
+ A4 The pairs of six derivations of Ap with no premise (the five other ordered pairs of letters, and x z^4 # z^3 x z)
     are in the class; (xxx, yyy), which has a collapse form over the eleven rules (collapse.py C1, C2: of the 243
     pairs of three letters the heap separates, 240 collapse over them, the three others the relabellings of
     xyx ~ zyz), is not: x^3 y^-3 is elliptic, of order three in G0.
  A5 The model P = G *_<x> (<x> x <s>), s of length 0, its words the elements of odd length with the product of three:
     A = x s has length 1 and A x = x A, while y A^3 and A^3 z are apart; in G the positive words to 9 letters that
-    commute with x are odd powers of x, where y A^3 ~ A^3 z holds. The join in P, read as two
-    cancellations: the cube map is one to one on the values of odd length, the square map on those of even length,
-    of the positive words over x, y, z, A to 7 and 6 letters. (That it holds at every length is a metatheorem, by the
-    tree of the amalgam; not computed.)
+    commute with x are odd powers of x, where y A^3 ~ A^3 z holds. In P the cube map is one to one on the values of
+    the positive words of odd length over x, y, z, A, to 7 letters.
  A6 The 24 words of three letters other than a cube, in the amalgam G0: their normal forms have 4 to 7 syllables, and
     each is conjugate to a cyclically reduced one of 4 or 6 syllables (12 of them as written), so each acts on the tree
     of the amalgam as a translation and has infinite order (Serre, Trees, I.6.4).
@@ -409,15 +407,9 @@ def a5():
             c = p_mul(v, p_mul(v, v))
             if cubes.setdefault(c, v) != v:
                 one = False
-    squares = {}
-    for n in (2, 4, 6):
-        for v in vals[n]:
-            s = p_mul(v, v)
-            if squares.setdefault(s, v) != v:
-                one = False
     report('A5 in P: A x = x A %s, y A^3 apart from A^3 z %s; in G %d classes to 9 letters commute with x, each a power '
-           'of x %s, y X^3 ~ X^3 z there %s; cube and square maps one to one on %d and %d values: %s'
-           % (passes, apart, comm, powers, holds, len(cubes), len(squares), one),
+           'of x %s, y X^3 ~ X^3 z there %s; the cube map one to one on %d values: %s'
+           % (passes, apart, comm, powers, holds, len(cubes), one),
            passes and apart and comm == 5 and powers and holds and one)
 
 

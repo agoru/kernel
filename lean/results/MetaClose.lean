@@ -50,7 +50,7 @@ theorem k3 {u v : Word} (a b : Word) (h : K u v) : K (tri a b u) (tri a b v) :=
   Base6.c3_of carry pullF pullB meet nest u v a b h
 
 /-- the pull through the middle place: `[a [a u c] a]` by the carry, nested to `[[a a u] c a]`, pulled behind along
-`c a` and in front along `a a` (the middle pull of the prelude, `PreludePlaces.cancel_2`, written again here) -/
+`c a` and in front along `a a` (`PreludePlaces.cancel_2`) -/
 theorem mp (a c u v : Word) (h : K (tri a u c) (tri a v c)) : K u v :=
   pullF a a u v (pullB c a _ _ (Base6.trans meet nest pullF (nest a a u c a)
     (Base6.trans meet nest pullF (carry _ _ a a h) (Base6.symm meet nest pullF (nest a a v c a)))))

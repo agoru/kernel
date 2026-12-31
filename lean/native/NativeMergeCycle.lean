@@ -200,7 +200,7 @@ theorem doubled_pair_zyz (w : Word) :
   (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_F_xyyy w)))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zxxx tie_F_xyyy tie_F_yzzz tie_pbB_x tie_pbB_y tie_pbB_z in
-/-- the merge of M's lap, `(yyx xxz)^3`, is `x^18`, the cube of the centre `x^6`, in front of every word; the same statement as `Q6Merge.close_yx`, at fewer rules -/
+/-- the merge of M's lap, `(yyx xxz)^3`, is `x^18`, the cube of the centre `x^6`, in front of every word; the same tie as `Q6Merge.close_yx`, at four of the clauses in front where that one binds five -/
 theorem merge_lap (w : Word) :
     R (tri y y (tri x x (tri x z (tri y y (tri x x (tri x z (tri y y (tri x x (tri x z w)))))))))
       (tri x x (tri x x (tri x x (tri x x (tri x x (tri x x (tri x x (tri x x (tri x x w))))))))) :=

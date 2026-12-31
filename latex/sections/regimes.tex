@@ -1,0 +1,113 @@
+\section{Regimes: a partition of the states, and the order of the shell types}\label{sec:partition}
+
+A shell type adds premises, and the laws single out none. A regime is to be given by the laws: they generate the states,
+all there are, and a feature of a state tells in which part it lies; a part may be split again by a further feature.
+
+\begin{definition}[a tree of partitions, and a regime]\label{def:partition}
+Let \(S\) be the set of the \emph{states} that the laws generate, all the possible states. A \emph{feature} is a
+condition on states that each state meets with exactly one of its values. A \emph{tree of partitions} of \(S\) is a
+rooted tree whose nodes are nonempty subsets of \(S\), whose root is \(S\), and in which each node that has children is
+\emph{split} by one feature. Its children are the sets of its states with one value of the feature each. So the children
+of a node are pairwise disjoint and have that node as their union, and the values of the features along the path from
+the root identify the node a state lies in. A \emph{regime} is a node other than the root. Two children of one node are
+\emph{siblings}, and the split of the node is a \emph{branching} into them. A regime that has children is \emph{nested}:
+it is split again, and its children are the regimes one step down.
+\end{definition}
+
+The definition leaves open what the laws generate as states and which feature splits each node. Both are to be
+derived from the prelude and not chosen. The levels give one tree of this kind.
+
+\begin{metatheorem}[the tree that the levels give]\label{prop:statetree}
+Take as states the elements of \(\mathrm{Q}_6\): at odd length the classes of words modulo the prelude, and at even
+length the prefixes, two of which are congruent exactly when they are equal in \(\mathrm{Q}_6\)
+(\cref{thm:lawclasses}(1)). Take as features the levels: the constant level reads a word as its length, the cubes read it as its image in the heap, its
+length and its product in \(S_3\), and the letters read it as itself.
+\begin{enumerate}
+\item Each of the three is a feature of the states, and they nest. So the tree is as follows. Its root is the set of all
+  states, and below it there is one node for each length. Below each length stand the three classes of the heap, the
+  three transpositions at odd length and the three rotations at even length. Below each of these stand the elements of
+  \(\mathrm{Q}_6\) that it holds, \(1\), \(9\) and \(69\) at the lengths \(1\), \(3\) and \(5\). No other level splits a
+  node further.
+\item No added congruence of \cref{tab:regimes} is a state or a node of the tree: each ties two classes of
+  \(\mathrm{Q}_6\), two terms or, as in the \rdfour\ quotient, two prefixes. Those of the ten rows other than the \rfree\
+  and the \rafour\ quotient tie two words of one class of the heap, between the heap and \(\mathrm{Q}_6\). The \(A_4\) closing ties \(yyxyy\), in the class of the
+  transposition of \(x\), to \(zzzzz\), in the class of that of \(z\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Every line keeps the length, so congruent words have one length. A derived congruence gives a derived congruence of
+the cubes of its words, since \(s_3\) is a level, and the cubes of two words are equal exactly when the heap identifies
+them (\cref{prop:scale}(3)). The product in \(S_3\) of \(n\) transpositions is a transposition when \(n\) is odd and a
+rotation when \(n\) is even, and each of the three occurs. The counts are those of \cref{thm:lawclasses}(2), \(3\),
+\(27\) and \(207\), divided by three, since the relabellings permute the three classes of the heap of one odd length.
+Modulo \(L\) and up to conjugation, every level is the identity, the fifth power, the cubes or a constant
+(\cref{thm:autend}(3)). The map \(s_m\) is one to one on \(\mathrm{Q}_6\) at \(m\equiv1,5\pmod6\), and identifies
+exactly what the heap identifies at \(m\equiv3\) (\cref{prop:scale}(2),(3)), and a constant level reads the length. (2)
+No row is derived (\cref{prop:regimes}(3)), so its two words are two elements of \(\mathrm{Q}_6\). The heap holds the
+added congruences of the ten rows, and \(yyxyy\) and \(zzzzz\) have the products \(\tau_x\) and \(\tau_z\).
+\end{proof}
+
+Not all of this is derived. Fix one word in each class of the heap. For each written word, a derivation takes its cubes
+to those of the fixed word of its class; that every word does so, at once, needs induction on the word, and is a
+metatheorem. The split into three occurs once: below the classes of the heap the counts are \(1\), \(9\), \(69\), and no
+level splits a node into three again. Three parts below one node, the length, is the shape that the TriStar asks for, at
+this one level only; that the length is its outer centre, a \(+1\), is not derived.
+
+A quotient is not a set of states: it adds premises. What it gives at once is a class of models, and the classes of
+the quotients of \cref{tab:regimes} are nested, with branchings. They do not partition.
+
+\begin{metatheorem}[the order of the quotients, which is no tree of partitions]\label{prop:quotientorder}
+Give each quotient its \emph{class}, the set of the models of the prelude in which the letters are apart and its added
+congruences hold. A quotient \emph{lies under} another when it derives the added congruences of the other, as for the
+types of \cref{def:shelltype}; its class then lies in the class of the other.
+\begin{enumerate}
+\item \emph{The order.} Every quotient lies under the \rfree\ one. Below it the table has a branching into the \rturn\ and the
+  \rafour\ quotient. The \rafour\ quotient lies under no other row, and no other row lies under it. Every other row
+  lies under the \rturn\ quotient, in this order: the \rtwo\ quotient under the \rturn\ one, the \rsign\ under the \rtwo,
+  the \rcrys\ and the \rdfour\ under the \rsign, the \rnil\ under the \rcrys, the \rgray\ and the \rbraid\ under the
+  \rnil, the \rpappus\ under both of these, and the \rheap\ under the \rpappus\ and under the \rdfour\ quotient. One
+  row lies under another exactly when these steps lead up from the one to the other.
+\item \emph{One branching into disjoint classes.} The classes of the \rturn\ and of the \rafour\ quotient are disjoint:
+  the two together derive that the letters are congruent. So the class of the \rafour\ quotient meets the class of no
+  other row but the \rfree\ one. Any two of the other ten classes meet: the heap lies in all of them.
+\item \emph{No cover.} Let \(Q\) be a quotient in which the letters are apart, and let \(Q_i\), \(i\in I\), be quotients
+  each of which lies under \(Q\) and has an added congruence that \(Q\) does not derive. Then the classes of the \(Q_i\)
+  do not cover the class of \(Q\): the initial model of \(Q\) lies in the class of \(Q\) and in none of theirs.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) This is \cref{prop:regimes}(2), which also says which rows the \rdfour\ quotient derives and that the \rheap\
+derives it. No other row lies under the \rdfour\ quotient: the group of a row that did would be a quotient of the group
+of the \rdfour\ one, of order \(576\). The groups of the \rturn, the \rtwo, the \rsign\ and the \rcrys\ quotient are
+infinite, and \(486\), \(162\) and \(54\), the orders of those of the \rnil, of the \rgray\ and the \rbraid, and of the
+\rpappus\ quotient, do not divide \(576\).
+
+(2) At the two hosts of two colours of \cref{prop:regimebonds}(1), the product of the cubes is conjugate to \(r=t\cdot
+ctc^{-1}\). By \cref{prop:regimebonds}(2), the \(N_0\) of the \rturn\ quotient is the normal closure of \(r^3\) and that
+of the \rafour\ quotient the normal closure of \(r^2\). With both, \(r=r^3r^{-2}\) lies in \(N_0\), so
+\(ctc^{-1}=t^{-1}\) in \(G_0/N_0\). Conjugating by \(c\) three times inverts \(t\) three times, and \(c^3=1\), so
+\(t=t^{-1}\). As \(t^3=1\), \(t=1\), that is, \(t\in N_0\), and the letters are congruent (\cref{thm:anyset}(1)). So a
+model in both classes would hold a congruence of two letters, and there is none in which the letters are apart. Every
+other row but the \rfree\ one lies under the \rturn\ quotient by (1), so its class lies in that of the \rturn\ one. The
+letters are apart in the heap (\cref{prop:regimes}(3)). It holds \(xxz\tie yyz\), the added congruence of the \rheap\
+quotient, whose two sides have one length and one product, so it holds every congruence that this quotient derives, and
+by (1) these include the added congruences of the other nine rows.
+
+(3) The initial model of \(Q\) is the set of words modulo the congruence that the prelude with the added congruences of
+\(Q\) derives. It is a model of the prelude, it holds these congruences, and it holds a congruence of two words only if
+\(Q\) derives it. So the letters are apart in it, and it holds no congruence that \(Q\) does not derive, in particular
+none of those named for the \(Q_i\).
+\end{proof}
+
+So the quotients of \cref{tab:regimes} are nested, with branchings, and they are no tree of partitions of the models
+with the letters apart. Their one branching into disjoint classes is the first, into the \rturn\ and the \rafour\
+quotient, and these two do not cover those models. There are two later branchings, of the \rsign\ quotient into the
+\rcrys\ and the \rdfour\ one, and of the \rnil\ quotient into the \rgray\ and the \rbraid\ one, and at each of them the
+classes meet. The \rpappus\ and the \rheap\ quotient lie each under two quotients of which neither lies under the other.
+And by (3) no class is the union of classes of quotients under it, whatever congruences these add. A cover would need a
+class given in another way, for instance by a congruence that fails, and the laws state no such thing. This is a fact
+about models. The states are the elements of \(\mathrm{Q}_6\), and on their tree no row is a node
+(\cref{prop:statetree}(2)): the rows are shell types, given by conditional congruences, and the added congruences of the
+seven closed ones are their shell closings (\cref{def:shelltype}).

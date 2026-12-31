@@ -1,15 +1,16 @@
 module
 
 prelude
+public import Any3
 public import SixRead
 
 /-! The place sets of the act over the prelude. A word `u` at a set of the act's three places, fixed words at the
-others: `[u a b]`, `[a u b]`, `[a b u]` cancel (`cancel_1`, `cancel_2`, `cancel_3`: the pull behind, the middle from
-the carry, the nest and the two pulls, the pull in front), over the lines each names. At two adjacent places the
-act ties the letters' cubes: `[[T T T] [T T T] W] ~ [[F F F] [F F F] W]` and `[W [T T T] [T T T]] ~ [W [F F F] [F F F]]`
-(`square_12`, `square_23`: the shared square in front and behind, moved by the glue), while `[T T T]` and `[F F F]`
-are apart in every model where the letters' cubes are the transpositions fixing them (`S3`: a model, outside this
-folder). Each a theorem over the lines it names, with no axiom. -/
+others: `[u a b]`, `[a u b]`, `[a b u]` cancel (`cancel_1`, `cancel_2`, `cancel_3`: the pull behind, the middle from the
+carry, the nest and the two pulls, the pull in front), over the lines each names. At two adjacent places the act ties
+the letters' cubes: `[[T T T] [T T T] W] ~ [[F F F] [F F F] W]` and `[W [T T T] [T T T]] ~ [W [F F F] [F F F]]`
+(`square_12`, `square_23`: the shared square in front and behind, moved by the glue), while `[T T T]` and `[F F F]` are
+apart in every model where the letters' cubes are the transpositions fixing them, `S3` for one. Each a theorem over the
+lines it names, with no axiom. -/
 
 @[expose] public section
 

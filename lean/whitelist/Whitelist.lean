@@ -31,22 +31,35 @@ a word as a function of the act (a Church word), a second act or a second relati
 signature beyond the prelude's), a literal or a projection. So no `Nat`, `List`, `Empty`, `False`, `Not`, `Or`, `And`,
 `Exists`, `Eq` or `Classical` constant can occur in a gated declaration, at any depth.
 
-**The verdicts.** `CHAIN`: a statement whose every leading hypothesis is one of the eleven lines of the prelude
-(`prelude/Prelude.lean`) at the signature bound, the letters of its exchanges being at most three words, and that ends in a
+**The verdicts.** `CHAIN`: a statement whose every leading hypothesis is one of the twelve lines of the prelude
+(`prelude/Prelude.lean`) at the signature bound: the six letter-free lines and the exchanges, the letters of its
+exchanges being at most three words (the prelude writes the six exchanges, so every order of the letters reads them as
+the same six), and that ends in a
 tie (a conclusion that is a gated named formula is read unfolded, its premises leading hypotheses): a tie
 derived from the lines alone, at word variables. `RULE`: a statement that passes and keeps a premise beyond the lines (a derived rule or a lemma: a premise in
-its conclusion, `P → Q`, counts as one). `FORMULA`, `WORD`: a named formula, a named word. `FAIL`, with its categories
+its conclusion, `P → Q`, counts as one), or binds one of the three earlier lines (`pullF` and `pullB`
+of the eleven and the nine, and the meet of the eleven), which are no lines of the prelude. `FORMULA`, `WORD`: a named formula, a named word. `FAIL`, with its categories
 (`church`, `induction`, `choice`, `emptiness`, `negation`, `other`) and its reasons: its own, and the failing constants
 it names (`via`). The marks of a statement that passes: `collapse`, its conclusion ties two distinct letters of its exchanges
 (a denial written in collapse form); `nested`, a premise beyond the lines is no tie but a quantified formula or an
 implication (a named formula unfolded first), and no law derives it; `derived-premise`, such a premise that one law
-derives in one application (`derives`: a line, or a law named to the command); `letter-premise`, a premise beyond the lines ties two distinct letters.
+derives in one application (`derives`: a line, or a law named to the command); `letter-premise`, a premise beyond the lines ties two distinct letters;
+`fourth-letter`, a collapse rule whose exchanges are at more than three letters (premises beyond the lines);
+`letter-context`, a collapse rule at three letters, neither nested nor with a letter premise, one of whose premises ties
+two distinct letters put in a context with one hole that the pulls take off, given its other premises and the lines read
+at its words (`inContext`); `letter-names`, a collapse rule at three letters not bound as `F`, `B` and `T`, the letters
+at which a target's statement reads the exchanges it leaves out; `eleven`, a statement whose premises are lines, the
+three earlier lines and exchanges at three letters, concluding a tie, that binds one of the three (a chain over the
+eleven lines or the nine, a rule over the twelve, which `restated/` writes again as a chain). The three are laws,
+theorems over the letter-free lines (`pullF_of`, `pullB_of` of `prelude/Parts.lean`, `meet_of` of
+`prelude/Exchanges.lean`) that take no exchange: none is a premise beyond the lines, and a rule's printed statement
+leaves them out.
 A collapse rule whose premises beyond the lines are ties, none of two letters, has its
 statement printed (those premises and the conclusion), so that the driver can match it against a target.
 
 **The command.** `#whitelist M₁ M₂ ... | L₁ L₂ ...` (the laws after `|`, if any) reads every constant that Lean files under one of the modules (each must be
 imported, by a file that is not a module of Lean's module system, or with `import all`, so that the proofs are read),
-and prints one line per constant: `DECL` and the module, the name, the verdict, the categories, the marks, the
+and prints one line per module: `IMPORT`, the module and the modules its file imports; and one line per constant: `DECL` and the module, the name, the verdict, the categories, the marks, the
 reasons and the statement (`-` but for a collapse rule as above), separated by tabs; for a failure, its root causes (`ROOT`: its own reasons, and those of each failing constant
 it names from a module not read here, at every depth) and each failing constant it names from a module read here
 (`VIA`, whose own row gives its causes); then one line `SUMMARY`. It writes no file and fails on nothing: the
@@ -69,7 +82,13 @@ meta structure Verdict where
   /-- `collapse`: a statement whose conclusion ties two distinct letters of its exchanges; `nested`: one with a premise
   beyond the lines that is not a tie (a quantified formula or an implication) and that no law derives;
   `derived-premise`: one with such a premise that a law derives; `letter-premise`: one with a premise
-  beyond the lines that ties two distinct letters -/
+  beyond the lines that ties two distinct letters; `fourth-letter`: a collapse statement whose exchanges are at more
+  than three letters; `letter-context`: a collapse statement at three letters, with no nested or letter premise, one
+  of whose premises ties two distinct letters put in a context that the pulls take off, given its other premises
+  (`inContext`); `letter-names`: a collapse statement at three letters not bound as `F`, `B` and `T`;
+  `eleven`: a statement whose premises are lines, the three earlier lines (`pullF`, `pullB`, the meet) and exchanges at
+  three letters, concluding a tie, that binds one of the three (a chain over the eleven lines or the nine, a rule over
+  the twelve) -/
   marks : Array String := #[]
   /-- for a collapse rule whose every premise beyond the lines is a tie of no two letters: those premises and the
   conclusion, as Lean prints them (`P₁, P₂ ⊢ C`); otherwise empty -/
@@ -199,28 +218,50 @@ meta def bind (role : String) (x : Expr) : GM Unit :=
   | "tie" => modify fun s => { s with tie := some x }
   | _ => pure ()
 
-/-- the eleven lines of the prelude at the signature bound, but the six exchanges -/
+/-- formulas written over the words `W`: `∀` over the words named, of a body given them -/
+meta def overWords (W : Expr) (names : List Name) (body : Array Expr → Expr) : MetaM Expr := do
+  let rec go (ns : List Name) (xs : Array Expr) : MetaM Expr := do
+    match ns with
+    | [] => return body xs
+    | n :: ns => withLocalDeclD n W fun x => do mkForallFVars #[x] (← go ns (xs.push x))
+  go names #[]
+
+/-- the lines of the prelude at the signature bound, but the exchanges: the six letter-free lines -/
 meta def letterFreeLines (W tri K : Expr) : MetaM (Array Expr) := do
   let t (a b c : Expr) := mkApp3 tri a b c
   let k (a b : Expr) := mkApp2 K a b
-  let fa (names : List Name) (body : Array Expr → Expr) : MetaM Expr := do
-    let rec go (ns : List Name) (xs : Array Expr) : MetaM Expr := do
-      match ns with
-      | [] => return body xs
-      | n :: ns => withLocalDeclD n W fun x => do mkForallFVars #[x] (← go ns (xs.push x))
-    go names #[]
+  let fa := overWords W
   let imp (a b : Expr) := Expr.forallE `h a b .default
   return #[
-    -- carry: ∀ u v a c, K u v → K [a u c] [a v c]
+    -- pushM: ∀ u v a c, K u v → K [a u c] [a v c]
     ← fa [`u, `v, `a, `c] fun x => imp (k x[0]! x[1]!) (k (t x[2]! x[0]! x[3]!) (t x[2]! x[1]! x[3]!)),
+    -- pullM: ∀ a b u v, K [a u b] [a v b] → K u v
+    ← fa [`a, `b, `u, `v] fun x => imp (k (t x[0]! x[2]! x[1]!) (t x[0]! x[3]! x[1]!)) (k x[2]! x[3]!),
+    -- sym: ∀ a b, K a b → K b a
+    ← fa [`a, `b] fun x => imp (k x[0]! x[1]!) (k x[1]! x[0]!),
+    -- nest: ∀ a b l d e, K [[a b l] d e] [a [b l d] e]
+    ← fa [`a, `b, `l, `d, `e] fun x => k (t (t x[0]! x[1]! x[2]!) x[3]! x[4]!) (t x[0]! (t x[1]! x[2]! x[3]!) x[4]!),
+    -- tsen: ∀ a b l d e, K [a [b l d] e] [a b [l d e]]
+    ← fa [`a, `b, `l, `d, `e] fun x => k (t x[0]! (t x[1]! x[2]! x[3]!) x[4]!) (t x[0]! x[1]! (t x[2]! x[3]! x[4]!)),
+    -- trans: ∀ a b c, K a b → K b c → K a c
+    ← fa [`a, `b, `c] fun x => imp (k x[0]! x[1]!) (imp (k x[1]! x[2]!) (k x[0]! x[2]!))]
+
+/-- the earlier letter-free lines, at the signature bound: those of the eleven and of the nine that are no lines of the
+prelude, `pullF`, `pullB` and the meet of the eleven, each a theorem over it (`pullF_of`, `pullB_of` of
+`prelude/Parts.lean`, `meet_of` of `prelude/Exchanges.lean`); `carry` is its line `pushM`, and `nest`, `sym` and `trans`
+are its lines under their names -/
+meta def earlierLines (W tri K : Expr) : MetaM (Array Expr) := do
+  let t (a b c : Expr) := mkApp3 tri a b c
+  let k (a b : Expr) := mkApp2 K a b
+  let fa := overWords W
+  let imp (a b : Expr) := Expr.forallE `h a b .default
+  return #[
     -- pullF: ∀ a b u v, K [a b u] [a b v] → K u v
     ← fa [`a, `b, `u, `v] fun x => imp (k (t x[0]! x[1]! x[2]!) (t x[0]! x[1]! x[3]!)) (k x[2]! x[3]!),
     -- pullB: ∀ a b u v, K [u a b] [v a b] → K u v
     ← fa [`a, `b, `u, `v] fun x => imp (k (t x[2]! x[0]! x[1]!) (t x[3]! x[0]! x[1]!)) (k x[2]! x[3]!),
     -- meet: ∀ a b c, K a c → K b c → K a b
-    ← fa [`a, `b, `c] fun x => imp (k x[0]! x[2]!) (imp (k x[1]! x[2]!) (k x[0]! x[1]!)),
-    -- nest: ∀ a b l d e, K [[a b l] d e] [a [b l d] e]
-    ← fa [`a, `b, `l, `d, `e] fun x => k (t (t x[0]! x[1]! x[2]!) x[3]! x[4]!) (t x[0]! (t x[1]! x[2]! x[3]!) x[4]!)]
+    ← fa [`a, `b, `c] fun x => imp (k x[0]! x[2]!) (imp (k x[1]! x[2]!) (k x[0]! x[1]!))]
 
 /-- an exchange (one of the prelude's legs, in its comments): `K [p q [q q q]] [q q [q r q]]` at three distinct word
 variables; its letters -/
@@ -256,8 +297,8 @@ meta partial def atSignature (W tri K lt : Expr) (made : Array Expr := #[]) (see
 
 /-- whether the formula `p`, no tie, follows from the lines by one application of the law of type `lt` (read at the
 signature): the conclusion of the law is that of `p`, and each premise of the law is a line at the signature (`free`),
-an exchange at three word variables, one of the hypotheses of `p` read either way (the symmetry of the tie), or a tie of a
-word with itself (its reflexivity); every variable of the law that is no premise is fixed by these. The letters of the
+an exchange at three word variables (one of the six, each a line of the prelude), one of the hypotheses of `p` read
+either way (the symmetry of the tie), or a tie of a word with itself (its reflexivity); every variable of the law that is no premise is fixed by these. The letters of the
 exchanges it takes. -/
 meta def derives (W tri K : Expr) (free : Array Expr) (lt : Expr) (named : Bool) (p : Expr) :
     MetaM (Option (Array Expr)) :=
@@ -309,6 +350,133 @@ meta def derives (W tri K : Expr) (free : Array Expr) (lt : Expr) (named : Bool)
           if (← instantiateMVars m).hasMVar then return none
       return some letters
 
+/-- the words of a closure, each once: for each, the act's three places when it is the act applied, and its parent in
+the classes (a union-find) -/
+meta structure Cl where
+  idx : Std.HashMap Expr Nat := {}
+  terms : Array Expr := #[]
+  kids : Array (Option (Nat × Nat × Nat)) := #[]
+  par : Array Nat := #[]
+
+/-- a word put in the closure with its parts: its index -/
+meta partial def Cl.add (tri : Expr) (e : Expr) (c : Cl) : Nat × Cl :=
+  let e := e.consumeMData
+  match c.idx[e]? with
+  | some i => (i, c)
+  | none =>
+    let (kid, c) : Option (Nat × Nat × Nat) × Cl :=
+      if e.getAppFn == tri && e.getAppNumArgs == 3 then
+        let (a, c) := c.add tri (e.getArg! 0)
+        let (b, c) := c.add tri (e.getArg! 1)
+        let (d, c) := c.add tri (e.getArg! 2)
+        (some (a, b, d), c)
+      else (none, c)
+    let i := c.terms.size
+    (i, { idx := c.idx.insert e i, terms := c.terms.push e, kids := c.kids.push kid, par := c.par.push i })
+
+/-- the class of a word -/
+meta partial def Cl.find (c : Cl) (i : Nat) : Nat :=
+  let p := c.par[i]!
+  if p == i then i else c.find p
+
+/-- two classes made one; whether they were two -/
+meta def Cl.union (c : Cl) (i j : Nat) : Cl × Bool :=
+  let a := c.find i; let b := c.find j
+  if a == b then (c, false) else ({ c with par := c.par.set! a b }, true)
+
+/-- the classes closed under the congruence of the tie: the carry at each of the three places (the act at three
+classes is one class) and the meet (a class is closed under the tie read either way and in chains) -/
+meta partial def Cl.close (c : Cl) : Cl := Id.run do
+  let mut c := c
+  let mut changed := true
+  while changed do
+    changed := false
+    let mut sig : Std.HashMap (Nat × Nat × Nat) Nat := {}
+    for i in [0:c.terms.size] do
+      if let some (a, b, d) := c.kids[i]! then
+        let key := (c.find a, c.find b, c.find d)
+        match sig[key]? with
+        | some j => let (c', ch) := c.union i j; c := c'; changed := changed || ch
+        | none => sig := sig.insert key i
+  return c
+
+/-- whether the words `i` and `j` of the closed classes `c` are, class by class, one word with two distinct letters at
+one place that the pulls take off (a context with one hole, the two letters in it): the classes of `i` and `j` hold two
+distinct letters (`letter`), or two words of the act whose places are of one class at two of the three, and at the
+other are again read so (the pull behind takes the last two places off, the pull in front the first two, the pull from
+between, a line, the first and the third). Each pair of classes is read once (a pair met again while it is read is read
+as no such word) -/
+meta partial def Cl.oneHole (c : Cl) (members : Std.HashMap Nat (Array Nat)) (letter : Array Nat) (i j : Nat) :
+    StateM (Std.HashMap (Nat × Nat) Bool) Bool := do
+  let (ci, cj) := (c.find i, c.find j)
+  if let some r := (← get)[(ci, cj)]? then return r
+  modify (·.insert (ci, cj) false)
+  let mi := members.getD ci #[]
+  let mj := members.getD cj #[]
+  let mut r := false
+  for a in letter do
+    for b in letter do
+      if a != b && c.find a == ci && c.find b == cj then r := true
+  if !r then
+    for n in mi do
+      if r then break
+      let some (x1, y1, z1) := c.kids[n]! | continue
+      for m in mj do
+        if r then break
+        let some (x2, y2, z2) := c.kids[m]! | continue
+        let (sx, sy, sz) := (c.find x1 == c.find x2, c.find y1 == c.find y2, c.find z1 == c.find z2)
+        if sy && sz then r ← c.oneHole members letter x1 x2
+        if !r && sx && sz then r ← c.oneHole members letter y1 y2
+        if !r && sx && sy then r ← c.oneHole members letter z1 z2
+  modify (·.insert (ci, cj) r)
+  return r
+
+/-- whether the tie `p` (its two words) is a tie of two distinct letters put in a context, given the ties `eqs`: the
+closure of `eqs` with, at each word `x` of the statement (each part of the words `words`), the six exchanges at the
+three letters `letters` read at `x`, `[p q [q q x]] ~ [q q [q r x]]` (the exchange at every word), and the same read
+behind, `[[x q q] q p] ~ [[x r q] q q]`, and at each word of the shape of the nest or of its mirror image the nest and
+the mirror image, either way, closed under the congruence of the tie (`Cl.close`); then the two words of `p` are read in
+it as one word with two distinct letters at one place that the pulls take off (`Cl.oneHole`). So a statement and its
+mirror, every word read backwards, are read alike. Every tie of the closure follows from `eqs` by the lines, so a
+context found there is one; one not found may still be, by a longer derivation. -/
+meta def inContext (tri : Expr) (letters words : Array Expr) (eqs : Array (Expr × Expr)) (p : Expr × Expr) : Bool :=
+  Id.run do
+  let mut c : Cl := {}
+  for w in words ++ letters do c := (c.add tri w).2
+  let t3 (a b d : Expr) := mkApp3 tri a b d
+  let perms : Array (Nat × Nat × Nat) :=
+    if letters.size == 3 then #[(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)] else #[]
+  let mut ties := eqs
+  for i in [0:c.terms.size] do
+    let x := c.terms[i]!
+    for (pi, qi, ri) in perms do
+      let (p, q, r) := (letters[pi]!, letters[qi]!, letters[ri]!)
+      ties := ties.push (t3 p q (t3 q q x), t3 q q (t3 q r x))
+      ties := ties.push (t3 (t3 x q q) q p, t3 (t3 x r q) q q)
+    if let some (a, b, d) := c.kids[i]! then
+      -- `[[a1 a2 a3] b d] ~ [a1 [a2 a3 b] d]`, and `[a [b1 b2 b3] d]` with `[[a b1 b2] b3 d]` and `[a b1 [b2 b3 d]]`,
+      -- and `[a b [d1 d2 d3]] ~ [a [b d1 d2] d3]`
+      if let some (a1, a2, a3) := c.kids[a]! then
+        ties := ties.push (x, t3 c.terms[a1]! (t3 c.terms[a2]! c.terms[a3]! c.terms[b]!) c.terms[d]!)
+      if let some (b1, b2, b3) := c.kids[b]! then
+        ties := ties.push (t3 (t3 c.terms[a]! c.terms[b1]! c.terms[b2]!) c.terms[b3]! c.terms[d]!, x)
+        ties := ties.push (x, t3 c.terms[a]! c.terms[b1]! (t3 c.terms[b2]! c.terms[b3]! c.terms[d]!))
+      if let some (d1, d2, d3) := c.kids[d]! then
+        ties := ties.push (t3 c.terms[a]! (t3 c.terms[b]! c.terms[d1]! c.terms[d2]!) c.terms[d3]!, x)
+  for (l, r) in ties do
+    let (i, c1) := c.add tri l
+    let (j, c2) := c1.add tri r
+    c := (c2.union i j).1
+  let (i, c1) := c.add tri p.1
+  let (j, c2) := c1.add tri p.2
+  let cl := c2.close
+  let mut members : Std.HashMap Nat (Array Nat) := {}
+  for n in [0:cl.terms.size] do
+    let k := cl.find n
+    members := members.insert k ((members.getD k #[]).push n)
+  let letter := letters.filterMap (cl.idx[·]?)
+  return ((cl.oneHole members letter i j).run' {})
+
 /-- a statement read at its signature `W`, `tri`, `K`, its leading hypotheses `hyps` and its end `t`: whether it is a
 chain, its marks, and its statement when it is a collapse rule that may prove a target -/
 meta def readStatement (W tri K : Expr) (hyps : Array Expr) (t : Expr) : GM (Bool × Array String × String) := do
@@ -321,17 +489,36 @@ meta def readStatement (W tri K : Expr) (hyps : Array Expr) (t : Expr) : GM (Boo
   let hyps ← hyps.mapM nf
   let t ← nf t
   let free ← letterFreeLines W tri K
+  let old ← earlierLines W tri K
   let mut letters : Array Expr := #[]
-  let mut allLines := true
+  -- every premise a line, an exchange, or one of the three earlier lines (`oldBound`: no line, so no chain binds one; as
+  -- each is a law, a theorem over the letter-free lines, and takes no exchange, it is not a premise beyond the lines
+  -- either, and a rule's printed statement leaves it out)
+  let mut allEleven := true
+  let mut oldBound := false
   let mut beyond : Array Expr := #[]
   for h in hyps do
     if free.contains h then continue
+    if old.contains h then
+      oldBound := true; continue
     match leg tri K h with
     | some ls => for l in ls do letters := pushUniq letters l
-    | none => allLines := false; beyond := beyond.push h
+    | none => allEleven := false; beyond := beyond.push h
+  let allLines := allEleven && !oldBound
   let isTie (e : Expr) : Bool := e.getAppFn == K && e.getAppNumArgs == 2
-  -- a chain ends in a tie: a conclusion that is a named formula is unfolded by `typeTele`, its premises read
+  -- a chain ends in a tie: a conclusion that is a named formula is unfolded by `typeTele`, its premises read. Its
+  -- exchanges are at three letters at most, and the prelude writes the six at three letters, so each is a line
   let isChain := allLines && letters.size ≤ 3 && isTie t
+  -- a chain over the eleven lines, or the nine, that is none over the prelude: every premise a line, one of the three
+  -- earlier lines or an exchange, at three letters, a tie concluded, one of the three bound (its mark `eleven`)
+  let elevenOnly := allEleven && oldBound && letters.size ≤ 3 && isTie t
+  -- the exchanges a rule reads as lines, for its marks and its printed statement: every one, where the letters are three
+  -- at most. At a fourth letter each is a premise beyond the lines, a tie, which the printed statement shows
+  let readAsLines := letters.size ≤ 3
+  for h in hyps do
+    if free.contains h || old.contains h then continue
+    if (leg tri K h).isSome then
+      unless readAsLines do beyond := beyond.push h
   -- each premise beyond the lines, a named formula unfolded: a tie, or not (a quantified formula, an implication),
   -- and then derived from the lines by one law (a line, or a law named to the command), or not
   let mut ties : Array Expr := #[]
@@ -359,6 +546,30 @@ meta def readStatement (W tri K : Expr) (hyps : Array Expr) (t : Expr) : GM (Boo
   let t' ← whnfD t
   -- collapse: the conclusion ties two distinct letters of the exchanges
   let collapse := tiesLetters t'
+  -- a fourth letter: a collapse rule whose exchanges are at more than three words. They are premises beyond the lines and
+  -- its printed statement shows them; at a fourth letter they may give the conclusion alone
+  let fourth := collapse && letters.size > 3
+  -- the names of the letters: a target's statement is read with the lines of the prelude at `F`, `B` and `T`, which it
+  -- leaves out; a collapse rule at three letters bound under other names leaves them out at its letters, and its printed
+  -- statement reads its letters as words
+  let lctx ← getLCtx
+  let names := letters.filterMap fun l => if l.isFVar then (lctx.find? l.fvarId!).map (·.userName) else none
+  let fbt := names.size == 3 && names.contains `F && names.contains `B && names.contains `T
+  let otherNames := collapse && !fourth && !fbt
+  -- a letter context: a collapse rule, read at three letters, one of whose premises ties two distinct letters put in a
+  -- context with one hole that the pulls take off, given its other premises and the lines read at its words
+  -- (`inContext`). Such a premise gives a tie of two letters by the pulls, which gives the third, so the rule is a rule
+  -- with a letter premise read through that context
+  let context := Id.run do
+    unless collapse && !nested && !letterPremise && !fourth do return false
+    let pair (e : Expr) : Expr × Expr := (e.getArg! 0, e.getArg! 1)
+    let words := (ties.push t').foldl (fun ws e => ws.push (e.getArg! 0) |>.push (e.getArg! 1)) #[]
+    for i in [0:ties.size] do
+      let mut eqs : Array (Expr × Expr) := #[]
+      for j in [0:ties.size] do
+        if j != i then eqs := eqs.push (pair ties[j]!)
+      if inContext tri letters words eqs (pair ties[i]!) then return true
+    return false
   let line (e : Expr) : GM String := do
     return ((← ppExpr e).pretty 100000).replace "\n" " " |>.replace "\t" " "
   let stmt ← if collapse && !nested && !letterPremise then do
@@ -368,6 +579,9 @@ meta def readStatement (W tri K : Expr) (hyps : Array Expr) (t : Expr) : GM (Boo
   let marks := (if collapse then #["collapse"] else #[]) ++ (if nested then #["nested"] else #[])
     ++ (if derived then #["derived-premise"] else #[])
     ++ (if letterPremise then #["letter-premise"] else #[])
+    ++ (if fourth then #["fourth-letter"] else #[]) ++ (if context then #["letter-context"] else #[])
+    ++ (if otherNames then #["letter-names"] else #[])
+    ++ (if elevenOnly then #["eleven"] else #[])
   return (isChain, marks, stmt)
 
 mutual
@@ -723,6 +937,12 @@ meta def runWhitelist (modNames lawNames : Array Name) (only : Option (Array Nam
           throwError m!"whitelist: the law {l} is {v.verdict} {v.marks}, no CHAIN or RULE with ties for premises"
       -- every verdict given in the order of the dependencies first, so each reads the verdicts it needs as given
       for n in depOrder env consts do discard <| verdictOf n
+      -- the modules that the file of each module shown imports, for the fence of `whitelist.py`
+      for i in [0:env.header.moduleData.size] do
+        let m := env.header.moduleNames[i]!
+        if shown.contains m then
+          rows := rows.push s!"IMPORT\t{m}\t{" ".intercalate
+            (env.header.moduleData[i]!.imports.toList.map (toString ·.module)).eraseDups}"
       for n in consts do
         let some idx := env.getModuleIdxFor? n | continue
         let m := env.header.moduleNames[idx.toNat]!

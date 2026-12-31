@@ -3,10 +3,10 @@ module
 public meta import Lean
 open Lean Meta Elab Command
 
-/-! The scan that `prelude/check.sh` runs before it writes the readings over the prelude: for every theorem of the
+/-! The scan that `prelude/check.sh` runs to read the readings over the prelude: for every theorem of the
 modules named, in their order and in each in the order its data lists its constants, one line
 `ROW module|name|binder:k ...`, its binders in order, each `k` being `e` (explicit) or `i` (implicit).
-`prelude/gen_six.py` reads the lines. This file and the one that uses it import Lean; the modules they read do not. -/
+`prelude/check.sh` reads the lines. This file and the one that uses it import Lean; the modules they read do not. -/
 
 /-- the binders of a type, in order, each with `e` or `i` -/
 meta partial def binderRow : Expr → List String

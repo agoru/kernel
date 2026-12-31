@@ -2,3 +2,7 @@
 # tabs: folder/module, the declaration, and its statement as the whitelist prints it (the premises beyond the lines,
 # each a tie of no two letters, then the conclusion, a tie of two letters: `P1, P2 ⊢ K a b`). A gated collapse rule of
 # that name with that statement proves the target (TARGET).
+results/GroupReading	Tristar3.GroupReading.twolen3	K T (tri F F F) ⊢ K B T
+results/GroupReading	Tristar3.GroupReading.twolen5	K T (tri F F (tri F F F)) ⊢ K B T
+results/GroupRules	Tristar3.GroupRules.twolen3_third_TF	K T (tri F F F) ⊢ K F T
+results/GroupRules	Tristar3.GroupRules.twolen5_third_TF	K T (tri F F (tri F F F)) ⊢ K F T

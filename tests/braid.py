@@ -1,13 +1,12 @@
 """The braid and the trefoil in the cube law, against its free model (python3 -I braid.py; standard library only).
 
 Q6 is the monoid of x, y, z with the six cube clauses aaa b ~ c aaa (b not a, c the third letter) and the shared
-square x^6 ~ y^6 ~ z^6: the cube law with the square of `lean/ternary/Prelude3.lean` (the tie `Tie`, its rules assumed)
-read on strings at the frame of the letters, the square's links among its rules and the other pairs in
-`lean/ternary/Q6.lean`.
+square x^6 ~ y^6 ~ z^6. It is the law of `lean/ternary/Prelude3.lean`, where the tie is a relation `R` with its rules as
+hypotheses, read on strings at the letters; `lean/ternary/Q6.lean` gives the other pairs of the square.
 Every clause keeps the count, so the classes at count k are computed exactly by a union-find of single clause steps
 over all 3^k rows of k letters, and the class of one row by a search of its clause steps.
-`lean/ternary/Q6Braid.lean` states the braid and the trefoil ties of (1) as closed ties of `Tie`; the cubes crossing
-follow from `lean/ternary/Q6Rows.lean` (its ties among the words of the hub at count 6). (2) to (4) are separations
+`lean/ternary/Q6Braid.lean` states the braid and the trefoil of (1) at the letters; the crossing of the cubes follows
+from the ties of `lean/ternary/Q6Rows.lean` among the words of six letters. (2) to (4) are separations
 and readings, facts of the model, not statements of the kernel.
 
 Checks, exact to the bounds named:

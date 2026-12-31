@@ -19,8 +19,8 @@ The group of Q6. The model of the cube clauses with the count, read in (Z3 * Z3 
 two other letters, and 1 the count. An element is (w, s, n): w a reduced word of the free product (a tuple of
 (factor, exponent), exponents 1 and 2, no two neighbours in one factor), s a permutation of 0, 1, 2 (s[i] the image
 of i), n the count; (w, s, n)(w', s', n') = (w s(w'), s s', n + n'), s acting on the factors. It holds the six cube
-clauses b a^3 = a^3 tau_a(b), and its values separate the classes of Q6 at every count checked by the cube law's
-own script; L = x^6 = ((), id, 6) is central. The frame of an element is (w, s), its image modulo L."""
+clauses b a^3 = a^3 tau_a(b), and its values separate the classes of Q6 at every count that `cube.py` checks;
+L = x^6 = ((), id, 6) is central. frame(g) is (w, s), the image of g modulo L."""
 from collections import deque
 
 LETTERS = 'xyz'

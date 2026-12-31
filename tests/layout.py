@@ -17,10 +17,11 @@ regular (transitive, and the stabilizer of one point trivial).
  T2 The same test on a regular action: the regular action of S3 x Z3 on itself, x read as (X, 1), passes it
     (three TriStars, three hosts, each TriStar on each host).
  T3 The words [a b e], [a d f], [c d e], [c b f], read with the order of the places as the cyclic order of the loads
-    at each centre and each load as an edge joining the two centres it is written at (a line of Fig. 2, no leg), form
-    a rotation system whose faces (Heffter, Edmonds) are four, each bounded by three such edges: Euler
-    characteristic 2, a sphere, and the loads around the faces are those of the pairs on the hosts 1 to 4 of
-    Fig. 2, {a, d, e}, {a, b, f}, {b, c, e}, {c, d, f} (a = a21, b = a32, c = a43, d = a41, e = a31, f = a42).
+    at each centre and each load as an edge joining the two centres it is written at (a line of the first drawing of
+    the tetrahedral assembly in the article, no leg), form a rotation system whose faces (Heffter, Edmonds) are four,
+    each bounded by three such edges: Euler characteristic 2, a sphere, and the loads around the faces are those of the
+    pairs on the hosts 1 to 4 of that drawing, {a, d, e}, {a, b, f}, {b, c, e}, {c, d, f} (a = a21, b = a32, c = a43,
+    d = a41, e = a31, f = a42).
  T4 The other orientation: the listing (a, b, e), (a, f, d), (e, c, d), (b, c, f), read the same way, has two
     faces, of 4 and 8 darts: a torus. Of the 16 ways to reverse some of its four words, exactly 2 give the sphere.
  T5 The layout written as ties. Read the letters on the 24 points (x as built, y = Z x Z, z = Y x Y, Z the third
@@ -171,7 +172,7 @@ def t1():
                 transitive += 1
                 reg += bool(r)
     ok = total == valid == transitive == 4096 and reg == 0
-    return report('T1 the tet layout: %d actions, %d free with the incidence, %d transitive, %d regular'
+    return report('T1 the tetrahedral layout: %d actions, %d free with the incidence, %d transitive, %d regular'
                   % (total, valid, transitive, reg), ok)
 
 
@@ -227,7 +228,7 @@ def t3():
     fs = faces(tet)
     ok = euler(tet) == 2 and sorted(len(f) for f in fs) == [3, 3, 3, 3] and {loads(tet, f) for f in fs} == VERTICES
     return report('T3 [a b e], [a d f], [c d e], [c b f]: Euler characteristic %d, faces of %s darts, the hosts of '
-                  'Fig. 2 %s' % (euler(tet), sorted(len(f) for f in fs), {loads(tet, f) for f in fs} == VERTICES), ok)
+                  'the drawing %s' % (euler(tet), sorted(len(f) for f in fs), {loads(tet, f) for f in fs} == VERTICES), ok)
 
 
 def t4():

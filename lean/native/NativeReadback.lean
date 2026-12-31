@@ -6,12 +6,12 @@ public import NativeSteps
 /-!
 # The read-back at every pair of letters
 
-In place of `q6_read` and `q6_daer` at a pair of letters (the cancellation of the monoid, read on the least
-relation). The law has the pull-back along a doubled letter as a rule, in front (`tie_pbF_*`) and behind
-(`tie_pbB_*`). From the pull-back along the doubled `x` alone, the read-back holds at each of the eight other
-pairs of letters, in front (`readback_<a><b>`) and behind (`readback_back_<a><b>`): the pair is completed to
-the lap twice by five letters of each, the squares carry it to `x^12`, and the rule takes it off. The squares
-are the kernel's theorems `tie_SF_*`, `tie_SB_*`.
+Cancellation at each pair of letters (for any two words in front or behind: `q6_read`, `q6_daer` of
+`meta/monoid/Q6Free.lean`). The law has the pull-back along a doubled letter as a rule, in front (`tie_pbF_*`) and
+behind (`tie_pbB_*`). The read-back holds at each of the eight other pairs of letters, in front (`readback_<a><b>`)
+and behind (`readback_back_<a><b>`): the pair is completed to the lap twice by five letters of each, the squares carry
+it to `x^12`, and the pull-back along the doubled `x` takes that off. The squares are the kernel's theorems
+`tie_SF_*`, `tie_SB_*`, which take the pull-backs their own lines name.
 
 Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom.
 -/

@@ -6,12 +6,12 @@ public import SpineShift
 
 /-! The closings at a word `X`. Over the five core lines (`c2`, `pullF`, `pullB`, `meet`, `nest`) and two lap-passing
 ties (`cenX`, the lap passes `X X`; `lapP`, the laps of two letters tie), the closing in front of one word gives it in
-front of every word, and at `X = [p q r]` the kei's idempotent law read with the lap, `[X X X] ~ lap X`, and the
-closing give each other. At a written `X` the two ties are ties of the eleven lines; here they are hypotheses, and so
-is the closing: every theorem of this file but `lap_glue` is conditional, a statement about the eleven lines with these
-ties added, not a chain of the prelude. Each lap-passing tie and each closing is a tie in front of one word of its own,
-which the tails of `SpineSix` and `SpineShift` carry to every word (rule (S1)). The constant frame `σ_X`, every letter
-to `X`, carries the lap of a letter to the lap of `X`. No axiom; no `Init`. -/
+front of every word, and at `X = [p q r]` the involutory quandle's idempotent law read with the lap, `[X X X] ~ lap X`,
+and the closing give each other. At a written `X` the two ties are ties of the eleven lines; here they are hypotheses,
+and so is the closing: every theorem of this file but `lap_glue` is conditional, a statement about the eleven lines with
+these ties added, not a chain of the prelude. Each lap-passing tie and each closing is a tie in front of one word of its
+own, which the tails of `SpineSix` and `SpineShift` carry to every word (rule (S1)). The constant frame `σ_X`, every
+letter to `X`, carries the lap of a letter to the lap of `X`. No axiom; no `Init`. -/
 
 @[expose] public section
 
@@ -64,14 +64,14 @@ theorem tail_of_tailX (l p q r : Word)
     (Base6.glue_of c2 pullF pullB meet nest (tri p q r) (tri p q r) p q r)
     (Base6.trans meet nest pullF h (Base6.symm meet nest pullF (lap_glue c2 pullF pullB meet nest l p q r))))
 
-/-- **the kei's idempotent law, read with the lap, is the closing** (one way): the closing at `X`, in front of one
-word `wk`, gives `[X X X] ~ lap X`, the closing carried to the word `X` by `tail2_6` (a row of two tied to a row of
-six) -/
+/-- **the involutory quandle's idempotent law, read with the lap, is the closing** (one way): the closing at `X`, in
+front of one word `wk`, gives `[X X X] ~ lap X`, the closing carried to the word `X` by `tail2_6` (a row of two tied to
+a row of six) -/
 theorem idem_of_close1 (X l : Word) {wk : Word} (h : K (tri X X wk) (tri l l (tri l l (tri l l wk)))) :
     K (tri X X X) (tri l l (tri l l (tri l l X))) :=
   Spine.Shift.tail2_6 c2 pullF pullB meet nest h X
 
-/-- **the kei's idempotent law, read with the lap, is the closing** (the other way): at `X = [p q r]`,
+/-- **the involutory quandle's idempotent law, read with the lap, is the closing** (the other way): at `X = [p q r]`,
 `[X X X] ~ lap X` gives the closing in front of every word -/
 theorem close1_of_idem (l p q r : Word) {wX wP : Word}
     (cenX : K (tri (tri p q r) (tri p q r) (tri l l (tri l l (tri l l wX)))) (tri l l (tri l l (tri l l (tri (tri p q r) (tri p q r) wX)))))

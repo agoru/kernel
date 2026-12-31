@@ -4,7 +4,7 @@ prelude
 public import LinesLaws
 public import NativeSelfPlace
 
-/-! The theorems of `NativeSelfPlace` read over the prelude's eleven lines, written by `gen_read.py`:
+/-! The theorems of `NativeSelfPlace` read over the eleven lines of the readings:
 each rule of the law the theorem is stated at passed as its derivation from the lines (`Base6`, `LinesLaw`), the
 word variables an exchange names read at the letters, and the theorem's own premises kept as premises. Each reading
 is a `def` over the lines its body uses. -/
@@ -36,7 +36,6 @@ variable (meet : ∀ a b c : Word, K a c → K b c → K a b)
   (nest : ∀ a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e))
 
 def self_pull_at := fun {x : Word} {u : Word} {v : Word} nu nv h => @Tristar3.self_pull_at Word tri K x (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullF x x _ _) (pullB x x _ _) u v nu nv h
-def mid_lift := fun {x : Word} {y : Word} (a : Word) (p : Word) (c : Word) (e : Word) (f : Word) => @Tristar3.mid_lift Word tri K x y (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 x w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 y w_2 w_3) a p c e f
 
 end Lines
 end Lines

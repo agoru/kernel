@@ -24,20 +24,13 @@ the proof (the flip, (S1)); the one tie taken in front of every word is the clau
 - Conjugation by a cube is compositional: the cube carries `[u c w]` when it carries `u`, `c` and `w` (`conj_tri`).
 - The catalyst over the lines (`catalyst`), and the pull through the middle place (`midpull`).
 
-The lemmas that another lemma here subsumes are its corollaries, their statements kept:
+Lemmas read from others:
 - the pad (`Spine.pad`): `flip_rows` is the pad at `t t`, and `midpull` is `flip_rows` at the nestings of `[a a _]`
   behind `b b`, then the pull in front;
 - the act of a word composed: a letter passing three words (`pass3`) and three letters passing one word (`rowt`) are
   the two carry lemmas. `act3` is `pass3` read backwards (`X a ~ b X` is `b X ~ X a` with its sides exchanged), `row3`
   is `rowt` at one letter three times, and `swap_clause` is `pass3` at `X X X` with the clauses `h1 h2 h1`, regrouped;
-- `pow3` is `rep3` at `A A ~ B B` between the regroupings `sq3`.
-
-A theorem whose statement is that of a theorem before it (in this file or in one it imports) read at a
-relabelling of the letters `F`, `B`, `T`, its word variables put to words and its sides possibly exchanged, over
-lines among its own, is that theorem applied (one application: the letters relabelled, each exchange as its
-image, each word variable as its word, under `Base6.symm` when the sides are exchanged), unless its own proof
-is as short or shorter; where it has a doc comment, that comment names the theorem it is read from.
--/
+- `pow3` is `rep3` at `A A ~ B B` between the regroupings `sq3`. -/
 
 @[expose] public section
 

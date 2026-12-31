@@ -21,8 +21,8 @@
 \crefname{hypothesis}{Hypothesis}{Hypotheses}
 \newaliascnt{metatheorem}{theorem}\newtheorem{metatheorem}[metatheorem]{Metatheorem}\aliascntresetthe{metatheorem}
 \crefname{metatheorem}{Metatheorem}{Metatheorems}
-\newaliascnt{derivedrule}{theorem}\newtheorem{derivedrule}[derivedrule]{Rule}\aliascntresetthe{derivedrule}
-\crefname{derivedrule}{Rule}{Rules}
+\newaliascnt{derivedrule}{theorem}\newtheorem{derivedrule}[derivedrule]{Derived rule}\aliascntresetthe{derivedrule}
+\crefname{derivedrule}{Derived rule}{Derived rules}
 
 
 
@@ -34,17 +34,28 @@
 \newcommand{\tie}{\sim}                                 % the congruence
 \newcommand{\cen}{\delta}                               % the centre (a step, not a word)
 \newcommand{\lap}{{\delta^{3}}}                           % the lap
-\newcommand{\rs}{\rho}                                  % a right step of the centre
-\newcommand{\dual}[1]{#1^{*}}                           % the duality of a frame
-\newcommand{\decl}[1]{\texttt{#1}}                      % a Lean declaration
+\newcommand{\inn}[1]{\operatorname{inn}_{#1}}                 % the conjugation g -> h g h^{-1}
 \newcommand{\M}{B_3^{*}}                                % the dual braid monoid of three strands
 \newcommand{\Bthree}{B_{3}}
-\newcommand{\Bfour}{B_{4}}
 \newcommand{\standing}[1]{\par\noindent\emph{Standing assumption:} #1\par}  % the rules a section assumes unless a statement names others
 \newcommand{\Atilde}{\tilde A_{2}}
-\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 
 % the public repository of the Lean sources and the checks
 \newcommand{\coderepo}{\url{https://github.com/agoru/kernel}}
+
+% the names of the quotients by added congruences
+\newcommand{\rfree}{free}
+\newcommand{\rturn}{turn}
+\newcommand{\rstep}{step}
+\newcommand{\rtwo}{two-colour}
+\newcommand{\rsign}{signed crystal}
+\newcommand{\rcrys}{crystal}
+\newcommand{\rnil}{nilpotent}
+\newcommand{\rgray}{Gray}
+\newcommand{\rbraid}{braid}
+\newcommand{\rpappus}{Pappus}
+\newcommand{\rheap}{heap}
+\newcommand{\rdfour}{\(D_4\)}
+\newcommand{\rafour}{\(A_4\)}

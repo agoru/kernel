@@ -1,19 +1,28 @@
 We study a positive universal Horn theory of one ternary operation \(\tri{u}{c}{w}\) on the closed terms over three
-constants \(x\), \(y\), \(z\). The theory has no empty term (no unit, no inverse, no identity between terms of different
-lengths), makes no choice and has no induction principle. Its axioms, the prelude, are eleven rules that every
-permutation of the constants fixes: compatibility, the Euclidean rule, ternary associativity, left and right
-cancellation, and six cube clauses \(b\,a^3\tie a^3\,\tau_a(b)\), where \(\tau_a\) exchanges the two constants other
-than \(a\) and the cube \(a^3\) is the diagonal \(\tri{a}{a}{a}\). The internal theorems are derivations from the rules,
-compiled in Lean~4 with no axiom. Four results organize the theory. First, the rules keep one shape under substitution:
-at the cubes and at the fifth powers of the constants the six clauses are derived again, so every theorem holds there,
-and at \(xxz\), \(yyx\), \(zzy\) the ternary law of the dual braid monoid of three strands holds. Second, one invariant
-decides the derived congruence: the rules derive exactly the equalities of a cancellative monoid \(\mathrm{Q}_6\), whose
-group modulo its central sixth power is the amalgam \(S_3*_{\Z_2}\Z_6\), and the Bass--Serre tree of this amalgam is the
-geometry of the theory. Third, this self-similarity is forced: up to conjugation, every endomorphism of that group is
-the identity, the fifth power, the cube or a constant, and three is the only odd exponent \(k\) at which the power maps
-that keep the relations, taken modulo \(a^{2k}\), form exactly one pair \(m\), \(2k-m\) beside the self-dual map \(a\mapsto a^k\) and the constant. Fourth, the rules stop at premises and at larger structures. Take a premise \(u\tie v\) of two terms of equal
-length whose values differ when each constant is read as a transposition of \(S_3\). At \(240\) of the \(243\) such
-pairs of length three and \(13{,}830\) of the \(14{,}283\) of length five, the rules derive from it a congruence of two
-constants, and every model that keeps the constants apart at such a premise has a group modulo the sixth power that is
-not residually solvable. Quotient graphs of the tree, and the Coxeter relations they would carry, are data or premises.
-Whether a rule beyond the eleven is necessary is open.
+constants \(x\), \(y\), \(z\). It has no unit and no inverse. Of its twelve laws, six name no constant: compatibility
+and cancellation in the middle place, symmetry, transitivity and the two links of ternary associativity. The others are
+the cube clauses \(b\,a^3\tie a^3\,\tau_a(b)\), in which the cube of one constant exchanges the two others. The internal
+theorems are derivations compiled in Lean~4 with no axiom. They use no induction, no choice and no empty term, so each
+holds in every model of the laws. The metatheorems, which are about the theory, are proved by ordinary mathematics, with
+induction, or computed. Part of them is compiled as well, the monoid, the group and the endomorphisms below among them.
+
+The laws derive exactly the equalities of a cancellative monoid \(\mathrm{Q}_6\). Modulo a central sixth power, its
+group is the known amalgam \(S_3*_{\Z_2}\Z_6\), whose Bass--Serre tree is the geometry of the theory. The theory is
+self-similar in one precise sense: the laws hold again at every written odd power of the constants, and so does each
+theorem. The sense ends there. Up to conjugation, every endomorphism of the amalgam is the identity, the fifth power,
+which inverts each constant, the cube, whose image is a copy of \(S_3\), or a constant map. So a power map rescales the
+length and never the tree. If the clauses are written with an odd exponent \(k\) in place of three, the power maps, read
+modulo \(a^{2k}\), form \((k-1)/2\) dual pairs, exactly one at \(k=3\) alone.
+
+We then map where the laws stop. Most premises between two short terms of equal length identify two constants by a
+derivation, and finite models refute this at others. Quotient graphs of the tree, and Coxeter relations on them, are
+data or premises.
+
+The last part adds congruences to the laws as premises, and derives no further congruence from the laws alone. It is not
+compiled in Lean, and its definition of a shell is a working one. Written congruences between terms of one length, added
+to the laws, give a quotient of the group and a quotient graph of the tree. Where the constants stay
+apart, we read such a quotient as a type of shells, open when the graph is infinite and closed when it is finite. Two of
+the closed types have the Coxeter types \(D_4\) and \(A_4\). The elements of \(\mathrm{Q}_6\) also form one tree of
+partitions, which the laws give: they are split by length, then into three by their cubes, then into single elements.
+The split into three does not repeat, and no added congruence is a node of this tree. That every element has its place
+in it needs induction. Whether a further law is necessary is open.

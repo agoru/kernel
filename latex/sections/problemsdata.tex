@@ -1,27 +1,34 @@
 \section{Further questions, and data on the open problems}\label{app:problemsdata}
 
-\emph{The collapse at a premise} (\cref{prob:collapse}) is equivalent to the mirror there together with the collapse of
-the premise beside its mirror, and a yes gives mirror cancellation there, since the named models keep their congruences
-read backwards. With its mirror beside it, the premise collapses at \(12\) of the \(15\) open pairs of five letters (two
-by derivations, ten by relabelling), the three pairs of palindromes being undecided; none of the \(15\) holds with the
-letters apart in \(\mathrm{PSL}(2,q)\) or \(\mathrm{PGL}(2,q)\), \(q\) a prime below \(400\), read through the amalgam of
-\cref{lem:roots}.
+\emph{The collapse at a premise} (\cref{prob:collapse}). If a premise makes all words of one length congruent, it gives
+its reverse, the congruence of its two words read backwards. So it does so exactly when it gives its reverse and the two
+together do. With the reverse beside it, the premise collapses at \(12\) of the \(15\) open pairs of five letters (two
+by derivations, ten by relabelling), and the three pairs of palindromes are undecided. None of the \(15\) holds with the
+letters apart in \(\mathrm{PGL}(2,K)\), for any field \(K\), since the maps of \(\langle t\rangle*\langle c\rangle\)
+into it are given by one trace (\texttt{mirrors.py}). Nor does one in \(\mathrm{PGL}(3,K)\) for a field \(K\) of
+characteristic \(0\) or a prime below \(500\), by Gr\"obner bases, a computation with no published check. Such a lack says nothing for a collapse: at \(33\)
+classes of seven letters that a matrix of degree three refutes, there is no model in \(\mathrm{PGL}(2,K)\) either.
 
 \emph{The mirror at a premise} (\cref{prob:mirror}) is admissible, since the group of \(\mathrm{Q}_6\) is closed under
 reading backwards; \cref{tab:premise} counts the pairs at which a written context carries it, and mirror cancellation
 across two lengths fails in \(\mathcal H_5\).
 
-\emph{The backward step.} An apartness with its rules as hypotheses carries the cancellation at \(s_7\) at one pair; read
-as ``not derived'', the dual rules hold beside written premises that do not identify \(x\) and \(y\), and a rule reaching
-further fails at some premises. Two of the metatheorems not carried back (\cref{sec:carries-back}) have a finite cover of
-five rules true in \(\mathrm{Q}_6\) that keep the length:
-\(\tri{a}{b}{\tri{a}{b}{w}}\tie\tri{c}{d}{\tri{c}{d}{w}}\Rightarrow\tri{a}{b}{w}\tie\tri{c}{d}{w}\), and four saying that
-a string of six letters, one in each of four conjugacy classes of the group, is not a square, even times a word commuting
-with \(x\) and \(y\); three are reached by no known finite list.
+\emph{The backward step.} An apartness with the dual rules as premises reaches only collapse forms
+(\cref{prop:apartcollapse}). The dual rules hold for the relation ``not congruent'' in every model that keeps \(x\) and
+\(y\) apart, so a rule that reaches further fails in one of these. Two of the metatheorems not carried back
+(\cref{sec:carries-back}), that \(xxz\) closes at no \(k\) and the periods of the words modulo \(L\), have a finite
+cover of five rules true in \(\mathrm{Q}_6\) that keep the length:
+\(\tri{a}{b}{\tri{a}{b}{w}}\tie\tri{c}{d}{\tri{c}{d}{w}}\Rightarrow\tri{a}{b}{w}\tie\tri{c}{d}{w}\), and four saying
+that a string of six letters, one in each of four conjugacy classes of the group, is not a square, even times a word
+commuting with \(x\) and \(y\). For the relations of \(x^3\) and \(z^2\), and for mirror cancellation, we know no finite
+list.
 
-\emph{Substitutions.} \Cref{tab:substitutions} counts what the rules give at length three; at \(19\) substitutions the
-group of \(\mathrm{Q}_6\) modulo the clauses and \(L\) is finite, of order \(6\), \(18\) or \(162\) (Knuth--Bendix), and
-the group reading gives a derivation of each, a metatheorem.
+\emph{Substitutions.} \Cref{tab:substitutions} counts what the rules give at length three. The derivations within
+\(15\), \(17\) and \(19\) letters are those of \texttt{closure.c}, and the models are those of \texttt{frames3.py}. At
+\(19\) substitutions the group of \(\mathrm{Q}_6\) modulo the clauses and \(L\) is finite, of order \(6\), \(18\) or
+\(162\), by a Knuth--Bendix completion, and the group reading gives a derivation of each, a metatheorem. The completion
+has no published check. So the count at \(8\) of the \(19\), those that no derivation within \(19\) letters is known to
+settle, rests on it alone.
 
 \begin{table}[ht]
 \centering\small
@@ -30,14 +37,15 @@ the group reading gives a derivation of each, a metatheorem.
 \toprule
 premise & count & a derivation & refuted in a model & open\\
 \midrule
-a substitution of length three at which the clauses fail in \(\mathrm{Q}_6\) & \(496\) & by a closure search within
-\(15\) letters, a congruence of two letters at \(309\), of the three words at \(26\), a conjugation to the cubes at \(97\);
-by the group reading at \(19\), the same three at \(12\), \(1\), \(6\), a closure search finding \(11\) within \(17\) or
-\(19\) letters & \(45\) & none\\
+a substitution of length three at which the clauses fail in \(\mathrm{Q}_6\) & \(496\) & within words of \(15\)
+letters, a congruence of two letters at \(309\), of the three words at \(26\), a conjugation to the cubes at \(97\); by
+the group reading at \(19\) more, the same three at \(12\), \(1\), \(6\), and \(11\) of these also within words of
+\(17\) or \(19\) letters & \(45\) & none\\
 \bottomrule
 \end{tabular}
 \caption{The substitutions of length three at which the clauses fail in \(\mathrm{Q}_6\), up to relabelling the letters
-and permuting the words (\cref{prob:subst}).}\label{tab:substitutions}
+and permuting the words (\cref{prob:subst}). At \(8\) of the \(19\) substitutions decided by the group reading, no
+published program checks the verdict.}\label{tab:substitutions}
 \end{table}
 
 \emph{Quaternions and Artin groups.} The group of \(\mathrm{Q}_6\) maps onto none of \(Q_8\), \(2T\), \(2O\), \(2I\); its
@@ -47,57 +55,53 @@ the step of the host acts on its \(W(D_4)\) as the triality (\cref{prop:reflecti
 turns at a host commute, and no reduced product of at most eight turns is \(1\).
 
 \begin{question}[substitutions of equal length]\label{prob:subst}
-Give, substitution by substitution, an internal form of the metatheorem, a disjunction and so no Horn statement, that
-three words of equal length \(n\) satisfying the six clauses in \(\mathrm{Q}_6\) are congruent to one word or conjugate to
-\((x^n,y^n,z^n)\), \(P\,u_a\tie a^n\,P\) for a string \(P\) (\cref{prop:closingletters}(3)).
+Three words of equal length \(n\) that satisfy the six clauses in \(\mathrm{Q}_6\) are congruent to one word or
+conjugate to \((x^n,y^n,z^n)\), \(P\,u_a\tie a^n\,P\) for a string \(P\) (\cref{prop:closingletters}(3)). This
+metatheorem is a disjunction, and so no Horn statement. Give an internal form of it, substitution by substitution.
 \end{question}
 
 \begin{question}[the backward step, and a cover]\label{prob:backward}
-Is there a positive backward step beyond the collapse forms (\cref{prop:carries}(4) and \ref{prop:apartcollapse}) that reads
-no induction over derivations, and a finite set of rules true in \(\mathrm{Q}_6\) that turns every metatheorem not
-carried back into a collapse form?
-\end{question}
-
-\begin{question}[the centre at the cubes]\label{prob:centre}
-Are the rules that \(L\) satisfies, its sixth-power relation and its commuting with every word, the law read at the
-cubes?
+Is there a positive backward step beyond the collapse forms (\cref{prop:carries}(4) and \ref{prop:apartcollapse}) that
+reads no induction over derivations? Is there a finite set of rules true in \(\mathrm{Q}_6\) that turns every
+metatheorem not carried back into a collapse form?
 \end{question}
 
 \begin{question}[the cube law]\label{prob:cubetie}\label{prob:residue}
 (1) Is (D) admissible over the other rules of the cube law at every substitution, including words not in its letters
-(\cref{rem:cubelaw}(4)), as it is over the prelude by left cancellation, and (2) does a rule packing two parts into one
-give the cube law in ten rules, as \cref{rem:cubelaw}(6) gives it in eleven?
+(\cref{rem:cubelaw}(4)), as it is over the prelude by left cancellation? (2) Does a rule packing two parts into one
+give the cube law in ten rules, as \cref{tab:listings} gives it in eleven?
 \end{question}
 
 \begin{question}[assemblies, families and quaternions]\label{prob:families}
-(1) Is a closing at the loads derived at some reading of an assembly by words other than the free one; (2) which
-families of types \(D\) and \(E\) are groups of words of a gluing, and does a gluing with an odd bond other than \(3\),
-or with a symmetry that is not a word, contain others; which finite Coxeter groups lie one to one, off a layout, in a
-quotient of \(G_0\) with the letters apart and with their generators the images of reflections, and which Artin groups of
-rank three or more in a hyperbolic closing \(G_0[m]\), \(m\ge3\); is the group that one bond \(2\) at distance six gives
-finite; and is the closing at bonds \(s,t\ge3\) of two arms and of an arm and the conjugate by \(b\) of another, which is
-infinite at \(t=3\), \(3\le s\le6\) (\cref{prop:reflections}(6), \cref{prop:coxspoke}(6)), finite at some other pair; and (3) do closings on the loads of a layout give a binary polyhedral group, and do the
-elements of even length of \(G_0[2]\) form \((2T\times2T)/\langle(-1,-1)\rangle\)?
+(1) Is a closing at \(k\) derived at the loads of an assembly in some reading by words other than the free one? (2) Which
+assemblies with one load on each host carry a Coxeter group and nothing more? Which finite Coxeter groups lie one to
+one, off a quotient graph, in a quotient of \(G_0\) with the letters apart, their generators the images of reflections?
+Which Artin groups of rank three or more lie so in the group \(G_0[m]\), infinite at \(m\ge3\)? Is the group that one
+label \(2\) at distance six gives finite? Take the quotient that gives two arms the label \(s\ge3\), and an arm and the
+conjugate by \(b\) of another the label \(t\ge3\). It is infinite at \(t=3\), \(3\le s\le6\) (\cref{prop:regimebonds}(6),
+\cref{prop:coxspoke}(6)). Is it finite at some other pair? (3) Do closings at \(k\) on the loads of a quotient graph give a
+binary polyhedral group? Do the elements of even length of \(G_0[2]\) form \((2T\times2T)/\langle(-1,-1)\rangle\)?
 \end{question}
 
 \begin{question}[the two splits, and the law of \(\M\)]\label{prob:mergeback}\label{prob:msub}
-(1) Is the cancellation along \(\lap\) derived from the law of \(\M\) at the merged substitution, by Horn rules carrying
-each derivation of the cube law between merged words to one of the law of \(\M\) in place of the transducer of
-\cref{prop:sheets}; (2) which congruences across two lengths give a neutral (\cref{rem:twolengths}); and (3) are the
-classes, the normal form, the cancellation, the centre and the tetrahedral gluing of the law of \(\M\) corollaries of the
-prelude, whose rules at the merged substitution are theorems (\cref{cor:merge})?
+(1) Is the cancellation along \(\lap\) derived from the law of \(\M\) at the merged substitution? This asks for Horn
+rules that carry each derivation of the cube law between merged words to one of the law of \(\M\), in place of the
+transducer of \cref{prop:sheets}. (2) Which congruences across two lengths give a neutral (\cref{rem:twolengths})? (3)
+Are the classes, the normal form, the cancellation, the centre and the tetrahedral gluing of the law of \(\M\)
+corollaries of the prelude, which derives the rules of \(\M\) at the merged substitution (\cref{cor:merge})?
 \end{question}
 
 \begin{question}[one member of a pair]\label{prob:members}
-Is any member forced, once more structure is derived, of the pairs and orbits forced while none of their members is (the
-sense of a host's cycle, one turn, one diagonal, one sense of a step, one merge, one homothety of \(G_0^+\), one position
-at a TriStar: \cref{def:cycle}(1), \cref{prop:forcedobjects}(3),(5), \cref{prop:engine}(1), \cref{prop:stars}(3),
-\cref{prop:braidglobal}(2), \cref{prop:treelevels}(4)), or is each a typing?
+Some pairs and orbits are forced while none of their members is. The members are the sense of turning at a host, one
+turn, one diagonal, one sense of a step, one merge, one homothety of \(G_0^+\) and one position at a TriStar
+(\cref{def:cycle}(1), \cref{prop:forcedobjects}(3),(5), \cref{prop:engine}(1), \cref{prop:stars}(3),
+\cref{prop:braidglobal}(2), \cref{prop:treelevels}(4)). Is any of them forced once more structure is derived, or is each
+a typing?
 \end{question}
 
-\begin{question}[the 3+1 cycle and a moving typing]\label{prob:frame}
-Is the closing of the turn class with the half twists at one power of \(L\) (\cref{prop:forcedobjects}(4)), or a typing
-that moves with the turn, one derived object, or is only the family forced?
+\begin{question}[the four power relations of a TriStar and a moving typing]\label{prob:frame}
+Is the pair of the turn class and the half twists, which reach one power of \(L\) at their orders
+(\cref{prop:forcedobjects}(4)), one derived object? Is a typing that moves with the turn one? Or is only the family forced?
 \end{question}
 
 \begin{question}[the roles and the residues]\label{prob:roles}
@@ -107,6 +111,6 @@ is the meet of two pivot theories the core with one more congruence (\cref{prop:
 
 \begin{question}[the layer of \(E\)]\label{prob:affine}
 Do the rules give \([F_4,F_4]\), which \(E\) costs as the premise \(z\,xxx\,z\tie y\,z\,x\,z\,y\) and the cubes of
-\(G_0^+\) off the diagonals give (\cref{prop:ecover}(3)), in another way, do they single out a finite set of these cubes or only the family, and do the
-cubes \((a^2b^2)^3\) and \((a^{-2}b^{-2})^3\) of the host steps give only \(\Theta\)?
+\(G_0^+\) off the diagonals give (\cref{prop:ecover}(3)), in another way? Do they single out a finite set of these cubes
+or only the family? Do the cubes \((a^2b^2)^3\) and \((a^{-2}b^{-2})^3\) of the host steps give only \(\Theta\)?
 \end{question}

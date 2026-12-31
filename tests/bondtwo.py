@@ -214,13 +214,13 @@ S3WORDS = ['', 'xxx', 'yyy', 'xxxyyy', 'yyyxxx', 'xxxyyyxxx']
 
 
 def phi_frame(f):
-    """phi, a -> a^-1 on the letters, on a frame: each generator of the free product inverted, the permutation kept"""
+    """phi, a -> a^-1 on the letters, on an image modulo L: each generator of the free product inverted, the permutation kept"""
     w, s = f
     return (tuple((q, (3 - e) % 3) for (q, e) in w), s)
 
 
 def normalized(lay):
-    """the frames of the layout conjugated so that its first two nodes are x^3 and y^3: g = k s h^-1, h the string of
+    """the images modulo L of the layout conjugated so that its first two nodes are x^3 and y^3: g = k s h^-1, h the string of
     the first node, s in the S3 of the letters, k a power of x; the stabilizer of the two is 1, so g is unique"""
     h, q = lay[0]
     target = [frame(ev('xxx')), frame(ev('yyy'))]

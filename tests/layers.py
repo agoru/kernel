@@ -8,8 +8,7 @@ u2 = a_x a_y a_x, u3 = a_z a_x^2, u4 = a_x a_z a_x (as words of the letters, yyy
 xxxx zzzz xxxx). A layer is F4/N with N <= F4 normal in G0; it is abelian when [F4, F4] <= N, and then it is a
 finite quotient of A = F4/[F4, F4] = Z^4 by a lattice stable under the action of P by conjugation. Its quotient G0/N,
 read beside the length (a word read as its value and its length), holds the eleven rules (a
-group with the clauses), and the join is checked on the values: the cube half ([u u u] = [v v v] gives u = v) and the
-cancellation of palindromes ([u a u] = [v a v] gives u = v).
+group with the clauses), and cube roots are read on the values: whether [u u u] = [v v v] gives u = v.
  C1 The closing at k at a word X of three letters is X^(2k) w ~ L^k w. In the group of Q6 (with the count) it holds
     at k = 1, 2, 3 at the three words aaa, and at no k = 1, 2, 3 at the other 24.
  C2 The group of the closings, G0 with the closings at k = 1 at the 27 words (X X = 1 modulo L), has order 162 (coset
@@ -18,14 +17,12 @@ cancellation of palindromes ([u a u] = [v a v] gives u = v).
     at most two letters), all in G0'', has order 162 too, so |G0/G0''| <= 162: the group of the closings is G0/G0''.
  L1 The 18 matrices of P on A form a homomorphism into GL(4, Z) and are distinct; each letter acts with characteristic
     polynomial t^4 + t^2 + 1.
- L2 Every P-stable lattice containing qA, q = 2, 3, 4, 5, 7, 8, 9, 11, 13, with the two halves of the join read by
-    their operators (1 + c + c^2 one to one at the conjugation c by each element of odd length, 1 + c at even length):
-    the join holds exactly at the layers of order 1, 3 and 9; the cube half fails wherever the palindrome half fails;
-    the palindrome half holds on every layer of odd order, so on every layer of exponent 3, 5, 7, 9, 11, 13.
- L3 On every layer with |G0/N| <= 1500 the two halves read on the elements agree with the operators (the palindrome
-    half at one element of each conjugacy class: the conjugation carries it to the others), and the words of one
-    length reach every element of their length modulo 6 from some length on.
- L4 The three quotients that hold the join have orders 18, 54, 162; at 54 and 162 the letters generate, with the
+ L2 Every P-stable lattice containing qA, q = 2, 3, 4, 5, 7, 8, 9, 11, 13. Cube roots of odd length are read by their
+    operator (unique exactly when 1 + c + c^2 is one to one at the conjugation c by each element of odd length): they
+    are unique exactly at the layer of order 1, the one of order 3 and one of the two of order 9, that of G0/G0''.
+ L3 On every layer with |G0/N| <= 1500 the cubes of the elements agree with the operators, and the words of one length
+    reach every element of their length modulo 6 from some length on.
+ L4 The three quotients with unique cube roots have orders 18, 54, 162; at 54 and 162 the letters generate, with the
     letters of the affine group of F3[t]/(t+1)^j (j = 2, 3; x = (t, 0), y = (t, t^2), z = (t, -t^2)), a subgroup that
     projects one to one onto both; at 162 the part of length 0 modulo 6 is abelian of order 27.
  M1 The kernel M of G0 onto each of the three, M = F4 (rank 4), N54 (rank 10), G0'' (rank 28), is free; on
@@ -33,10 +30,8 @@ cancellation of palindromes ([u a u] = [v a v] gives u = v).
     three letters, the whole module: 4 of 4, 10 of 10, 28 of 28.
  H1 The quotients G0/N with F4/N abelian of exponent 2 and 5 (N the normal closure of the commutators of u1..u4 and
     their squares, or fifth powers) have orders 288 and 11250. Beside the length they hold every congruence of Q6 (a
-    quotient of its group). On the cosets of the layer, the cube map fails to be one to one on 6 of the 9 cosets of
-    odd length in both, the square map on 5 of the 9 of even length at exponent 2 and on none at exponent 5: each
-    fails a half of the join, and every element is the value of words of every length of its class modulo 6 from
-    some length on.
+    quotient of its group). The cube map fails to be one to one on 6 of the 9 cosets of the layer of odd length in both,
+    and every element is the value of words of every length of its class modulo 6 from some length on.
 Exit 1 on a FAIL; the last line is ALL True or ALL False."""
 import itertools
 import os
@@ -225,10 +220,6 @@ def cols(m):
     return [tuple(m[i][j] for i in range(4)) for j in range(4)]
 
 
-def phi2(m):
-    return madd(I4, m)
-
-
 def phi3(m):
     return madd(I4, m, mm(m, m))
 
@@ -324,15 +315,15 @@ check('L1 the 18 matrices form a homomorphism of P into GL(4, Z), distinct; each
 
 # ---------------------------------------------------------------- L2: every layer of exponent dividing q
 CUBE_OPS = [(p, phi3(M[p])) for p in PL if odd(p)]
-PAL_OPS = [(p, phi2(M[p])) for p in PL if not odd(p)]
 
 
 def injective(op, L):
     return index(hnf(cols(op) + list(L))) == 1
 
 
-def verdict(L):
-    return all(injective(o, L) for _, o in CUBE_OPS), all(injective(o, L) for _, o in PAL_OPS)
+def unique(L):
+    """cube roots of odd length are unique at the layer A / L"""
+    return all(injective(o, L) for _, o in CUBE_OPS)
 
 
 def submodules(qq, prime):
@@ -360,15 +351,12 @@ QS = [(2, True), (3, True), (4, False), (5, True), (7, True), (8, False), (9, Fa
 LAYERS = []
 for qq, prime in QS:
     for L in submodules(qq, prime):
-        c, p = verdict(L)
-        LAYERS.append((qq, L, index(L), c, p))
-good = {(qq, n) for qq, L, n, c, p in LAYERS if c and p}
-check('L2 the join holds exactly on the layers of order 1, 3, 9 (of %d layers at q = 2 to 13)' % len(LAYERS),
-      {n for _, n in good} == {1, 3, 9} and all(n in (1, 3, 9) for _, _, n, c, p in LAYERS if c and p))
-check('L2 the cube half fails wherever the palindrome half fails', all(p or not c for _, _, _, c, p in LAYERS))
-check('L2 the palindrome half holds exactly on the layers of odd order',
-      all(p == (n % 2 == 1) for _, _, n, _, p in LAYERS)
-      and all(p for qq, _, _, _, p in LAYERS if qq in (3, 5, 7, 9, 11, 13)))
+        LAYERS.append((qq, L, index(L), unique(L)))
+roots = {(n, L) for _, L, n, c in LAYERS if c and n > 1}
+check('L2 cube roots of odd length are unique at order 1, at the layer of order 3 and at one of the two of order 9, and '
+      'at no other (of %d layers at q = 2 to 13)' % len(LAYERS),
+      all(c for _, _, n, c in LAYERS if n == 1) and sorted(n for n, _ in roots) == [3, 9]
+      and [len({L for _, L, n, _ in LAYERS if n == k}) for k in (3, 9)] == [1, 2])
 
 # ---------------------------------------------------------------- L3: the quotients as groups
 FC = {}
@@ -400,39 +388,10 @@ class Quotient:
         return [(p, a) for p in PL for a in reps(self.L)]
 
 
-def conjugacy_reps(S, xs):
-    """one element of each class of xs (a union of conjugacy classes of G0/N) under conjugation, by the letters, which
-    generate G0/N"""
-    els = S.elements()
-    one = next(g for g in els if S.mul(g, g) == g)
-    lets = S.letters()
-    pairs = [(a, next(e for e in els if S.mul(a, e) == one)) for a in lets]
-    left, reps = set(xs), []
-    for x in xs:
-        if x in left:
-            reps.append(x)
-            left.discard(x)
-            todo = [x]
-            while todo:
-                y = todo.pop()
-                for a, ai in pairs:
-                    z = S.mul(S.mul(a, y), ai)
-                    if z in left:
-                        left.discard(z)
-                        todo.append(z)
-    return reps
-
-
-def halves_on_elements(S):
-    els = S.elements()
-    oddels = [g for g in els if odd(g[0])]
-    cube = len({(grP(g[0]), S.mul(S.mul(g, g), g)) for g in oddels}) == len(oddels)
-    # the palindrome half at x' = h x h^-1 is the one at x carried by the conjugation by h: u x' u = h (v x v) h^-1 at
-    # u = h v h^-1, and the conjugation is a bijection of the odd elements keeping grP (both read on the image in P,
-    # through the homomorphisms to S3 and to Z3 x Z2). So one x of each conjugacy class decides it
-    pal = all(len({(grP(u[0]), S.mul(S.mul(u, x), u)) for u in oddels}) == len(oddels)
-              for x in conjugacy_reps(S, oddels))
-    return cube, pal
+def roots_on_elements(S):
+    """cube roots of odd length are unique in G0/N: the cube map one to one on its elements of each odd length"""
+    odds = [g for g in S.elements() if odd(g[0])]
+    return len({(grP(g[0]), S.mul(S.mul(g, g), g)) for g in odds}) == len(odds)
 
 
 def covered(S, nmax=60):
@@ -448,13 +407,13 @@ def covered(S, nmax=60):
 
 
 agree, cover_ok, nsmall = True, True, 0
-for qq, L, n, c, p in LAYERS:
+for _, L, n, c in LAYERS:
     if 18 * n <= 1500:
         S = Quotient(L)
-        agree &= halves_on_elements(S) == (c, p)
+        agree &= roots_on_elements(S) == c
         cover_ok &= covered(S)
         nsmall += 1
-check('L3 on the %d layers with |G0/N| <= 1500 the halves on the elements agree with the operators; the words of one '
+check('L3 on the %d layers with |G0/N| <= 1500 the cubes of the elements agree with the operators; the words of one '
       'length reach their class modulo 6' % nsmall, agree and cover_ok)
 
 # ---------------------------------------------------------------- L4: the three quotients
@@ -488,7 +447,7 @@ def affine(j):
     return amul, gens, (one, zero)
 
 
-good_layers = sorted((n, L) for qq, L, n, c, p in LAYERS if c and p and qq == 3)
+good_layers = sorted((n, L) for qq, L, n, c in LAYERS if c and qq == 3)
 orders = [18 * n for n, _ in good_layers]
 iso = True
 for n, L in good_layers:
@@ -644,12 +603,12 @@ mods = [module_test(j) for j in (1, 2, 3)]
 check('M1 the kernel of 1 + c + c^2 at x spans the module: %s' % ', '.join('%d of %d' % (s, n) for n, s, _ in mods),
       [(n, s) for n, s, _ in mods] == [(4, 4), (10, 10), (28, 28)] and all(t6 for _, _, t6 in mods))
 
-# ---------------------------------------------------------------- H1: the halves at exponent 2 and 5
+# ---------------------------------------------------------------- H1: cube roots at exponent 2 and 5
 uw = [word(w, NAMES) for w in UWORDS]
 commutators = [inverse(uw[i]) + inverse(uw[j]) + uw[i] + uw[j] for i in range(4) for j in range(i + 1, 4)]
 tab18 = enumerate_cosets(3, G0REL + [word('xxxxYYYY', NAMES)])
 G18 = RegularGroup(tab18)
-expect = {2: (288, 6, 5), 5: (11250, 6, 0)}
+expect = {2: (288, 6), 5: (11250, 6)}
 for e in (2, 5):
     rels = G0REL + commutators + [u * e for u in uw]
     tabq = enumerate_cosets(3, rels)
@@ -660,15 +619,10 @@ for e in (2, 5):
     cosets = {}
     for g in range(H.n):
         cosets.setdefault(image[g], []).append(g)
-    cube_bad = sq_bad = 0
-    for c, members in cosets.items():
-        par = length[members[0]]
-        k = 3 if par else 2
-        if len({H.power(g, k) for g in members}) < len(members):
-            if par:
-                cube_bad += 1
-            else:
-                sq_bad += 1
+    cube_bad = 0
+    for members in cosets.values():
+        if length[members[0]] and len({H.power(g, 3) for g in members}) < len(members):
+            cube_bad += 1
     lets = [H.gen(i) for i in range(3)]
     gr = {}
     for g in range(H.n):
@@ -678,8 +632,8 @@ for e in (2, 5):
         full.append(cur == gr[n % 6])
         cur = {H.mul(g, l) for g in cur for l in lets}
     reach = any(all(full[n - 1:]) for n in range(1, 49))
-    got = (H.n, cube_bad, sq_bad)
-    check('H1 exponent %d: order %d; the cube map fails on %d of 9 odd cosets, the square map on %d of 9 even cosets'
+    got = (H.n, cube_bad)
+    check('H1 exponent %d: order %d; the cube map fails to be one to one on %d of the 9 cosets of odd length'
           % ((e,) + expect[e]), certify(tabq, rels) and got == expect[e] and len(cosets) == 18 and reach,
           'got %s' % (got,))
 

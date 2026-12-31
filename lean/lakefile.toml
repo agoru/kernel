@@ -1,58 +1,87 @@
 name = "kernel"
-defaultTargets = ["Ternary", "Braid", "Steps", "Bridge", "Lines", "Lemmas", "Results"]
+# Every file of the libraries below is a root, but the files that only print axioms (native/Axioms*.lean).
+defaultTargets = ["Ternary", "Lines", "Native", "Lemmas", "Results", "Restated"]
 
-# The kernel: what emit.py writes from modules/ (each file starts with `prelude` and imports only files of its own
-# folder; no file is edited by hand).
+# The kernel: the word and the law, and the theorems over them (each file starts with `prelude` and imports only files
+# of its own folder; check.sh reads their form).
 [[lean_lib]]
 name = "Ternary"
 srcDir = "ternary"
 roots = ["Prelude3", "Q6", "Q6Rows", "Q6Hub", "Q6Braid", "Q6Tower", "Q6Merge", "Q6Scale", "Q6Turns", "Q6Levels5", "Q6Meet9", "Q6Frame5", "Q6Colour", "Q6Cubes", "Q6Quot"]
 
-# The ternary law of the dual braid monoid M and its families, over the kernel's word (each file starts with
-# `prelude`, imports the kernel's word and files of its own folder).
-[[lean_lib]]
-name = "Braid"
-srcDir = "braid"
-roots = ["Tri3", "NF3", "Move3", "Pairs3", "Cube3", "Twelve3", "Levels3", "Posits3", "Twist3", "Letters3", "Centre3", "Turn3", "Norm3", "Read3", "Rung3", "Nest3"]
-
-# The one-step reading of the words that the bridge needs; its files may import `ternary/` and `braid/`.
-[[lean_lib]]
-name = "Steps"
-srcDir = "steps"
-roots = ["NF3Steps", "Move3Steps", "Pairs3Steps"]
-
-# The bridge: the free model, read with Lean's core library.
-[[lean_lib]]
-name = "Bridge"
-srcDir = "bridge"
-roots = ["OStr", "Free3", "Insert3", "Count3", "String3", "Least3", "Path3", "Q6Cancel", "Q6Model", "Q6Count", "Q6Free", "Least11",
-  "MergeInj", "Q6Number", "Group0", "Endo", "Solvable", "Amalgam", "Quandle", "Premise", "Invariant", "Scales", "Three",
-  "Perms"]
-
-# The prelude, eleven lines over a variable sort of words, and the rules that they give: the files that the Palomar entry
-# reads (prelude/check.sh builds and checks the whole folder).
+# The prelude, twelve lines over a variable sort of words, its two equivalent forms of nine and of eleven lines, derived
+# both ways, and the rules that they give (prelude/check.sh builds and checks the whole folder).
 [[lean_lib]]
 name = "Lines"
 srcDir = "prelude"
-roots = ["Base6", "RGRules", "Ties", "TriB", "TriC", "Orb3", "Any3", "ENative", "ENativeSix1"]
+roots = [
+  "Base6", "RGRules", "Ties", "TriB", "TriC", "Orb3", "Any3", "Exchanges", "Parts", "ENative", "ENativeSix1",
+  "Closing", "Places", "SixRead", "Nine", "Prelude"
+]
 
-# The general lemmas over the prelude and their corollaries at the letters: the files that the Palomar entry reads
-# (lemmas/check.sh builds and checks the whole folder).
+# The derived rules from the kernel's rules, and their readings over the prelude's lines (native/README.md;
+# native/check.sh builds and checks the whole folder).
+[[lean_lib]]
+name = "Native"
+srcDir = "native"
+roots = [
+  "LinesCollapse", "LinesCollapseContexts", "LinesCollapseWords", "LinesCubes", "LinesCycle",
+  "LinesCycleMirror", "LinesEmerge", "LinesFloor", "LinesFrame7", "LinesLaws", "LinesLoads", "LinesOneAction",
+  "LinesOneThree", "LinesReadback", "LinesScale", "LinesSelfPlace", "LinesShellFold", "LinesShellWalk",
+  "LinesSteps", "NativeBraidLaw", "NativeBraidMerge", "NativeCollapse", "NativeCollapseContexts",
+  "NativeCollapseWords", "NativeCubeShell", "NativeCubes", "NativeCycle", "NativeCycleMirror", "NativeEmerge",
+  "NativeFarClauses", "NativeFloor", "NativeFrame7", "NativeJ", "NativeListings", "NativeLoads", "NativeMerge",
+  "NativeMergeCycle", "NativeNesting", "NativeOneAction", "NativeOneThree", "NativePeriod", "NativeReadback",
+  "NativeScale", "NativeSelfPlace", "NativeSelfSim", "NativeShellFold", "NativeShellLaw", "NativeShellWalk",
+  "NativeSteps", "NativeTwin", "NativeTwinMirror"
+]
+
+# The general lemmas over the prelude and their corollaries at the letters (lemmas/check.sh builds and checks the whole
+# folder).
 [[lean_lib]]
 name = "Lemmas"
 srcDir = "lemmas"
-roots = ["Spine", "SpineSix", "SpinePow", "SpineShift", "SpineCentre", "SpineTurns", "SixSpine"]
+roots = [
+  "Core", "Frame", "Rules", "Spine", "SpineSix", "SpinePow", "SpineShift", "SpineCentre", "SpineTurns", "SixSpine",
+  "FrameCubes", "FrameFifths", "SpineMirror", "SpinePad", "SpineFrames", "SpineTwin"
+]
 
-# The derivations of the article's other results over the prelude: the files that the Palomar entry reads
-# (results/check.sh builds and checks the whole folder).
+# The derivations of the article's other results over the prelude (results/check.sh builds and checks the whole
+# folder).
 [[lean_lib]]
 name = "Results"
 srcDir = "results"
-roots = ["CubeClosings", "LinearLevels"]
+roots = [
+  "CubeClosings", "LinearLevels", "Star", "Tetra", "BackChains", "ChiKernel", "ClosingDown", "GroupReading",
+  "GroupRules", "HeapBlocks", "HostBonds", "Hosts", "MetaClose", "MetaInst", "Readings", "ApartCollapse",
+  "ApartForms", "BondRules", "BraidSquares", "ClosingPairs", "CollapseCubes", "CollapseForms", "Copies",
+  "CubeCancel", "Interp", "LetterTrade", "LettersApart", "Levels", "MergeMoves", "MetaMirror", "MirrorThree",
+  "Moves", "Normal", "Pal", "Simplex", "Split11", "SplitConv", "Turns", "Collapse5",
+  "ClosingSteps", "CollapseAtCubes", "CollapseAtFifths", "LayerRules", "PlaceRules", "ReadBackwards",
+  "TowerRules"
+]
 
-# The Palomar entry: the Challenge states the selected theorems with `sorry`, over its own definitions, and the Solution
-# proves each by a theorem of the library.
+# The theorems over the prelude (restated/README.md; restated/check.sh builds and checks the whole folder).
+[[lean_lib]]
+name = "Restated"
+srcDir = "restated"
+roots = [
+  "TieRoots", "TiePlaces", "RestatedAny3", "RestatedApartForms", "RestatedBackChains", "RestatedBase6",
+  "RestatedChiKernel", "RestatedClosing", "RestatedClosingDown", "RestatedCopies", "RestatedCubeClosings",
+  "RestatedCubeTurns", "RestatedENative", "RestatedENativeSix1", "RestatedENativeSix2", "RestatedExchanges",
+  "RestatedFrameCubes", "RestatedFrameFifths", "RestatedGroupReading", "RestatedGroupRules",
+  "RestatedHeapBlocks", "RestatedHelices", "RestatedHostBonds", "RestatedHosts", "RestatedLapSplits",
+  "RestatedLayout", "RestatedLettersApart", "RestatedLevels", "RestatedLinearLevels", "RestatedLinesFrame7",
+  "RestatedLinesOneAction", "RestatedLoops", "RestatedMetaClose", "RestatedMetaInst", "RestatedMetaMirror",
+  "RestatedNormal", "RestatedParts", "RestatedPlaces", "RestatedReadings", "RestatedSixRead", "RestatedSixSpine",
+  "RestatedSpineCentre", "RestatedSpineMirror", "RestatedSpinePad", "RestatedSpineSix", "RestatedSpineTurns",
+  "RestatedStar", "RestatedTetra", "RestatedTies", "RestatedTurns"
+]
+
+# The Palomar entries of the derivations, three for Palomar's cap on a Challenge file (palomar/, palomar/Second/,
+# palomar/Third/): each Challenge states the selected theorems with `sorry`, over the laws as hypotheses and with no
+# definition, and its Solution proves each by the library's theorem of the same statement.
 [[lean_lib]]
 name = "Palomar"
 srcDir = "palomar"
-roots = ["Challenge", "Solution"]
+roots = ["Challenge", "Solution", "Second.Challenge", "Second.Solution", "Third.Challenge", "Third.Solution"]

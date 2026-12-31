@@ -1,9 +1,9 @@
-"""Write the kernel's modules over a variable sort of words and a variable act, for the readings over the prelude.
+"""Write the kernel's modules for the readings over the prelude, beside the prelude's files.
 
-The copy of each module of ../ternary/ drops the import of `Prelude3`, writes `tri` for `Word.tri`, and declares
-`{Word : Type}` and `{tri : Word -> Word -> Word -> Word}` as variables of the namespace: every theorem then holds for
-every sort of words and every act, its rules hypotheses as before, its statement and its chain otherwise the kernel's
-byte for byte. The copies are written for the build alone and are not kept in the repository.
+Each module of ../ternary/ is already over a variable sort of words and a variable act: it declares `{Word : Type}` and
+`{tri : Word -> Word -> Word -> Word}` as variables of the namespace, and `Prelude3`, which it imports, declares nothing.
+The copy of each drops that import and is otherwise the kernel's file byte for byte. The copies are written for the
+build alone and are not kept in the repository.
 
 Usage: python3 -I gen_kernel.py OUT_DIR
 """
@@ -17,9 +17,8 @@ if have != sorted(MODS):
     sys.exit(f'gen_kernel.py: the modules of ternary/ are {have}, not the fourteen it reads')
 for m in MODS:
     s = open(f'{src}/{m}.lean', encoding='utf-8').read()
+    assert s.count('public import Prelude3\n') <= 1, m
     s = s.replace('public import Prelude3\n', '')
-    s = re.sub(r'\bWord\.tri\b', 'tri', s)
-    assert 'namespace Tristar3\n' in s, m
-    s = s.replace('namespace Tristar3\n',
-                  'namespace Tristar3\n\nvariable {Word : Type} {tri : Word → Word → Word → Word}\n', 1)
+    assert not re.search(r'\bWord\.tri\b', s), m
+    assert s.count('namespace Tristar3\n\nvariable {Word : Type} {tri : Word → Word → Word → Word}\n') == 1, m
     open(f'{out}/{m}.lean', 'w', encoding='utf-8').write(s)

@@ -4,7 +4,7 @@ prelude
 public import LinesLaws
 public import NativeLoads
 
-/-! The theorems of `NativeLoads` read over the prelude's eleven lines, written by `gen_read.py`:
+/-! The theorems of `NativeLoads` read over the eleven lines of the readings:
 each rule of the law the theorem is stated at passed as its derivation from the lines (`Base6`, `LinesLaw`), the
 word variables an exchange names read at the letters, and the theorem's own premises kept as premises. Each reading
 is a `def` over the lines its body uses. -/
@@ -39,11 +39,11 @@ def loads_tied_third_zx := fun h => @Tristar3.loads_tied_third_zx Word tri T F B
 def loads_tied_third_xy := fun h => @Tristar3.loads_tied_third_xy Word tri T F B K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => nest w_0 w_1 T w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 T w_2 w_3) (Base6.exch_of carry pullF pullB meet nest eBTF) (pullB T T _ _) h
 def loads_tied_third_yx := fun h => @Tristar3.loads_tied_third_yx Word tri T F B K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => nest w_0 w_1 F w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 F w_2 w_3) (Base6.exch_of carry pullF pullB meet nest eBFT) (pullB F F _ _) h
 def loads_tied_third_xz := fun h => @Tristar3.loads_tied_third_xz Word tri T F B K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => nest w_0 w_1 T w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 T w_2 w_3) (Base6.exch_of carry pullF pullB meet nest eFTB) (pullB T T _ _) h
-def undo_of_odnu_y := fun {y : Word} {u : Word} {v : Word} hu hv h => @Tristar3.undo_of_odnu_y Word tri y K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB y y _ _) u v hu hv h
-def undo_of_odnu_z := fun {z : Word} {u : Word} {v : Word} hu hv h => @Tristar3.undo_of_odnu_z Word tri z K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB z z _ _) u v hu hv h
+def cancel_front_of_back_y := fun {y : Word} {u : Word} {v : Word} hu hv h => @Tristar3.cancel_front_of_back_y Word tri y K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB y y _ _) u v hu hv h
+def cancel_front_of_back_z := fun {z : Word} {u : Word} {v : Word} hu hv h => @Tristar3.cancel_front_of_back_z Word tri z K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB z z _ _) u v hu hv h
 def loads_tied_third_zy := fun h => @Tristar3.loads_tied_third_zy Word tri T F B K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => nest w_0 w_1 B w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 B w_2 w_3) (Base6.exch_of carry pullF pullB meet nest eTBF) (pullB B B _ _) h
 def loads_tied_third_yz := fun h => @Tristar3.loads_tied_third_yz Word tri T F B K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (fun w_0 w_1 w_2 w_3 => nest w_0 w_1 F w_2 w_3) (fun w_0 w_1 w_2 w_3 => Base6.n23 carry pullF pullB meet nest w_0 w_1 F w_2 w_3) (Base6.exch_of carry pullF pullB meet nest eTFB) (pullB F F _ _) h
-def undo_of_odnu_x := fun {x : Word} {u : Word} {v : Word} hu hv h => @Tristar3.undo_of_odnu_x Word tri x K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB x x _ _) u v hu hv h
+def cancel_front_of_back_x := fun {x : Word} {u : Word} {v : Word} hu hv h => @Tristar3.cancel_front_of_back_x Word tri x K (Base6.refl meet nest pullF) (LinesLaw.tie meet nest pullF) (LinesLaw.cong carry pullF pullB meet nest) (pullB x x _ _) u v hu hv h
 
 end Lines
 end Lines

@@ -4,14 +4,14 @@ prelude
 public import NativeCycle
 
 /-!
-# The twin's fold ties at the mirror merge, with the squares tied
+# The law with the other clauses, with the squares tied at the letters, continued
 
-The twin's fold ties of two contexts at the frame of the mirror merge (the loads `xxy`, `zzx`, `yyz`), as in
-`NativeCycle`: with the squares tied at the letters, the hubs `hub_<b><c>_<a>` as premises, the twin ties each at
-each letter (`twin_cycle_mirror_<F or B>_<PQ>_<RS>_<a>`). A file of its own so that no file has more than 10,000 lines;
-the ties its chains cite are those of `NativeCycle` (`cyc_<n>`) and its own.
+As in `NativeCycle`, at the loads `xxy`, `zzx`, `yyz` (`twin_cycle_mirror_<F or B>_<PQ>_<RS>_<a>`).
 
-Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom.
+A *fold tie* is a congruence of two contexts, `[P Q w] ~ [R S w]` or `[w P Q] ~ [w R S]`, that the heap identifies,
+and a *cross tie* one that it separates. `X`, `Y`, `Z` are the words of the frame named: `x`, `y`, `z` at the
+*letters* frame, `xxz`, `yyx`, `zzy` at the *merge* frame and `xxy`, `zzx`, `yyz` at the *mirror* frame. A *hub* is
+the tie of two squares, `aa.w ~ bb.w`.
 -/
 
 public section
@@ -44,4342 +44,1062 @@ variable {x y z : Word} {R : Word → Word → Prop}
   (tie_pbB_y : ∀ {u v : Word}, R (tri u y y) (tri v y y) → R u v)
   (tie_pbB_z : ∀ {u v : Word}, R (tri u z z) (tri v z z) → R u v)
 
-include tie_refl tie_meet tie_cong tie_N23_x tie_N23_z in
-/-- the twin with the squares tied at the letters (premises): `xzzxx ~ xxxxx` -/
-theorem cyc_46 (hub_xz_x : R (tri x x x) (tri z z x)) :
-    R (tri x z (tri z x x))
-      (tri x x (tri x x x)) :=
-  (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z x z x x))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)) (tie_refl x))
-    (tie_N23_x x x x x)))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_XX_YY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, in front of every word, at the letter `x`: `twin_cycle_merge_F_XX_YY_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_YY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y x (tri x y x)))
       (tri z z (tri x z (tri z x x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x)))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y)))))
-    (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x))))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_46 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x))))))))
+  (twin_cycle_merge_F_XX_YY_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x
+    tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N23_x tie_N23_z in
-/-- the twin with the squares tied at the letters (premises): `xzzxy ~ xxxxy` -/
-theorem cyc_47 (hub_xz_x : R (tri x x x) (tri z z x)) :
-    R (tri x z (tri z x y))
-      (tri x x (tri x x y)) :=
-  (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z x z x y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)) (tie_refl y))
-    (tie_N23_x x x x y)))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_XX_YY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N23_x tie_N23_y tie_N23_z in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, in front of every word, at the letter `y`: `twin_cycle_merge_F_XX_YY_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_YY_y (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri x x (tri y x (tri x y y)))
       (tri z z (tri x z (tri z x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z (tri x x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri x x x))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))))
-    (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))
-    (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_back tie_refl tie_meet (tie_TF_zxxx x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x z (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x (tri x x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri x x x)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_47 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x)))))))))
+  (twin_cycle_merge_F_XX_YY_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N23_x tie_N23_z
+    tie_N23_y hub_xz_x hub_xy_y)
 
-include tie_refl tie_meet tie_cong tie_N23_x tie_N23_z in
-/-- the twin with the squares tied at the letters (premises): `xzzxz ~ xxxxz` -/
-theorem cyc_48 (hub_xz_x : R (tri x x x) (tri z z x)) :
-    R (tri x z (tri z x z))
-      (tri x x (tri x x z)) :=
-  (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z x z x z))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)) (tie_refl z))
-    (tie_N23_x x x x z)))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_XX_YY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, in front of every word, at the letter `z`: `twin_cycle_merge_F_XX_YY_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_YY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y x (tri x y z)))
       (tri z z (tri x z (tri z x z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri x x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_26 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y (tri y x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) y y (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri y y (tri x x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_TF_xyyy (tri y y x))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_48 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x)))))))
+  (twin_cycle_merge_F_XX_YY_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x
+    tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `yyzyy ~ xxxxz` -/
-theorem cyc_49 (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
-    R (tri y y (tri z y y))
-      (tri x x (tri x x z)) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_z hub_xy_z)) (tie_refl y) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x x y y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z z z y y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_z hub_xz_z)) (tie_refl y) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x x y y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yxxx y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y y y x y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_x hub_xy_x)) (tie_refl y))
-    (tie_N23_x y x x y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz y))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_y hub_xy_y))))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri y x x)))))))))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_XX_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, in front of every word, at the letter `x`: `twin_cycle_merge_F_XX_ZZ_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y x (tri x y x)))
       (tri y y (tri z y (tri y z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y z x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))))))
+  (twin_cycle_merge_F_XX_ZZ_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_XX_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, in front of every word, at the letter `y`: `twin_cycle_merge_F_XX_ZZ_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y x (tri x y y)))
       (tri y y (tri z y (tri y z y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z (tri x x x)))))))))
-    (tie_push tie_refl tie_cong (tie_TF_xzzz x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))
-    (tie_TF_xzzz (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y z y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y))))))))))
+  (twin_cycle_merge_F_XX_ZZ_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_XX_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, in front of every word, at the letter `z`: `twin_cycle_merge_F_XX_ZZ_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_XX_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_z : R (tri x x z) (tri z z z)) :
     R (tri x x (tri y x (tri x y z)))
       (tri y y (tri z y (tri y z z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) x y z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x x (tri x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri x x x))))))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))))))))
+  (twin_cycle_merge_F_XX_ZZ_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xy_x hub_xz_z)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_YY_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, in front of every word, at the letter `x`: `twin_cycle_merge_F_YY_ZZ_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_YY_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x z (tri z x x)))
       (tri y y (tri z y (tri y z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_46 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x))))))))))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))
-    (tie_push tie_refl tie_cong (tie_TF_xzzz y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy y)))
-    (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y z x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x))))))))))))
+  (twin_cycle_merge_F_YY_ZZ_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_YY_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, in front of every word, at the letter `y`: `twin_cycle_merge_F_YY_ZZ_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_YY_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x z (tri z x y)))
       (tri y y (tri z y (tri y z y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_47 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y y)))))
-    (tie_push tie_refl tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri x x x))))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_back tie_refl tie_meet (tie_TF_zxxx x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x z (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x (tri x x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y z y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y)))))))))))
+  (twin_cycle_merge_F_YY_ZZ_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_YY_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, in front of every word, at the letter `z`: `twin_cycle_merge_F_YY_ZZ_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_YY_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x z (tri z x z)))
       (tri y y (tri z y (tri y z z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_48 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y)))
-    (tie_back tie_refl tie_meet (tie_TF_xyyy (tri y y x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y (tri y x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) y y (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri y y (tri x x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) x z z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri z z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_26 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y y)) (tie_refl z) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y z) y z z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y y y (tri y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))))))))
+  (twin_cycle_merge_F_YY_ZZ_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_YX_XZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, in front of every word, at the letter `x` -/
+theorem twin_cycle_mirror_F_YX_XZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y x)))
       (tri x x (tri y y (tri y z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (tie_TF_zxxx y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri z y x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl y) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_6 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_zxxx tie_TF_zyyy tie_pbB_x hub_xz_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_TF_xzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri x z x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z x))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z x (tri x y x))) (tie_back tie_refl tie_meet (tie_N12_x z z x (tri x y x)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_N12_x x x x (tri x y x))))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x (tri x x x) y
+    x)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y (tri x x x) x x x) (tie_N12_x x x (tri x y x) x)) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z y z z x)) (tie_back tie_refl tie_meet
+    (tie_N12_z y z z x))))) (tie_back tie_refl tie_meet (tie_N12_z x (tri y z z) x x))))) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z y z x x) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet hub_xz_x)
+    hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y y y x x)))))) (tie_back tie_refl tie_meet (tie_N12_y x y y
+    z)))))) (tie_trans tie_refl tie_meet (tie_N23_y x (tri x y y) z x) (tie_N23_y x x y (tri y z x)))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_YX_XZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, in front of every word, at the letter `y` -/
+theorem twin_cycle_mirror_F_YX_XZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y y)))
       (tri x x (tri y y (tri y z y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x))))))))))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx z))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x y)))))
-    (tie_TF_xzzz (tri y x y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri x z y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z y)))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z x (tri x y y))) (tie_back tie_refl tie_meet (tie_N12_x z z x (tri x y y)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_N12_x x x x (tri x y y))))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x (tri x x x) y
+    y)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y (tri x x x) x x x) (tie_N12_x x x (tri x y x) x)) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z y z z x)) (tie_back tie_refl tie_meet
+    (tie_N12_z y z z x))))) (tie_back tie_refl tie_meet (tie_N12_z x (tri y z z) x x))))) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z y z x x) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet hub_xz_x)
+    hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y y y x x)))))) (tie_back tie_refl tie_meet (tie_N12_y x y y
+    z)))))) (tie_trans tie_refl tie_meet (tie_N23_y x (tri x y y) z y) (tie_N23_y x x y (tri y z y)))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_YX_XZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, in front of every word, at the letter `z` -/
+theorem twin_cycle_mirror_F_YX_XZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y z)))
       (tri x x (tri y y (tri y z z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z y y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (tie_TF_zxxx y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri z y z))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_6 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_zxxx tie_TF_zyyy tie_pbB_x hub_xz_x)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z)))))
-    (tie_TF_xzzz (tri y x z))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri x z z)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z z))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z x (tri x y z))) (tie_back tie_refl tie_meet (tie_N12_x z z x (tri x y z)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_N12_x x x x (tri x y z))))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x (tri x x x) y
+    z)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y (tri x x x) x x x) (tie_N12_x x x (tri x y x) x)) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z y z z x)) (tie_back tie_refl tie_meet
+    (tie_N12_z y z z x))))) (tie_back tie_refl tie_meet (tie_N12_z x (tri y z z) x x))))) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z y z x x) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet hub_xz_x)
+    hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y y y x x)))))) (tie_back tie_refl tie_meet (tie_N12_y x y y
+    z)))))) (tie_trans tie_refl tie_meet (tie_N23_y x (tri x y y) z z) (tie_N23_y x x y (tri y z z)))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, in front of every word, at the letter `x` -/
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, in front of every word, at the letter `x`: `twin_cycle_merge_F_YX_ZY_x` at the letters `x` `z` `y` -/
 theorem twin_cycle_mirror_F_YX_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y x)))
       (tri y y (tri z z (tri z x x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (tie_TF_zxxx y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri z y x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl y) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_6 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_zxxx tie_TF_zyyy tie_pbB_x hub_xz_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri x x x))))))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))))))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y (tri x x x)))))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy x)))))
+  (twin_cycle_merge_F_YX_ZY_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_xyyy tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_YX_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, in front of every word, at the letter `y`: `twin_cycle_merge_F_YX_ZY_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_F_YX_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y y)))
       (tri y y (tri z z (tri z x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_31 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x))))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x x x))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y y))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy y))))))))
+  (twin_cycle_merge_F_YX_ZY_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_xyyy tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, in front of every word, at the letter `z` -/
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, in front of every word, at the letter `z`: `twin_cycle_merge_F_YX_ZY_y` at the letters `x` `z` `y` -/
 theorem twin_cycle_mirror_F_YX_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri x x (tri x y z)))
       (tri y y (tri z z (tri z x z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z y y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (tie_TF_zxxx y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y z))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri z y z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_6 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_zxxx tie_TF_zyyy tie_pbB_x hub_xz_x)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy z)))))
+  (twin_cycle_merge_F_YX_ZY_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_xyyy tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_XZ_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, in front of every word, at the letter `x` -/
+theorem twin_cycle_mirror_F_XZ_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri x x (tri y y (tri y z x)))
       (tri y y (tri z z (tri z x x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z x)))))
-    (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri x z x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri x x x))))))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z z)))))))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri x x z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x z)) (tie_refl z) (tie_refl (tri z x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y x) x z (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri z z (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y (tri x z (tri z z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y x)) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y (tri y y (tri y x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y (tri x x x)))))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy x))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_y x x y (tri y z x))) (tie_back tie_refl tie_meet (tie_N12_y x x y (tri y z
+    x)))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y (tri x x y) y z x)) (Nesting.at1
+    tie_refl tie_cong hub_xz_y))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z z (tri y y z)
+    x) (Nesting.at2 tie_refl tie_cong (tie_TF_zyyy z))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N12_x z x (tri x z z) x)) (tie_trans tie_refl tie_meet (tie_N23_z (tri z x x) x z x) (Nesting.at3 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N12_x z z x x) (tie_N23_x z z x x)) (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong hub_xy_x)
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z z y x)) (tie_back tie_refl tie_meet
+    (tie_N12_y z z y x))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xz_y)) (tie_trans tie_refl tie_meet (tie_N12_y x x y x) (tie_N23_y x x y x)))
+    (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xy_x)) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x x x)) (tie_back tie_refl tie_meet (tie_N12_x x x x
+    x)))))))))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back
+    tie_refl tie_meet (tie_N23_x (tri z x x) x x x)) (tie_N12_x z x (tri x x x) x)) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong hub_xy_x) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x x y x)) (tie_back tie_refl tie_meet (tie_N12_y x x y
+    x))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri x x y) x x)))) (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong hub_xz_y) (tie_N23_z z z y y)) (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_TF_yxxx y)) (tie_back tie_refl tie_meet (tie_N23_x y x x y))))) (tie_N12_y y (tri x x x) x x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N12_x x x y x)
+    (tie_trans tie_refl tie_meet (tie_N23_x x x y x) (tie_back tie_refl tie_meet (tie_TF_yzzz x))))) (tie_trans
+    tie_refl tie_meet (tie_N23_z y y (tri z z x) x) (Nesting.at3 tie_refl tie_cong (tie_N23_z z z x x)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_XZ_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, in front of every word, at the letter `y` -/
+theorem twin_cycle_mirror_F_XZ_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri x x (tri y y (tri y z y)))
       (tri y y (tri z z (tri z x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z y)))))
-    (tie_TF_xzzz (tri x z y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y x y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy y)))
-    (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y))))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x x x))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y y))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy y)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_y x x y (tri y z y))) (tie_back tie_refl tie_meet (tie_N12_y x x y (tri y z
+    y)))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y (tri x x y) y z y)) (Nesting.at1
+    tie_refl tie_cong hub_xz_y))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z z (tri y y z)
+    y) (Nesting.at2 tie_refl tie_cong (tie_TF_zyyy z))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N12_x z x (tri x z z) y)) (tie_trans tie_refl tie_meet (tie_N23_z (tri z x x) x z y) (Nesting.at3 tie_refl
+    tie_cong (tie_back tie_refl tie_meet hub_xz_y)))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x (tri z x x) x x y)) (tie_N12_x z x (tri x x x)
+    y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong hub_xy_x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x x y x)) (tie_back
+    tie_refl tie_meet (tie_N12_y x x y x))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri x x y) x y)))) (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xz_y) (tie_N23_z z z y y)) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_TF_yxxx y)) (tie_back tie_refl tie_meet (tie_N23_x y x x y)))))
+    (tie_N12_y y (tri x x x) x y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_N12_x x x y x) (tie_trans tie_refl tie_meet (tie_N23_x x x y x) (tie_back tie_refl tie_meet
+    (tie_TF_yzzz x))))) (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z x) y) (Nesting.at3 tie_refl tie_cong
+    (tie_N23_z z z x y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_XZ_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, in front of every word, at the letter `z` -/
+theorem twin_cycle_mirror_F_XZ_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri x x (tri y y (tri y z z)))
       (tri y y (tri z z (tri z x z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y z) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x z z z z)))))
-    (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri x z z))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y x z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y x z)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y y (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y z))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy z))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong (tie_back tie_refl tie_meet (tie_N23_y y y z z))) (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N23_y x x (tri y y z) z)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_TF_xyyy z) (tie_back tie_refl tie_meet (tie_N23_z z z x z))) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_x z z x x) (tie_N23_x z z x x)) (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong hub_xy_x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z z y x)) (tie_back
+    tie_refl tie_meet (tie_N12_y z z y x))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)) (tie_trans tie_refl tie_meet (tie_N12_y x x y x)
+    (tie_N23_y x x y x))) (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet
+    hub_xy_x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x x x)) (tie_back tie_refl
+    tie_meet (tie_N12_x x x x x)))))))) (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet
+    (tie_N12_z z (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z
+    y y x)) (tie_back tie_refl tie_meet (tie_N12_y z y y x)))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri z y y)
+    x x))))) (tie_back tie_refl tie_meet (tie_N12_y z z y y)))))))) (tie_trans tie_refl tie_meet (tie_N23_y x (tri z z
+    y) y z) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y))
+    (tie_back tie_refl tie_meet (tie_N12_x x x y (tri y y z)))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong hub_xy_x) (tie_trans tie_refl tie_meet (tie_N12_x y y y (tri y y z))
+    (tie_back tie_refl tie_meet (tie_N23_y y (tri y x y) y z)))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y (tri y x y) y x x)
+    (tie_N12_y y x (tri y y x) x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_TF_xyyy x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x x)) (tie_back
+    tie_refl tie_meet (tie_N12_z z z x x))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x y
+    (tri z z z) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_z y z z x))))))) (tie_trans tie_refl tie_meet (tie_N23_z
+    y y (tri z z x) z) (Nesting.at3 tie_refl tie_cong (tie_N23_z z z x z))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `xyzzx ~ xxxxz` -/
-theorem cyc_50 (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
-    R (tri x y (tri z z x))
-      (tri x x (tri x x z)) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z z y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z z) z x x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z z (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_y hub_xy_y))))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri y x x)))))))))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `zzxyy ~ xxxxx` -/
-theorem cyc_51 (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
-    R (tri z z (tri x y y))
-      (tri x x (tri x x x)) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)) (tie_refl y) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)))
-    (tie_back tie_refl tie_meet (tie_TF_yzzz y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y z z) z x x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_x hub_xy_x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_XY_YZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, in front of every word, at the letter `x` -/
+theorem twin_cycle_mirror_F_XY_YZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y z (tri z x x)))
       (tri z z (tri x y (tri y z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z x)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong (tie_back tie_refl tie_meet (tie_N23_z y z x x))) (tie_back tie_refl tie_meet (tie_N23_y x x (tri z z x)
+    x))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x x y x
+    x))) (tie_N12_x x (tri y x x) x x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl
+    tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back
+    tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back tie_refl tie_meet (tie_N12_y x (tri z z z) x x))))))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z
+    x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet hub_xz_x) hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y z y x x)))))) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_y x (tri z y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z y y x) (tie_N23_y z y y x)) (tie_trans tie_refl
+    tie_meet (tie_TF_zyyy x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back
+    tie_refl tie_meet (tie_N12_x x x z x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z x
+    (tri x x x) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_x x x x z)))))))) (tie_back tie_refl tie_meet (tie_N12_x
+    x x (tri x x z) x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xz_x) (tie_N12_x z z (tri x x z) x)) (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x z) x) (Nesting.at3
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x
+    x x z x)) (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))))
+    (tie_trans tie_refl tie_meet (tie_N12_y x y z x) (tie_N23_y x y z x)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_XY_YZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, in front of every word, at the letter `y` -/
+theorem twin_cycle_mirror_F_XY_YZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y z (tri z x y)))
       (tri z z (tri x y (tri y z y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z y)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong (tie_back tie_refl tie_meet (tie_N23_z y z x y))) (tie_back tie_refl tie_meet (tie_N23_y x x (tri z z x)
+    y))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x x y x
+    x))) (tie_N12_x x (tri y x x) x x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl
+    tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back
+    tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back tie_refl tie_meet (tie_N12_y x (tri z z z) x x))))))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z
+    x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet hub_xz_x) hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y z y x x)))))) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_y x (tri z y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z y y x) (tie_N23_y z y y x)) (tie_trans tie_refl
+    tie_meet (tie_TF_zyyy x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back
+    tie_refl tie_meet (tie_N12_x x x z x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z x
+    (tri x x x) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_x x x x z)))))))) (tie_back tie_refl tie_meet (tie_N12_x
+    x x (tri x x z) y)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xz_x) (tie_N12_x z z (tri x x z) y)) (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x z) y) (Nesting.at3
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x
+    x x z y)) (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))))
+    (tie_trans tie_refl tie_meet (tie_N12_y x y z y) (tie_N23_y x y z y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_XY_YZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, in front of every word, at the letter `z` -/
+theorem twin_cycle_mirror_F_XY_YZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri y z (tri z x z)))
       (tri z z (tri x y (tri y z z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z z)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong (tie_back tie_refl tie_meet (tie_N23_z y z x z))) (tie_back tie_refl tie_meet (tie_N23_y x x (tri z z x)
+    z))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x x y x
+    x))) (tie_N12_x x (tri y x x) x x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl
+    tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back
+    tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back tie_refl tie_meet (tie_N12_y x (tri z z z) x x))))))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z
+    x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet hub_xz_x) hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y z y x x)))))) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_y x (tri z y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z y y x) (tie_N23_y z y y x)) (tie_trans tie_refl
+    tie_meet (tie_TF_zyyy x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back
+    tie_refl tie_meet (tie_N12_x x x z x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z x
+    (tri x x x) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_x x x x z)))))))) (tie_back tie_refl tie_meet (tie_N12_x
+    x x (tri x x z) z)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xz_x) (tie_N12_x z z (tri x x z) z)) (tie_trans tie_refl tie_meet (tie_N23_x z z (tri x x z) z) (Nesting.at3
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x
+    x x z z)) (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))))
+    (tie_trans tie_refl tie_meet (tie_N12_y x y z z) (tie_N23_y x y z z)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `yzxxy ~ xxxxx` -/
-theorem cyc_52 (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
-    R (tri y z (tri x x y))
-      (tri x x (tri x x x)) :=
-  (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y z z) z x x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_x hub_xy_x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_XY_ZX_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, in front of every word, at the letter `x` -/
+theorem twin_cycle_mirror_F_XY_ZX_x (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri x x (tri y z (tri z x x)))
       (tri y y (tri z x (tri x y x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_y x x z (tri z x x))) (tie_back tie_refl tie_meet (tie_N12_y x x z (tri z x x)))) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z (tri x x y) z x x)) (Nesting.at2 tie_refl tie_cong (tie_back
+    tie_refl tie_meet hub_xz_x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong hub_xy_y) (tie_N12_y y y (tri x x x) x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y y x x))) (tie_N12_x y (tri y x x) x x)) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_x y z x y))))) (tie_trans tie_refl tie_meet (tie_N23_x y (tri y z x) y x) (tie_N23_z y
+    y x (tri x y x))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_XY_ZX_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, in front of every word, at the letter `y` -/
+theorem twin_cycle_mirror_F_XY_ZX_y (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri x x (tri y z (tri z x y)))
       (tri y y (tri z x (tri x y y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_y x x z (tri z x y))) (tie_back tie_refl tie_meet (tie_N12_y x x z (tri z x y)))) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z (tri x x y) z x y)) (Nesting.at2 tie_refl tie_cong (tie_back
+    tie_refl tie_meet hub_xz_x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong hub_xy_y) (tie_N12_y y y (tri x x x) y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y y x x))) (tie_N12_x y (tri y x x) x x)) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_x y z x y))))) (tie_trans tie_refl tie_meet (tie_N23_x y (tri y z x) y y) (tie_N23_z y
+    y x (tri x y y))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_XY_ZX_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, in front of every word, at the letter `z` -/
+theorem twin_cycle_mirror_F_XY_ZX_z (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri x x (tri y z (tri z x z)))
       (tri y y (tri z x (tri x y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z y z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_y x x z (tri z x z))) (tie_back tie_refl tie_meet (tie_N12_y x x z (tri z x z)))) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z (tri x x y) z x z)) (Nesting.at2 tie_refl tie_cong (tie_back
+    tie_refl tie_meet hub_xz_x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong hub_xy_y) (tie_N12_y y y (tri x x x) z)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y y x x))) (tie_N12_x y (tri y x x) x x)) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x)))))) (tie_back
+    tie_refl tie_meet (tie_N12_x y z x y))))) (tie_trans tie_refl tie_meet (tie_N23_x y (tri y z x) y z) (tie_N23_z y
+    y x (tri x y z))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, in front of every word, at the letter `x` -/
-theorem twin_cycle_mirror_F_YZ_ZX_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, in front of every word, at the letter `x` -/
+theorem twin_cycle_mirror_F_YZ_ZX_x (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri z z (tri x y (tri y z x)))
       (tri y y (tri z x (tri x y x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z y (tri y z x))) (tie_back tie_refl tie_meet (tie_N12_x z z y (tri y z x)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_trans tie_refl tie_meet
+    (tie_N12_x x x y (tri y z x)) (tie_back tie_refl tie_meet (tie_N23_y x (tri x x y) z x))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y x (tri x x y) z x)) (tie_trans
+    tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x x y y) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_back tie_refl tie_meet (tie_N23_z y z z y)))))
+    (tie_N12_y y (tri z z z) z x))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_z z z y z) (tie_N23_z z z y z)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_yxxx z)) (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y x x z))) (tie_N12_z y (tri x x x) x x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z y y x)) (tie_back tie_refl
+    tie_meet (tie_N12_y z y y x)))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y y (tri z y
+    y) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_y y z y y))))))))) (tie_trans tie_refl tie_meet (tie_N23_z y y
+    (tri y y y) x) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xy_y)) (tie_N23_x z x y x)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, in front of every word, at the letter `y` -/
-theorem twin_cycle_mirror_F_YZ_ZX_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, in front of every word, at the letter `y` -/
+theorem twin_cycle_mirror_F_YZ_ZX_y (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri z z (tri x y (tri y z y)))
       (tri y y (tri z x (tri x y y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z y (tri y z y))) (tie_back tie_refl tie_meet (tie_N12_x z z y (tri y z y)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_trans tie_refl tie_meet
+    (tie_N12_x x x y (tri y z y)) (tie_back tie_refl tie_meet (tie_N23_y x (tri x x y) z y))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y x (tri x x y) z y)) (tie_trans
+    tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x x y y) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_back tie_refl tie_meet (tie_N23_z y z z y)))))
+    (tie_N12_y y (tri z z z) z y))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_z z z y z) (tie_N23_z z z y z)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_yxxx z)) (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y x x z))) (tie_N12_z y (tri x x x) x x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z y y x)) (tie_back tie_refl
+    tie_meet (tie_N12_y z y y x)))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y y (tri z y
+    y) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_y y z y y))))))))) (tie_trans tie_refl tie_meet (tie_N23_z y y
+    (tri y y y) y) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xy_y)) (tie_N23_x z x y y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, in front of every word, at the letter `z` -/
-theorem twin_cycle_mirror_F_YZ_ZX_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, in front of every word, at the letter `z` -/
+theorem twin_cycle_mirror_F_YZ_ZX_z (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri z z (tri x y (tri y z z)))
       (tri y y (tri z x (tri x y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y y)) (tie_refl z) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z z x) y z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x z z y (tri y z z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y y (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z z y (tri y z z))) (tie_back tie_refl tie_meet (tie_N12_x z z y (tri y z z)))) (tie_trans tie_refl
+    tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_trans tie_refl tie_meet
+    (tie_N12_x x x y (tri y z z)) (tie_back tie_refl tie_meet (tie_N23_y x (tri x x y) z z))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y x (tri x x y) z z)) (tie_trans
+    tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x x y y) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_back tie_refl tie_meet (tie_N23_z y z z y)))))
+    (tie_N12_y y (tri z z z) z z))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_z z z y z) (tie_N23_z z z y z)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_yxxx z)) (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet (tie_N23_x y x x z))) (tie_N12_z y (tri x x x) x x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z y y x)) (tie_back tie_refl
+    tie_meet (tie_N12_y z y y x)))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y y (tri z y
+    y) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_y y z y y))))))))) (tie_trans tie_refl tie_meet (tie_N23_z y y
+    (tri y y y) z) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xy_y)) (tie_N23_x z x y z)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_XX_YY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, behind every word, at the letter `x`: `twin_cycle_merge_B_XX_YY_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_XX_YY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri x y (tri x x y)))
       (tri x z (tri z x (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri x x y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xyyy x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z (tri y x x))))))))))
-    (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y z x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z z) x z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_48 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))))))))
+  (twin_cycle_merge_B_XX_YY_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x
+    tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `yzzxz ~ xxxxx` -/
-theorem cyc_53 (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
-    R (tri y z (tri z x z))
-      (tri x x (tri x x x)) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z y z x z))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_x hub_xz_x)) (tie_refl z))
-    (tie_N23_x y x x z)))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x z)) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri z x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y z y y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y z y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y z y (tri y x x)))))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_y hub_xy_y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y z z) z x x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z z (tri y x x))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x x))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_x hub_xy_x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x))))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_XX_YY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, behind every word, at the letter `y`: `twin_cycle_merge_B_XX_YY_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_XX_YY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri y x (tri x y (tri x x y)))
       (tri y z (tri z x (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y z z) x z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z x (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_53 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z x)))))))))
+  (twin_cycle_merge_B_XX_YY_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x
+    tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_XX_YY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ YY` at the mirror
+frame, behind every word, at the letter `z`: `twin_cycle_merge_B_XX_YY_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_XX_YY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z x (tri x y (tri x x y)))
       (tri z z (tri z x (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y x))))
-    (tie_push tie_refl tie_cong (cyc_42 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x z))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_26 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y z x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) y z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_44 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xz_x hub_xy_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y z x))))))
-    (tie_TF_xyyy (tri z z x)))))))
+  (twin_cycle_merge_B_XX_YY_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x
+    tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (premises): `xyyzy ~ xxxxz` -/
-theorem cyc_54 (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) :
-    R (tri x y (tri y z y))
-      (tri x x (tri x x z)) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x y z y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_z hub_xy_z)) (tie_refl y))
-    (tie_N23_x x x z y)))
-    (tie_back tie_refl tie_meet (tie_TF_zyyy y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z y y y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_y hub_xy_y)) (tie_refl y))
-    (tie_N23_x z x y y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y)) (tie_refl y))
-    (tie_N23_x z x y y))))
-    (tie_back tie_refl tie_meet (tie_TF_yxxx y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y y y x y))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_x hub_xy_x)) (tie_refl y))
-    (tie_N23_x y x x y))))
-    (tie_back tie_refl tie_meet (tie_TF_xzzz y)))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_ZZ_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (twin_cycle_letters_F_XX_YY_y hub_xy_y))))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri y x x))))))))))))
-
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_XX_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, behind every word, at the letter `x` -/
+theorem twin_cycle_mirror_B_XX_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri x x (tri x y (tri x x y)))
       (tri x y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri x x y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xyyy x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z (tri y x x))))))))))
-    (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z y z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) z y z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_54 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z y z))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_x x x y (tri x x y))) (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N12_x x x y (tri x x y))) (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet
+    (tie_N12_x x x x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl
+    tie_meet (tie_N12_y x y x x)))))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y x y y
+    (tri x x y)) (tie_back tie_refl tie_meet (tie_N23_x x (tri y y y) x y))) (tie_trans tie_refl tie_meet (tie_back
+    tie_refl tie_meet (tie_N12_x x (tri y y y) x y)) (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_N23_y x y y x) (tie_trans tie_refl tie_meet (tie_TF_xyyy x) (tie_back tie_refl tie_meet (tie_N23_z z z x
+    x)))))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x z (tri
+    z z x) x y) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N12_x z z x x) (tie_N23_x z z x x))))
+    (tie_trans tie_refl tie_meet (tie_N23_z z z (tri x x x) y) (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans
+    tie_refl tie_meet (tie_N12_y z (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x y x) (tie_N23_x x x y x)) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x)) (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N23_z y z z x)) (tie_back tie_refl tie_meet (tie_N12_z y z z x)))))) (tie_back tie_refl tie_meet
+    (tie_N12_z z (tri y z z) x x)))))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N23_z z z (tri y z z) z)) (tie_back tie_refl tie_meet (tie_N12_z z z (tri y z z) z))) (tie_trans
+    tie_refl tie_meet (tie_N23_z (tri z z z) y z z) (tie_N12_z z z y (tri z z z)))))) (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl
+    tie_meet hub_xz_y)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x z x y (tri z z z)))
+    (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x z x x x) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y z y x x))))))))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y z y y (tri z z z)) (tie_back tie_refl
+    tie_meet (tie_N23_z z (tri y y y) z z))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z z
+    (tri y y y) z z)) (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y z y y z) (tie_trans
+    tie_refl tie_meet (tie_TF_zyyy z) (tie_back tie_refl tie_meet (tie_N23_x x x z z)))))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_z x (tri x x z) z z) (tie_N23_z x (tri
+    x x z) z z)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x x x z (tri z z z))) (tie_back
+    tie_refl tie_meet (tie_N23_z (tri x x x) z z z)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at1 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))) (tie_N12_y
+    x y (tri z z z) z)) (tie_trans tie_refl tie_meet (tie_N23_y x y (tri z z z) z) (Nesting.at3 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_pbB_x
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x (tri z z z) x x x) (tie_N12_z z z (tri x x x)
+    x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet
+    (tie_N23_y z z y x))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y z z y x)) (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_y x x y x) (tie_N23_y x x y x)) (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xy_x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x x
+    x)) (tie_back tie_refl tie_meet (tie_N12_x x x x x))))))) (tie_back tie_refl tie_meet (tie_N12_x z (tri x x x) x
+    x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet
+    (tie_N12_y z y x x)))))) (tie_N23_y y z y z))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_XX_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_XX_ZZ_y (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri y x (tri x y (tri x x y)))
       (tri y y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z)))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_back tie_refl tie_meet (tie_TF_zxxx x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x z (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x (tri x x x)))))))))
-    (tie_back tie_refl tie_meet (tie_TF_zyyy (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri y x x)))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y z)))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N23_x y x y (tri x x y))) (Nesting.at2 tie_refl tie_cong hub_xy_y)) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_y y y y (tri x x y))) (Nesting.at3 tie_refl tie_cong
+    hub_xy_y))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y (tri
+    y y y) y y y)) (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet hub_xy_y)
+    hub_xz_y))) (tie_trans tie_refl tie_meet (tie_N12_y z z (tri y y y) y) (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z y y y)) (Nesting.at2
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet hub_xy_y) hub_xz_y))) (tie_trans
+    tie_refl tie_meet (tie_N23_z z z y y) (tie_back tie_refl tie_meet (tie_TF_yxxx y)))))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri x x y) y) (Nesting.at3
+    tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x x y y) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_TF_yzzz y)) (tie_back tie_refl tie_meet (tie_N23_z y z z y))))) (tie_N12_y y (tri z z z) x x)) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N12_z z z y x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet hub_xz_y) hub_xy_y)) (tie_N23_y z y y x))) (tie_trans tie_refl tie_meet (tie_TF_zyyy
+    x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back tie_refl tie_meet
+    (tie_N12_x x x z x)))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z y (tri x x x) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x x z) (tie_trans tie_refl tie_meet
+    (tie_TF_yxxx z) (tie_back tie_refl tie_meet (tie_N23_z z z y z))))))))))) (tie_trans tie_refl tie_meet (tie_back
+    tie_refl tie_meet (tie_N23_z z y (tri z z y) z)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_TF_yzzz y) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x y y)) (tie_back tie_refl
+    tie_meet (tie_N12_x x x y y))))))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N12_y z (tri x x x) y z)) (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x z x
+    x y) (tie_trans tie_refl tie_meet (tie_TF_zxxx y) (tie_back tie_refl tie_meet (tie_N23_y y y z y)))))) (tie_trans
+    tie_refl tie_meet (tie_N12_y y (tri y y z) y z) (tie_trans tie_refl tie_meet (tie_N23_y y (tri y y z) y z)
+    (tie_N23_y y y z (tri y y z)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_XX_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XX ~ ZZ` at the mirror
+frame, behind every word, at the letter `z`: `twin_cycle_merge_B_XX_ZZ_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_XX_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z x (tri x y (tri x x y)))
       (tri z y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_y)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri z y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))))))
+  (twin_cycle_merge_B_XX_ZZ_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_YY_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, behind every word, at the letter `x`: `twin_cycle_merge_B_YY_ZZ_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YY_ZZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x z (tri z x (tri z z x)))
       (tri x y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z z) x z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_48 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri y z x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y y))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y)))))
-    (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y y z)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl y) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z y z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) z y z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_54 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl y) (tie_refl z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z y z)))))))))))
+  (twin_cycle_merge_B_YY_ZZ_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_YY_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, behind every word, at the letter `y`: `twin_cycle_merge_B_YY_ZZ_z` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YY_ZZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri y z (tri z x (tri z z x)))
       (tri y y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z x z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y z z) x z x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z y z x (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_53 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x (tri x y y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri y y (tri y z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_back tie_refl tie_meet (tie_TF_zxxx x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x z (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) z x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri x x (tri x x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy (tri x x x)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y z)))))))))
+  (twin_cycle_merge_B_YY_ZZ_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_YY_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) (hub_xy_z : R (tri x x z) (tri y y z)) (hub_xz_z : R (tri x x z) (tri z z z)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YY ~ ZZ` at the mirror
+frame, behind every word, at the letter `z`: `twin_cycle_merge_B_YY_ZZ_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YY_ZZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri z x (tri z z x)))
       (tri z y (tri y z (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xyyy (tri z z x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) y z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri z z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_44 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xz_x hub_xy_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl z) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl z) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl z) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y z x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_26 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri y x x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_42 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y x)))
-    (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y)))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri z y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y y z y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_49 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y hub_xy_z hub_xz_z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x z) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z z)))))))))))
+  (twin_cycle_merge_B_YY_ZZ_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_YX_XZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, behind every word, at the letter `x` -/
+theorem twin_cycle_mirror_B_YX_XZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x z (tri z x (tri x x y)))
       (tri x x (tri x y (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_zxxx y))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z z) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy z)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri y z y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))
-    (tie_push tie_refl tie_cong (tie_TF_yxxx x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))
-    (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z x z x (tri x x y)))
+    (tie_back tie_refl tie_meet (tie_N23_x x (tri z z x) x y))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x))
+    (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_N23_x x x x x)))) (tie_trans tie_refl tie_meet (tie_N23_x x
+    x (tri x x x) y) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_N12_y x (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x y x) (tie_N23_x x x y x)) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_z y z z x)) (tie_back tie_refl tie_meet (tie_N12_z y z z x)))))) (tie_back tie_refl tie_meet (tie_N12_z x
+    (tri y z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_N12_z y z x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet hub_xz_x) hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y y y x x))))))
+    (tie_N23_y x y y z)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_YX_XZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_TF_zxxx
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_YX_XZ_y (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri y z (tri z x (tri x x y)))
       (tri y x (tri x y (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_zxxx y))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z z) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_zyyy z)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri z z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_43 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z (tri x x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x z)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y y y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet
+    (tie_N23_x z x x y))) (tie_N12_y z (tri x x x) x x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x y x) (tie_N23_x x x y x)) (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x)) (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet (tie_N23_z y z z x)) (tie_back tie_refl tie_meet (tie_N12_z y z z x)))))) (tie_back tie_refl tie_meet
+    (tie_N12_z z (tri y z z) x x)))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z y z (tri y
+    z z) z)) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z z z z)) (tie_back tie_refl tie_meet (tie_N12_y z z z
+    z))) (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl
+    tie_meet hub_xz_y) hub_xy_y)) (tie_N12_y y y z z))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_N23_y y y z z) (tie_back tie_refl tie_meet (tie_TF_zxxx z))) (tie_trans tie_refl tie_meet (tie_pbB_x
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl
+    tie_meet (tie_N23_x z x x z))) (tie_N12_z z (tri x x x) x x)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back
+    tie_refl tie_meet (tie_N23_y z y y x)) (tie_back tie_refl tie_meet (tie_N12_y z y y x)))))) (tie_back tie_refl
+    tie_meet (tie_N12_y z (tri z y y) x x))))) (tie_back tie_refl tie_meet (tie_N12_y z z y y)))))))) (tie_trans
+    tie_refl tie_meet (tie_N23_y y (tri z z y) y z) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xz_y)) (tie_N23_x y x y (tri y y z)))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_YX_XZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yzzz tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ XZ` at the mirror
+frame, behind every word, at the letter `z` -/
+theorem twin_cycle_mirror_B_YX_XZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri z x (tri x x y)))
       (tri z x (tri x y (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xyyy (tri x x y)))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z)))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))
-    (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x (tri x x y)))
+    (tie_back tie_refl tie_meet (tie_N23_x z (tri z z x) x y))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x))
+    (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_N23_x x x x x)))) (tie_trans tie_refl tie_meet (tie_N23_x z
+    x (tri x x x) y) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_N12_y x (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x y x) (tie_N23_x x x y x)) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_z y z z x)) (tie_back tie_refl tie_meet (tie_N12_z y z z x)))))) (tie_back tie_refl tie_meet (tie_N12_z x
+    (tri y z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_N12_z y z x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet hub_xz_x) hub_xy_x)) (tie_back tie_refl tie_meet (tie_N12_y y y x x))))))
+    (tie_N23_y x y y z)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_YX_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, behind every word, at the letter `x`: `twin_cycle_merge_B_YX_ZY_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YX_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x z (tri z x (tri x x y)))
       (tri x y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_zxxx y))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z z) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy z)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z z y))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_yxxx z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y z z z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_TF_xzzz (tri y z y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y y (tri x y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_20 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zxxx tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x y) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y y))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri x x x)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz x)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z (tri x x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri x x x)))))))))))))
+  (twin_cycle_merge_B_YX_ZY_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_xyyy tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_YX_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_YX_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri y z (tri z x (tri x x y)))
       (tri y y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_zxxx y))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z z) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_zyyy z)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y z) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y z y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri z z y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_43 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl z) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl z) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x z y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z y))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x z (tri z z (tri x x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz x))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet
+    (tie_N23_x z x x y))) (tie_back tie_refl tie_meet (tie_N23_z y z (tri x x x) y))) (tie_trans tie_refl tie_meet
+    (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong hub_xy_x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_y z z y x)) (tie_back tie_refl tie_meet (tie_N12_y z z y x)))) (tie_trans tie_refl tie_meet (Nesting.at1
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)) (tie_trans tie_refl tie_meet (tie_N12_y x x y x)
+    (tie_N23_y x x y x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong
+    (tie_back tie_refl tie_meet hub_xy_x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x x
+    x)) (tie_back tie_refl tie_meet (tie_N12_x x x x x)))) (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xy_x) (tie_trans tie_refl tie_meet (tie_N12_x y y x x) (tie_N23_x y y x x)))))) (tie_trans tie_refl tie_meet
+    (tie_N23_y y y (tri x x x) y) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))) (tie_pbB_x (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_y y (tri x y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans
+    tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_y x y y x) (tie_N23_y x y y x)) (tie_trans tie_refl
+    tie_meet (tie_TF_xyyy x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x x)) (tie_back
+    tie_refl tie_meet (tie_N12_z z z x x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x y
+    (tri z z z) x x)) (Nesting.at1 tie_refl tie_cong (tie_N23_z y z z x))))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_YX_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YX ~ ZY` at the mirror
+frame, behind every word, at the letter `z`: `twin_cycle_merge_B_YX_ZY_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YX_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri z x (tri x x y)))
       (tri z y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xyyy (tri x x y)))
-    (tie_push tie_refl tie_cong (cyc_27 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x x)) (tie_refl x) (tie_refl y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x y x (tri x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x z)) (tie_refl x) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) x x y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri z x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x z x) y)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_y x z (tri y y x) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x y)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz y)))
-    (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z (tri x y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z x) y x (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x x y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x z x)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x z x) z z (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x z z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x z y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x z y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_29 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_pbB_x hub_xy_x hub_xz_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y y) x y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri x x x))))))))))))))
+  (twin_cycle_merge_B_YX_ZY_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_xyyy tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_XZ_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, behind every word, at the letter `x` -/
+theorem twin_cycle_mirror_B_XZ_ZY_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri x x (tri x y (tri y y z)))
       (tri x y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_19 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x y (tri x y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x z) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z x))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x x x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y x x))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y x y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y x y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y x (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y x y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y x z (tri z z (tri y x x)))))))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_xzzz (tri x x x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xzzz x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x (tri x x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y (tri y x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y x x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x x x)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z x z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x (tri x z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x x x) z z (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x z (tri z z (tri x x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y y))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y y) x y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri x x x))))))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x x x y (tri y y z))) (tie_back tie_refl tie_meet (tie_N23_y x (tri x x y) y z))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y (tri x x y) y x x) (tie_trans tie_refl tie_meet (tie_N12_y x x (tri y y x)
+    x) (Nesting.at2 tie_refl tie_cong (tie_TF_xyyy x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N12_z x z (tri z x x) x)) (tie_N23_x (tri x z z) z x x)) (tie_trans tie_refl
+    tie_meet (tie_N12_z x z z (tri x x x)) (Nesting.at3 tie_refl tie_cong hub_xy_x)))) (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x (tri z z z) y x)) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N12_z z z y y) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)) (tie_back tie_refl tie_meet
+    (tie_N12_x z x y y))))) (tie_N23_y x (tri z x x) y x))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xy_x)) (tie_back tie_refl tie_meet (tie_N23_x x
+    (tri z x x) x x))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x x (tri z x x) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_x x z x x)))))))) (tie_N23_z x x (tri x x x) z))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet
+    (tie_N12_z z (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z
+    y y x)) (tie_back tie_refl tie_meet (tie_N12_y z y y x)))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri z y y)
+    x x)))))) (tie_back tie_refl tie_meet (tie_N23_z x x (tri z y y) y))) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z
+    x z y y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y))
+    (tie_back tie_refl tie_meet (tie_N12_x x x y y)))) (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xy_x) (tie_trans tie_refl tie_meet (tie_N12_x y y y y) (tie_N23_x y y y y))))) (tie_trans tie_refl tie_meet
+    (tie_N23_y x y (tri x y y) y) (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y y (tri x y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y x y y x) (tie_N23_y x y y x)) (tie_trans tie_refl tie_meet (tie_TF_xyyy x)
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x x)) (tie_back tie_refl tie_meet
+    (tie_N12_z z z x x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x y (tri z z z) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_z y z z x))))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_XZ_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_XZ_ZY_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri y x (tri x y (tri y y z)))
       (tri y y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y y y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z)))))
-    (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y x z))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri y y x) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_yzzz (tri y y x)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_TF_yxxx y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y y) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z y x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz x)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x y x y (tri y y z))) (tie_back tie_refl tie_meet (tie_N23_y y (tri x x y) y z))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y (tri x x y) y x x) (tie_trans tie_refl tie_meet (tie_N12_y x x (tri y y x)
+    x) (Nesting.at2 tie_refl tie_cong (tie_TF_xyyy x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N12_z x z (tri z x x) x)) (tie_N23_x (tri x z z) z x x)) (tie_trans tie_refl
+    tie_meet (tie_N12_z x z z (tri x x x)) (Nesting.at3 tie_refl tie_cong hub_xy_x)))) (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x (tri z z z) y x)) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N12_z z z y y) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)) (tie_back tie_refl tie_meet
+    (tie_N12_x z x y y))))) (tie_N23_y x (tri z x x) y x))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xy_x)) (tie_back tie_refl tie_meet (tie_N23_x x
+    (tri z x x) x x))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x x (tri z x x) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_x x z x x)))))))) (tie_N23_z y x (tri x x x) z))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet
+    (tie_N12_z z (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z
+    y y x)) (tie_back tie_refl tie_meet (tie_N12_y z y y x)))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri z y y)
+    x x)))))) (tie_back tie_refl tie_meet (tie_N23_z y x (tri z y y) y))) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z
+    x z y y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y))
+    (tie_back tie_refl tie_meet (tie_N12_x x x y y)))) (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xy_x) (tie_trans tie_refl tie_meet (tie_N12_x y y y y) (tie_N23_x y y y y))))) (tie_trans tie_refl tie_meet
+    (tie_N23_y y y (tri x y y) y) (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y y (tri x y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y x y y x) (tie_N23_y x y y x)) (tie_trans tie_refl tie_meet (tie_TF_xyyy x)
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x x)) (tie_back tie_refl tie_meet
+    (tie_N12_z z z x x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x y (tri z z z) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_z y z z x))))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_XZ_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XZ ~ ZY` at the mirror
+frame, behind every word, at the letter `z` -/
+theorem twin_cycle_mirror_B_XZ_ZY_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_y : R (tri x x y) (tri z z y)) :
     R (tri z x (tri x y (tri y y z)))
       (tri z y (tri y z (tri z z x))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy z))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z x) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x z))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_28 tie_refl tie_meet tie_cong tie_N12_x tie_N23_x hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z x (tri z z y) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_TF_xzzz y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx x))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_30 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z y (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y y x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_33 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y))))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y y) x y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y (tri y x y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri z y y) x y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y x (tri y y (tri y x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri x y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y x (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri z y y)) (tie_TF_xyyy x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y (tri z z (tri z x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri z y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z z)) (tie_refl z) (tie_refl (tri x x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri z y y) z z (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y z y z (tri z z (tri x x x)))))))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z x y (tri y y z))) (tie_back tie_refl tie_meet (tie_N23_y z (tri x x y) y z))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y (tri x x y) y x x) (tie_trans tie_refl tie_meet (tie_N12_y x x (tri y y x)
+    x) (Nesting.at2 tie_refl tie_cong (tie_TF_xyyy x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_N12_z x z (tri z x x) x)) (tie_N23_x (tri x z z) z x x)) (tie_trans tie_refl
+    tie_meet (tie_N12_z x z z (tri x x x)) (Nesting.at3 tie_refl tie_cong hub_xy_x)))) (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y x (tri z z z) y x)) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N12_z z z y y) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y)) (tie_back tie_refl tie_meet
+    (tie_N12_x z x y y))))) (tie_N23_y x (tri z x x) y x))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet
+    (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xy_x)) (tie_back tie_refl tie_meet (tie_N23_x x
+    (tri z x x) x x))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x x (tri z x x) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_x x z x x)))))))) (tie_N23_z z x (tri x x x) z))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet
+    (tie_N12_z z (tri x x x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_N12_x x x z x) (tie_N23_x x x z x)) (tie_trans tie_refl tie_meet
+    (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_y z
+    y y x)) (tie_back tie_refl tie_meet (tie_N12_y z y y x)))))) (tie_back tie_refl tie_meet (tie_N12_y z (tri z y y)
+    x x)))))) (tie_back tie_refl tie_meet (tie_N23_z z x (tri z y y) y))) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z
+    x z y y)) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_y))
+    (tie_back tie_refl tie_meet (tie_N12_x x x y y)))) (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong
+    hub_xy_x) (tie_trans tie_refl tie_meet (tie_N12_x y y y y) (tie_N23_x y y y y))))) (tie_trans tie_refl tie_meet
+    (tie_N23_y z y (tri x y y) y) (Nesting.at3 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans
+    tie_refl tie_meet (tie_N12_y y (tri x y y) x x) (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet
+    (tie_trans tie_refl tie_meet (tie_N12_y x y y x) (tie_N23_y x y y x)) (tie_trans tie_refl tie_meet (tie_TF_xyyy x)
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z x x)) (tie_back tie_refl tie_meet
+    (tie_N12_z z z x x))))))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_x y (tri z z z) x x))
+    (Nesting.at1 tie_refl tie_cong (tie_N23_z y z z x))))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_XY_YZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, behind every word, at the letter `x` -/
+theorem twin_cycle_mirror_B_XY_YZ_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x x (tri x y (tri z z x)))
       (tri x z (tri z x (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z z) x y z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_47 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y z))))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x x x y (tri z z x))) (tie_back tie_refl tie_meet (tie_N12_x x x y (tri z z x)))) (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet
+    (tie_N23_x (tri x x x) y x x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x)))))) (tie_N12_y x y (tri y x x) x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_y y y x x)) (Nesting.at2 tie_refl tie_cong (tie_back tie_refl
+    tie_meet hub_xy_x))) (tie_trans tie_refl tie_meet (tie_N23_x y x x x) (tie_TF_yxxx x)))) (tie_trans tie_refl
+    tie_meet (tie_N23_z x z (tri z y x) x) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x
+    (tie_trans tie_refl tie_meet (tie_N12_x z (tri z y x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x z y x x) (tie_trans tie_refl
+    tie_meet (tie_N23_x z y x x) (Nesting.at3 tie_refl tie_cong hub_xy_x))) (tie_trans tie_refl tie_meet (tie_TF_zyyy
+    x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back tie_refl tie_meet
+    (tie_N12_x x x z x)))))) (tie_back tie_refl tie_meet (tie_N12_z z (tri x x x) x x))))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x))))))
+    (tie_N23_y z x y z))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_XY_YZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_XY_YZ_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri y x (tri x y (tri z z x)))
       (tri y z (tri z x (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y z (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x y x y (tri z z x))) (tie_back tie_refl tie_meet (tie_N12_x y x y (tri z z x)))) (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet
+    (tie_N23_x (tri y x x) y x x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x y x x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y y y x x)))))) (tie_N12_y y y (tri y x x) x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_y y y x x)) (Nesting.at2 tie_refl tie_cong (tie_back tie_refl
+    tie_meet hub_xy_x))) (tie_trans tie_refl tie_meet (tie_N23_x y x x x) (tie_TF_yxxx x)))) (tie_trans tie_refl
+    tie_meet (tie_N23_z y z (tri z y x) x) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x
+    (tie_trans tie_refl tie_meet (tie_N12_x z (tri z y x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x z y x x) (tie_trans tie_refl
+    tie_meet (tie_N23_x z y x x) (Nesting.at3 tie_refl tie_cong hub_xy_x))) (tie_trans tie_refl tie_meet (tie_TF_zyyy
+    x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back tie_refl tie_meet
+    (tie_N12_x x x z x)))))) (tie_back tie_refl tie_meet (tie_N12_z z (tri x x x) x x))))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x))))))
+    (tie_N23_y z x y z))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_XY_YZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy
+  tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ YZ` at the mirror
+frame, behind every word, at the letter `z` -/
+theorem twin_cycle_mirror_B_XY_YZ_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z x (tri x y (tri z z x)))
       (tri z z (tri z x (tri y y z))) :=
-  (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z z (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_x z x y (tri z z x))) (tie_back tie_refl tie_meet (tie_N12_x z x y (tri z z x)))) (tie_trans tie_refl
+    tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet
+    (tie_N23_x (tri z x x) y x x)))) (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x z x x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y z y x x)))))) (tie_N12_y z y (tri y x x) x))
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_y y y x x)) (Nesting.at2 tie_refl tie_cong (tie_back tie_refl
+    tie_meet hub_xy_x))) (tie_trans tie_refl tie_meet (tie_N23_x y x x x) (tie_TF_yxxx x)))) (tie_trans tie_refl
+    tie_meet (tie_N23_z z z (tri z y x) x) (Nesting.at3 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x
+    (tie_trans tie_refl tie_meet (tie_N12_x z (tri z y x) x x) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N12_x z y x x) (tie_trans tie_refl
+    tie_meet (tie_N23_x z y x x) (Nesting.at3 tie_refl tie_cong hub_xy_x))) (tie_trans tie_refl tie_meet (tie_TF_zyyy
+    x) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x z x)) (tie_back tie_refl tie_meet
+    (tie_N12_x x x z x)))))) (tie_back tie_refl tie_meet (tie_N12_z z (tri x x x) x x))))) (tie_trans tie_refl
+    tie_meet (Nesting.at2 tie_refl tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x x x x x) (tie_trans
+    tie_refl tie_meet (Nesting.at2 tie_refl tie_cong hub_xy_x) (tie_back tie_refl tie_meet (tie_N12_y x y x x))))))
+    (tie_N23_y z x y z))))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_XY_ZX_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, behind every word, at the letter `x` -/
+theorem twin_cycle_mirror_B_XY_ZX_x (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri x x (tri x y (tri z z x)))
       (tri x y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x))))))
-    (tie_push tie_refl tie_cong (tie_TF_xyyy x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x x x y (tri z z x)))
+    (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back
+    tie_refl tie_meet (tie_N23_x x (tri x x y) x x)))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong hub_xy_y) (tie_trans tie_refl tie_meet (tie_N12_y y y
+    x x) (tie_N23_y y y x x)))) (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x) (Nesting.at3 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x y (tri y x x) x x)
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x))))))
+    (tie_back tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x))))))
+    (tie_N23_x y z x y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, behind every word, at the letter `y` -/
-theorem twin_cycle_mirror_B_XY_ZX_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, behind every word, at the letter `y` -/
+theorem twin_cycle_mirror_B_XY_ZX_y (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri y x (tri x y (tri z z x)))
       (tri y y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri x x y)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x y x y (tri z z x)))
+    (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back
+    tie_refl tie_meet (tie_N23_x y (tri x x y) x x)))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong hub_xy_y) (tie_trans tie_refl tie_meet (tie_N12_y y y
+    x x) (tie_N23_y y y x x)))) (tie_trans tie_refl tie_meet (tie_N23_y y y (tri y x x) x) (Nesting.at3 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x y (tri y x x) x x)
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x))))))
+    (tie_back tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x))))))
+    (tie_N23_x y z x y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_XY_ZX_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `XY ~ ZX` at the mirror
+frame, behind every word, at the letter `z` -/
+theorem twin_cycle_mirror_B_XY_ZX_z (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) :
     R (tri z x (tri x y (tri z z x)))
       (tri z y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_50 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_y hub_xz_y))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N23_x z x y (tri z z x)))
+    (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back
+    tie_refl tie_meet (tie_N23_x z (tri x x y) x x)))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong
+    (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong hub_xy_y) (tie_trans tie_refl tie_meet (tie_N12_y y y
+    x x) (tie_N23_y y y x x)))) (tie_trans tie_refl tie_meet (tie_N23_y z y (tri y x x) x) (Nesting.at3 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_x y (tri y x x) x x)
+    (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_N12_x y x x x) (tie_N23_x y x x x)) (tie_trans tie_refl tie_meet (tie_TF_yxxx x) (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (tie_N23_z z z y x)) (tie_back tie_refl tie_meet (tie_N12_z z z y x))))))
+    (tie_back tie_refl tie_meet (tie_N12_y y (tri z z z) x x))))) (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl
+    tie_cong (tie_pbB_x (tie_trans tie_refl tie_meet (tie_N12_z z z x x) (tie_trans tie_refl tie_meet (Nesting.at2
+    tie_refl tie_cong (tie_back tie_refl tie_meet hub_xz_x)) (tie_back tie_refl tie_meet (tie_N12_x z x x x))))))
+    (tie_N23_x y z x y)))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, behind every word, at the letter `x` -/
-theorem twin_cycle_mirror_B_YZ_ZX_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, behind every word, at the letter `x`: `twin_cycle_merge_B_YZ_ZX_x` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YZ_ZX_x (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri x z (tri z x (tri y y z)))
       (tri x y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x z z) x y z))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z x z x (tri y y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_47 tie_refl tie_meet tie_cong tie_N23_x tie_N23_z hub_xz_x) (tie_refl y) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x y)) (tie_refl y) (tie_refl z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) x y z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri y y z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x x x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x y) y y x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x x y (tri x y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (cyc_23 tie_refl tie_meet tie_cong hub_xy_x) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y y)) (tie_refl y) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x x x) y y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x y (tri y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x x)) (tie_refl y) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x x x) x y x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x x x x (tri x y x)))))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_xyyy x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z x x (tri z z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z z z x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl x) (tie_TF_xzzz x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_y x y (tri y x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y x x)))))
-    (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x x)))) (tie_refl x) (tie_refl x))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y (tri y y x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y x)) (tie_refl x) (tie_refl (tri x x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri x y y) y x (tri x x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y y (tri x x (tri x x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri y x (tri x x x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y y (tri x x x) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri x y y)) (tie_TF_yxxx x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y (tri z z (tri z y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_z y z (tri z y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y z z x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl y))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri x y (tri y z z)) z x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z z)) (tie_refl z) (tie_refl (tri y x x)))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri x y y) z z (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y x y z (tri z z (tri y x x)))))))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yzzz y))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y)))))))
+  (twin_cycle_merge_B_YZ_ZX_x (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_zyyy tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_TF_zxxx tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, behind every word, at the letter `y` -/
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz
+  tie_TF_zyyy tie_pbB_x in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, behind every word, at the letter `y`: `twin_cycle_merge_B_YZ_ZX_z` at the letters `x` `z` `y` -/
 theorem twin_cycle_mirror_B_YZ_ZX_y (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri y z (tri z x (tri y y z)))
       (tri y y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z y z (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl y) (tie_back tie_refl tie_meet (tie_TF_yzzz y)) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_z y y (tri z z y) z)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y z)))))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (tie_TF_yxxx z)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_pbB_x (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl z))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x z))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x z)))) (tie_refl x) (tie_refl x))
-    (tie_lift_z tie_refl tie_meet tie_N12_z tie_N23_z (tri y y (tri y x x)) x x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x x)) (tie_refl x) (tie_refl (tri z x x)))
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y y) x x (tri z x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y x (tri x x (tri z x x)))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri x x (tri x z x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_x y x (tri x z x) x)
-    (tie_push tie_refl tie_cong (tie_N23_z x x x x))))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl (tri y y y)) (tie_back tie_refl tie_meet (tie_TF_zyyy x)) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y (tri z y (tri y y x)) x)
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_N23_y y z (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y y y x x)))))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y y))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y y)))) (tie_refl x) (tie_refl x))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y (tri y z y)) y x x))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z y)) (tie_refl y) (tie_refl (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y (tri y y y) z y (tri y x x)))
-    (tie_lift_y tie_refl tie_meet tie_N12_y tie_N23_y y y z (tri y y (tri y x x)))))))))
-    (tie_back tie_refl tie_meet (tie_TF_zxxx (tri y y y))))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x y y) y)
-    (tie_push tie_refl tie_cong (tie_N23_y x x y y))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (tie_back tie_refl tie_meet (cyc_12 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x)) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) y)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x y)))))
-    (tie_back tie_refl tie_meet (tie_back tie_refl tie_meet (tie_TF_zxxx (tri x x y)))))))
+  (twin_cycle_merge_B_YZ_ZX_z (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_zyyy tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xz_x hub_xy_x)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_TF_yxxx tie_TF_yzzz tie_TF_zyyy tie_pbB_x in
-/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror frame, behind every word, at the letter `z` -/
-theorem twin_cycle_mirror_B_YZ_ZX_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) (hub_xy_y : R (tri x x y) (tri y y y)) (hub_xz_y : R (tri x x y) (tri z z y)) :
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_zyyy tie_pbB_x
+  in
+/-- the twin with the squares tied at the letters (`hub_<b><c>_<a>`, premises): the fold tie `YZ ~ ZX` at the mirror
+frame, behind every word, at the letter `z`: `twin_cycle_merge_B_YZ_ZX_y` at the letters `x` `z` `y` -/
+theorem twin_cycle_mirror_B_YZ_ZX_z (hub_xy_x : R (tri x x x) (tri y y x)) (hub_xz_x : R (tri x x x) (tri z z x)) :
     R (tri z z (tri z x (tri y y z)))
       (tri z y (tri y z (tri x x y))) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_z z z (tri x y y) z)
-    (tie_push tie_refl tie_cong (tie_N23_y z x y z))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_51 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_yzzz tie_pbB_x hub_xy_x hub_xz_x) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x x) z)
-    (tie_push tie_refl tie_cong (tie_N23_x x x x z)))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_25 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_TF_zyyy tie_pbB_x hub_xy_x hub_xy_y hub_xz_y)))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_y z x (tri y x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x y y y x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_21 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x)))))))
-    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_N23_x z y (tri y y x) x)
-    (tie_push tie_refl tie_cong (tie_N23_y x y x x))))
-    (tie_trans tie_refl tie_meet (tie_cong (tie_refl z) (cyc_22 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_xyyy tie_TF_xzzz tie_pbB_x hub_xy_x hub_xy_y) (tie_refl x))
-    (tie_trans tie_refl tie_meet (tie_N23_x z x (tri x x y) x)
-    (tie_push tie_refl tie_cong (tie_N23_x x x y x))))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_24 tie_refl tie_meet tie_cong tie_N23_x tie_N23_y hub_xy_x))
-    (tie_back tie_refl tie_meet (tie_push tie_refl tie_cong (cyc_52 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_TF_yxxx tie_pbB_x hub_xy_x hub_xz_y))))))
+  (twin_cycle_merge_B_YZ_ZX_y (x := x) (y := z) (z := y) tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N12_y
+    tie_N23_x tie_N23_z tie_N23_y tie_TF_zyyy tie_pbB_x hub_xz_x hub_xy_x)
 
 end twc
 

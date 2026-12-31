@@ -2,15 +2,13 @@ module
 
 prelude
 public import Base6
-public import ENative
 
 /-! The cube clause at two levels: `[Y [X X X] w] ~ [[X X X] Z w]` in front of every word `w`, the cube clause at `X`
 read at the word `[X X X]` and regrouped.
 
 - `star_frame`: at a frame, from the clause at `X`, a closed tie at its pivot as the prelude writes its exchanges, over the
-  five lines that name no letter. The whitelist reads it as a chain: its premise is the prelude's exchange at the pivot
-  `X` with `Y`, `X`, `Z` as the letters, so it is `star_BTF` with the letters named `Y`, `X`, `Z`; at a frame of other
-  words it is a derived rule, the clause a binder;
+  five lines that name no letter. With `Y`, `X`, `Z` as the letters its premise is the prelude's exchange at the pivot
+  `X`, and it is a chain; at a frame of other words it is a derived rule, the clause a binder;
 - `star_BTF` and its five kin: at the letters, each from the prelude's exchange at that pivot (chains over the lines);
 - `fold_BTF` and its five kin: the six folds `[b a w] ~ [a c w]`, `c` the twist of `b` at `a`, from the premise
   `[a a a] ~ a` (a derived rule: the premise is a binder);
@@ -20,15 +18,14 @@ read at the word `[X X X]` and regrouped.
   front of every word, and no cancellation: the regrouping takes none;
 - `fold_law`: the fold at `X` over those rules and compatibility, from the premise `[X X X] ~ X`, the cube law's form
   of `fold_BTF`, with no cancellation.
-The rules of `star_law` and `fold_law` are quantified premises beyond the eleven lines, so both are statements external to
-the kernel: the premises of a derived rule are congruences. Read over the prelude at the letters they are `star_BTF` and `fold_BTF`.
+- `star2_front`, `star2_law`: over the nesting both ways, compatibility at the middle and third places and the clauses at
+  `X` both ways in front of every word, the clause at `[X X X]`, and the cube clause at `J_2 = [X X X]`,
+  `[[Y Y Y] J_2 w] ~ [J_2 [Z Z Z] w]`, with no cancellation.
+The rules of `star_law`, `fold_law`, `star2_front` and `star2_law` are quantified premises beyond the eleven lines, so all
+four are no derived rules, whose premises are congruences. Read over the prelude at the
+letters they are `star_BTF`, `fold_BTF` and `star2_BTF`.
 
-A theorem whose statement is that of a theorem before it (in this file or in one it imports) read at a
-relabelling of the letters `F`, `B`, `T`, its word variables put to words and its sides possibly exchanged, over
-lines among its own, is that theorem applied (one application: the letters relabelled, each exchange as its
-image, each word variable as its word, under `Base6.symm` when the sides are exchanged), unless its own proof
-is as short or shorter; where it has a doc comment, that comment names the theorem it is read from.
--/
+The chains with no theorem below are in `restated/RestatedStar.lean`. -/
 
 @[expose] public section
 
@@ -140,42 +137,6 @@ theorem fold_FBT (hB : K (tri B B B) B) (w : Word) : K (tri F B w) (tri B T w) :
     (Base6.trans meet nest pullF (star_FBT carry pullF pullB eFBT meet nest w)
       (Base6.c1_of carry pullF pullB meet nest _ _ T w hB))
 
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[T T T] [T T T] [T T T]]`: `[[B B B] J_2 w] ~ [J_2 [F F F] w]`, from the cube clause at the cubes -/
-theorem star2_BTF (w : Word) :
-    K (tri (tri B B B) (tri (tri T T T) (tri T T T) (tri T T T)) w) (tri (tri (tri T T T) (tri T T T) (tri T T T)) (tri F F F) w) :=
-  star_frame carry pullF pullB meet nest (ThmEN.cube_eBTF carry pullF pullB eBTF eFTB eTFB eBFT eTBF eFBT meet nest (tri T T T)) w
-
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[T T T] [T T T] [T T T]]`: `[[F F F] J_2 w] ~ [J_2 [B B B] w]` (`star2_BTF` read at the relabelling (F, B, T) -> (B, F, T)) -/
-theorem star2_FTB (w : Word) :
-    K (tri (tri F F F) (tri (tri T T T) (tri T T T) (tri T T T)) w) (tri (tri (tri T T T) (tri T T T) (tri T T T)) (tri B B B) w) :=
-  (star2_BTF carry pullF pullB eFTB eBTF eTBF eFBT eTFB eBFT meet nest w)
-
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[F F F] [F F F] [F F F]]`: `[[T T T] J_2 w] ~ [J_2 [B B B] w]` (`star2_BTF` read at the relabelling (F, B, T) -> (B, T, F)) -/
-theorem star2_TFB (w : Word) :
-    K (tri (tri T T T) (tri (tri F F F) (tri F F F) (tri F F F)) w) (tri (tri (tri F F F) (tri F F F) (tri F F F)) (tri B B B) w) :=
-  (star2_BTF carry pullF pullB eTFB eBFT eFBT eTBF eFTB eBTF meet nest w)
-
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[F F F] [F F F] [F F F]]`: `[[B B B] J_2 w] ~ [J_2 [T T T] w]` (`star2_BTF` read at the relabelling (F, B, T) -> (T, B, F)) -/
-theorem star2_BFT (w : Word) :
-    K (tri (tri B B B) (tri (tri F F F) (tri F F F) (tri F F F)) w) (tri (tri (tri F F F) (tri F F F) (tri F F F)) (tri T T T) w) :=
-  (star2_BTF carry pullF pullB eBFT eTFB eFTB eBTF eFBT eTBF meet nest w)
-
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[B B B] [B B B] [B B B]]`: `[[T T T] J_2 w] ~ [J_2 [F F F] w]` (`star2_BTF` read at the relabelling (F, B, T) -> (F, T, B)) -/
-theorem star2_TBF (w : Word) :
-    K (tri (tri T T T) (tri (tri B B B) (tri B B B) (tri B B B)) w) (tri (tri (tri B B B) (tri B B B) (tri B B B)) (tri F F F) w) :=
-  (star2_BTF carry pullF pullB eTBF eFBT eBFT eTFB eBTF eFTB meet nest w)
-
-include eBTF eFTB eTFB eBFT eTBF eFBT in
-/-- at `J_2 = [[B B B] [B B B] [B B B]]`: `[[F F F] J_2 w] ~ [J_2 [T T T] w]` (`star2_BTF` read at the relabelling (F, B, T) -> (T, F, B)) -/
-theorem star2_FBT (w : Word) :
-    K (tri (tri F F F) (tri (tri B B B) (tri B B B) (tri B B B)) w) (tri (tri (tri B B B) (tri B B B) (tri B B B)) (tri T T T) w) :=
-  (star2_BTF carry pullF pullB eFBT eTBF eBTF eFTB eBFT eTFB meet nest w)
-
 end Letters
 
 section Law
@@ -214,6 +175,43 @@ theorem fold_law {X Y Z : Word}
     (trans tie_refl tie_meet (star_law tie_refl tie_meet tie_N12_X tie_N23_X clause w)
       (tie_cong hX (tie_refl Z) (tie_refl w)))
 
+/-- the clause at `X` read at `[X X X]` from the clauses at `X` both ways, in front of every word: `[Y [X X X] V] ~
+[[X X X] Z V]`, over the nesting both ways, compatibility at the middle and third places, and no cancellation -/
+theorem star2_front {X Y Z : Word}
+    (tie_c2 : ∀ {u v : Word} (a c : Word), R u v → R (tri a u c) (tri a v c))
+    (tie_c3 : ∀ {u v : Word} (a b : Word), R u v → R (tri a b u) (tri a b v))
+    (tie_N12 : ∀ (a b l d e : Word), R (tri (tri a b l) d e) (tri a (tri b l d) e))
+    (tie_N23 : ∀ (a b c d e : Word), R (tri a (tri b c d) e) (tri a b (tri c d e)))
+    (cl1 : ∀ (w : Word), R (tri Y X w) (tri X Z w))
+    (cl2 : ∀ (w : Word), R (tri Z X w) (tri X Y w)) (V : Word) :
+    R (tri Y (tri X X X) V) (tri (tri X X X) Z V) :=
+  trans tie_refl tie_meet (tie_N23 Y X X X V)
+    (trans tie_refl tie_meet (cl1 (tri X X V))
+      (trans tie_refl tie_meet (back tie_refl tie_meet (tie_N23 X Z X X V))
+        (trans tie_refl tie_meet (tie_c2 X V (cl2 X))
+          (trans tie_refl tie_meet (tie_N23 X X Y X V)
+            (trans tie_refl tie_meet (tie_c3 X X (cl1 V))
+              (back tie_refl tie_meet (trans tie_refl tie_meet (tie_N12 X X X Z V) (tie_N23 X X X Z V))))))))
+
+/-- the cube clause at `J_2 = [X X X]`, `X` the cube of a letter: `[[Y Y Y] J_2 w] ~ [J_2 [Z Z Z] w]`, from the clauses
+at `X` both ways, over the same rules as `star2_front`, with no cancellation: `star2_front`, then the cube of `Y` passed
+over `J_2` one letter at a time -/
+theorem star2_law {X Y Z : Word}
+    (tie_c2 : ∀ {u v : Word} (a c : Word), R u v → R (tri a u c) (tri a v c))
+    (tie_c3 : ∀ {u v : Word} (a b : Word), R u v → R (tri a b u) (tri a b v))
+    (tie_N12 : ∀ (a b l d e : Word), R (tri (tri a b l) d e) (tri a (tri b l d) e))
+    (tie_N23 : ∀ (a b c d e : Word), R (tri a (tri b c d) e) (tri a b (tri c d e)))
+    (cl1 : ∀ (w : Word), R (tri Y X w) (tri X Z w))
+    (cl2 : ∀ (w : Word), R (tri Z X w) (tri X Y w)) (w : Word) :
+    R (tri (tri Y Y Y) (tri X X X) w) (tri (tri X X X) (tri Z Z Z) w) :=
+  trans tie_refl tie_meet (trans tie_refl tie_meet (tie_N12 Y Y Y (tri X X X) w) (tie_N23 Y Y Y (tri X X X) w))
+    (trans tie_refl tie_meet (tie_c3 Y Y (star2_front tie_refl tie_meet tie_c2 tie_c3 tie_N12 tie_N23 cl1 cl2 w))
+      (trans tie_refl tie_meet (back tie_refl tie_meet (tie_N23 Y Y (tri X X X) Z w))
+        (trans tie_refl tie_meet (tie_c2 Y w (star2_front tie_refl tie_meet tie_c2 tie_c3 tie_N12 tie_N23 cl1 cl2 Z))
+          (trans tie_refl tie_meet (tie_N23 Y (tri X X X) Z Z w)
+            (trans tie_refl tie_meet (star2_front tie_refl tie_meet tie_c2 tie_c3 tie_N12 tie_N23 cl1 cl2 (tri Z Z w))
+              (back tie_refl tie_meet (tie_N23 (tri X X X) Z Z Z w)))))))
+
 end Law
 
 end Star
@@ -226,12 +224,6 @@ end Tristar3
 #print axioms Tristar3.Star.star_BFT
 #print axioms Tristar3.Star.star_TBF
 #print axioms Tristar3.Star.star_FBT
-#print axioms Tristar3.Star.star2_BTF
-#print axioms Tristar3.Star.star2_FTB
-#print axioms Tristar3.Star.star2_TFB
-#print axioms Tristar3.Star.star2_BFT
-#print axioms Tristar3.Star.star2_TBF
-#print axioms Tristar3.Star.star2_FBT
 #print axioms Tristar3.Star.fold_BTF
 #print axioms Tristar3.Star.fold_FTB
 #print axioms Tristar3.Star.fold_TFB
@@ -242,3 +234,5 @@ end Tristar3
 #print axioms Tristar3.Star.trans
 #print axioms Tristar3.Star.star_law
 #print axioms Tristar3.Star.fold_law
+#print axioms Tristar3.Star.star2_front
+#print axioms Tristar3.Star.star2_law

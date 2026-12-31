@@ -6,13 +6,14 @@ public import NativeSteps
 /-!
 # Two loads tied tie the third; (D) from (D') at words the lap passes
 
-The positive form of the indivisibility of the TriStar, and (D) from (D').
+Three letters tied from two ties, and the pull-back in front from the one behind.
 
 * `loads_tied_third_<a><b>`: from `a ~ b`, `c ~ a`, `c` the third letter of the frame. The cube clause of `a` at `c`,
   read at the word `a`, `c.a.aaa ~ aaa.b.a`; the premise read back into its inner act gives `c.a^4 ~ a^5`, and the
-  pull-back along the doubled `a` behind, twice, gives `c ~ a`. The clauses, the nesting at `a` and (D') alone.
-* `undo_of_odnu_<c>`: from `c c u ~ c c v`, `u ~ v`, with the pull-back behind alone, at words that the lap `c^6`
-  passes. The lap passes each letter (`lap_passes_<a><b>`) and an act whose three parts it passes
+  pull-back along the doubled `a` behind, twice, gives `c ~ a`. The clauses, the nesting at `a` and that pull-back
+  alone.
+* `cancel_front_of_back_<c>`: from `c c u ~ c c v`, `u ~ v`, with the pull-back behind alone, at words that the lap
+  `c^6` passes. The lap passes each letter (`lap_passes_<a><b>`) and an act whose three parts it passes
   (`lap_passes_act`), so this is a step: one closed chain at each written pair, its closure at every word not stated.
 
 Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom.
@@ -104,7 +105,7 @@ theorem loads_tied_third_zy (h : R z y) :
 
 include tie_refl tie_meet tie_cong tie_pbB_x in
 /-- (D) at the doubled `x` from (D') alone, at words the lap `x^6` passes: the congruence puts `x^4` in front and `x x` behind, the lap passes `u` and `v`, and the pull-back behind takes off the doubled `x` four times -/
-theorem undo_of_odnu_x {u v : Word} (hu : R (tri x x (tri x x (tri x x u))) (tri (tri (tri u x x) x x) x x)) (hv : R (tri x x (tri x x (tri x x v))) (tri (tri (tri v x x) x x) x x))
+theorem cancel_front_of_back_x {u v : Word} (hu : R (tri x x (tri x x (tri x x u))) (tri (tri (tri u x x) x x) x x)) (hv : R (tri x x (tri x x (tri x x v))) (tri (tri (tri v x x) x x) x x))
     (h : R (tri x x u) (tri x x v)) :
     R u v :=
   (tie_pbB_x (u := u) (v := v) (tie_pbB_x (u := (tri u x x)) (v := (tri v x x)) (tie_pbB_x (u := (tri (tri u x x) x x)) (v := (tri (tri v x x) x x)) (tie_pbB_x (u := (tri (tri (tri u x x) x x) x x)) (v := (tri (tri (tri v x x) x x) x x)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_cong hu (tie_refl x) (tie_refl x)))
@@ -113,7 +114,7 @@ theorem undo_of_odnu_x {u v : Word} (hu : R (tri x x (tri x x (tri x x u))) (tri
 
 include tie_refl tie_meet tie_cong tie_pbB_y in
 /-- (D) at the doubled `y` from (D') alone, at words the lap `y^6` passes: the congruence puts `y^4` in front and `y y` behind, the lap passes `u` and `v`, and the pull-back behind takes off the doubled `y` four times -/
-theorem undo_of_odnu_y {u v : Word} (hu : R (tri y y (tri y y (tri y y u))) (tri (tri (tri u y y) y y) y y)) (hv : R (tri y y (tri y y (tri y y v))) (tri (tri (tri v y y) y y) y y))
+theorem cancel_front_of_back_y {u v : Word} (hu : R (tri y y (tri y y (tri y y u))) (tri (tri (tri u y y) y y) y y)) (hv : R (tri y y (tri y y (tri y y v))) (tri (tri (tri v y y) y y) y y))
     (h : R (tri y y u) (tri y y v)) :
     R u v :=
   (tie_pbB_y (u := u) (v := v) (tie_pbB_y (u := (tri u y y)) (v := (tri v y y)) (tie_pbB_y (u := (tri (tri u y y) y y)) (v := (tri (tri v y y) y y)) (tie_pbB_y (u := (tri (tri (tri u y y) y y) y y)) (v := (tri (tri (tri v y y) y y) y y)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_cong hu (tie_refl y) (tie_refl y)))
@@ -122,7 +123,7 @@ theorem undo_of_odnu_y {u v : Word} (hu : R (tri y y (tri y y (tri y y u))) (tri
 
 include tie_refl tie_meet tie_cong tie_pbB_z in
 /-- (D) at the doubled `z` from (D') alone, at words the lap `z^6` passes: the congruence puts `z^4` in front and `z z` behind, the lap passes `u` and `v`, and the pull-back behind takes off the doubled `z` four times -/
-theorem undo_of_odnu_z {u v : Word} (hu : R (tri z z (tri z z (tri z z u))) (tri (tri (tri u z z) z z) z z)) (hv : R (tri z z (tri z z (tri z z v))) (tri (tri (tri v z z) z z) z z))
+theorem cancel_front_of_back_z {u v : Word} (hu : R (tri z z (tri z z (tri z z u))) (tri (tri (tri u z z) z z) z z)) (hv : R (tri z z (tri z z (tri z z v))) (tri (tri (tri v z z) z z) z z))
     (h : R (tri z z u) (tri z z v)) :
     R u v :=
   (tie_pbB_z (u := u) (v := v) (tie_pbB_z (u := (tri u z z)) (v := (tri v z z)) (tie_pbB_z (u := (tri (tri u z z) z z)) (v := (tri (tri v z z) z z)) (tie_pbB_z (u := (tri (tri (tri u z z) z z) z z)) (v := (tri (tri (tri v z z) z z) z z)) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_cong hu (tie_refl z) (tie_refl z)))

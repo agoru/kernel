@@ -1,5 +1,5 @@
 """A congruence that changes the length by two, h^10 w ~ L^8 w with h = xxyyz (python3 -I lengthtwo.py; standard library
-only): the finite facts of the model G / << h^10 L^-8 >> of the question of the two splits, item (2).
+only): the finite facts of the model G / << h^10 L^-8 >> of the article's Remark 6.2.
 
 G0 = H x| S3, H = Z3 * Z3 * Z3 on s_x, s_y, s_z (s_a = a^2), the letter a sent to (s_a^-1, tau_a); R = h^10 in G0.
  T1 h^10 has length 50 and lies in H (trivial image in S3); L^8 has length 48, so the relator has length two.
@@ -14,8 +14,7 @@ G0 = H x| S3, H = Z3 * Z3 * Z3 on s_x, s_y, s_z (s_a = a^2), the letter a sent t
     (x4 g x3 g)^10, 40 syllables each; (3.7) holds; a piece has at most 4 syllables (at least 10 factors).
 A piece is a common head of two distinct members of the symmetrized set, its last syllable only in the same factor.
 The argument that the group holds the eleven rules with the letters apart and L of infinite order is the article's (small
-cancellation over
-a free product, as at the congruence of 30 and 36 letters); this check gives its finite facts."""
+cancellation over a free product, as at the congruence of 30 and 36 letters); this check gives its finite facts."""
 import sys
 from collections import defaultdict
 

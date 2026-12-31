@@ -1,42 +1,145 @@
 \section{Formalization}\label{app:formal}
 
-The kernel is formalized in Lean~4 \cite{MouraUllrich2021}, release v4.35.0, with no library, not even Lean's core
-library, except in its bridge to the initial model and a standalone challenge file, which declare the word and the
-inductive types \texttt{G}, \texttt{QRel}, \texttt{QStep} and \texttt{QEq}. Each theorem is a derivation from the rules it
-names at a variable relation, compiled again at a variable sort of words and ternary operation and read over the
-prelude, each rule replaced by its derivation from \(\mathcal K_{11}\); it depends on no axiom, not even
-\texttt{propext}, \texttt{Quot.sound} or \texttt{Classical.choice}. Two other files declare the word as an inductive type
-whose recursor no declaration names, and the braid modules quantify over a relation, a predicate or a proposition. No
-theorem takes a congruence as a premise and concludes anything else about the words; that a listed set of words is a
-whole class is a statement of the bridge or of a computation. Some proofs use computations, in Python with its standard
-library, one program in C and coset enumerations; the repository lists them with the claims they check, and maps each
-labelled statement to its declarations (Code availability).
+The kernel is formalized in Lean~4 \cite{MouraUllrich2021}, release v4.35.0, in the folder \texttt{lean/}, with no
+library, not even Lean's core library: every file of it starts with \texttt{prelude} and imports files of the
+formalization alone. No such file declares an inductive type, a structure, a class or an axiom, and no proof depends on
+an axiom, not even \texttt{propext}, \texttt{Quot.sound} or \texttt{Classical.choice}. Each declaration is a derivation
+from the laws and the premises it names, at a variable relation; one whose hypotheses are laws alone is a theorem, and
+one with a premise beyond them is a derived rule. The declarations of the cube law (\cref{sec:cubelawapp}) are
+compiled again at a variable sort of words and ternary operation and read over \(\mathcal K_{11}\), each rule of the
+cube law replaced by its derivation from \(\mathcal K_{11}\). Each derivation from \(\mathcal K_{11}\) alone that
+takes one of the three laws that the prelude does not write has a theorem over \(\mathcal K_{12}\) with the same
+statement (\cref{sec:wordlean}). The derived rules, which have a premise beyond the laws, are read over
+\(\mathcal K_{11}\), but for those of \cref{thm:cubebonds,sec:cubelawapp} from fewer rules or another listing, which
+are read over the rules they name. Those from a premise of two words of three letters are among them: the \(240\) collapse
+forms, the equivalences at the \(108\) pairs that the heap identifies and the \(351\) mirror cancellations
+(\cref{prop:carries}(2,4)), and so are the rules between the congruences of \cref{prop:towerrules}. Every declaration
+concludes a congruence of words, whatever its premises. The files that check it (the audits, which print the axioms of
+each declaration, and the whitelist of \texttt{lean/check.sh}) are programs of Lean that import Lean, and are not part
+of it. The whitelist reads the three statements of this paragraph (no library, no inductive type or recursor, every
+declaration concluding a congruence) on the compiled files, and fails when one does not hold. Some proofs use
+computations, in Python with its standard library, one program in C and coset enumerations; each states at its head
+the claims it checks (Code availability).
+
+The numbered internal theorems and derived rules of Parts~I and~II are compiled, with these exceptions. A rule that speaks of every
+written odd power is compiled as its step from one odd power to the next and at small powers (\cref{cor:levels}).
+What is marked as computed rests on a program and not on Lean, and what is marked as not compiled, or derived by hand in
+the proof of a metatheorem, is not in Lean.
+
+\subsection*{The metatheorems in Lean, and what stays on paper}\label[appendix]{sec:onpaper}
+
+Part of the metatheorems is compiled in a folder of its own, \texttt{meta/}, which no derivation reads. Its files are of
+another kind than the derivations: they use Lean's core library, inductive types and induction, on words, on strings
+and on derivations. No theorem there depends on an axiom. The laws are read in the form \(\mathcal K_{11}\), and it is
+proved there that a relation holds \(\mathcal K_{11}\) exactly when it holds the prelude, so each statement is one about
+the prelude. These are compiled.
+\begin{itemize}
+\item \emph{The classes.} The prelude derives exactly the equalities of \(\mathrm{Q}_6\), which cancels on both sides,
+  and each length has the number of elements that is stated, by its recurrence (\cref{thm:lawclasses}(1,2)). Over the
+  core, a cyclic triple of clauses gives no other clause, and no two clauses of a non-cyclic triple give the third
+  (\cref{thm:presentations}(1,2)).
+\item \emph{The groups.} With finitely many premises the prelude derives exactly the equalities of the group with these
+  premises, and a relation that holds the prelude is equality in \(G/N\) (\cref{hyp:group}(2), and the first claim of
+  (1)). At every involutory quandle and every odd \(k\), the invariant \(\Psi\) decides the congruences, and the scale
+  maps are as stated, with one dual pair exactly at \(k=3\) (\cref{thm:quandlemonoids}(1,5), in the case of the quandles
+  of (4)). \(G_0\) is the amalgam of \cref{lem:roots}(1), its endomorphisms are those of \cref{thm:autend}(3), and the
+  dual braid monoid embeds (\cref{thm:mergeinj}).
+\item \emph{A premise added.} At length three, the letters are identified at exactly \(240\) of the \(243\) pairs with
+  two products (\cref{prop:carries}(4)). A residually solvable model of a separated pair identifies the letters
+  (\cref{prop:finitecollapse}(2)).
+\item \emph{Separating models.} Neither form of the mirror is a derived rule at any odd length from five on
+  (\cref{prop:m882}(3)). The nine pairs of \cref{prop:notfinal} give none of the \(687\). \((xyz)^2\) has order \(n\) in
+  \(\Theta_n\) at \(n=5\) and \(7\) (\cref{lem:thetan}(2)). The relations of type \(D_4\) and \(A_4\) hold with the
+  letters apart (\cref{prop:reflections}(6)). Of the rules of \cref{prop:towerrules}(2), (P162) and (G\(^*\)) do not
+  give each other, (P162) does not give (P54), and none of the three gives (P18). So (G\(^*\)) does not give (P54)
+  either, since (P54) gives (P162) by a derived rule.
+\item \emph{Variables for words.} No chain is \(L\,v\tie v\,L\) at a variable \(v\), and no finite list, of chains or of
+  rules with premises of bounded length, has every congruence of two written words that the prelude derives among its
+  instances (\cref{rem:lapheap,rem:everypair}).
+\item \emph{The neighbouring laws.} The crossing map (\cref{prop:chi}(1,2)), no cancellation from identities
+  (\cref{prop:nofree}), and the reading of the cube law through \(27\) states (\cref{prop:sheets}(2,3)).
+\end{itemize}
+The other metatheorems, and the other items of these, stay on paper: the tree, what is read on it, the quotients and the
+shells among them. The derivations that their proofs use are in Lean where the text cites a chain or a derived rule, and the rest is by
+hand or computed. Most of them rest on two things.
+\begin{enumerate}
+\item \emph{The tree.} The group of a table of cube clauses is a semidirect product and an amalgam
+  (\cref{thm:quandlemonoids}), and at one TriStar it acts on the tree \(T\) (\cref{lem:roots}). The classes of the
+  prelude, the roots in \(G_0\), the group reading, the quotient graphs and the quotients rest on it.
+\item \emph{The separating models.} A group in which the six clauses hold is a model of the prelude
+  (\cref{thm:presentations}(4)), and it keeps two words apart when their products differ. The separations of Part~II, the
+  quotients and the independence of the laws (\cref{tab:independence}) are read in such models.
+\end{enumerate}
+Each speaks of all words, or of a model, and not of one congruence of words. So where it is compiled it is of another
+kind than the derivations above, and whether a congruence can say it is open (\cref{prob:leastmodel}(3)).
+
+Beyond these two facts, the proofs of the metatheorems use ordinary induction on numbers, strings and derivations,
+finite computations, and cited theorems. No derivation uses any of them. Every separation uses induction once: a model
+that holds the rules holds each congruence derived from them, by induction on the derivation. Each of the other
+inductions proves a claim about all derivations or all numbers at once, and no congruence of words says such a claim.
+
+\emph{The axiom of choice.} No derivation uses it, and no proof written here does. Some of the cited theorems are proved
+in the literature with no attention to it. That brings nothing in. A metatheorem that speaks of every model, of every
+group or of every tree, such as \cref{thm:presentations}(4) and \cref{prop:ends}(1), is proved here by hand. The others
+speak of strings over a finite alphabet, of sets of such strings, of finitely generated groups and of numbers. A
+statement of this kind that is proved with the axiom of choice is also proved without it, by Shoenfield's absoluteness
+theorem \cite{Shoenfield1961}, \cite[Theorem~25.20]{Jech2003}.
+
+The derivations do not depend on which congruences are added to the prelude. In Lean the congruence \(\tie\) is a variable,
+so each derivation holds at every relation that satisfies the laws. What an added congruence changes is said by derived rules
+that have it as a premise. \Cref{thm:anyset} speaks of any set of added congruences and of what is not derived from them. It
+is no such rule, and it stays on paper.
 
 \subsection*{The word and the prelude in Lean}\label[appendix]{sec:wordlean}
 
-In Lean a word is a term of a plain inductive type, \(\mathrm{Word} ::= \cx \mid \cy \mid \cz \mid \tri{u}{c}{w}\), and no
-theorem uses its recursor: a statement about the written words is made at each word, so every formal theorem is a
-congruence. In \texttt{prelude}, \texttt{lemmas}, \texttt{results} and \texttt{native} the sort and the operation are
-variables. The prelude is the following block, the formalization's own without its comments, with \texttt{forall} and
-\texttt{->} for \(\forall\) and \(\to\) and the letters printed \(x\), \(y\), \(z\). \texttt{Word}, \texttt{tri}, the
-letters and the relation \texttt{K}, the congruence \(\tie\), are variables. The clause \texttt{epqr} is \(p\,q^3\tie
-q^3\,r\) written in front of its pivot \(q\), so \texttt{ezxy} is \(z\,x^3\,x\tie x^3\,y\,x\), equivalent over
-\(\mathcal K_0\) to the clause in front of every word (\cref{sec:signature}); \texttt{carry} is compatibility,
-\texttt{meet} the Euclidean rule, \texttt{nest} associativity, \texttt{pullF} and \texttt{pullB} left and right
-cancellation.
+In Lean the words are a variable sort, \texttt{Word}, and the ternary operation a variable, \texttt{tri}, in every file.
+No type of words is declared, so there is no recursor to use: a statement about the written words is made at each word,
+and every declaration is a theorem, a congruence at word variables, or a derived rule that concludes one. The prelude is
+the following block, the formalization's own without its comments and with its lines set evenly, with \texttt{forall}
+and \texttt{->} for \(\forall\) and \(\to\) and the letters printed \(x\), \(y\), \(z\). \texttt{Word}, \texttt{tri},
+the letters and the relation \texttt{K}, the congruence \(\tie\), are variables. The clause \texttt{epqr} is
+\(p\,q^3\tie q^3\,r\) written in front of its pivot \(q\), so \texttt{exyz} is \(x\,y^3\,y\tie y^3\,z\,y\), equivalent
+over \(\mathcal K_0\) to the clause in front of every word (\cref{sec:signature}). The other names are \texttt{pushM}
+for compatibility, \texttt{pullM} for middle cancellation, \texttt{sym} for symmetry, \texttt{nest} and \texttt{tsen}
+for associativity and its second link, and \texttt{trans} for transitivity.
 \begin{Verbatim}[fontsize=\footnotesize,frame=lines,framesep=2mm]
 section TriStar
-variable {Word : Type} (tri : Word -> Word -> Word -> Word) (y z x : Word)
-  (K : Word -> Word -> Prop)
-variable (carry : forall u v a c : Word, K u v -> K (tri a u c) (tri a v c))
-  (pullF : forall a b u v : Word, K (tri a b u) (tri a b v) -> K u v)
-  (pullB : forall a b u v : Word, K (tri u a b) (tri v a b) -> K u v)
-variable (ezxy : K (tri z x (tri x x x)) (tri x x (tri x y x)))
+variable {Word : Type} (tri : Word -> Word -> Word -> Word)
+  (y z x : Word) (K : Word -> Word -> Prop)
+
+variable
+  (pushM : forall u v a c : Word, K u v -> K (tri a u c) (tri a v c))
+  (pullM : forall a b u v : Word, K (tri a u b) (tri a v b) -> K u v)
+  (sym   : forall a b : Word, K a b -> K b a)
+
+variable
+  (ezxy : K (tri z x (tri x x x)) (tri x x (tri x y x)))
   (eyxz : K (tri y x (tri x x x)) (tri x x (tri x z x)))
   (exyz : K (tri x y (tri y y y)) (tri y y (tri y z y)))
   (ezyx : K (tri z y (tri y y y)) (tri y y (tri y x y)))
   (exzy : K (tri x z (tri z z z)) (tri z z (tri z y z)))
   (eyzx : K (tri y z (tri z z z)) (tri z z (tri z x z)))
-variable (meet : forall a b c : Word, K a c -> K b c -> K a b)
-  (nest : forall a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e))
+
+variable
+  (nest  : forall a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e))
+  (tsen  : forall a b l d e : Word, K (tri a (tri b l d) e) (tri a b (tri l d e)))
+  (trans : forall a b c : Word, K a b -> K b c -> K a c)
 \end{Verbatim}
+
+The three laws of \(\mathcal K_{11}\) that this block does not write are derived from lines of it that name no letter:
+left and right cancellation, \texttt{pullF} and \texttt{pullB}, and the Euclidean rule, \texttt{meet}. The readings of
+the cube law and the derived rules are written over the eleven lines of \(\mathcal K_{11}\): these three, compatibility,
+there named \texttt{carry}, associativity and the six clauses. A derivation from these lines alone that takes one of the
+three stands in \texttt{lean/restated/}, as a theorem with the same statement whose
+hypotheses are lines of this block. The \(54\) that derive one clause from three
+(\cref{prop:roles}(1)) are among them. The proof of such a theorem is of one of three kinds.
+\begin{itemize}
+\item It applies the derivation it restates, with the three laws replaced by their derivations from this block, or a
+  declaration of the cube law at the letters, at their cubes or at their fifth powers.
+\item It puts a congruence proved once, at its letters, in its place inside the two words.
+\item It is a chain of single steps. A step is a clause, or the congruence of two sixth powers that three clauses give,
+  applied to a row of letters inside a word.
+\end{itemize}
+The whitelist reads a theorem as a derivation from the
+lines when its hypotheses are lines of this block, at any three letters: a relabelling of the letters, which are
+variables, renames bound variables, and it takes the six clauses to the six.

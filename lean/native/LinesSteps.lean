@@ -4,7 +4,7 @@ prelude
 public import LinesLaws
 public import NativeSteps
 
-/-! The theorems of `NativeSteps` read over the prelude's eleven lines, written by `gen_read.py`:
+/-! The theorems of `NativeSteps` read over the eleven lines of the readings:
 each rule of the law the theorem is stated at passed as its derivation from the lines (`Base6`, `LinesLaw`), the
 word variables an exchange names read at the letters, and the theorem's own premises kept as premises. Each reading
 is a `def` over the lines its body uses. -/

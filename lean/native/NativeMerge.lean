@@ -4,6 +4,7 @@ prelude
 public import NativeSteps
 public import Q6Merge
 public import Q6Frame5
+public import Q6Quot
 
 /-!
 # Carried laws: the law of M at the merged frame, and a tie at a composite frame
@@ -88,22 +89,12 @@ variable {x y z : Word} {R : Word → Word → Prop}
   (tie_pbB_y : ∀ {u v : Word}, R (tri u y y) (tri v y y) → R u v)
   (tie_pbB_z : ∀ {u v : Word}, R (tri u z z) (tri v z z) → R u v)
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
 /-- M's clause `y x ~ x z` in front of every word, at the merged frame -/
 theorem merged_F1 (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri x x z) (tri z z y) w) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y (tri x x z) w)
-    (tie_push tie_refl tie_cong (tie_N23_x x x z w)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri y y x) x z w)
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y y x (tri x z w))))
-    (tie_trans tie_refl tie_meet (tie_cong ((tie_B_yxxx tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_F_yxxx tie_pbB_x) y) (tie_refl z) (tie_refl w))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z (tri y x x) x z w)
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x y x x (tri z z w)))))
-    (tie_trans tie_refl tie_meet (tie_F_yxxx (tri z z w))
-    (tie_push tie_refl tie_cong (tie_F_xzzz w))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x x (tri z z y) w)
-    (tie_push tie_refl tie_cong (tie_N23_z z z y w))))))
+  mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
 /-- M's clause `x z ~ z y` in front of every word, at the merged frame -/
@@ -112,63 +103,52 @@ theorem merged_F2 (w : Word) :
       (tri (tri z z y) (tri y y x) w) :=
   (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x x (tri z z y) w)
     (tie_push tie_refl tie_cong (tie_N23_z z z y w)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z (tri x x z) z y w)
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_F_xzzz w)))
+    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_F_xzzz w))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z (tri x x z) z y w)
     (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x x z (tri z y w))))
     (tie_trans tie_refl tie_meet (tie_cong ((tie_B_xzzz tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_F_xzzz tie_pbB_z) x) (tie_refl y) (tie_refl w))
     (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y (tri x z z) z y w)
     (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x z z (tri y y w)))))
     (tie_trans tie_refl tie_meet (tie_F_xzzz (tri y y w))
-    (tie_push tie_refl tie_cong (tie_F_zyyy w))))
+    (tie_push tie_refl tie_cong (tie_F_zyyy w))))))
     (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y z z (tri y y x) w)
     (tie_push tie_refl tie_cong (tie_N23_y y y x w))))))
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x tie_pbB_z in
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
 /-- M's clause `y x ~ x z` behind every word, at the merged frame -/
 theorem merged_B1 (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri x x z) (tri z z y)) :=
-  (tie_trans tie_refl tie_meet (tie_N23_y w y x (tri x x z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_F_yxxx z))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri w y x) x z z)
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w y x (tri x z z))))
-    (tie_trans tie_refl tie_meet (tie_cong ((tie_B_yxxx tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_F_yxxx tie_pbB_x) w) (tie_refl z) (tie_refl z))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z (tri w x x) x z z)
-    (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w x x (tri z z z)))))
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x x z z))
-    (tie_trans tie_refl tie_meet ((tie_B_xzzz tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_F_xzzz tie_pbB_z) x)
-    (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z x z z y))))))
-    (tie_back tie_refl tie_meet (tie_N23_x w x z (tri z z y)))))
+  mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x w
 
-include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_y tie_pbB_z in
+include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_y tie_pbB_z in
 /-- M's clause `x z ~ z y` behind every word, at the merged frame -/
 theorem merged_B2 (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri z z y) (tri y y x)) :=
-  (tie_trans tie_refl tie_meet (tie_N23_x w x z (tri z z y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_F_xzzz y))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z (tri w x z) z y y)
-    (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w x z (tri z y y))))
-    (tie_trans tie_refl tie_meet (tie_cong ((tie_B_xzzz tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_F_xzzz tie_pbB_z) w) (tie_refl y) (tie_refl y))
-    (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y (tri w z z) z y y)
-    (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w z z (tri y y y)))))
-    (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y z z y y))
-    (tie_trans tie_refl tie_meet ((tie_B_zyyy tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_F_zyyy tie_pbB_y) z)
-    (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y z y y x))))))
-    (tie_back tie_refl tie_meet (tie_N23_z w z y (tri y y x)))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet
+    (tie_N23_z w (tri x x z) z y)) (Nesting.at2 tie_refl tie_cong (tie_B_xzzz tie_refl tie_meet tie_cong tie_N12_y
+    tie_N12_z tie_F_xzzz tie_pbB_z x))) (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z w (tri x z
+    z) y y)) (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_N12_z w x z
+    z)) (tie_B_xzzz tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_F_xzzz tie_pbB_z w))))) (tie_trans tie_refl
+    tie_meet (tie_trans tie_refl tie_meet (tie_B_zyyy tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_F_zyyy
+    tie_pbB_y (tri w z z)) (tie_N12_y (tri w z z) y y x)) (tie_trans tie_refl tie_meet (tie_N23_y (tri w z z) y y x)
+    (tie_N12_z w z y (tri y y x)))))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
 /-- `braid_meet_xz` at the merged frame, by application -/
 theorem braid_meet_xz_merged :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
-  braid_meet_xz (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y)) tie_refl tie_meet (merged_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) (merged_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x tie_pbB_z)
+  braid_meet_xz (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y)) tie_refl tie_meet (merged_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) (merged_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_y tie_pbB_z in
 /-- `braid_meet_xy` at the merged frame, by application -/
 theorem braid_meet_xy_merged :
     R (tri (tri x x z) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
-  braid_meet_xy (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y)) tie_refl tie_meet (merged_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) (merged_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x tie_pbB_z) (merged_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_y tie_pbB_z)
+  braid_meet_xy (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y)) tie_refl tie_meet (merged_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) (merged_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) (merged_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_y tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zxxx tie_F_xzzz tie_F_yzzz in
 /-- `merge_yx_xz` at the frame `(x^5, y^5, z^5)`, by application: its rules there are the kernel's theorems at that frame and the lifted nesting -/
@@ -176,13 +156,7 @@ theorem merge5_yx_xz (W : Word) :
     R (tri (tri y y (tri y y y)) (tri y y (tri y y y)) (tri (tri x x (tri x x x)) (tri x x (tri x x x)) (tri (tri x x (tri x x x)) (tri z z (tri z z z)) W)))
       (tri (tri x x (tri x x x)) (tri x x (tri x x x)) (tri (tri z z (tri z z z)) (tri z z (tri z z z)) (tri (tri z z (tri z z z)) (tri y y (tri y y y)) W))) :=
   merge_yx_xz (x := (tri x x (tri x x x))) (y := (tri y y (tri y y y))) (z := (tri z z (tri z z z)))
-    tie_refl
-    tie_meet
-    tie_cong
-    (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_x tie_N12_x tie_N23_x tie_N23_x tie_N23_x) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x tie_N23_x tie_N23_x tie_N23_x))
-    (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_z tie_N12_z tie_N23_z tie_N23_z tie_N23_z) tie_N23_z tie_N23_z (nest23_tri tie_refl tie_meet tie_cong tie_N12_z tie_N23_z tie_N23_z tie_N23_z))
-    (lv5F_yx tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zxxx)
-    (lv5F_xz tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_xzzz tie_F_yzzz) W
+    tie_refl tie_meet tie_cong (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_x tie_N12_x tie_N23_x tie_N23_x tie_N23_x) tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_z tie_N12_z tie_N23_z tie_N23_z tie_N23_z) tie_N23_z tie_N23_z) (lv5F_yx tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zxxx) (lv5F_xz tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_xzzz tie_F_yzzz) W
 
 end
 

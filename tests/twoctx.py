@@ -6,15 +6,16 @@ before), the congruence (a relation u ~ v gives a u b ~ a v b, a b u ~ a b v and
 doubled letter at either end (c c u ~ c c v gives u ~ v, and u c c ~ v c c), and the six relabellings of the letters.
 A tie found is a chain of these steps. For each law alone the closure is exact at the counts it reaches (T3); with a
 congruence added, a tie not found within 9 letters is not refuted. The cube law has the relations b aaa = aaa tau_a(b),
-the twin's a bbb = ccc a with c = tau_a(b), at every two letters a, b.
+and the twin (Definition B.3 of the article) a bbb = ccc a with c = tau_a(b), at every two letters a, b.
 
-The frames are the three loads X, Y, Z read as words: the letters (x, y, z), the merge (xxz, yyx, zzy), the mirror merge
-(xxy, zzx, yyz) and the cubes (xxx, yyy, zzz). The nine pairs of loads fall into three classes, the hub (XX, YY, ZZ),
-M's (YX, XZ, ZY) and the mirror's (XY, YZ, ZX). A congruence of two contexts ties two pairs, P W ~ Q W in front of every
-word W or W P ~ W Q behind: 36 at a frame and side, so 432 at the letters, the merge and the mirror merge, in front and
-behind, for the two laws. It is a fold congruence when P and Q are of one class, a cross congruence otherwise.
- T1 The 432: the law holds it (12, all of the cube law at the merge frames); added to the law it ties two loads of its
-    frame or two letters (258); or neither within 9 letters, an open congruence (162): the cube law's 42 fold and 12
+The loads X, Y, Z are read as words in four ways: the letters (x, y, z), the merge (xxz, yyx, zzy), the mirror merge
+(xxy, zzx, yyz) and the cubes (xxx, yyy, zzz). The nine pairs of loads fall into three classes: the squares XX, YY, ZZ,
+called the hub here; YX, XZ, ZY; and their mirror images XY, YZ, ZX. A congruence of two
+contexts ties two pairs, P W ~ Q W in front of every word W or W P ~ W Q behind: 36 at each reading and side, so 432 at
+the letters, the merge and the mirror merge, in front and behind, for the two laws. It is a fold congruence when P and Q
+are of one class, a cross congruence when they are of two.
+ T1 The 432: the law holds it (12, all of the cube law at the two merges); added to the law it ties two of its loads or
+    two letters (258); or neither within 9 letters, an open congruence (162): the cube law's 42 fold and 12
     cross congruences, the twin's 54 and 54.
  T2 With each of the twin's 54 open cross congruences the twin's closure ties xxx ~ yyy, so with the rule
     xxx ~ yyy => x ~ y two letters are tied.
@@ -28,8 +29,8 @@ behind, for the two laws. It is a fold congruence when P and Q are of one class,
     the reading by the length and the colour a_1 - a_2 + a_3 - ... modulo 3 holds each law's relations, the hub and
     every fold congruence, and has three classes at each count, where each law has 3, 27, 207, 1551, 11583.
  T5 The cube law's 12 open cross congruences (XX ~ YZ, YY ~ ZX, ZZ ~ XY at the merge and the mirror merge, in front and
-    behind), read at the frame of the cubes, tie two letters with the cube law. At the merge frames a model in S7
-    holds them with the letters apart and the three loads of each merge frame apart: x = (2 3 4 5 6 7),
+    behind), read at the frame of the cubes, tie two letters with the cube law. At the two merges a model in S7
+    holds them with the letters apart and the three loads of each merge apart: x = (2 3 4 5 6 7),
     y = (1 2 3 7 5 6), z = (1 5 6 4 2 3) (permutations of seven points acting on the right), which generates S7, holds
     the cube relations, and holds none of them at the cubes."""
 import itertools
@@ -315,7 +316,7 @@ def t5():
     twelve = [r for r in ROWS if r[0] == 'the cube law' and r[5] == 'cross' and r[6] == 'open']
     named = sorted({(r[3], r[4]) for r in twelve}) == [('XX', 'YZ'), ('YY', 'ZX'), ('ZZ', 'XY')]
     cubes = all(added('the cube law', tie_rule('cubes', r[2], r[3], r[4])).same('x', 'y') for r in twelve)
-    ok = report("T5 the cube law's %d open cross congruences, XX ~ YZ, YY ~ ZX, ZZ ~ XY at the two merge frames, read "
+    ok = report("T5 the cube law's %d open cross congruences, XX ~ YZ, YY ~ ZX, ZZ ~ XY at the two merges, read "
                 'at the frame of the cubes tie two letters' % len(twelve), len(twelve) == 12 and named and cubes)
     group, frontier = {s7('')}, [s7('')]
     while frontier:
@@ -328,8 +329,8 @@ def t5():
                [('XX', 'YZ'), ('YY', 'ZX'), ('ZZ', 'XY')])
     not_cubes = all(s7(spell('cubes', p)) != s7(spell('cubes', q)) for p, q in [('XX', 'YZ'), ('YY', 'ZX'), ('ZZ', 'XY')])
     return ok & report('T5 the model in S7: order %d, the cube relations %s, the letters and the loads of the merge '
-                       'frames apart %s, the twelve held at '
-                       'the merge frames %s and none at the cubes %s' % (len(group), clauses, apart, held, not_cubes),
+                       'merges apart %s, the twelve held at '
+                       'the two merges %s and none at the cubes %s' % (len(group), clauses, apart, held, not_cubes),
                        len(group) == 5040 and clauses and apart and held and not_cubes)
 
 

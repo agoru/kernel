@@ -1,5 +1,45 @@
-\section*{Code availability}\label{sec:code} The Lean sources of the formalization (\cref{app:formal}), with its generated derivations,
-and the exact computations, in Python with its standard library alone (and, for the closure through seventeen letters, a
-program in C), are in the public repository \coderepo. The Lean is checked by \texttt{lean/check.sh}. The file
-\texttt{lean/formalization.yaml} maps each labelled statement of the article to its declarations, and
-\texttt{tests/README.md} lists each script of the computations with the claims it checks.
+\section*{Code availability}\label{sec:code} The Lean sources of the formalization (\cref{app:formal}) and the exact
+computations, in Python with its standard library alone (and, for the closure through nineteen letters, a program in C), are in the public repository \coderepo. The Lean of the derivations is checked by \texttt{lean/check.sh},
+that of the metatheorems by \texttt{meta/check.py}. Each script of the
+computations states at its head the claims it checks, their bounds and the method, and prints one line for each.
+
+\emph{What a computation checks.} Every computation of the article is finite and exact, and the proof that uses it names
+its method or its script. Most are of five kinds.
+\begin{itemize}
+\item \emph{Coset enumeration} ends in a finite table, with one row for each coset and one column for each generator. On
+  the table it is checked that every relator leads each row back to itself, that the generators of the subgroup keep the
+  row of the subgroup, and that every row is reached from it. So the index is at least the number of rows, and by the
+  enumeration it is at most that number \cite[Chapter~5]{HoltEickOBrien2005}. Between words of one length, a congruence
+  follows from added congruences of that kind exactly when its relator leads every row of the table of \(G_0/N_0\) back
+  to itself (\cref{hyp:group}(2), \cref{lem:roots}(1)). So one table decides both what is derived and what is not.
+\item \emph{Normal forms.} Two strings are equal in \(G_0\) exactly when their images in \(H\rtimes S_3\) have one
+  reduced form, and in \(G\) when they also have one length (\cref{lem:roots}(1)). A claim that two elements are
+  conjugate is checked with the conjugating string.
+\item \emph{A model} in permutations or matrices. The clauses and the congruences added are checked on the values of the
+  three letters, and two words are apart when their values differ.
+\item \emph{Subgroups of finite index.} The Reidemeister--Schreier method reads generators and relators of the subgroup
+  from the table, and the abelianization from the Smith form of the matrix of their exponents.
+\item \emph{A count over all cases} up to a stated bound: all words up to a length, all pairs, all rotation systems of a
+  graph.
+\end{itemize}
+
+\emph{What can be checked step by step.} Three files hold derivations and maps, and a short script checks each:
+\texttt{premises.txt} has a written derivation for each of the \(357\) classes of premises of
+\cref{prop:carries}(4). \texttt{maps.txt} has a map to matrices for each class where one refutes a collapse or a mirror.
+\texttt{deeper.txt} has the premises of \cref{prop:mirrorlayer}(3) with the layer at which the mirror fails. A finished
+coset table also proves by itself that its rows are apart, so every separation read on one is checked without the
+enumeration. That there are no more cosets than rows is the property of the enumeration cited above. Two sets of
+derivations are not written out, and only the closure itself (\texttt{closure.c}) checks them: those within \(19\)
+letters of \cref{tab:substitutions}, and those of the mirror at five letters.
+
+\emph{What has no published check.} Three results rest on computations whose programs and certificates are not in the
+repository.
+\begin{itemize}
+\item In the row of seven letters of \cref{tab:premise}, the collapse at \(11{,}588\) classes, and a finite group at
+  \(23\) of the \(697\) classes with a model. So the \(5{,}840\) open classes are what these leave. The numbers of pairs
+  and of classes, and the models at the other \(674\) classes, are checked (\texttt{collapse.py}, \texttt{pgl.py},
+  \texttt{mirrors.py}).
+\item In \cref{tab:substitutions}, the group reading at \(8\) of the \(19\) substitutions that it decides. The other
+  \(11\) are checked by \texttt{closure.c}, and the \(45\) models by \texttt{frames3.py}.
+\item In \cref{app:problemsdata}, that the \(15\) open pairs of five letters have no model in \(\mathrm{PGL}(3,K)\).
+\end{itemize}

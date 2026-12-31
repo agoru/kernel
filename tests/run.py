@@ -3,9 +3,9 @@
 With no name, every check, or with --fast every check but those of SLOW; with names, those checks alone.
 
 Each check runs as `python3 -I <check>` from this folder and passes only when it exits with 0 and its last line is
-exactly `ALL True`. Every .py file here is a check, the library `cosets.py`, or this runner; a file that is
-none of these fails the run, so that no check is left out silently. The checks run in parallel. The last line is
-ALL True or ALL False. Python 3.13 and its standard library alone."""
+exactly `ALL True`. Every .py file here is a check, the library `cosets.py`, this runner, or a program that imports
+this runner; a file that is none of these fails the run, so that no check is left out silently. The checks run in
+parallel. The last line is ALL True or ALL False. Python 3.13 and its standard library alone."""
 import os
 import subprocess
 import sys
@@ -14,16 +14,22 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 CHECKS = ['classes.py', 'insert3.py', 'braid.py', 'cube.py', 'models.py', 'sheets.py', 'stabilizer.py',
-          'join.py', 'closing.py', 'lengths.py', 'layers.py', 'reflections.py', 'joinmodels.py', 'exchange.py',
-          'twoctx.py', 'collapse.py', 'initial.py', 'halves.py', 'frames3.py', 'finality.py', 'reversal.py',
-          'nocollapse.py', 'layout.py', 'apart.py', 'cubehalf.py', 'lengthtwo.py', 'cycle.py', 'm882.py',
-          'w343.py', 'bondtwo.py', 'levels.py', 'endballs.py', 'twelvecubes.py', 'psl.py']
-# The two checks that hold most of the time, left out by --fast: frames3.py, 795 coset enumerations, one per orbit of
-# the frames; collapse.py, the closures of the pairs of five letters.
+          'closing.py', 'lengths.py', 'layers.py', 'reflections.py', 'exchange.py', 'twoctx.py', 'collapse.py',
+          'initial.py', 'frames3.py', 'finality.py', 'reversal.py', 'layout.py', 'apart.py', 'lengthtwo.py',
+          'cycle.py', 'm882.py', 'w343.py', 'bondtwo.py', 'levels.py', 'endballs.py', 'twelvecubes.py', 'psl.py',
+          'orders.py', 'commuting.py', 'pgl.py', 'separations.py', 'secondlayer.py', 'parts.py', 'regimes.py',
+          'twocolour.py', 'tables.py', 'premises.py', 'families.py', 'mirrors.py', 'counts.py', 'twolengths.py',
+          'deeper.py', 'clauses.py']
+# The two checks that hold most of the time, left out by --fast: frames3.py, a coset enumeration for each orbit of the
+# substitutions; collapse.py, one for each class of the pairs of five letters.
 SLOW = ['frames3.py', 'collapse.py']
 LIBRARY = ['cosets.py']
 TOOLS = ['run.py']
-OPTIONAL = ['mutants.py']   # a test of the checks, not a check; it need not be here
+
+
+def imports_runner(name):
+    with open(os.path.join(HERE, name), encoding='utf-8') as f:
+        return any(line.split()[:2] == ['import', 'run'] for line in f)
 
 
 def run_one(name):
@@ -37,7 +43,7 @@ def main(argv):
     fast = '--fast' in argv
     names = [a for a in argv if a != '--fast']
     here = sorted(f for f in os.listdir(HERE) if f.endswith('.py'))
-    stray = [f for f in here if f not in CHECKS + LIBRARY + TOOLS + OPTIONAL]
+    stray = [f for f in here if f not in CHECKS + LIBRARY + TOOLS and not imports_runner(f)]
     missing = [f for f in CHECKS + LIBRARY + TOOLS if f not in here]
     unknown = [n for n in names if n not in CHECKS]
     if stray or missing or unknown:

@@ -24,7 +24,6 @@ so `law5_F_yx` read there is `law5_F_zx` (`twist_law5_F_yx`), with no rule of a 
 What is not read off the law: a premise carried along `a -> a^5` (from `R u v`, the tie of the copies of `u` and `v`).
 No theorem here or in the kernel states it.
 
-Written by `gen_emerge.py`.
 Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom, no tactic.
 -/
 

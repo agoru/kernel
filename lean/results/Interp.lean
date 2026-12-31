@@ -4,13 +4,11 @@ prelude
 public import Base6
 
 /-! What the apartness can carry. Read `a # b` as the collapse conditional `K a b → K p q`, at two words `p`, `q` (the
-collapse at `p, q := T, F`). Then every line of `Ap` that is the dual of a line of the prelude is a theorem of that
-line alone (`i_pushF`, `i_pushB`, `i_pullM`, `i_turn`), the seed `T # F` is `K T F → K T F`, and the mixed line is the
-application. So each written chain of `Ap` from the seed is read, line by line, as a chain of collapse conditionals
-over the prelude's lines; the statement at every chain at once quantifies over relations and is not made here, nor is
-a second tie beside `K`. Last, a collapse conditional that no chain of `Ap` atoms gives: `[T T T] ~ [F F F]` collapses
-the letters over the eleven lines, its premise used twice (`cube_collapse`). Each a theorem over the lines it names
-(no axiom). -/
+collapse at `p, q := T, F`). Then every rule of `#` that is the contrapositive of a law is a theorem of that law alone
+(`i_pushF`, `i_pushB`, `i_pullM`, `i_turn`), and the seed `T # F` is `K T F → K T F`. So each written derivation from
+the seed (Metatheorem 6.5 of the article) is read, rule by rule, as a derivation of collapse conditionals over the laws.
+Last, a collapse conditional that no such derivation gives: `[T T T] ~ [F F F]` collapses the letters over the eleven
+lines, its premise used twice (`cube_collapse`). Each a theorem over the lines it names (no axiom). -/
 
 @[expose] public section
 

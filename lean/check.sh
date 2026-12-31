@@ -2,115 +2,85 @@
 # The Lean of the kernel, built and checked. Lean 4.35.0: ~/.lean/lean-4.35.0-linux/bin if present, else `lean` on PATH.
 #   lean/check.sh [WORK]
 # Every file is a module of Lean's module system (its first line is `module`).
-# - `ternary/`, the kernel: written by `emit.py` from its own fixed text (the prelude: the word and the law) and the
-#   sources of `modules/`, at the law `modules/kernel.tpp` names; each other law the emitter writes is built too, in
-#   the work folder. Its check is the emitter's: every file of `ternary/` is byte for byte what `emit.py` writes, and no
-#   other file is there (`emit.py --check`); then Lean builds each file with `ternary/` alone on its path and every
-#   `#print axioms` line says "does not depend on any axioms". Every theorem of the kernel says: for every relation
-#   `R` on words that holds the rules it names, `R u v`; the relation is a bare variable, and no relation is defined.
-#   What the kernel cannot hold (a definition, a hypothesis but the law's rules and the derived rules' premises, which
-#   are facts of the same `R`, a recursor, `False`, `Empty`, `Classical`, a type but the word) has no form in the
-#   emitter's grammar: no rule here looks for it.
-# - `braid/` and `steps/` are written by hand: every file of the two folders is byte for byte the one
-#   `frozen.sha256` lists, and no other file is there. The rules below hold too.
-# - `braid/`: the ternary law of the dual braid monoid M and its families, over the kernel's word, outside the kernel.
-#   The line after `module` is `prelude`, every import is a file of `braid/` or of `ternary/`, the text has no `axiom`,
-#   `opaque`, `unsafe`, `extern`, `implemented_by` or `include`, no inductive type but the word of `braid/Letters3`
-#   (`Centre.Word`), every theorem is printed and every `#print axioms` line says "does not depend on any axioms".
-# - `steps/`: the one-step theorems that `bridge/` imports. The rules of `braid/`, its imports a file of `steps/`,
-#   `braid/` or `ternary/`; no file of `ternary/` or `braid/` imports `steps/`.
-# - `bridge/`: the free model and the count, read with Lean's core library and inductive types; it imports files of
-#   `bridge/`, `ternary/`, `braid/` and `steps/` alone (no module of Lean's library, so no program in its text declares
-#   a constant). A bridge file is not `prelude`, says "**A bridge**" in its first `/-! -/` block, and depends on no
-#   axiom (not propext, Quot.sound or Classical.choice). Its `Least` (`bridge/Least3`), written by hand, holds the rules
-#   of the kernel's law, each as `emit.py --rules` writes it, in its order, and no other; its `Least11`
-#   (`bridge/Least11`), written by hand too, holds the eleven lines of `prelude/Prelude.lean`, each word for word with
-#   the act of the words for its act, in its order, and no other.
-# - `meta/`: the metatheorems, statements about the rules proved with models (no chain concludes a tie, no collapse rule
-#   takes it to two letters), read with Lean's core library and inductive types; nothing of the kernel reads them. A
-#   file of `meta/` is not `prelude`, says "**A metatheorem**" in its first `/-! -/` block, imports files of `meta/`
-#   alone (built with `meta/` alone on its path), and every theorem is printed with no axiom. Its `Lines`
-#   (`meta/MetaLines`) holds the eleven lines of `prelude/Prelude.lean`, each field the line of that name word for word,
-#   and no other; the one tree of the whitelist's manifest with `meta/` on its path has it alone there and reads it as
-#   semantic, so no module of derivations can import it. Its audit, `axioms/AuditMeta.lean`, finds no axiom in any
-#   constant of `meta/`, and no theorem that its text declares binding a relation, a predicate or a proposition (read through every
-#   definition) that concludes anything but `False`: a statement there in the kernel's form is a denial.
-# - `prelude/`: the prelude of eleven lines over a variable sort of words, what it gives, and the kernel's theorems read
-#   over it. Its check is its own, `prelude/check.sh`, run here with the command of the audits built below: the kernel's
-#   modules written again over a variable sort and built apart, each generated file what its generator writes, every
-#   file `module` and `prelude` with no axiom, inductive type, recursor, `Eq`, connective or tactic in its text, the
-#   lines of the prelude word for word in each file read over them, and no constant depending on an axiom. Reused as
-#   native/ is. Its counts are printed on a line of their own.
-# - `native/`: results proved from the kernel's rules in the kernel's form, beside the kernel (steps in place of an
+# - `ternary/`, the kernel: `Prelude3` (a variable sort of words, a variable act and the law) and the fourteen modules of
+#   KMODS below. Its check: the .lean files of `ternary/` are those fifteen and no other, and the roots of the library
+#   Ternary in lakefile.toml are those files; every file is `module`, then `prelude`, imports files of `ternary/` alone,
+#   and outside its comments has none of `axiom`, `opaque`, `unsafe`, `extern`, `implemented_by`, `partial`,
+#   `inductive`, `structure`, `class`, `instance`, `def`, `abbrev`, `Eq`, `And`, `Or`, `Exists`, `False`, `True`,
+#   `Nat`, `Classical`, a recursor, `noConfusion`, `match`, `by`, `sorry`, `decide`, `private`, `protected`, a declared name with a component that begins with `_`, a name quoted in `«»`, a constant of the word (`Word.`),
+#   the symbols of a connective or of an equation, or `Type` but in the line that declares the two variables; then Lean
+#   builds each file with `ternary/` alone on its path and every `#print axioms` line says "does not depend on any
+#   axioms". Every theorem of the kernel says: for every relation `R` on words that holds the rules it names, `R u v`;
+#   the relation is a bare variable, and no relation is defined. No type is declared at all: the words are the variable
+#   `Word`. Its statements are pinned with those of the folders below (`restated/`'s check, `statements.tsv`).
+# - `prelude/`: the prelude of twelve lines over a variable sort of words, the nine and the eleven lines (carry, pullF,
+#   pullB, the six exchanges, the meet, nest) equivalent to it, with the theorems that derive each from the other, what
+#   they give, and the kernel's theorems read over the eleven.
+#   Its check is its own, `prelude/check.sh`, run here with the command of the audits built below: the kernel's
+#   modules written again over a variable sort and built apart, the files those of its list, every file `module` and
+#   `prelude` with no axiom, inductive type, recursor, `Eq`, connective or tactic in its text, the lines of the prelude
+#   word for word in each file read over them, and no constant depending on an axiom. Reused as native/ is. Its counts
+#   are printed on a line of their own.
+# - `native/`: congruences and derived rules proved from the kernel's rules, beside the kernel (steps in place of an
 #   induction, laws carried to a frame, readings with Horn rules), over a variable sort of words and a variable act.
 #   Its check is its own, `native/check.sh`, run here after prelude/'s on the kernel's modules that prelude/check.sh
-#   writes over the same variables: every file is what the generators of `native/` write, is `module` and `prelude`
-#   with no definition, inductive type, recursor, constant of the kernel's word, `Eq`, `False` or tactic in its text,
-#   imports files of `native/` and those modules alone, and no theorem depends on an axiom.
+#   writes over the same variables: the files are those of its lists, each is `module` and `prelude` with no
+#   definition (but the readings), inductive type, recursor, constant of the kernel's word, `Eq`, `False` or tactic in
+#   its text, imports files of `native/` and those modules alone, and no constant depends on an axiom.
 #   A run that reuses an earlier run's outputs (KERNEL_LEAN_REUSE) takes that run's verdict when the files the check
 #   reads are the same. On a run that reuses none, it runs beside the checks of lemmas/ and results/, which read
 #   nothing it writes, and its line is printed in its place, before theirs. Its counts are printed on a line of their own.
 # - `lemmas/`: the general lemmas over the prelude's rules that name no letter, and their corollaries. Its check is its
-#   own, `lemmas/check.sh`, run after prelude/'s on its built modules: each generated file what its generators write,
-#   the form of every file, the statement of each corollary that of the kernel's theorem it reads, and no constant
+#   own, `lemmas/check.sh`, run after prelude/'s on its built modules: the files those of its list, the form of every
+#   file, the statement of each corollary that of the kernel's theorem it reads, and no constant
 #   depending on an axiom. Reused as native/ is. Its counts are printed on a line of their own.
 # - `results/`: the derivations of the article's other results, each over the lines it names. Its check is its own,
-#   `results/check.sh`, run after lemmas/'s on its built modules: each generated file what its generator writes (the
-#   largest written into the work folder alone and built there), the form of every file, and no constant depending on
-#   an axiom. Reused as native/ is. Its counts are printed on a line of their own.
+#   `results/check.sh`, run after lemmas/'s on its built modules: the files those of its list, the form of every file,
+#   and no constant depending on an axiom. Reused as native/ is. Its counts are printed on a line of their own.
+# - `restated/`: the chains over the eleven lines, or the nine, that bind a letter-free line the prelude does not write
+#   (pullF, pullB, the meet), each stated over the prelude and proved from it (restated/README.md). Its check is its
+#   own, `restated/check.sh`, run after those of native/ and results/, whose modules,
+#   with those of prelude/ and lemmas/, it scans: the form of every file, Lean's build, the theorems those of the pin
+#   `restated/statements.sha256`, each chain over the eleven lines in the other folders stated there, and no constant
+#   depending on an axiom. Reused as results/ is. Its counts are printed on a line of their own. After the whitelist,
+#   `restated/restated.py` reads its report: every declaration it marks `eleven` is restated in restated/ as a chain, every
+#   theorem of restated/ is a chain, and those three are theorems over the prelude.
 # - `whitelist/`: the whitelist, run last, on every module built above (its README; `whitelist/Whitelist.lean`): a
 #   declaration may mention only the sort of words, the act, the letters, the tie, formulas as hypotheses (for
 #   a chain, the lines alone), `∀` over words, `→`, and earlier declarations of the same kind, at every depth of its type
-#   and its proof; the bridge is read as semantic. Every failure must be a line of `whitelist/ledger.tsv`, every line met by
-#   one; the whitelist's own cases are read first. Reused as results/ is.
-# Then the audits, which read Lean's environment rather than the text: `axioms/Audit.lean` finds no axiom in any
-# constant of `ternary/`, `braid/` and `steps/` and no theorem there that names a recursor, and
-# `axioms/AuditBridge.lean` no axiom in any constant of the bridge and no constant declared by the bridge's text whose
-# type binds a variable whose type holds a family: a proposition, a predicate or a relation of any arity, read through
-# every definition in a type, or held inside an inductive type (a structure's field, a class instance, a pair, `PLift`);
-# it reads the types alone (not a definition's value, such as `Least`'s, nor a relation valued in `Bool`), and a result
-# is the bridge's by where it is written, whatever its form. The modules built and audited must each be the files of
-# their folders. A text that cannot be read (a carriage return, a byte that is not UTF-8) fails the file.
+#   and its proof; every module built is gated, none semantic, but the scan's command, which imports Lean. Every failure
+#   must be a line of `whitelist/ledger.tsv`, which is empty, every line met by one; and, whatever the ledger says, the
+#   three claims of the article's appendix on the formalization hold of every module read: every constant a named word
+#   or formula, or a declaration (a theorem, or a definition whose value is a proof) that ends in a tie, none that is or
+#   names an inductive type, a constructor or a recursor, and none that imports a module of Lean's library. The whitelist's own cases are read first. Reused as results/ is.
+# - the statements, last: the theorems and definitions of `ternary/` (read in the copies over a variable sort that
+#   prelude/check.sh builds), `prelude/`, `native/`, `lemmas/` and `results/` are those of `statements.tsv`, folder by
+#   folder, each under its name in its module, with its binders and its statement (`statements.py`, on the scans that
+#   restated/check.sh writes): a theorem dropped, added, renamed, moved or stated otherwise fails, and a proof may change
+#   if Lean and the whitelist pass it. The theorems of `restated/` have their own pin, `restated/statements.sha256`.
+# - the Palomar entries (`palomar/entries.py`): the Challenge, the Solution and `comparator.json` of each of the three name
+#   the same theorems, and each is the statement of the library's theorem that proves it, binder for binder, on the same
+#   scans. The entries are read as text and not built.
+# Then the audit, which reads Lean's environment rather than the text: `axioms/Audit.lean` finds no axiom in any
+# constant of `ternary/` and no theorem there that names a recursor. The modules built and audited must each be the
+# files of `ternary/`.
 set -uo pipefail
 D=$(cd "$(dirname "$0")" && pwd)
 W=$(mkdir -p "${1:-/tmp/kernel-lean-check}" && cd "${1:-/tmp/kernel-lean-check}" && pwd)
 export PATH="$HOME/.lean/lean-4.35.0-linux/bin:$PATH"
-# The store of the runs of Lean (leanmemo.py): KERNEL_LEAN_STORE, by default ~/.cache/kernel-lean-store; set and empty,
-# no store. Every run of Lean of this script and of the checks it runs (prelude/, native/, lemmas/, results/, the
-# whitelist's command, cases and trees) goes through leanmemo.py, but a step that leanrun or prelude/check.sh takes from
-# KERNEL_LEAN_REUSE: a run whose key (its source and the keys of the modules it reads, every depth) is in the store
-# takes its messages, its exit code and its files from there, and Lean is not run; any other run is kept there. So a
-# run after a change runs Lean on the files the change reaches and on those that read them, whatever work folder ran
-# before; the whitelist keeps its rows there module by module (whitelist.py). The store is read by no check: a run of
-# Lean taken from it is the run Lean would make, byte for byte. KERNEL_LEAN_WORK names the work folder, which the
-# modules' records name their paths by.
-export KERNEL_LEAN_STORE=${KERNEL_LEAN_STORE-${XDG_CACHE_HOME:-$HOME/.cache}/kernel-lean-store} KERNEL_LEAN_WORK="$W"
-bad=0; total=0; kernel=0; built=""; bbuilt=""; rm -f "$W/scan.tsv"
-KMODS="Prelude3 $(python3 -I "$D/emit.py" --order)" \
-  || { echo "FAIL emit: modules/kernel.tpp cannot be read"; KMODS=""; bad=1; }
-# Every run of Lean goes through leanrun. With KERNEL_LEAN_KEYS=1, or KERNEL_LEAN_REUSE set to the work folder of a
-# past run of this script made with keys, each run of Lean writes beside its output the key of its inputs: the
-# version of Lean, the name and the bytes of its source, the output it is asked to write, and the name and the bytes of
-# every file under the folders of its LEAN_PATH (named relative to the work folder), which hold every module Lean can
-# import there but those of Lean itself; the files this script writes beside Lean's output (.out, .scan, .key, .rc) are
-# not read by Lean and not in the key. With KERNEL_LEAN_REUSE, a run of Lean whose key is the key of the same step of
-# that run takes that run's output (the messages, the exit code and every file Lean wrote for it) and Lean is not run:
-# Lean writes the same bytes for the same inputs, so the output is the one Lean would write. A step whose key differs
-# has a second key, by the modules it imports: the version of Lean, its LEAN_PATH (named relative to the work folder),
-# the name and the bytes of its source, the output it is asked to write, and for each module Lean reads for its imports
-# (`lean --deps`, Lean's own resolution of them on that LEAN_PATH) its path, the bytes of each file Lean wrote for it,
-# and the second key of the step that wrote them, which covers in turn the modules that step imported; a module of
-# Lean's own library is in the version of Lean, and a module from any other place than ternary/, braid/, steps/ and
-# bridge/, or whose step has no second key, gives the step none. Lean finds the imports of an imported
-# module again on the LEAN_PATH of the step, by the first component of the module's name (a folder or an .olean of
-# that name), so no step has a second key while one such name could be found in two places: in two of ternary/,
-# braid/, steps/, bridge/ and axioms/ of the work folder, or in one of them and in Lean's own library; each
-# name then resolves to one file on any LEAN_PATH that finds it. A step whose second key is the second key of the same
-# step of the earlier run takes that run's output the same way: Lean reads no other module, so its inputs are the
-# same.
-# The key file holds the two keys, one a line. Without either variable nothing is keyed or reused, and every step
-# runs Lean. prelude/check.sh, run with these variables in its environment, keys and reuses its own runs of Lean in
-# the same way, by the modules each imports (its header).
+# Every check is a fresh one: Lean reads every file. Optional, reusing an earlier run, off unless one of these is set:
+# - KERNEL_LEAN_STORE, a folder that keeps the runs of Lean (leanmemo.py). A run whose key is there (the version of Lean,
+#   its source, and the key of every module it reads, at every depth) takes its messages, its exit code and its files from
+#   there; the whitelist keeps its rows there module by module.
+# - KERNEL_LEAN_REUSE, the work folder of an earlier run made with keys (KERNEL_LEAN_KEYS=1). Each run of Lean writes the
+#   key of its inputs beside its output, and a step whose key is that of the same step of the earlier run takes its output.
+#   A step has a second key, by the modules it imports alone (`lean --deps`), where each name finds one file only.
+# Lean writes the same bytes for the same inputs, so an output taken from there is the one Lean would write.
+export KERNEL_LEAN_STORE=${KERNEL_LEAN_STORE-} KERNEL_LEAN_WORK="$W"
+bad=0; total=0; kernel=0; built=""; rm -f "$W/scan.tsv"
+# the files of ternary/, in the order of their imports
+KMODS="Prelude3 Q6 Q6Rows Q6Hub Q6Braid Q6Tower Q6Merge Q6Scale Q6Turns Q6Levels5 Q6Meet9 Q6Frame5 Q6Colour Q6Cubes Q6Quot"
+# Every run of Lean goes through leanrun; the keys of the steps, when they are asked for.
 R=${KERNEL_LEAN_REUSE:-}; K=${KERNEL_LEAN_KEYS:-}; [ -n "$R" ] && K=1; LEANID=""; PFX=""
 [ -n "$K" ] && LEANID="$(lean --version 2>&1) $(lean --print-prefix 2>&1)" && PFX=$(lean --print-prefix 2> /dev/null)
 roots() {  # folder -> the first components of the module names Lean finds there: each folder (a link to one too, as
@@ -147,12 +117,12 @@ ikey() {  # folder of the source, source stem, LEAN_PATH, output asked for -> th
   # order, outside Lean's own library: the path relative to the work folder and the second key of the step that wrote
   # it, each ended by a NUL, and for every file of that module (its path without .olean and any extension), sorted, not
   # one this script writes, its sha256 and its path ended by a NUL. No key when Lean cannot read the imports, a module
-  # is not in ternary/, braid/, steps/ or bridge/ of the work folder, its step has no second key, or a file cannot be
-  # read; and none while the first component of a module's name is found in two of ternary/, braid/, steps/, bridge/
+  # is not in ternary/ of the work folder, its step has no second key, or a file cannot be
+  # read; and none while the first component of a module's name is found in two of ternary/
   # and axioms/ of the work folder, or in one of them and in Lean's library.
   local src=$1 n=$2 lp=$3 want=$4 deps p s k dup
   [ -n "$PFX" ] || return 1
-  dup=$({ printf '%s\n' "$LIBO"; for d in ternary braid steps bridge axioms; do
+  dup=$({ printf '%s\n' "$LIBO"; for d in ternary axioms; do
            if [ -d "$W/$d" ]; then roots "$W/$d" || exit 1; fi; done; } | LC_ALL=C sort | uniq -d) || return 1
   [ -z "$dup" ] || return 1
   deps=$(cd "$src" && LEAN_PATH="$lp" lean --deps "$n.lean" 2> /dev/null) || return 1
@@ -162,7 +132,7 @@ ikey() {  # folder of the source, source stem, LEAN_PATH, output asked for -> th
     while IFS= read -r p; do
       [ -n "$p" ] || continue
       case $p in "$PFX"/*) continue ;; esac
-      case $p in "$W"/ternary/*.olean|"$W"/braid/*.olean|"$W"/steps/*.olean|"$W"/bridge/*.olean) ;;
+      case $p in "$W"/ternary/*.olean) ;;
         *) exit 1 ;;
       esac
       s=${p%.olean}
@@ -205,251 +175,150 @@ leanrun() {  # output file, folder of the source, source stem, LEAN_PATH, [the .
   if [ -n "$k" ]; then printf '%s\n%s\n' "$k" "$ik" > "$out.key"; echo "$rc" > "$out.rc"; fi
   return "$rc"
 }
-# The emitter's check: every file of ternary/ is what emit.py writes from its fixed text and modules/, and no other
-# file is there. It reads emit.py, tpp.py, modules/ and ternary/ alone, and writes nothing.
-python3 -I "$D/emit.py" --check > "$W/emit.out" 2>&1; erc=$?
-# The scan of a source file: its program, run as `python3 -I - FILE`, prints the header (1 for a module then prelude, 0 for a
-# module alone, 2 for no module), the forbidden words, the theorems not printed, the inductive types, the marker, the theorems
-# and the imports; a carriage return exits 3, a byte that is not UTF-8 exits 4, each with its message on stderr.
-SCAN=$(cat <<'PY'
-import re, sys
-raw = open(sys.argv[1], 'rb').read()
-if b'\r' in raw:   # Python's text mode reads a lone carriage return as a line end, Lean's line comment does not
-    print('a carriage return', file=sys.stderr); sys.exit(3)
-try:
-    t = raw.decode('utf-8')
-except UnicodeDecodeError as e:
-    print(f'not UTF-8 ({e.reason} at byte {e.start})', file=sys.stderr); sys.exit(4)
-lines = [l.strip() for l in t.split('\n')]
-after = next((l for l in lines[1:] if l), '')
-first = 2 if lines[0] != 'module' else int(after == 'prelude')   # 1: module then prelude; 0: module alone
-out, i, depth = [], 0, 0
-while i < len(t):
-    if t.startswith('/-', i): depth += 1; i += 2; continue
-    if depth and t.startswith('-/', i): depth -= 1; i += 2; continue
-    if depth: i += 1; continue
-    if t.startswith('--', i):
-        j = t.find('\n', i); i = len(t) if j < 0 else j; continue
-    out.append(t[i]); i += 1
-code = ''.join(out)
-bad = len(re.findall(r'\b(axiom|opaque|unsafe|extern|implemented_by|include)\b', code))
-ind = len(re.findall(r'\binductive\b', code))
-WORD = ('inductive Word : Type\n  | A : Word\n  | B : Word\n  | C : Word\n'
-        '  | tri : Word \u2192 Word \u2192 Word \u2192 Word\n')
-WORDFILE = sys.argv[1].replace('\\', '/').endswith(('/ternary/Prelude3.lean', '/braid/Letters3.lean'))
-if WORDFILE and code.count(WORD) == 1 and code.count(WORD + '\n') == 1:
-    ind -= 1   # the word, in one of its two files, and a blank line after it: no fifth constructor
-thl = re.findall(r'^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*theorem\s+(\S+)', code, re.M)
-thms = set(thl)
-prs = {re.sub(r'^(?:Tristar3|Centre)\.', '', n) for n in re.findall(r'^\s*#print\s+axioms\s+(\S+)', code, re.M)}
-head = re.search(r'/-!(.*?)-/', t, re.S)
-marker = int(bool(head) and '**A bridge**' in head.group(1)) + 2 * int(bool(head) and '**A metatheorem**' in head.group(1))
-imps = [m for line in re.findall(r'^\s*(?:(?:public|private|meta)\s+)*import\s+(.*)$', code, re.M) for m in line.split()]
-print(int(first), bad, len(thms - prs), ind, marker, len(thl), ','.join(imps) or '-')
-PY
-)
-# Every source file of the four folders is scanned in one run of Python, each with that program in a namespace of its
-# own and its argument the file, as `python3 -I - FILE` would run it: what it prints, its message and its exit code
-# (0, the code of sys.exit, or 1 with the traceback for any other exception) are written beside its output in the work
-# folder (DIR/STEM.scanrow.out, DIR/STEM.scan, DIR/STEM.scan.rc), and run reads them. Files of an earlier run are
-# removed first, so a scan that did not run leaves none, and the file then fails closed.
-for x in ternary braid steps bridge meta; do
-  mkdir -p "$W/$x"; rm -f "$W/$x/"*.scanrow.out "$W/$x/"*.scan "$W/$x/"*.scan.rc
-done
-python3 -I - "$W" "$SCAN" "$D"/ternary/*.lean "$D"/braid/*.lean "$D"/steps/*.lean "$D"/bridge/*.lean "$D"/meta/*.lean <<'PY'
-import contextlib, io, os, sys, traceback
-w, program = sys.argv[1], sys.argv[2]
-code = compile(program, '<stdin>', 'exec')
-for path in sys.argv[3:]:
-    if not os.path.isfile(path):
-        continue                       # a glob that matched nothing
-    stem = os.path.join(w, os.path.basename(os.path.dirname(path)), os.path.basename(path)[:-len('.lean')])
-    out, err, rc = io.StringIO(), io.StringIO(), 0
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        sys.argv = ['-', path]
-        try:
-            exec(code, {'__name__': '__main__'})
-        except SystemExit as e:
-            if e.code is None:
-                rc = 0
-            elif isinstance(e.code, int):
-                rc = e.code
-            else:
-                print(e.code, file=sys.stderr); rc = 1
-        except BaseException:
-            traceback.print_exc(); rc = 1
-    with open(stem + '.scanrow.out', 'w') as fh: fh.write(out.getvalue())
-    with open(stem + '.scan', 'w') as fh: fh.write(err.getvalue())
-    with open(stem + '.scan.rc', 'w') as fh: fh.write('%d\n' % rc)
-PY
-run() {  # folder, file stem
-  local dir=$1 n=$2 out rc a o p t f x u i k m lp imp sc se
+# The files of ternary/ and their form: KMODS and no other file, and in every file the form the header names. And
+# lakefile.toml: the roots of each library are the files of its folder (in native/, all but those that print axioms).
+if python3 -I - "$D" "$KMODS" > "$W/ternary.out" 2>&1 <<'TERNARY'
+import os, re, sys, tomllib
+d, kmods = sys.argv[1], sys.argv[2].split()
+def code(t):   # the text outside comments, read left to right as Lean reads it
+    out, depth, i = [], 0, 0
+    outside, inside = re.compile(r'--|/-|-/'), re.compile(r'/-|-/')
+    while True:
+        m = (outside if depth == 0 else inside).search(t, i)
+        if m is None: break
+        if depth == 0: out.append(t[i:m.start()])
+        if m.group() == '--':
+            j = t.find('\n', m.end()); i = len(t) if j < 0 else j; continue
+        if m.group() == '/-': depth += 1
+        elif depth > 0: depth -= 1
+        else: out.append(m.group())
+        i = m.end()
+    if depth == 0: out.append(t[i:])
+    return ''.join(out)
+LAW = 'variable {x y z : Word} {R : Word → Word → Prop}'
+def horn(s, rule):
+    """Read s as a Horn clause of R: word variables, premises that are ties, a tie; a word is a letter, a word
+    variable, or `tri` of three words. A rule writes `∀ binders,` and its premises with `→`; a theorem writes its
+    binders before the colon. Returns what is not so, or None."""
+    toks = re.findall(r'[(){}:,]|→|∀|[^\s(){}:,→∀]+', s)
+    i, words = [0], {'x', 'y', 'z'}
+    def take(want=None):
+        if i[0] >= len(toks): raise ValueError('the statement ends early')
+        tk = toks[i[0]]
+        if want is not None and tk != want: raise ValueError(f'{tk} where {want} is written')
+        i[0] += 1; return tk
+    def word():
+        tk = take()
+        if tk == '(':
+            take('tri'); word(); word(); word(); take(')'); return
+        if tk not in words: raise ValueError(f'{tk} is not a word')
+    def tie():
+        take('R'); word(); word()
+    def binders(close_with):
+        while i[0] < len(toks) and toks[i[0]] in '({':
+            op = take(); cl = ')' if op == '(' else '}'
+            names = []
+            while toks[i[0]] != ':': names.append(take())
+            take(':')
+            if toks[i[0]] == 'Word':
+                take('Word'); words.update(names)
+            elif not rule:
+                if len(names) != 1: raise ValueError('two premises in one binder')
+                tie()
+            else: raise ValueError(f'({" ".join(names)} : {toks[i[0]]} is not a variable of a word')
+            take(cl)
+    try:
+        if rule:
+            take('∀'); binders(','); take(',')
+            while True:
+                tie()
+                if i[0] == len(toks): break
+                take('→')
+        else:
+            binders(':'); take(':'); tie()
+            if i[0] != len(toks): raise ValueError(f'{toks[i[0]]} after the tie')
+    except (ValueError, IndexError) as ex: return str(ex)
+    return None
+rules, blocks, n = {}, {}, 0
+bad = 0
+files = sorted(f[:-5] for f in os.listdir(os.path.join(d, 'ternary')) if f.endswith('.lean'))
+if files != sorted(kmods): print(f'FAIL ternary: the .lean files of ternary/ are {files}, not {sorted(kmods)}'); bad = 1
+with open(os.path.join(d, 'lakefile.toml'), 'rb') as fh:
+    libs = {lib['name']: (lib['srcDir'], lib['roots']) for lib in tomllib.load(fh)['lean_lib']}
+for lib, top in (('Ternary', 'ternary'), ('Lines', 'prelude'), ('Native', 'native'), ('Lemmas', 'lemmas'),
+                 ('Results', 'results'), ('Restated', 'restated')):
+    want = sorted(f[:-5] for f in os.listdir(os.path.join(d, top)) if f.endswith('.lean')
+                  and not (top == 'native' and f.startswith('Axioms')))
+    if libs.get(lib, ('', []))[0] != top or sorted(libs[lib][1]) != want:
+        print(f'FAIL {top} lakefile.toml: the roots of {lib} are not the files of {top}/'); bad = 1
+SIG = 'variable {Word : Type} {tri : Word → Word → Word → Word}'
+BAN = [r'\baxiom\b', r'\bopaque\b', r'\bunsafe\b', r'\bextern\b', r'\bimplemented_by\b', r'\bpartial\b',
+       r'\binductive\b', r'\bstructure\b', r'\bclass\b', r'\binstance\b', r'\bdef\b', r'\babbrev\b', r'\bEq\b',
+       r'\bAnd\b', r'\bOr\b', r'\bExists\b', r'\bFalse\b', r'\bTrue\b', r'\bNat\b', r'\bClassical\b', r'\.rec\b',
+       r'\.recOn\b', r'\.casesOn\b', r'\.brecOn\b', r'noConfusion', r'\bmatch\b', r'\bby\b', r'\bsorry\b',
+       r'\bdecide\b', r'native_decide', r'\bWord\.', r'\bType\b', r'∃', r'∧', r'∨', r'¬', r'=(?!>)(?<!:=)',
+       r'\bprivate\b', r'\bprotected\b', r'\b(?:theorem|def|abbrev|namespace)\s+(?:[^\s.]+\.)*_', r'«']
+for f in files:
+    t = open(os.path.join(d, 'ternary', f + '.lean'), encoding='utf-8').read()
+    if not t.startswith('module\n\nprelude\n'): print(f'FAIL form ternary/{f}: not module, then prelude'); bad = 1
+    c = code(t)
+    if c.count(SIG) != 1: print(f'FAIL form ternary/{f}: the two variables are not declared once, as {SIG}'); bad = 1
+    c = c.replace(SIG, '')
+    for b in BAN:
+        if re.search(b, c): print(f'FAIL form ternary/{f}: has {b}'); bad = 1
+    for imp in re.findall(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+(.*)$', c, re.M):
+        for m in imp.split():
+            if m not in files: print(f'FAIL form ternary/{f}: imports {m}, no file of ternary/'); bad = 1
+    # The law: the block of Prelude3, byte for byte, its rules each a Horn clause of R.
+    law = re.search(r'^' + re.escape(LAW) + r'\n((?:  \(.*\)\n)+)', c, re.M)
+    if c.count(LAW) != 1 or law is None: print(f'FAIL form ternary/{f}: the law is not declared once, as {LAW}'); bad = 1
+    elif f == 'Prelude3':
+        for r in law.group(1).splitlines():
+            m = re.fullmatch(r'  \((tie_\w+) : (.*)\)', r)
+            if m is None: print(f'FAIL form ternary/{f}: {r.strip()} is no rule'); bad = 1; continue
+            rules[m.group(1)] = law.group(1)
+            e = horn(m.group(2), True)
+            if e: print(f'FAIL form ternary/{f}: the rule {m.group(1)} is not a Horn clause of R: {e}'); bad = 1
+    if law is not None: blocks[f] = law.group(1)
+    # Each theorem: word variables and premises that are ties, and a tie.
+    for m in re.finditer(r'^theorem (\S+)((?:(?!:=).)*?) :=', c, re.S | re.M):
+        n += 1; e = horn(m.group(2), False)
+        if e: print(f'FAIL form ternary/{f}: the statement of {m.group(1)} is not a Horn clause of R: {e}'); bad = 1
+for f, blk in sorted(blocks.items()):
+    if 'Prelude3' in blocks and blk != blocks['Prelude3']:
+        print(f'FAIL form ternary/{f}: its law is not the law of Prelude3, byte for byte'); bad = 1
+if not bad: print(f'ternary  {len(files)} files, and the roots of each library in lakefile.toml those of its folder; each module and prelude, no axiom, definition, '
+                  'type, recursor, constant of the word, connective, equation or tactic; the law of Prelude3 in each, '
+                  f'its {len(rules)} rules and the {n} theorems each a Horn clause of R')
+sys.exit(bad)
+TERNARY
+then cat "$W/ternary.out"; else bad=1; cat "$W/ternary.out"; fi
+run() {  # folder, file stem: the kernel, whose files and form are checked above; here Lean and the axioms
+  local dir=$1 n=$2 out rc a o p t
   mkdir -p "$W/$dir"; out="$W/$dir/$n.out"
-  case $dir in
-    bridge) lp="$W/bridge:$W/steps:$W/braid:$W/ternary" ;;
-    meta) lp="$W/meta" ;;
-    steps) lp="$W/steps:$W/braid:$W/ternary" ;;
-    braid) lp="$W/braid:$W/ternary" ;;
-    *) lp="$W/$dir" ;;
-  esac
-  leanrun "$out" "$D/$dir" "$n" "$lp" "$W/$dir/$n.olean"; rc=$?
+  leanrun "$out" "$D/$dir" "$n" "$W/$dir" "$W/$dir/$n.olean"; rc=$?
   a=$(grep -c "does not depend on any axioms" "$out"); o=$(grep -vc "does not depend on any axioms" "$out")
   p=$(grep -cE "^[[:space:]]*#print axioms" "$D/$dir/$n.lean")
-  if [ "$dir" = ternary ]; then   # the kernel: written by emit.py, its check is the emitter's; here Lean and the axioms
-    t=$p; kernel=$((kernel + t)); total=$((total + t)); built="$built $n"
-    printf '%s\t%s\t%s\n' "$dir" "$n" "$t" >> "$W/scan.tsv"
-    printf '%-8s %-12s exit %s, %3s theorems, %3s with no axiom, %s other lines\n' "$dir" "$n" "$rc" "$t" "$a" "$o"
-    if [ "$rc" -ne 0 ] || [ "$o" -ne 0 ] || [ "$a" -ne "$p" ]; then bad=1; echo "FAIL $dir/$n"; tail -5 "$out"; fi
-    return
-  fi
-  local sok=1
-  sc=$(cat "$W/$dir/$n.scanrow.out" 2> /dev/null); se=$(cat "$W/$dir/$n.scan.rc" 2> /dev/null)
-  case $se in ''|*[!0-9]*) se=9 ;; esac   # no scan, or not an exit code: the file fails closed
-  read -r f x u i k t m <<< "$sc"
-  if [ "$se" -ne 0 ] || ! [[ "$f $x $u $i $k $t" =~ ^[0-9]+\ [0-9]+\ [0-9]+\ [0-9]+\ [0-9]+\ [0-9]+$ ]] || [ -z "${m:-}" ] \
-    || ! [[ "$a $o $p" =~ ^[0-9]+\ [0-9]+\ [0-9]+$ ]]; then   # the scan fails closed: the file fails, the text tests are skipped
-    bad=1; sok=0; echo "FAIL $dir/$n: the scan of the text failed: $(tr '\n' ' ' < "$W/$dir/$n.scan" | head -c 300)"
-    t=0
-  fi
+  t=$p; kernel=$((kernel + t)); total=$((total + t)); built="$built $n"
   printf '%s\t%s\t%s\n' "$dir" "$n" "$t" >> "$W/scan.tsv"
-  total=$((total + t))
-  if [ "$dir" = bridge ]; then bbuilt="$bbuilt $n"; elif [ "$dir" = meta ]; then mbuilt="$mbuilt $n"; metan=$((metan + t))
-  else built="$built $n"; fi
-  [ "$dir" = braid ] && braidn=$((braidn + t))
-  if [ "$sok" -eq 0 ]; then
-    if [ "$rc" -ne 0 ]; then echo "FAIL $dir/$n: Lean exits $rc"; tail -5 "$out"; fi
-    return
-  fi
-  printf '%-8s %-12s exit %s, %3s theorems, %3s printed, %3s with no axiom, %s forbidden words, %s other lines\n' \
-    "$dir" "$n" "$rc" "$t" "$p" "$a" "$x" "$o"
-  if [ "$f" -eq 2 ]; then bad=1; echo "FAIL $dir/$n: the first line is not module"; fi
-  if [ "$dir" != bridge ] && [ "$dir" != meta ] && [ "$f" -eq 0 ]; then bad=1; echo "FAIL $dir/$n: the line after module is not prelude"; fi
-  if [ "$dir" != bridge ] && [ "$dir" != meta ] && [ "$m" != - ]; then
-    for imp in ${m//,/ }; do
-      if [ -f "$D/$dir/$imp.lean" ] || [ -f "$D/ternary/$imp.lean" ] \
-        || { [ "$dir" = steps ] && [ -f "$D/braid/$imp.lean" ]; }; then :
-      else bad=1; echo "FAIL $dir/$n: imports $imp, which is not a file of $dir/$( [ "$dir" = braid ] && echo ' or ternary/' || echo ', braid/ or ternary/')"; fi
-    done
-  fi
-  if [ "$dir" = bridge ] && [ "$m" != - ]; then   # no import of Lean's library, so no program declares a constant
-    for imp in ${m//,/ }; do
-      if [ -f "$D/bridge/$imp.lean" ] || [ -f "$D/steps/$imp.lean" ] || [ -f "$D/braid/$imp.lean" ] || [ -f "$D/ternary/$imp.lean" ]; then :
-      else bad=1; echo "FAIL $dir/$n: imports $imp, which is not a file of bridge/, steps/, braid/ or ternary/"; fi
-    done
-  fi
-  if [ "$dir" = bridge ] && { [ "$f" -eq 1 ] || [ "$k" -ne 1 ]; }; then
-    bad=1; echo "FAIL $dir/$n: a bridge file starts with prelude, or its header does not say it is a bridge"; fi
-  if [ "$dir" = meta ] && [ "$m" != - ]; then   # the metatheorems read no folder but their own, nor Lean's library
-    for imp in ${m//,/ }; do
-      if [ -f "$D/meta/$imp.lean" ]; then :
-      else bad=1; echo "FAIL $dir/$n: imports $imp, which is not a file of meta/"; fi
-    done
-  fi
-  if [ "$dir" = meta ] && { [ "$f" -eq 1 ] || [ "$k" -ne 2 ]; }; then
-    bad=1; echo "FAIL $dir/$n: a file of meta/ starts with prelude, or its header does not say it is a metatheorem"; fi
-  if [ "$rc" -ne 0 ] || [ "$o" -ne 0 ] || [ "$x" -ne 0 ] || [ "$a" -ne "$p" ]; then bad=1; echo "FAIL $dir/$n"; tail -5 "$out"; fi
-  if [ "$u" -ne 0 ]; then bad=1; echo "FAIL $dir/$n: $u theorems not printed"; fi
-  if [ "$dir" != bridge ] && [ "$dir" != meta ] && [ "$i" -ne 0 ]; then bad=1; echo "FAIL $dir/$n: declares an inductive type other than the word"; fi
+  printf '%-8s %-12s exit %s, %3s theorems, %3s with no axiom, %s other lines\n' "$dir" "$n" "$rc" "$t" "$a" "$o"
+  if [ "$rc" -ne 0 ] || [ "$o" -ne 0 ] || [ "$a" -ne "$p" ]; then bad=1; echo "FAIL $dir/$n"; tail -5 "$out"; fi
 }
-# The pinned folders: the files of braid/ and steps/ are those frozen.sha256 lists, each with its pinned hash.
-if python3 -I - "$D" <<'PY'
-import hashlib, os, re, sys
-d = sys.argv[1]
-pin, ok = {}, True
-for line in open(os.path.join(d, 'frozen.sha256'), encoding='utf-8'):
-    m = re.fullmatch(r'([0-9a-f]{64})  ((?:braid|steps)/[^/\s]+)\n', line)
-    if not m or m.group(2) in pin:
-        print(f'FAIL frozen frozen.sha256: the line {line.rstrip()!r} is not a hash and a file of a frozen folder, once')
-        ok = False; continue
-    pin[m.group(2)] = m.group(1)
-have = {f'{x}/{n}' for x in ('braid', 'steps') for n in os.listdir(os.path.join(d, x))}
-for f in sorted(have - set(pin)):
-    print(f'FAIL frozen {f}: a file of a frozen folder that frozen.sha256 does not pin'); ok = False
-for f in sorted(set(pin) - have):
-    print(f'FAIL frozen {f}: pinned by frozen.sha256 and not there'); ok = False
-for f in sorted(have & set(pin)):
-    p = os.path.join(d, f)
-    if not os.path.isfile(p) or hashlib.sha256(open(p, 'rb').read()).hexdigest() != pin[f]:
-        print(f'FAIL frozen {f}: not the bytes frozen.sha256 pins'); ok = False
-if ok:
-    print(f'frozen   braid/ and steps/: {len(pin)} files, each byte for byte the one frozen.sha256 pins')
-sys.exit(0 if ok else 1)
-PY
-then :; else bad=1; fi
-if [ "$erc" -eq 0 ]; then cat "$W/emit.out"
-else bad=1; cat "$W/emit.out"; grep -q FAIL "$W/emit.out" || echo "FAIL emit: emit.py --check exits $erc"; fi
-# The bridge's `Least` (bridge/Least3) is written by hand: its rules must be the tree's law as emit.py writes it
-# (`emit.py --rules`), each hypothesis over `R` (and over a map's relation, at a law that writes one) on a line of its
-# own, in the prelude's order, and no other.
-python3 -I "$D/emit.py" --rules > "$W/rules.out" 2> "$W/rules.err"; rrc=$?
-if python3 -I - "$D/bridge/Least3.lean" "$W/rules.out" "$rrc" <<'PY'
-import re, sys
-f, rules, rc = sys.argv[1:4]
-try:
-    t = open(f, encoding='utf-8').read()
-    want = open(rules, encoding='utf-8').read().split('\n')
-except (OSError, UnicodeDecodeError) as e:
-    print(f'FAIL least bridge/Least3: cannot be read beside the rules of emit.py ({e})'); sys.exit(1)
-if rc != '0' or want[-1] != '' or len(want) < 2:
-    print(f'FAIL least: emit.py --rules exits {rc} or writes no rules'); sys.exit(1)
-want = want[:-1]
-heads = re.findall(r'^def Least\b.*$', t, re.M)
-rels = ' '.join(['R'] + list(dict.fromkeys(re.findall(r'\u03a6\w+', '\n'.join(want)))))   # R, then each map's relation
-m = re.findall(r'^def Least \(x y z : Word\) \(u v : Word\) : Prop :=\n  \u2200 \(' + rels
-               + r' : Word \u2192 Word \u2192 Prop\),\n((?:    \(.*\) \u2192\n)*)    R u v\n', t, re.M)
-if len(heads) != 1 or len(m) != 1:
-    print('FAIL least bridge/Least3: no one definition of Least, every relation on words (with the maps\' relations of '
-          'the law, if it writes any) that holds its rules, one a line')
-    sys.exit(1)
-have = [l[len('    ('):-len(') \u2192')] for l in m[0].split('\n')[:-1]]
-if have != want:
-    i = next((i for i, (a, b) in enumerate(zip(have, want)) if a != b), min(len(have), len(want)))
-    print(f'FAIL least bridge/Least3: the rules of Least are not the tree\'s law as emit.py writes it '
-          f'({len(have)} rules, {len(want)} in the law; rule {i + 1} is the first that differs)')
-    sys.exit(1)
-print(f'least    bridge/Least3: Least holds the {len(want)} rules of the tree\'s law, each as emit.py writes it, in its order')
-PY
-then :; else bad=1; fi
-braidn=0; metan=0; mbuilt=""
 for n in $KMODS; do run ternary "$n"; done
-# The other laws the emitter writes, beside the tree's (modules/kernel.tpp): each is built here too, from the same
-# sources, and must build with no axiom, in the work folder.
-rm -rf "$W/alt-src"; mkdir -p "$W/alt-src"
-if python3 -I "$D/emit.py" --alt "$W/alt-src" > "$W/alt.out" 2>&1; then
-  while read -r law mods; do
-    [ -n "$law" ] || continue
-    mkdir -p "$W/alt/$law"; at=0; ab=0
-    for n in $mods; do
-      leanrun "$W/alt/$law/$n.out" "$W/alt-src/$law" "$n" "$W/alt/$law" "$W/alt/$law/$n.olean"; rc=$?
-      a=$(grep -c "does not depend on any axioms" "$W/alt/$law/$n.out"); o=$(grep -vc "does not depend on any axioms" "$W/alt/$law/$n.out")
-      p=$(grep -cE "^#print axioms" "$W/alt-src/$law/$n.lean"); at=$((at + p))
-      if [ "$rc" -ne 0 ] || [ "$o" -ne 0 ] || [ "$a" -ne "$p" ]; then ab=1; bad=1; echo "FAIL alt $law/$n"; tail -5 "$W/alt/$law/$n.out"; fi
-    done
-    [ "$ab" -eq 0 ] && echo "alt      the law $law, not the tree's: $(echo $mods | wc -w) files, $at theorems, each with no axiom"
-  done < "$W/alt.out"
-else bad=1; echo "FAIL alt: emit.py --alt exits nonzero"; cat "$W/alt.out"; fi
-for n in Tri3 NF3 Move3 Pairs3 Cube3 Twelve3 Levels3 Posits3 Twist3 Letters3 Centre3 Turn3 Norm3 Read3 Rung3 Nest3; do run braid "$n"; done
-for n in NF3Steps Move3Steps Pairs3Steps; do run steps "$n"; done
-for n in OStr Free3 Insert3 Count3 String3 Least3 Path3 Q6Cancel Q6Model Q6Count Q6Free Least11 MergeInj Q6Number Group0 Endo Solvable Amalgam Quandle Premise Invariant Scales Three Perms; do run bridge "$n"; done
-for n in MetaLines MetaAffine MetaTower MetaJoin MetaPulls MetaPerm Meta882 MetaLengths MetaTheta MetaMate MetaThetaP MetaSecond MetaCox MetaEngine MetaNoFree MetaChi MetaSheets MetaRoles MetaFour MetaEuler; do run meta "$n"; done
-mkdir -p "$W/axioms"; LP="$W/axioms:$W/ternary:$W/braid:$W/steps:$W/bridge"
+mkdir -p "$W/axioms"; LP="$W/axioms:$W/ternary"
 # AuditCmd, the command of the audits, imports Lean alone: it is built with no folder of the kernel on its LEAN_PATH,
 # so a change to the kernel leaves its inputs unchanged
 if leanrun "$W/auditcmd.out" "$D/axioms" AuditCmd "$W/axioms" "$W/axioms/AuditCmd.olean" \
-  && leanrun "$W/audit.out" "$D/axioms" Audit "$LP" \
-  && leanrun "$W/auditbr.out" "$D/axioms" AuditBridge "$LP" \
-  && leanrun "$W/auditmeta.out" "$D/axioms" AuditMeta "$W/axioms:$W/meta"; then
-  echo "audit    every constant of ternary/, braid/ and steps/: no axiom, no recursor named by a theorem"
-  echo "audit    every constant of the bridge: no axiom; none that its text declares binds a variable whose type holds a family"
-  echo "audit    every constant of meta/: no axiom; every theorem that its text declares binding a family concludes False"
+  && leanrun "$W/audit.out" "$D/axioms" Audit "$LP"; then
+  echo "audit    every constant of ternary/: no axiom, no recursor named by a theorem"
 else bad=1; echo "FAIL audit"; cat "$W/auditcmd.out"
-  grep -hE "AXIOM|RECURSOR|BOUND FAMILY|POSITIVE FORM|error" "$W/audit.out" "$W/auditbr.out" "$W/auditmeta.out" 2> /dev/null | head -20; fi
-if python3 -I - "$D" "$W" "$built" "$bbuilt" "$mbuilt" <<'PY'
+  grep -hE "AXIOM|RECURSOR|error" "$W/audit.out" 2> /dev/null | head -20; fi
+if python3 -I - "$D" "$W" "$built" <<'PY'
 import glob, os, re, sys
-d, w, built, bbuilt, mbuilt = sys.argv[1], sys.argv[2], set(sys.argv[3].split()), set(sys.argv[4].split()), set(sys.argv[5].split())
+d, w, built = sys.argv[1], sys.argv[2], set(sys.argv[3].split())
 def stems(*folders):
     return {os.path.basename(p)[:-len('.lean')] for f in folders for p in glob.glob(os.path.join(d, f, '*.lean'))}
-files, bfiles, mfiles = stems('ternary', 'braid', 'steps'), stems('bridge'), stems('meta')
+files = stems('ternary')
 def read(outs, tail):  # the modules that Lean's audit reported, from its output, not from the text of the audit files
     got = set()
     for o in outs:
@@ -458,25 +327,21 @@ def read(outs, tail):  # the modules that Lean's audit reported, from its output
             got |= set(m.replace(',', ' ').split())
     return got
 audited = read(('audit.out',), r'no axiom, no recursor named by a theorem')
-baudited = read(('auditbr.out',), r"no axiom; \d+ declared by the text, none binds a variable whose type holds a family\s*$")
-maudited = read(('auditmeta.out',), r"no axiom; \d+ theorems declared by the text, each that binds a family concludes False\s*$")
 ok = True
-for name, got, want, where in (('built', built, files, 'ternary/, braid/ and steps/'),
-                               ('audited', audited, files, 'ternary/, braid/ and steps/'),
-                               ('built', bbuilt, bfiles, 'bridge/'), ('audited', baudited, bfiles, 'bridge/'),
-                               ('built', mbuilt, mfiles, 'meta/'), ('audited', maudited, mfiles, 'meta/')):
+for name, got, want, where in (('built', built, files, 'ternary/'), ('audited', audited, files, 'ternary/')):
     if got != want:
         ok = False
         print(f'FAIL the modules {name} are not the files of {where}: '
               f'missing {sorted(want - got)}, not a file {sorted(got - want)}')
 sys.exit(0 if ok else 1)
 PY
-then echo "modules  every file of ternary/, braid/, steps/, bridge/ and meta/ built and audited"
+then echo "modules  every file of ternary/ built and audited"
 else bad=1; fi
 # prelude/: its own check, with the command of the audits built above. With keys, the key of its inputs is written
-# beside its verdict: the version of Lean and that of Python, which runs the generators, and the name and the bytes of
-# each file the check reads (every file of prelude/ but its README.md: the check, the generators and the texts they read, the Lean; the Lean of ternary/, which
-# gen_kernel.py writes again over a variable sort; and the four files of axioms/ it builds or imports). It is reused
+# beside its verdict: the version of Lean and that of Python, which runs its checks and gen_kernel.py, and the name and
+# the bytes of each file the check reads (every file of prelude/ but its README.md: the check, gen_kernel.py, eleven.py,
+# the Lean; the Lean of ternary/, which gen_kernel.py writes again over a variable sort; and the four files of axioms/ it
+# builds or imports). It is reused
 # as native/ is.
 pk=""
 [ -n "$K" ] && pk=$( { printf '%s\0' "$LEANID" "$(python3 -I -c 'import sys; print(sys.version)' 2>&1)"; cd "$D" && find prelude ternary axioms/AuditCmd.lean axioms/ScanCmd.lean \
@@ -505,72 +370,12 @@ elif bash "$D/prelude/check.sh" "$W" > "$W/prelude.out" 2>&1 && tail -1 "$W/prel
   pbuilt=1; echo "prelude  $(grep -E '^counts: ' "$W/prelude.out" | sed 's/^counts: //') (prelude/check.sh)" > "$W/prelude.verdict"
   [ -n "$pk" ] && echo "$pk" > "$W/prelude.key" && echo "$pk" > "$W/prelude.built"; cat "$W/prelude.verdict"
 else bad=1; echo "FAIL prelude"; grep -E '^FAIL' "$W/prelude.out" | head -8; fi
-# The metatheorems' `Lines` (meta/MetaLines) is the prelude: its fields are the eleven lines of prelude/Prelude.lean, each
-# with the name and the statement of its line, word for word (spaces aside), in its order, and no other. So is the
-# bridge's `Least11` (bridge/Least11): its hypotheses are the statements of those lines, read at the act of the words
-# (`Word.tri` for `tri`), in their order, and no other. And the manifest
-# of the whitelist has meta/ on the path of one tree alone, alone on that path, read as semantic, with no module of
-# derivations: none can import a file of meta/. It runs after the prelude's step, so that a change of the prelude fails
-# there first, and it reads text alone, so it runs on every run.
-if python3 -I - "$D/prelude/Prelude.lean" "$D/meta/MetaLines.lean" "$D/whitelist/kernel.toml" "$D/bridge/Least11.lean" <<'PY'
-import re, sys, tomllib
-pre, ml, man, lst = sys.argv[1:5]
-try:
-    p = open(pre, encoding='utf-8').read()
-    m = open(ml, encoding='utf-8').read()
-    b11 = open(lst, encoding='utf-8').read()
-    with open(man, 'rb') as fh:
-        trees = tomllib.load(fh).get('tree', [])
-except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as e:
-    print(f'FAIL meta: prelude/Prelude.lean, meta/MetaLines.lean, bridge/Least11.lean or the manifest cannot be read ({e})'); sys.exit(1)
-i, j = p.find('\n-- carrier'), p.find('\nend TriStar')
-body = '\n'.join(l for l in p[i:j].split('\n') if not l.strip().startswith('--')) if 0 <= i < j else ''
-want, k = [], 0
-while (k := body.find('(', k)) >= 0:   # each binder `(name : statement)`, its parentheses balanced
-    d = 0
-    for e in range(k, len(body)):
-        d += {'(': 1, ')': -1}.get(body[e], 0)
-        if d == 0: break
-    b = re.fullmatch(r'\((\w+) : (.*)\)', body[k:e + 1], re.S)
-    if b: want.append((b.group(1), ' '.join(b.group(2).split())))
-    k = e + 1
-s = re.search(r'^structure Lines \{Word : Type\} \(tri : Word \u2192 Word \u2192 Word \u2192 Word\) \(F B T : Word\) '
-              r'\(K : Word \u2192 Word \u2192 Prop\) : Prop where\n((?:  .*\n)*)', m, re.M)
-have = [(f.group(1), ' '.join(f.group(2).split())) for f in re.finditer(r'^  (\w+) : (.*)$', s.group(1), re.M)] if s else []
-ok = True
-if len(want) != 11:
-    print(f'FAIL meta: prelude/Prelude.lean writes {len(want)} lines where eleven are read'); ok = False
-elif have != want:
-    n = next((n for n, (a, b) in enumerate(zip(have, want)) if a != b), min(len(have), len(want)))
-    print(f'FAIL meta meta/MetaLines: the fields of Lines are not the eleven lines of the prelude, word for word, in its '
-          f'order ({len(have)} fields; field {n + 1} is the first that differs)'); ok = False
-q = re.findall(r'^def Least11 \(F B T : Word\) \(u v : Word\) : Prop :=\n  \u2200 \(K : Word \u2192 Word \u2192 Prop\),\n'
-               r'((?:    \(.*\) \u2192\n)*)    K u v\n', b11, re.M)
-rules = [' '.join(l[len('    ('):-len(') \u2192')].split()).replace('Word.tri', 'tri') for l in q[0].split('\n')[:-1]] \
-    if len(q) == 1 and len(re.findall(r'^def Least11\b', b11, re.M)) == 1 else []
-if len(want) == 11 and rules != [s for _, s in want]:
-    n = next((n for n, (a, b) in enumerate(zip(rules, want)) if a != b[1]), min(len(rules), len(want)))
-    print(f'FAIL least11 bridge/Least11: the rules of Least11 are not the eleven lines of the prelude, word for word, in '
-          f'its order ({len(rules)} rules; rule {n + 1} is the first that differs)'); ok = False
-on = [t for t in trees if any(x == 'meta' or x.startswith('meta/') for x in t.get('path', []))]
-if len(on) != 1 or on[0].get('path') != ['meta'] or on[0].get('gated') or on[0].get('semantic') != ['meta/*.olean']:
-    print('FAIL meta whitelist/kernel.toml: meta/ is not on the path of one tree alone, alone there, read as semantic '
-          'with no gated module'); ok = False
-if ok:
-    print('least11  bridge/Least11: Least11 holds the eleven lines of the prelude, each word for word, in its order')
-    print('meta     meta/MetaLines: Lines holds the eleven lines of the prelude, each word for word, in its order; the '
-          'whitelist reads meta/ on one tree alone, as semantic')
-sys.exit(0 if ok else 1)
-PY
-then :; else bad=1; fi
 # native/: its own check, on the kernel's modules over a variable sort that prelude/check.sh builds (built here when
 # prelude/'s verdict was reused). With keys, the key of its inputs is written beside its verdict: the version of Lean,
-# and the name and the bytes of each file the check reads (every file of native/ but its README.md: the check, the
-# generator and the texts it reads, the exact checks, the Lean; the Lean of ternary/, which the generator reads and
-# which prelude/gen_kernel.py writes again over a variable sort; the Lean of braid/, whose theorems gen_braid.py reads
-# to restate them at M's law; every file of prelude/ but its README.md, whose check writes and builds those modules for
-# Lean to import; emit.py with tpp.py, which gen.py and gencarry.py read for the law's text; and the scan of the
-# theorems that the readings over the lines are written from, axioms/ScanForms.lean and axioms/ScanNative.lean).
+# and the name and the bytes of each file the check reads (every file of native/ but its README.md: the check and the
+# Lean; the Lean of ternary/, which prelude/gen_kernel.py writes again over a variable sort; every file of prelude/ but
+# its README.md, whose check writes and builds those modules for Lean to import; and the command of the audits,
+# axioms/AuditCmd.lean).
 # A run that reuses an earlier run takes that run's verdict when it passed with the same key: the check reads no other
 # file, so it would print the same line. On such a run it is not run once a step above has failed.
 # A run that reuses none runs the check in the background, once the prelude's check has passed (so its build is in the
@@ -584,8 +389,8 @@ then :; else bad=1; fi
 # (not a kill by SIGKILL, which no trap sees), ends that group, so no part of it outlives the run and writes into
 # WORK/native after it.
 nk=""
-[ -n "$K" ] && nk=$( { printf '%s\0' "$LEANID"; cd "$D" && find native ternary braid prelude emit.py tpp.py \
-  axioms/ScanForms.lean axioms/ScanNative.lean -type f \
+[ -n "$K" ] && nk=$( { printf '%s\0' "$LEANID"; cd "$D" && find native ternary prelude \
+  axioms/AuditCmd.lean -type f \
   ! -path native/README.md ! -path prelude/README.md ! -path '*/__pycache__/*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
 rm -f "$W/native.key" "$W/native.verdict" "$W/after-native.out"
 native_line() {  # 0 when native/check.sh passed, else 1: its line, and its verdict (with its key) when it passed
@@ -594,7 +399,7 @@ native_line() {  # 0 when native/check.sh passed, else 1: its line, and its verd
       '^readings over the lines: ' "$W/native.out" | sed 's/^readings over the lines: //'), and its exact checks (native/check.sh)" \
       > "$W/native.verdict"
     [ -n "$nk" ] && echo "$nk" > "$W/native.key"; cat "$W/native.verdict"
-  else bad=1; echo "FAIL native"; tail -8 "$W/native.out"; fi
+  else bad=1; echo "FAIL native"; grep -E '^FAIL' "$W/native.out" | head -12; tail -3 "$W/native.out"; fi
 }
 nbg=""
 trap '[ -z "$nbg" ] || kill -TERM -- -"$nbg" 2> /dev/null' EXIT
@@ -610,12 +415,12 @@ else native_line 1; fi
 # lemmas/: its own check, on the prelude's modules built by prelude/check.sh. With keys, the key of its inputs is
 # written beside its verdict: the versions of Lean and of Python, and the name and the bytes of each file the check
 # reads (every file of lemmas/ but its README.md, the files of prelude/ and of ternary/ it reads through the prelude's
-# modules, native/NativeCubeShell.lean, and the three files of axioms/ it builds or imports). It is reused as prelude/ is.
+# modules, and the three files of axioms/ it builds or imports). It is reused as prelude/ is.
 # On a run that reuses an earlier run, once a step above has failed, it is not run when it cannot take that run's
 # verdict: the run already fails, and its lines above are printed.
 lk=""
 [ -n "$K" ] && lk=$( { printf '%s\0' "$LEANID" "$(python3 -I -c 'import sys; print(sys.version)' 2>&1)"; cd "$D" && find lemmas prelude ternary \
-  native/NativeCubeShell.lean axioms/AuditCmd.lean axioms/AuditLemmas.lean axioms/SameLemmas.lean -type f ! -path lemmas/README.md \
+  axioms/AuditCmd.lean axioms/AuditLemmas.lean axioms/SameLemmas.lean -type f ! -path lemmas/README.md \
   ! -path '*/__pycache__/*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
 rm -f "$W/lemmas.key" "$W/lemmas.verdict" "$W/lemmas.built"
 if [ ! -f "$W/prelude.verdict" ]; then bad=1; echo "lemmas   not checked: the prelude's check did not pass"
@@ -632,7 +437,7 @@ else bad=1; echo "FAIL lemmas"; grep -E '^FAIL' "$W/lemmas.out" | head -8; fi
 # It is reused as lemmas/ is.
 rk=""
 [ -n "$K" ] && rk=$( { printf '%s\0' "$LEANID" "$(python3 -I -c 'import sys; print(sys.version)' 2>&1)"; cd "$D" && find results lemmas prelude \
-  ternary native/NativeCubeShell.lean axioms/AuditCmd.lean axioms/AuditLemmas.lean axioms/AuditResults.lean axioms/SameLemmas.lean \
+  ternary axioms/AuditCmd.lean axioms/AuditLemmas.lean axioms/AuditResults.lean axioms/SameLemmas.lean \
   -type f ! -path results/README.md ! -path lemmas/README.md ! -path '*/__pycache__/*' -print0 | LC_ALL=C sort -z \
   | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
 rm -f "$W/results.key" "$W/results.verdict"
@@ -650,12 +455,66 @@ if [ -n "$nbg" ]; then
   nbg=""; native_line "$nrc"
   cat "$W/after-native.out"
 fi
+# The options: Lean is not told to skip a check. Every `set_option` in a Lean file of the folders built above, the
+# sources (but the audits' and the whitelist's own programs), sets an option of
+# the linters, `autoImplicit`, `maxRecDepth` or `maxHeartbeats`, none of which changes what Lean's kernel checks; any
+# other option (`debug.skipKernelTC` among them) fails the run, whatever line breaks and comments stand before its name.
+# The count printed is that of the sources, which does not depend on what earlier runs left in the work folder.
+if python3 -I - "$D" "$W" > "$W/options.out" 2>&1 <<'OPTIONS'
+import os, re, sys
+ok = re.compile(r'(?:linter\.[\w.]+|autoImplicit|maxRecDepth|maxHeartbeats)$')
+n, bad = 0, []
+
+
+def after(text, i):
+    """the word that Lean reads next from the place i: white space and comments, which nest, are passed over"""
+    depth = 0
+    while i < len(text):
+        if text.startswith('/-', i):
+            depth, i = depth + 1, i + 2
+        elif depth:
+            depth, i = (depth - 1, i + 2) if text.startswith('-/', i) else (depth, i + 1)
+        elif text.startswith('--', i):
+            end = text.find('\n', i)
+            i = len(text) if end < 0 else end
+        elif text[i].isspace():
+            i += 1
+        else:
+            return re.match(r'\S+', text[i:]).group(0)
+    return ''
+
+
+for top in sys.argv[1:]:
+    for root, dirs, files in os.walk(top):
+        rel = os.path.relpath(root, top).split(os.sep)
+        if rel[0] in ('axioms', 'whitelist', '.lake'):
+            dirs[:] = []
+            continue
+        for f in files:
+            if not f.endswith('.lean'):
+                continue
+            path = os.path.join(root, f)
+            text = open(path, encoding='utf-8').read()
+            for m in re.finditer(r'\bset_option\b', text):
+                option = after(text, m.end())
+                n += top == sys.argv[1]
+                if not ok.match(option):
+                    bad.append('%s:%d: set_option %s' % (path, text.count('\n', 0, m.start()) + 1, option))
+for b in bad[:12]:
+    print('FAIL options', b)
+print('options  %d settings of options in the sources, %d outside the linters, autoImplicit, maxRecDepth and '
+      'maxHeartbeats' % (n, len(bad)))
+sys.exit(1 if bad else 0)
+OPTIONS
+then cat "$W/options.out"; else bad=1; cat "$W/options.out"; fi
+
 # The whitelist (whitelist/): on Lean's elaborated terms, every constant of the modules built above, its type, its
 # value and every constant it names at every depth, read by `whitelist/Whitelist.lean` and `whitelist/whitelist.py` over
 # the trees of `whitelist/kernel.toml`; every failure of a module of derivations must be a line of
 # `whitelist/ledger.tsv`, and every line of the ledger met by a failure; every target of `whitelist/targets.tsv` whose
 # declaration exists must be a collapse rule with tie premises, none of two letters, with the target's statement;
-# every such collapse rule is a line of `whitelist/collapse.tsv`, and every line of it one. With keys, the key of its
+# every such collapse rule is a line of `whitelist/collapse.tsv`, and every line of it one; and a module of derivations
+# imports modules of derivations and Lean's library alone (the fence). With keys, the key of its
 # inputs is written beside its verdict: the versions of Lean and of Python, and the name and the bytes of every file
 # the steps above read to build those modules and of whitelist/ (but the READMEs). It is reused as results/ is; the
 # modules of a folder whose step was reused are copied from the earlier run when that step had the same key, and built
@@ -666,7 +525,7 @@ fi
 # whitelist/ with it, for a later run that reuses this one.
 wk=""
 [ -n "$K" ] && wk=$( { printf '%s\0' "$LEANID" "$(python3 -I -c 'import sys; print(sys.version)' 2>&1)"; cd "$D" && find whitelist \
-  ternary braid steps bridge meta native prelude lemmas results axioms modules emit.py tpp.py -type f ! -name README.md \
+  ternary native prelude lemmas results restated axioms statements.py statements.tsv -type f ! -name README.md \
   ! -path '*/__pycache__/*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
 built() {  # folder, a module its check builds (its name, with no suffix), the key of its step: the modules of that folder
   # in the work folder, built by this run, or copied from the earlier run whose step had the same key (so the same inputs
@@ -678,19 +537,69 @@ built() {  # folder, a module its check builds (its name, with no suffix), the k
   fi
   bash "$D/$x/check.sh" "$W" > "$W/$x.build.out" 2>&1
 }
+# restated/: its own check, on the modules of native/, prelude/, lemmas/ and results/ (built here when a step's verdict
+# was reused). With keys, the key of its inputs is written beside its verdict: the versions of Lean and of Python, and
+# the name and the bytes of every file the steps above read to build those modules and of restated/ (but the READMEs). It
+# is reused as results/ is; the whitelist reads its build as it reads theirs.
+ek=""
+[ -n "$K" ] && ek=$( { printf '%s\0' "$LEANID" "$(python3 -I -c 'import sys; print(sys.version)' 2>&1)"; cd "$D" && find restated \
+  ternary native prelude lemmas results axioms statements.py statements.tsv lakefile.toml -type f ! -name README.md \
+  ! -path '*/__pycache__/*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
+rm -f "$W/restated.key" "$W/restated.verdict"
+if [ -n "$R" ] && [ "$bad" -ne 0 ]; then echo "restated not checked: a step above failed on a run that reuses an earlier run's outputs"
+elif [ ! -f "$W/native.verdict" ] || [ ! -f "$W/results.verdict" ]; then bad=1; echo "restated not checked: the check of native/ or of results/ did not pass"
+elif [ -n "$R" ] && [ -n "$ek" ] && [ -f "$R/restated.verdict" ] && [ "$(cat "$R/restated.key" 2> /dev/null)" = "$ek" ]; then
+  cp "$R/restated.key" "$R/restated.verdict" "$W/"; cat "$W/restated.verdict"
+elif built native NativeSteps "$nk" && built prelude SixRead "$pk" && built lemmas FrameFifths "$lk" && built results GroupRules "$rk" \
+  && bash "$D/restated/check.sh" "$W" > "$W/restated.out" 2>&1 && tail -1 "$W/restated.out" | grep -qx 'RESTATED: ALL GOOD'; then
+  echo "restated $(grep -E '^counts: ' "$W/restated.out" | sed 's/^counts: //') (restated/check.sh)" > "$W/restated.verdict"
+  [ -n "$ek" ] && echo "$ek" > "$W/restated.key"; cat "$W/restated.verdict"
+else bad=1; echo "FAIL restated"; grep -E '^FAIL' "$W/restated.out" 2> /dev/null | head -8; fi
 rm -f "$W/whitelist.key" "$W/whitelist.verdict"
 if [ -n "$R" ] && [ "$bad" -ne 0 ]; then echo "whitelist not checked: a step above failed on a run that reuses an earlier run's outputs"
-elif [ ! -f "$W/native.verdict" ] || [ ! -f "$W/results.verdict" ]; then bad=1; echo "whitelist not checked: the check of native/ or of results/ did not pass"
+elif [ ! -f "$W/native.verdict" ] || [ ! -f "$W/results.verdict" ] || [ ! -f "$W/restated.verdict" ]; then bad=1
+  echo "whitelist not checked: the check of native/, of results/ or of restated/ did not pass"
 elif [ -n "$R" ] && [ -n "$wk" ] && [ -f "$R/whitelist.verdict" ] && [ "$(cat "$R/whitelist.key" 2> /dev/null)" = "$wk" ]; then
   cp "$R/whitelist.key" "$R/whitelist.verdict" "$W/"; cat "$W/whitelist.verdict"
   rm -rf "$W/whitelist"; [ ! -d "$R/whitelist" ] || cp -R "$R/whitelist" "$W/whitelist" 2> /dev/null || rm -rf "$W/whitelist"
-elif built native NativeCubeShell "$nk" && built prelude SixRead "$pk" && built lemmas FrameFifths "$lk" && built results Mirror3 "$rk" \
-  && python3 -I "$D/whitelist/whitelist.py" "$D/whitelist/kernel.toml" "$W" "$W/whitelist" --ledger "$D/whitelist/ledger.tsv" \
+elif built native NativeSteps "$nk" && built prelude SixRead "$pk" && built lemmas FrameFifths "$lk" && built results GroupRules "$rk" \
+  && built restated RestatedTurns "$ek" && python3 -I "$D/whitelist/whitelist.py" "$D/whitelist/kernel.toml" "$W" "$W/whitelist" --ledger "$D/whitelist/ledger.tsv" \
      --targets "$D/whitelist/targets.tsv" --collapse "$D/whitelist/collapse.tsv" ${K:+--keys} ${R:+--reuse "$R/whitelist"} \
      > "$W/whitelist.out" 2>&1 && tail -1 "$W/whitelist.out" | grep -qx 'WHITELIST ALL GOOD'; then
   grep -E '^whitelist ' "$W/whitelist.out" > "$W/whitelist.verdict"; [ -n "$wk" ] && echo "$wk" > "$W/whitelist.key"
   cat "$W/whitelist.verdict"
 else bad=1; echo "FAIL whitelist"; grep -E '^FAIL' "$W/whitelist.out" 2> /dev/null | head -12; fi
-echo "theorems: $total, of which the kernel (ternary/): $kernel; braid/: $braidn; meta/: $metan"
+# restated/ against the whitelist's own reading: every rule that is a chain over the eleven lines or the nine restated
+if [ -f "$W/whitelist/report.tsv" ] && python3 -I "$D/restated/restated.py" "$W/whitelist/report.tsv" > "$W/named.out" 2>&1; then
+  cat "$W/named.out"
+else bad=1; echo "FAIL restated: the whitelist's reading"; grep -E '^FAIL' "$W/named.out" 2> /dev/null | head -12; fi
+# The statements of the other folders (statements.py), on the scans restated/check.sh wrote into WORK/restated-scan,
+# after the whitelist, so that a run that changes a statement shows what the whitelist says of it too. With keys, its
+# key is restated/'s, whose inputs are the scanned modules' and statements.py and statements.tsv; it is reused as
+# restated/ is.
+rm -f "$W/statements.key" "$W/statements.verdict"
+if [ -n "$R" ] && [ -n "$ek" ] && [ -f "$R/statements.verdict" ] && [ "$(cat "$R/statements.key" 2> /dev/null)" = "$ek" ]; then
+  cp "$R/statements.key" "$R/statements.verdict" "$W/"; cat "$W/statements.verdict"
+elif [ ! -f "$W/restated-scan/ScanLines.out" ] || [ ! -f "$W/restated-scan/ScanNative.out" ]; then bad=1
+  echo "FAIL statements: not checked, restated/check.sh wrote no scan"
+elif python3 -I -B "$D/statements.py" "$D/statements.tsv" "$D" "$W/restated-scan/ScanLines.out" \
+    "$W/restated-scan/ScanNative.out" > "$W/statements.out" 2>&1; then
+  sed 's/^/         /; 1s/^ *statements: /statements /' "$W/statements.out" > "$W/statements.verdict"
+  [ -n "$ek" ] && echo "$ek" > "$W/statements.key"; cat "$W/statements.verdict"
+else bad=1; echo "FAIL statements"; grep -E '^FAIL' "$W/statements.out" | head -8; fi
+# The Palomar entries (palomar/entries.py), read as text against the scans of the same step, and not built. With keys, the
+# key is restated/'s with the files of palomar/.
+yk=""
+[ -n "$ek" ] && yk=$( { printf '%s\0' "$ek"; cd "$D" && find palomar -type f \( -name '*.lean' -o -name '*.json' -o -name '*.py' \) \
+  -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --; } 2> /dev/null | sha256sum | cut -c1-64)
+rm -f "$W/entries.key" "$W/entries.verdict"
+if [ -n "$R" ] && [ -n "$yk" ] && [ -f "$R/entries.verdict" ] && [ "$(cat "$R/entries.key" 2> /dev/null)" = "$yk" ]; then
+  cp "$R/entries.key" "$R/entries.verdict" "$W/"; cat "$W/entries.verdict"
+elif python3 -I "$D/palomar/entries.py" "$W/restated-scan/ScanLines.out" "$W/restated-scan/ScanNative.out" \
+    "$W/restated-scan/ScanRestated.out" > "$W/entries.out" 2>&1; then
+  sed '1s/^/entries  /' "$W/entries.out" > "$W/entries.verdict"
+  [ -n "$yk" ] && echo "$yk" > "$W/entries.key"; cat "$W/entries.verdict"
+else bad=1; echo "FAIL entries"; tail -8 "$W/entries.out"; fi
+echo "theorems: $total, of which the kernel (ternary/): $kernel"
 if [ "$bad" -eq 0 ]; then echo "ALL GOOD"; else echo "SOMETHING FAILED"; fi
 exit $bad

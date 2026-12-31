@@ -2,9 +2,8 @@ module
 
 prelude
 public import Q6
-public import NativeCubeShell
 
-/-! "Shell" here: the law of the four TriStars of `NativeCubeShell` on six loads, written as tie premises. -/
+/-! "Shell" here: the law of four TriStars on six loads, written as tie premises. -/
 
 /-!
 # The shell law, carried: its rules are theorems of the cube shell tie
@@ -12,14 +11,16 @@ public import NativeCubeShell
 The shell law of four TriStars is written on the strings of the six loads by the cube clause
 `m.lll ~ lll.tau_l(m)` at all 30 ordered pairs of loads, the six far clauses among them, and the sixth-power tie
 `l^6 ~ m^6`. Read at words, a rule of it stands in front of every word and behind it. This file states, at the cube
-shell tie of `NativeCubeShell` (the same block: no relation is defined, the six loads are any six words, and each
-statement holds at every relation `R` that holds the rules it names), each rule of the shell law that is not a rule of
-the block, so that each rule of the shell law is a rule or a theorem of the cube shell tie at the same relation:
+shell tie (the block below: the four TriStars `{a, b, e}`, `{a, d, f}`, `{b, c, f}`, `{c, d, e}`, each TriStar's six
+clauses in front of every word, the nesting and the pull-backs at every load; no relation is defined, the six loads are
+any six words, and each statement holds at every relation `R` that holds the rules it names), each rule of the shell
+law that is neither a rule of the block nor a far clause, so that each such rule is a rule or a theorem of the cube
+shell tie at the same relation:
 
 | rule of the shell law | in front of every word | behind every word |
 |---|---|---|
 | the 24 clauses of the four TriStars | `tie_F_*`, the block's rules | `shell_B_*`, here (24) |
-| the six far clauses | `bondF_*` of `NativeCubeShell` | `bondB_*` of `NativeCubeShell` |
+| the six far clauses | not stated here | not stated here |
 | the sixth-power tie at the 24 ordered pairs of one TriStar | `shell_SF_<p>_<q>`, here (24) | `shell_SB_<p>_<q>`, here (24) |
 | the sixth-power tie at the 6 ordered far pairs | `shell_SF_<l>_<m>_<k>`, here (24) | `shell_SB_<l>_<m>_<k>`, here (24) |
 
@@ -29,11 +30,10 @@ a pair of one TriStar are the kernel's `tie_B_yxxx`, `tie_SF_x_y` and `tie_SB_x_
 application each. A far pair `(l, m)` shares no TriStar; each of the four other loads `k` crosses it and shares a
 TriStar with each of `l` and `m`, and the meet of `k^6 ~ l^6` and `k^6 ~ m^6` gives `l^6 ~ m^6`, at every `k`.
 
-So a tie of the shell law, at a written chain of its rules, is a tie of the cube shell tie: one direction of
-their equivalence. The other direction, that the shell law holds the pull-backs along the doubled loads, is its
-cancellation, a statement of its least relation, and is not stated here.
+So a tie of the shell law, at a written chain of its rules that names no far clause, is a tie of the cube shell tie:
+one direction of their equivalence, short of the far clauses. The other direction, that the shell law holds the
+pull-backs along the doubled loads, is its cancellation, a statement of its least relation, and is not stated here.
 
-Written by `gen_shelllaw.py`.
 Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom, no tactic.
 -/
 

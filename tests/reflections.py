@@ -6,14 +6,14 @@ modulo L, 0 when it is infinite: no finite bond. A finite order modulo L divides
 finite order of the free product W lies in a conjugate of a factor, of order 3), so no power up to the 18th a power of
 L makes the order infinite. The group of Q6 is the model of the library `cosets.py`;
 modulo L it is G0 = W x| S3, W = Z3 * Z3 * Z3. A coset g S3 is named by the free-product part of g, and an element
-(w, s) sends the coset of v to that of w s(v); the frames of a reflection are the cosets it fixes, three of them.
- R1 Each cube q^3 has six neighbours of bond 3, q^j p^3 q^-j (p another letter, j = 0, 1, 2), two in each of its
-    three frames; the two of one frame have bond 3, the others no finite bond.
- R2 The reflections of odd count up to 9 are 159 elements modulo L, each with three frames; two of them have bond 3
-    exactly when they share a frame and no finite bond otherwise: 189 pairs of bond 3. The bond-3 graph has no
+(w, s) sends the coset of v to that of w s(v); the TriStars of a reflection are the cosets it fixes, three of them.
+ R1 Each cube q^3 has six neighbours of bond 3, q^j p^3 q^-j (p another letter, j = 0, 1, 2), two at each of its
+    three TriStars; the two at one TriStar have bond 3, the others no finite bond.
+ R2 The reflections of odd count up to 9 are 159 elements modulo L, each with three TriStars; two of them have bond 3
+    exactly when they share a TriStar and no finite bond otherwise: 189 pairs of bond 3. The bond-3 graph has no
     induced cycle of 4, 5 or 6 reflections.
  R3 Every tree of the list below is laid out, one reflection per node, built load by load from x^3, each node's
-    neighbours in its unused frames: bond 3 on every edge and no finite bond off the edges (the trees with at most
+    neighbours at its unused TriStars: bond 3 on every edge and no finite bond off the edges (the trees with at most
     three neighbours at a node: A1..A8, D4..D8, E6, E7, E8, the affine E6, E7, E8, D5..D8, T(2,3,7), T(3,3,4),
     T(2,4,5)). A neighbour's cube is the first letter of y, z, x other than its node's: one layout, a witness.
  R4 The layout of D4 at two letters: centre x^3, loads y^3, x^2 y^3 x^4, x^4 y^3 x^2; bond 3 at the three edges and no
@@ -30,6 +30,14 @@ modulo L it is G0 = W x| S3, W = Z3 * Z3 * Z3. A coset g S3 is named by the free
     far pair (l, m) and each load k crossing both, by the clauses of the TriStars alone in nine steps and no fewer.
     Tying the cubes of one far pair ties the normal closure of l m in S_n: the loads fall into 3 classes of 2 (one
     TriStar) at n = 4 and into one class at n = 5, 6.
+ R7 Two quotient graphs of the tree, read on the cosets in G0 of a normal subgroup of G0+ = <t> * <c>, t = x^3 y^3 and
+    c = x^2. In PSL(2,7) on seven points, with t c of order 4 and t^-1 c of order 7, the letters generate 56448
+    permutations of 14 points, and three conjugates of x^3 written there have the relations of B3 and generate 48. In
+    A5, with t c of order 5, they generate 120 permutations of 10 points; the cosets of <t> and of <c> are named by
+    the cosets of <t>, so the quotient graph is the double of a graph on 20 vertices, connected, of degree three, whose
+    12 pentagons have two at each edge: the dodecahedron. Of the pairs of elements of S5, 120 are the images of x and
+    y under a map of G0 onto S5, and they are one class under conjugation; the group on 10 points is this S5, since the
+    two beside each other generate 120 permutations.
 Exit 1 on a FAIL; the last line is ALL True or ALL False."""
 import itertools
 import os
@@ -85,7 +93,7 @@ for q in LET:
     r1 &= all(frame_order(x) == 2 and bond(c, x) == 3 for _, x in nb)
     r1 &= len({frame(x) for _, x in nb}) == 6
     r1 &= all(bond(x, y) == (3 if j1 == j2 else 0) for (j1, x), (j2, y) in itertools.combinations(nb, 2))
-check('R1 each cube has six bond-3 neighbours, two in each frame, bonded within a frame and unbonded across', r1)
+check('R1 each cube has six bond-3 neighbours, two at each TriStar, bonded at one TriStar and unbonded across', r1)
 
 # R2 ---------------------------------------------------------------------------------------------------------------
 lev = {1: {ev(q): q for q in LET}}
@@ -134,7 +142,7 @@ def induced_cycles(k):
 
 npairs = sum(len(a) for a in adj.values()) // 2
 cyc = [induced_cycles(k) for k in (4, 5, 6)]
-check('R2 %d reflections to count 9, three frames each; bond 3 exactly at a shared frame, else none; %d bond-3 pairs; '
+check('R2 %d reflections to count 9, three TriStars each; bond 3 exactly at a shared TriStar, else none; %d bond-3 pairs; '
       'induced cycles of 4, 5, 6: %s' % (len(R), npairs, cyc), len(R) == 159 and rule and npairs == 189
       and cyc == [0, 0, 0])
 
@@ -429,6 +437,107 @@ for n in (4, 5, 6):
     check('R6 n = %d: clauses and l^6 = m^6 hold; the cubes modulo L a group of order %d; bonds 3 and 2; the far bond '
           'in %s steps; loads after the fold %s' % (n, len(seen), sorted(steps), folds),
           ok and bonds_ok and len(seen) == fact[n] and steps == {9} and folds == expect_fold[n])
+
+
+# R7 ---------------------------------------------------------------------------------------------------------------
+def inv(p):
+    q = [0] * len(p)
+    for i, j in enumerate(p):
+        q[j] = i
+    return tuple(q)
+
+
+def porder(p):
+    k, h = 1, p
+    while h != tuple(range(len(p))):
+        h, k = pm(h, p), k + 1
+    return k
+
+
+def conj(g, p):
+    return pm(pm(g, p), inv(g))
+
+
+def cube_of(p):
+    return pm(pm(p, p), p)
+
+
+def letters_of(t, c):
+    """x, y, z on two copies of the points, from t = x^3 y^3 and c = x^2 on one: x^3 exchanges the copies, keeps c and
+    inverts t"""
+    n = len(t)
+    two = lambda p, q: tuple(p) + tuple(n + i for i in q)
+    turn, step, flip = two(t, inv(t)), two(c, c), tuple(range(n, 2 * n)) + tuple(range(n))
+    x = pm(flip, inv(step))
+    return {'x': x, 'y': conj(turn, x), 'z': conj(inv(turn), x)}, turn, step
+
+
+def holds_g0(m):
+    """the six clauses and x^6 = 1 at three permutations"""
+    e = tuple(range(len(m['x'])))
+    return all(pm(cube_of(p), cube_of(p)) == e for p in m.values()) and all(
+        pm(m[b_], cube_of(m[a])) == pm(cube_of(m[a]), m[tauv(a, b_)]) for a in LET for b_ in LET if a != b_)
+
+
+def coxeter(rs, bonds):
+    e = tuple(range(len(rs[0])))
+    return all(pm(r, r) == e for r in rs) and [porder(pm(a, b)) for a, b in itertools.combinations(rs, 2)] == bonds
+
+
+def value(m, w):
+    g = tuple(range(len(m['x'])))
+    for q in w:
+        g = pm(g, m[q])
+    return g
+
+
+t4, c4 = perm([(1, 5, 4), (3, 7, 6)]), perm([(1, 7, 3), (2, 6, 4)])
+m4, turn4, step4 = letters_of(t4, c4)
+mirrors4 = [conj(value(m4, g), cube_of(m4['x'])) for g in ('', 'yy', 'yzxy')]
+size4 = len(generated(list(m4.values())))
+check('R7 PSL(2,7): t c and t^-1 c of orders %d and %d; %d permutations of 14 points; three reflections with the '
+      'relations of B3 generating %d' % (porder(pm(t4, c4)), porder(pm(inv(t4), c4)), size4, len(generated(mirrors4))),
+      holds_g0(m4) and len(generated([t4, c4])) == 168 and size4 == 56448
+      and [porder(pm(t4, c4)), porder(pm(inv(t4), c4))] == [4, 7]
+      and turn4 == pm(cube_of(m4['x']), cube_of(m4['y'])) and step4 == pm(m4['x'], m4['x'])
+      and coxeter(mirrors4, [3, 2, 4]) and len(generated(mirrors4)) == 48)
+
+t5, c5, u5 = perm([(1, 2, 3)], 5), perm([(3, 4, 5)], 5), perm([(1, 4), (2, 5)], 5)
+m5, turn5, step5 = letters_of(t5, c5)
+A5 = generated([t5, c5])
+
+
+def vertex(g):
+    """the coset <t>g; the coset <c>g is named by <t>ug, since u<t>u^-1 = <c>"""
+    return frozenset((g, pm(t5, g), pm(pm(t5, t5), g)))
+
+
+edges = {frozenset((vertex(g), vertex(pm(u5, g)))) for g in A5}
+near = {v: {w for e in edges if v in e for w in e if w != v} for v in map(vertex, A5)}
+reached, todo = {vertex(t5)}, [vertex(t5)]
+while todo:
+    for w in near[todo.pop()] - reached:
+        reached.add(w)
+        todo.append(w)
+pentagons = {frozenset(map(frozenset, ((a, b), (b, c), (c, d), (d, e), (e, a))))
+             for a in near for b in near[a] for c in near[b] - {a} for d in near[c] - {a, b}
+             for e in (near[d] & near[a]) - {b, c}}
+S5 = list(itertools.permutations(range(5)))
+six = [p for p in S5 if porder(p) in (1, 2, 3, 6)]
+maps = {(p, q) for p in six for q in six
+        for m in [{'x': p, 'y': q, 'z': pm(pm(cube_of(p), q), cube_of(p))}]
+        if holds_g0(m) and len(generated(list(m.values()))) == 120}
+p5, q5 = sorted(maps)[0]
+check('R7 A5: t c of order %d; %d permutations of 10 points; the quotient graph the double of a graph of %d vertices, %d '
+      'edges and %d pentagons; %d maps of G0 onto S5, one class'
+      % (porder(pm(t5, c5)), len(generated(list(m5.values()))), len(near), len(edges), len(pentagons), len(maps)),
+      holds_g0(m5) and len(A5) == 60 and porder(pm(t5, c5)) == 5 and len(generated(list(m5.values()))) == 120
+      and turn5 == pm(cube_of(m5['x']), cube_of(m5['y'])) and step5 == pm(m5['x'], m5['x'])
+      and conj(u5, t5) == c5 and pm(u5, u5) == tuple(range(5))
+      and len(near) == 20 and all(len(w) == 3 for w in near.values()) and len(edges) == 30 and len(reached) == 20
+      and len(pentagons) == 12 and all(sum(e in f for f in pentagons) == 2 for e in edges)
+      and len(maps) == 120 and {(conj(g, p5), conj(g, q5)) for g in S5} == maps
+      and len(generated([a + tuple(10 + i for i in b_) for a, b_ in ((m5['x'], p5), (m5['y'], q5))])) == 120)
 
 ok = all(RESULTS)
 print('ALL', ok)

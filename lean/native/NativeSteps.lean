@@ -1,22 +1,23 @@
 module
 
 prelude
+public import NativeNesting
 public import Q6
 
 /-!
 # Steps: a property at an act from the property at its three parts
 
-In place of an induction on the word. Each theorem takes the property at the parts as hypotheses, rule-shaped
+Each theorem takes the property at the parts as hypotheses, rule-shaped
 where it is used in front of every word, and gives it at the act. One closed chain at a written word is the
 step applied along that word's own writing; the closure over every written word is not stated.
 
-| theorem | step | in place of |
-|---|---|---|
-| `nest12_tri`, `nest23_tri` | the nesting at `[c1 c2 c3]` from the nesting at the parts | `nest_all` (the recursor) |
-| `clause_lift_front`, `clause_lift_back` | a clause at `p` gives it at `[p q r]`, at `[r q p]` | the induction on the word of M's centre clause at every word |
-| `lap_passes_act` | `x^6` passes `[a b c]` when it passes `a`, `b`, `c` | `lap_central` (induction on written words) |
-| `tower_act_front`, `tower_act_back`, `tower_centre_front`, `tower_centre_back` | the act and the centre of `[X X X]` from those of `X` | the closed instances of the tower at levels 1, 2, 3 |
-| `two_loads_tied_third_tied` | two loads tied give the third tied to them behind a cube | the positive form of the base: three loads or one |
+| theorem | step |
+|---|---|
+| `nest12_tri`, `nest23_tri` | the nesting at `[c1 c2 c3]` from the nesting at the parts |
+| `clause_lift_front`, `clause_lift_back` | a clause at `p` gives it at `[p q r]`, at `[r q p]` |
+| `lap_passes_act` | `x^6` passes `[a b c]` when it passes `a`, `b`, `c` |
+| `tower_act_front`, `tower_act_back`, `tower_centre_front`, `tower_centre_back` | the act and the centre of `[X X X]` from those of `X` |
+| `two_loads_tied_third_tied` | two loads tied give the third tied to them behind a cube |
 
 Under `prelude`: no inductive type declared, no recursor named, no `Eq`, `Or`, `And`, `Exists`, no axiom.
 -/
@@ -43,20 +44,17 @@ variable {R : Word → Word → Prop} {c1 c2 c3 : Word}
 include tie_refl tie_meet tie_cong n12_1 n12_3 n23_1 n23_2 n23_3 in
 theorem nest12_tri (a b d e : Word) :
     R (tri (tri a b (tri c1 c2 c3)) d e) (tri a (tri b (tri c1 c2 c3) d) e) :=
-  (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_1 n23_1 a b c2 c3)) (tie_refl d) (tie_refl e))
-      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_3 n23_3 (tri a b c1) c2 d e)
-      (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_1 n23_1 a b c2 (tri c3 d e))
-      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (n23_3 c1 c2 d e)))
-      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n23_1 a b (tri c2 c3 d) e))
-      (tie_cong (tie_refl a) (tie_back tie_refl tie_meet (n23_2 b c1 c3 d)) (tie_refl e)))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_back tie_refl tie_meet
+    (n23_1 a b c2 c3))) (tie_trans tie_refl tie_meet (n12_3 a (tri b c1 c2) d e) (n23_3 a (tri b c1 c2) d e)))
+    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n12_1 a b c2 (tri c3 d e)))
+    (tie_back tie_refl tie_meet (n23_3 (tri a b c1) c2 d e))) (tie_trans tie_refl tie_meet (n12_1 a b (tri c2 c3 d) e)
+    (Nesting.at2 tie_refl tie_cong (tie_back tie_refl tie_meet (n23_2 b c1 c3 d))))))
 
-include tie_refl tie_meet tie_cong n12_3 n23_1 n23_2 n23_3 in
+include tie_refl tie_meet tie_cong n12_3 n23_1 n23_2 in
 theorem nest23_tri (a b d e : Word) :
     R (tri a (tri b (tri c1 c2 c3) d) e) (tri a b (tri (tri c1 c2 c3) d e)) :=
-  (tie_trans tie_refl tie_meet (tie_cong (tie_refl a) (n23_2 b c1 c3 d) (tie_refl e))
-      (tie_trans tie_refl tie_meet (n23_1 a b (tri c2 c3 d) e)
-      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (n23_3 c1 c2 d e))
-      (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_3 n23_3 c1 c2 d e))))))
+  (tie_trans tie_refl tie_meet (Nesting.at2 tie_refl tie_cong (n23_2 b c1 c3 d)) (tie_trans tie_refl tie_meet (n23_1 a
+    b (tri c2 c3 d) e) (Nesting.at3 tie_refl tie_cong (tie_back tie_refl tie_meet (n12_3 c1 c2 d e)))))
 
 end nestlift
 
@@ -111,8 +109,8 @@ include tie_refl tie_meet tie_cong tie_N12_x tie_N23_x n12_a n23_a n12_c n23_c h
 theorem lap_passes_act :
     R (tri x x (tri x x (tri x x (tri a b c)))) (tri (tri (tri (tri a b c) x x) x x) x x) :=
   (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_a n23_a x x b c))))
-      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a) x x b c)))
-      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a)) (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x n23_a)) x x b c))
+      (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x) x x b c)))
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong tie_N12_x (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x (nest23_tri tie_refl tie_meet tie_cong n12_a tie_N23_x tie_N23_x)) (nest23_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong tie_N12_x n12_a tie_N23_x tie_N23_x n23_a) tie_N23_x tie_N23_x) x x b c))
       (tie_trans tie_refl tie_meet (tie_cong ha (tie_refl b) (tie_refl c))
       (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri (tri a x x) x x) x b c)
       (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x (tri a x x) x x (tri x b c))
@@ -125,8 +123,8 @@ theorem lap_passes_act :
       (tie_trans tie_refl tie_meet (tie_N23_x a (tri b x x) x (tri x x c))
       (tie_trans tie_refl tie_meet (tie_N23_x a b x (tri x x (tri x x c)))
       (tie_trans tie_refl tie_meet (tie_cong (tie_refl a) (tie_refl b) hc)
-      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N23_x tie_N23_x) a b x x))
-      (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x tie_N23_x) a b x x)) (tie_refl x) (tie_refl x))
+      (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x) tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x) tie_N23_x) a b x x))
+      (tie_trans tie_refl tie_meet (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet (nest12_tri tie_refl tie_meet tie_cong n12_c tie_N12_x n23_c tie_N23_x tie_N23_x) (nest23_tri tie_refl tie_meet tie_cong tie_N12_x n23_c tie_N23_x) a b x x)) (tie_refl x) (tie_refl x))
       (tie_cong (tie_cong (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_c n23_c a b x x)) (tie_refl x) (tie_refl x)) (tie_refl x) (tie_refl x)))))))))))))))))))
 
 end walk
@@ -186,28 +184,24 @@ include tie_refl tie_meet tie_cong n12_X n12_Y n23_X n23_Y cenF in
 theorem tower_centre_front (w : Word) :
     R (tri (tri X X X) (tri X X X) w)
       (tri (tri Y Y Y) (tri Y Y Y) w) :=
-  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_X n23_X X X (tri X X X) w)
-    (tie_push tie_refl tie_cong (n23_X X X X w)))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (cenF (tri X X (tri X X w)))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (cenF (tri X X w)))
-    (tie_push tie_refl tie_cong (tie_push tie_refl tie_cong (cenF w)))))
-    (tie_back tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_Y n23_Y Y Y (tri Y Y Y) w)
-    (tie_push tie_refl tie_cong (n23_Y Y Y Y w))))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (n12_X X X (tri X X X) w) (tie_trans tie_refl tie_meet
+    (n23_X X X (tri X X X) w) (cenF (tri X (tri X X X) w)))) (tie_trans tie_refl tie_meet (Nesting.at3 tie_refl
+    tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (n23_X X X X w) (cenF (tri X X w))) (tie_trans
+    tie_refl tie_meet (Nesting.at3 tie_refl tie_cong (cenF w)) (tie_back tie_refl tie_meet (n23_Y Y Y Y w)))))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n23_Y Y Y (tri Y Y Y) w)) (tie_back tie_refl tie_meet
+    (n12_Y Y Y (tri Y Y Y) w)))))
 
 include tie_refl tie_meet tie_cong n12_X n12_Y n23_X n23_Y cenB in
 /-- `w [X X X] [X X X] ~ w [Y Y Y] [Y Y Y]`, from `X X ~ Y Y` in front and behind -/
 theorem tower_centre_back (w : Word) :
     R (tri w (tri X X X) (tri X X X))
       (tri w (tri Y Y Y) (tri Y Y Y)) :=
-  (tie_trans tie_refl tie_meet (n23_X w X X (tri X X X))
-    (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_X n23_X w X X (tri X X X)))
-    (tie_trans tie_refl tie_meet (tie_cong (cenB w) (tie_refl X) (tie_refl (tri X X X)))
-    (tie_lift_x tie_refl tie_meet n12_Y n23_Y w Y X (tri X X X))))
-    (tie_trans tie_refl tie_meet (tie_push tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet n12_X n23_X Y X X X))
-    (tie_trans tie_refl tie_meet (tie_cong (cenB Y) (tie_refl X) (tie_refl X))
-    (tie_lift_x tie_refl tie_meet n12_Y n23_Y Y Y X X))))
-    (tie_push tie_refl tie_cong (tie_push tie_refl tie_cong (cenB Y)))))
-    (tie_back tie_refl tie_meet (n23_Y w Y Y (tri Y Y Y)))))
+  (tie_trans tie_refl tie_meet (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n23_X w (tri X X X) X X))
+    (tie_trans tie_refl tie_meet (tie_back tie_refl tie_meet (n12_X w (tri X X X) X X)) (cenB (tri w (tri X X X) X))))
+    (tie_trans tie_refl tie_meet (Nesting.at1 tie_refl tie_cong (tie_trans tie_refl tie_meet (tie_trans tie_refl
+    tie_meet (tie_back tie_refl tie_meet (n12_X w X X X)) (cenB (tri w X X))) (tie_trans tie_refl tie_meet
+    (Nesting.at1 tie_refl tie_cong (cenB w)) (n12_Y w Y Y Y)))) (tie_trans tie_refl tie_meet (n12_Y w (tri Y Y Y) Y Y)
+    (n23_Y w (tri Y Y Y) Y Y))))
 
 end tower
 

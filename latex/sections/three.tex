@@ -1,16 +1,16 @@
-\subsection{Why three}\label{sec:kthree}\label{sec:autend}
+\subsection{The exponent three}\label{sec:kthree}\label{sec:autend}
 
-The levels reached from inside, \(s_5\) and \(s_3\), are also all that the group allows from outside: modulo \(L\) and
-up to conjugation, the endomorphisms of \(G_0\) are the identity and \(\varphi\), which is \(s_5\) modulo \(L\), a dual
-pair exchanged by \(m\mapsto6-m\); \(\bar s_3\), the self-dual level; and the constants (\cref{thm:autend}(3)). This
-subsection proves that count and reads the exponent three through the diagonal (\cref{prop:apex}).
+The levels that the laws reach are also all that the group allows: modulo \(L\) and up to conjugation, the endomorphisms of
+\(G_0\) are the identity and \(s_5\), a dual pair exchanged by \(m\mapsto6-m\), the self-dual level \(s_3\), and the
+constants (\cref{thm:autend}(3)). This subsection proves that count, compares the exponent three with the other odd ones, and reads it through the
+diagonal. The number of the letters, three as well, is assumed.
 
-\emph{Notation.} We write \(t=R=x^3y^3\) for the turn, \(c=x^2\) for the step of the cycle of the host
-\(\langle g_x\rangle\) (\cref{def:cycle}), and \(\tau=g_x^3\). \(\varphi\) is the automorphism \(g_a\mapsto g_a^{-1}\) of
-\(G_0\), which is the level \(s_5\) modulo \(L\) (\cref{prop:shell}(4)). The map \(\pi\colon G_0\to S_3\),
-\(g_a\mapsto g_a^3\), has kernel \(H\); it is the colour map of \cref{prop:shell}(1). \(\lambda\) is the length modulo
-six, \(G_0'=\ker\lambda\), and \(G_0^+\) is the set of elements of even length. \(F_4=H\cap G_0'\) is the kernel of the
-map of \(G_0\) onto \(\Z_3\times S_3\), and it is free of rank four (\cref{rem:three}).
+\emph{Notation.} The conjugation \(g\mapsto h\,g\,h^{-1}\) by \(h\) is \(\inn h\). We write \(t=R=x^3y^3\) for the turn,
+\(c=x^2\) for the step of the cycle of \(x\) (\cref{def:cycle}), and \(\tau=g_x^3\). \(\varphi\) is the automorphism
+\(g_a\mapsto g_a^{-1}\) of \(G_0\), which is the level \(s_5\) modulo \(L\) (\cref{prop:shell}(4)). The map \(\pi\colon
+G_0\to S_3\), \(g_a\mapsto g_a^3\), has kernel \(H\); it is the colour map of \cref{prop:shell}(1). \(\lambda\) is the
+length modulo six, \(G_0'=\ker\lambda\), and \(G_0^+\) is the set of elements of even length. \(F_4=H\cap G_0'\) is the
+kernel of the map of \(G_0\) onto \(\Z_3\times S_3\), and it is free of rank four (\cref{rem:three}).
 
 \begin{metatheorem}[the automorphisms and the endomorphisms]\label{thm:autend}\leavevmode
 \begin{enumerate}
@@ -25,17 +25,18 @@ map of \(G_0\) onto \(\Z_3\times S_3\), and it is free of rank four (\cref{rem:t
   by the inverse. The group \(\mathrm{Out}(G)\) is \(\Z/2\), and an automorphism of \(G\)
   is inner exactly when it keeps the length. The map \(g\mapsto g\,L^{k|g|}\) is \(s_{1+6k}\), which
   is an automorphism only at \(k=0\); so no automorphism acts on the centre alone.
-\item Every endomorphism of \(G_0\) is exactly one of \(\iota_h\), \(\iota_h\varphi\), \(\iota_h\bar s_3\) (where
+\item Every endomorphism of \(G_0\) is exactly one of \(\inn h\), \(\inn h\varphi\), \(\inn h\bar s_3\) (where
   \(\bar s_3\) is the level \(s_3\) modulo \(L\), and \(h\) is unique), or a constant \(g\mapsto w^{\lambda(g)}\) with
   \(w^6=1\). \(G_0\) is Hopfian and co-Hopfian: an endomorphism that is onto, or one to one, is an automorphism.
-\item Every endomorphism of \(G\) is exactly one of the \(\iota_hs_m\), \(m\) odd, or a constant \(g\mapsto u^{|g|}\).
+\item Every endomorphism of \(G\) is exactly one of the \(\inn hs_m\), \(m\) odd, or a constant \(g\mapsto u^{|g|}\).
   At \(m\equiv\pm1\pmod6\), \(s_m\) is one to one with an image of index \(|m|\), so \(G\) is not co-Hopfian. At
   \(m\equiv3\), the kernel of \(s_m\) is the part of length \(0\) over \(F_4\).
-\item The levels are the \(\iota_hs_m\) whose three loads \(h\,a^mh^{-1}\) are words, with \(m\) positive and odd,
-  together with the constant levels at words. At the load lengths \(1,3,5,7,9\) there are \(6,6,6,42,186\) non-constant
-  levels. Modulo \(L\), every endomorphism of \(G_0\) is the reduction of a substitution, except the constants
-  at a \(w\) with \(\lambda(w)\) even. The merge \(\mu\) of \cref{sec:dualbraid} is not an endomorphism, even modulo
-  \(L\).
+\item The levels are the \(\inn hs_m\) whose three loads \(h\,a^mh^{-1}\) are words, with \(m\) positive and odd,
+  together with the constant levels at words. There are \(6\,(16^j+(-8)^j-1)\) non-constant levels of load length
+  \(6j+1\), and \(6\,(2\cdot16^j-1)\) of each of the load lengths \(6j+3\) and \(6j+5\), so \(6,6,6,42,186\) at
+  \(1,3,5,7,9\). Modulo \(L\), every endomorphism of \(G_0\) is the reduction of a level of odd load length, except the
+  constants at a \(w\) with \(\lambda(w)\) even. The merge \(\mu\) of \cref{sec:dualbraid} is not an endomorphism, even
+  modulo \(L\).
 \item The \emph{swap} \(\Sigma\colon t\leftrightarrow c\), \(\tau\leftrightarrow\varphi\) is an outer automorphism of
   \(\mathrm{Aut}(G_0)\) of order two, and no endomorphism of \(G_0\) induces it. Moreover
   \(\mathrm{Aut}(G_0)\rtimes\langle\Sigma\rangle\cong(\Z_3*\Z_3)\rtimes D_8\), where \(D_8\) is generated by \(\tau\),
@@ -45,21 +46,96 @@ map of \(G_0\) onto \(\Z_3\times S_3\), and it is free of rank four (\cref{rem:t
 
 \begin{proof}
 (1) \(S_3\) is finite and not cyclic, so it fixes one vertex of \(T\) and lies in no stabilizer of a host, since these
-are cyclic. \(\langle g_x\rangle\), of order six, lies in no stabilizer of a TriStar. So an automorphism \(\alpha\), after
-composition with an inner one, keeps \(S_3\), \(\langle g_x\rangle\) and their meet \(\langle\tau\rangle\). On \(S_3\) it
-is \(1\) or \(\iota_\tau\), on \(\langle g_x\rangle\) it is \(\pm1\), and the four pairs are \(1\), \(\tau\), \(\varphi\),
-\(\tau\varphi\). \(\varphi\) is well defined, since it is the identity on \(S_3\) and the inverse on
+are cyclic. \(\langle g_x\rangle\), of order six, lies in no stabilizer of a TriStar. So an automorphism \(\alpha\),
+after composition with an inner one, keeps \(S_3\), \(\langle g_x\rangle\) and their meet \(\langle\tau\rangle\). On
+\(S_3\) it is \(1\) or \(\inn\tau\), on \(\langle g_x\rangle\) it is \(\pm1\), and the four pairs are \(1\), \(\tau\),
+\(\varphi\), \(\tau\varphi\). \(\varphi\) is well defined, since it is the identity on \(S_3\) and the inverse on
 \(\langle g_x\rangle\), and these agree on \(\langle\tau\rangle\). It is not inner, because it acts as \(-1\) on
-\(\Z/6\). \(Z(G_0)\le\langle\tau\rangle\cap Z(S_3)=1\). The same argument on the tree on which \(\mathrm{Aut}(G_0)\) acts
-gives the amalgam \cite{Serre1980}. (2) \(Z(G)\) maps into \(Z(G_0)=1\). The kernel of the reduction consists of the
-maps \(g\mapsto gL^{f(g)}\) with \(f\) a homomorphism \(G\to\Z\), and \(f\) is a multiple of the length since
-\(G^{\mathrm{ab}}=\Z\). The reversed clauses hold, so reading backwards is an anti-automorphism. (3) We argue by the
-kernel of the restriction to \(S_3\). If it is trivial, then after an inner automorphism \(f\) is the identity on
-\(S_3\); \(u=f(g_x)\) commutes with \(\tau\), so it lies in \(\langle g_x\rangle\), and \(u^3=\tau\) leaves \(g_x\),
-\(g_x^{-1}\), \(\tau\). If the kernel is \(A_3\) or \(S_3\), then \(f\) is constant on the letters. (4) \(G\) is presented
-by \(x\) and \(r=x^3y^3L^{-1}\), with \(r^3=1\) and \(x^3rx^{-3}=r^{-1}\). An endomorphism \(F\) with \(F(r)=1\) is a
-constant. Otherwise \(F(r)\) is a conjugate of \(r\), its only torsion, and \(F(x)^3\) inverts it. (5) is computed, by
-exhaustion on balls of radius seven in \(G_0\) and five in \(G\). (6) \(P\) and \(Q\) are dihedral of order twelve, with
+\(\Z/6\). \(Z(G_0)\le\langle\tau\rangle\cap Z(S_3)=1\). The same argument on the tree on which \(\mathrm{Aut}(G_0)\)
+acts gives the amalgam \cite{Serre1980}.
+
+(2) \(Z(G)\) maps into \(Z(G_0)=1\). The kernel of the reduction consists of
+the maps \(g\mapsto gL^{f(g)}\) with \(f\) a homomorphism \(G\to\Z\), and \(f\) is a multiple of the length since
+\(G^{\mathrm{ab}}=\Z\). The reversed clauses hold, so reading backwards is an anti-automorphism.
+
+(3) The method is the
+standard one for free products and amalgams, that a finite subgroup lies in a conjugate of a factor \cite{Serre1980};
+for \(\mathrm{PSL}(2,\Z)\cong\Z_2*\Z_3\) see \cite[Proposition~2.6]{HuxfordSchillewaert2025}.
+
+We argue by the kernel of
+the restriction of an endomorphism \(f\) to \(S_3\), which is \(1\), \(A_3\) or \(S_3\). Let it be \(1\). Then
+\(f(S_3)\) is finite and not cyclic, so it is a conjugate of \(S_3\), and since every automorphism of \(S_3\) is inner,
+some \(\inn{h}^{-1}f\) is the identity on \(S_3\). We write \(f\) for it. The element \(u=f(g_x)\) commutes with
+\(f(\tau)=\tau\). In \(T\), \(\tau=g_x^3\) fixes the host \(\langle g_x\rangle\), its three legs, their other ends, and
+nothing else (proof of \cref{lem:roots}(2)). An element that commutes with \(\tau\) keeps this star, hence its middle,
+the one host in it, so it lies in the stabilizer \(\langle g_x\rangle\). So \(u\) is a power of \(g_x\) with
+\(u^3=\tau\), that is, \(g_x\), \(g_x^{-1}\) or \(g_x^3\), and as \(S_3\) and \(g_x\) generate \(G_0\), \(f\) is \(1\),
+\(\varphi\) or \(\bar s_3\). The \(h\) is unique, because an element that commutes with \(S_3\) lies in \(\langle
+g_x\rangle\) and in \(\langle g_y\rangle\), the stabilizers of two hosts, which meet in \(1\).
+
+Let the kernel now be
+\(A_3\) or \(S_3\). Then \(f(t)=1\). Conjugation by \(t\) permutes the three letters \(g_a\) cyclically
+(\cref{prop:views}(2)), so \(f\) has one value \(w\) at them, and \(w^6=f(g_x^6)=1\).
+
+The images of \(\inn h\bar s_3\)
+and of a constant are finite, so an endomorphism that is onto, or one to one, is one of the first two kinds, an
+automorphism.
+
+(4) \(G\) is presented by \(x\) and \(r=x^3y^3L^{-1}\), with \(r^3=1\) and \(x^3rx^{-3}=r^{-1}\). An
+endomorphism \(F\) with \(F(r)=1\) is a constant. Otherwise \(F(r)\) is a conjugate of \(r\), its only torsion, and we
+may take \(F(r)=r\). The image of \(F(x)^3\) in \(G_0\) inverts that of \(r\), so it keeps the one vertex that \(r\)
+fixes, the TriStar \(S_3\), and it is a transposition; after a conjugation by a power of \(r\), it is \(g_x^3\). The
+image of \(F(x)\) commutes with it, so it lies in \(\langle g_x\rangle\) (proof of \cref{lem:roots}(2)). So \(F(x)=x^m\)
+with \(m\) odd, and \(F=s_m\), since \(s_m(r)=r\).
+
+(5) A level is an endomorphism of \(G\) whose loads are words, so the first claim is (4), and \(m\) is the load length.
+For the count, we first find which elements of \(G\) are words, then from which \(m\) on the three loads of a level are
+words, and last how many levels this gives at each \(m\). Write \(G_0=H\rtimes S_3\), the letter \(a\) being
+\((\zeta_a^{-1},\tau_a)\) (\cref{lem:roots}(1)). The string \(a_1\cdots a_n\) has the image
+\((\zeta_{b_1}^{-1}\cdots\zeta_{b_n}^{-1},\ \tau_{b_n}\cdots\tau_{b_1})\) with
+\(b_i=\tau_{a_1}\cdots\tau_{a_{i-1}}(a_i)\), and every row of letters \(b_i\) occurs. For a reduced \(u\in H\), let
+\(\ell(u)\) count one for each syllable \(\zeta^{-1}\) and two for each \(\zeta=\zeta^{-2}\), and let \(s_u\) be the
+permutation of the row so written. Every other row with the same \(u\) comes down to this one by taking out triples
+\(bbb\), and each takes one transposition out of the permutation. So an element of \(G\) with the image \((u,s)\) is a
+word exactly when its length is positive and at least \(\ell(u)+3\rho\), where \(\rho\) is \(0\), \(1\) or \(2\) as
+\(s\,s_u^{-1}\) is \(1\), a transposition or a \(3\)-cycle.
+
+Now take the loads of a level. Let \(h=(u,\sigma)\), with \(u\) of \(k\) syllables. The load \(h\,a^mh^{-1}\) at
+\(d=\sigma(a)\) has the image \((u\,\zeta_d^{\varepsilon}\,\tau_d(u)^{-1},\ \tau_d)\), with \(\varepsilon=-1\), \(0\),
+\(1\) at \(m\equiv1\), \(3\), \(5\) modulo six. If \(u\) does not end in \(d\), this is reduced, and as
+\(\ell(u)+\ell(u^{-1})=3k\), its \(\ell\) is \(3k+1\), \(3k\), \(3k+2\). Here \(\rho=0\) says that
+\(A(u)=s_{u^{-1}}s_u\) is \(1\) at \(\varepsilon=-1\), and that \(s_{u^{-1}}\tau_ds_u=1\) at the other two. The first
+permutation has the parity of \(k\), the second that of \(k+1\), and at odd \(k\) the second is \(1\) for at most one
+\(d\), so not for both letters in which \(u\) does not end. If \(u\) ends in \(d\), the last syllable cancels, the load
+is that of a \(u\) with \(k-1\) syllables, and it needs no more than the two others. So the three loads are words
+exactly from this \(m\) on:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(m\) modulo six & \(1\) & \(3\) & \(5\)\\
+\midrule
+\(k\) even & \(3k+1\) if \(A(u)=1\), and \(3k+7\) if not & \(3k+3\) & \(3k+5\)\\
+\(k\) odd & \(3k+4\) & \(3k+6\) & \(3k+8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+It remains to count the pairs \((u,\sigma)\). There are \(2\cdot4^n-1\) reduced \(u\) of at most \(n\) syllables, and
+six \(\sigma\). At \(6j+3\) and \(6j+5\) the table asks \(k\le2j\). At \(6j+1\) it asks \(k\le2j-1\), or \(k=2j\) and
+\(A(u)=1\). To count these last \(u\), we follow \(A(u)\) syllable by syllable. One syllable \(\zeta_e^{\pm1}\) more
+multiplies \(A(u)\) on the right by \(\tau_{e'}\) with \(e'=s_u^{-1}(e)\), and two such \(e'\) in a row are equal
+exactly when the two \(e\) are. So \(A(u)=1\) says that a row of \(2j\) transpositions, each unlike the one before, has
+the product \(1\). Such a product is the rotation by a sum of \(j\) free signs, so there are \(2^{2j-1}+(-1)^j2^j\)
+rows, and with the signs of the syllables \(\frac12 16^j+(-8)^j\) words \(u\). (The table and the counts are also
+computed, \texttt{levels.py}, and (3) and (4) on balls, \texttt{endballs.py}.)
+
+Modulo \(L\), let \(p\) and \(q\) be strings with the images \(h\) and \(h^{-1}\). Then \(a\mapsto p\,a^r\,q\) is a
+level of odd load length for \(r=1\), \(3\), \(5\), and it reduces to \(\inn h\), \(\inn h\bar s_3\), \(\inn h\varphi\).
+The constant at \(w\) comes from the constant level at a string with the image \(w\), whose length is \(\lambda(w)\)
+modulo six, and from no other level, since no level that is not constant becomes so modulo \(L\). In \(H\), \((xxz)^2\)
+is \(\zeta_x\zeta_z^{-1}\zeta_y\zeta_z^{-1}\), which is cyclically reduced, so \(xxz\) has infinite order modulo \(L\),
+while \(x\) has order six, and \(\mu\) is no endomorphism.
+
+(6) \(P\) and \(Q\) are dihedral of order twelve, with
 centres \(\langle\varphi\rangle\) and \(\langle\tau\rangle\). An isomorphism \(P\to Q\) that carries \(t\) to \(c\) and
 exchanges \(\tau\) and \(\varphi\), together with its inverse, defines \(\Sigma\) on \(P*_VQ\). It exchanges the two kinds
 of vertices of the tree, so it is not inner, and it does not keep \(G_0\), since \(G_0\cap\Sigma(G_0)=G_0^+\).
@@ -67,28 +143,41 @@ of vertices of the tree, so it is not inner, and it does not keep \(G_0\), since
 \end{proof}
 
 For \(k\ge1\), let \(\mathrm{Q}_{2k}\) be the monoid with the relations \(b\,a^k=a^k\,\tau_a(b)\) and with \(a^{2k}\)
-shared by the letters; at \(k=3\) it is \(\mathrm{Q}_6\). At odd \(k\) it is the \(M_k\) of \cref{thm:quandlemonoids} at
-the three letters, and (2) to (5) of that metatheorem give its normal form, its cancellation and its power maps. Modulo
-\(a^{2k}\), its group is \(S_3*_{\Z_2}\langle t\mid t^{2k}\rangle\), with \(\tau_x=t^k\) (by \(\tau_a\mapsto a^k\),
-\(t\mapsto x\), and back by \(x\mapsto t\), \(y\mapsto\tau_zt\tau_z\), \(z\mapsto\tau_yt\tau_y\)). So \(k\) TriStars meet
-at each host of its tree (a metatheorem). At \(k=3\), consider the host of a letter \(q\) and the levels
-\(q^j(x^3,y^3,z^3)\,q^{6-j}\) of residue \(3\), \(j=0,2,4\). They hold the six clauses in front of every word, \(q^2\)
-carries each of them to the next and comes back after three steps, and a load congruent across two of them is congruent
-across all three.
+shared by the letters; at \(k=3\) it is \(\mathrm{Q}_6\). At odd \(k\) it is the monoid of the table of one TriStar in
+\cref{thm:quandlemonoids}, whose (5) and (6) give its power maps, its normal strings and its cancellation. The normal
+strings and the cancellation are the same at even \(k\), by \cref{thm:clauses}(1), where \(W\) is \(S_3\) beside the
+number of the \(k\)-th powers. Modulo \(a^{2k}\), its group is
+\(S_3*_{\Z_2}\langle t\mid t^{2k}\rangle\), with \(\tau_x=t^k\) (by \(\tau_a\mapsto a^k\), \(t\mapsto x\), and back by
+\(x\mapsto t\), \(y\mapsto\tau_zt\tau_z\), \(z\mapsto\tau_yt\tau_y\)). So \(k\) TriStars meet at each host of its tree
+(a metatheorem).
 
-\begin{remark}[why the prime three]\label{rem:three}
-Let \(G_0=(\Z_3*\Z_3*\Z_3)\rtimes S_3\) be the group of \(\mathrm{Q}_6\) modulo \(L\) (\cref{lem:roots}), and let \(F_4\)
-be the kernel of its map onto \(\Z_3\times S_3\). It is normal of index \(18\). It has no element of finite order other
-than \(1\), since each finite subgroup of \(G_0\) is conjugate into \(S_3\) or \(\Z_6\), so it is free \cite{Serre1980}, of rank
-\(1-18\,\chi(G_0)=4\), where \(\chi(G_0)=\tfrac16+\tfrac16-\tfrac12=-\tfrac16\) for the amalgam \(S_3*_{\Z_2}\Z_6\). A
-\emph{layer} is \(F_4/N\) with \(N\le F_4\) normal in \(G_0\); it is \emph{abelian} when \([F_4,F_4]\le N\), and its
-\emph{quotient} is \(G_0/N\). Beside the length, the quotient holds the prelude. On an abelian layer a turn satisfies
-\(1+\rho+\rho^2=0\), so \((\rho-1)^2=-3\rho\). The three is thus \(\Phi_3(1)=1+1+1\), the rotation of the three legs read
-at its fixed point. For \(n\ge5\) prime to six, let \(\Theta_n\) be \(G_0\) modulo \((xyz)^{2n}\), a model of the prelude beside the length
-(\cref{lem:thetan}). Its layer is infinite, with \((xyz)^2\) of order \(n\).
+At every \(k\ge2\) the proofs of \cref{thm:autend}(3,4) hold with \(k\) in place of three. Modulo \(a^{2k}\), every
+endomorphism of the group of \(\mathrm{Q}_{2k}\) is a constant or one \(\inn hs_m\), with \(m\) odd modulo \(2k\), so the
+outer automorphisms are the units modulo \(2k\). In the group itself \(m\) is any odd integer, and only \(m=\pm1\) gives
+an automorphism. So three is the one odd exponent above one at which every automorphism modulo \(a^{2k}\) comes from one of the group.
+
+\begin{remark}[the prime three]\label{rem:three} Let
+\(G_0=(\Z_3*\Z_3*\Z_3)\rtimes S_3\) be the group of \(\mathrm{Q}_6\) modulo \(L\) (\cref{lem:roots}), and let \(F_4\) be
+the kernel of its map onto \(\Z_3\times S_3\). It is normal of index \(18\). It has no element of finite order other
+than \(1\), since each finite subgroup of \(G_0\) is conjugate into \(S_3\) or \(\Z_6\), so it is free \cite{Serre1980},
+of rank \(1-18\,\chi(G_0)=4\), where \(\chi(G_0)=\tfrac16+\tfrac16-\tfrac12=-\tfrac16\) for the amalgam
+\(S_3*_{\Z_2}\Z_6\). A \emph{layer} is \(F_4/N\) with \(N\le F_4\) normal in \(G_0\); it is \emph{abelian} when
+\([F_4,F_4]\le N\), and its \emph{quotient} is \(G_0/N\). Beside the length, the quotient holds the prelude. On an
+abelian layer the conjugation \(\rho\) by a turn satisfies \(1+\rho+\rho^2=0\), so \((\rho-1)^2=-3\rho\). In an infinite layer
+\((xyz)^2\) can have any order \(n\ge2\) (\cref{lem:thetan}(2)).
+
+Three facts single out the exponent three among the odd \(k\), at the three letters. The scale maps form \((k-1)/2\) dual pairs, so one
+pair at \(k=3\) alone (\cref{thm:quandlemonoids}(5)). The turn has order three and the step has order \(k\), so the swap
+\(\Sigma\), which exchanges them (\cref{thm:autend}(6)), exists at \(k=3\) alone; at another odd \(k\) it leads to another
+table. In general it exists where the exponent equals the number of the letters (\cref{prop:coxtables}(2)). And at an odd \(k\) that three does
+not divide, a quotient can lose the colours with no perfect image, unlike at \(k=3\) (\cref{thm:anyset}(3)). For
+instance, on the ring \(\mathbb F_3[q]/(1+q+\dots+q^{k-1})\) the three maps \(v\mapsto p-q\,(v-p)\), \(p=0,1,-1\), are
+different and hold the six clauses with \(a^k\), and their group is solvable. A map of it onto \(S_3\) that gives the
+colours would send each \(a^2\) to \(1\), and with it every translation, since \(q^2-1\) is invertible in the ring. But
+\(a^kb^k\) is a translation, and its colour is not \(1\).
 \end{remark}
 
-\subsubsection*{The exponent three, through the diagonal}\label{sec:core-exponent}
+\subsubsection*{The diagonal}\label{sec:core-exponent}
 
 \begin{definition}[the diagonal and its iterates]\label{def:apex}
 The \emph{diagonal} at a letter \(a\) is \(\tri{a}{a}{a}\). The \emph{iterated diagonals} of \(a\) are the written words
@@ -106,7 +195,8 @@ The \emph{diagonal} at a letter \(a\) is \(\tri{a}{a}{a}\). The \emph{iterated d
   (reading backwards and exchanging the two other letters), and their product.
 \item The cube clause is the twisted commutation at \(J_1\), \(\tri{b}{J_1}{w}\tie\tri{J_1}{\tau_a(b)}{w}\)
   (\cref{prop:star}). At \(J_2\) it is \(\tri{\tri{b}{b}{b}}{J_2}{w}\tie\tri{J_2}{\tri{c}{c}{c}}{w}\), with
-  \(c=\tau_a(b)\), and it holds with no cancellation, by two parts of (S2) (\cref{lem:general}).
+  \(c=\tau_a(b)\), and it follows from the clauses in front of every word with no further cancellation, by (S2) and (S3)
+  of \cref{lem:general}.
 \end{enumerate}
 \end{metatheorem}
 
@@ -115,17 +205,13 @@ The \emph{diagonal} at a letter \(a\) is \(\tri{a}{a}{a}\). The \emph{iterated d
 model of the lengths holds the rules (\cref{rem:count}), congruent words have equal lengths there, and \(3^n\) is not
 \(5\) or \(7\). (2) The twist \(\tau_a\) fixes \(a\) and no other letter. So it fixes \(\tri{u}{c}{w}\), with \(u\),
 \(c\), \(w\) letters, letter by letter exactly when \(u=c=w=a\). And \(\tri{a}{a}{a}\) is fixed by the four maps, of which
-\(\tau_a\) is one. (3) The first congruence is \cref{prop:star}. For the second, the clauses \(b\,J_1\tie J_1\,c\) and
-\(c\,J_1\tie J_1\,b\) are the hypotheses of the last part of (S2) at the words \(X=J_1\), \(Y=b\), \(Z=c\), and that part
-gives \(b\,J_2\tie J_2\,c\). The third part of (S2), by which \(a\,W\tie W\,b\) gives \(\tri{a}{a}{a}\,W\tie
-W\,\tri{b}{b}{b}\), read at \(W=J_2\) with \(b\), \(c\) in place of \(a\), \(b\), gives the rest.
+\(\tau_a\) is one. (3) The first congruence is \cref{prop:star}. For the second, \(J_1\) carries \(b\) to \(c\) and
+\(c\) to \(b\), by the clauses. So \(J_2=\tri{J_1}{J_1}{J_1}\) carries \(c\) to \(b\), by (S2), and then
+\(\tri{c}{c}{c}\) to \(\tri{b}{b}{b}\), by (S3).
 \end{proof}
 
-So the exponent of the cube clause is the arity of the operation: the diagonal is one application of the operation to
-three copies of a letter. The laws \(\mathrm{Q}_{2k}\) at \(k=1\), \(5\), \(7\), \(9\) (\cref{sec:kthree}) keep the form,
-the nesting and the cancellations, so it is the diagonal that excludes them. What stays an assumption is the twisted
-commutation: plain strings, with the operation read as concatenation, hold every rule except the cube clauses. At the
-cubes, the clause holds with the diagonals \(\tri{a}{a}{a}\) in place of the letters, as in \cref{prop:apex}(3). The
-\emph{fold}, \(\tri{b}{a}{w}\tie\tri{a}{\tau_a(b)}{w}\), is the image of the cube clause under the map that sends the
-diagonal to the letter. Read along \(a\mapsto\tri{a}{a}{a}\), it is three cube clauses on strings. At the letters it fails in \(\mathrm{Q}_6\), as the fold of the twin does in its monoid. At each word \(w\), the fold is
-a shadow (\cref{def:shadow}).
+So the exponent of the cube clause is the arity of the operation. The laws of \(\mathrm{Q}_{2k}\) at \(k=1\), \(5\),
+\(7\), \(9\) keep the core, so it is the diagonal that excludes them. What stays an assumption is the twisted commutation:
+plain strings, with the operation read as concatenation, hold every law except the cube clauses. The quandle relation
+\(\tri{b}{a}{w}\tie\tri{a}{\tau_a(b)}{w}\) is the image of the cube clause under the map that sends the diagonal to the
+letter, and its two sides are a shadow (\cref{def:shadow}).

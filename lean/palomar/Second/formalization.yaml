@@ -1,0 +1,440 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A self-similar ternary kernel: the turns, the odd powers and the cubes, derived from the twelve laws"
+  description: >-
+    Let X be an involutory quandle, a set with an involution t_a for each
+    element a such that t_a(a) = a and t_{t_a(b)} = t_a t_b t_a; the reflections
+    of a Coxeter group are one. For k odd let M_k(X) = <X | b a^k = a^k t_a(b),
+    a^(2k) = b^(2k)>+. The first relations are those of the k-th associated
+    group of X, from which the generalized knot groups of Wada and Kelly come;
+    at k = 1 they present the structure monoid of X. The article asks what a
+    positive Horn theory derives from all the relations of M_k(X): one ternary
+    operation, associative and cancellative, with no unit, inverse, negation or
+    induction. For the transpositions x, y, z of S_3 and k = 3 its axioms are
+    twelve laws, the equality of the sixth powers being derived, and M_3({x, y,
+    z}) is called Q_6.
+
+    The formalization has two parts. lean/ holds derivations alone. Each theorem
+    there is stated over a variable sort of words, a variable ternary operation,
+    three letters that are words and a variable relation, with the rules it uses
+    as hypotheses, so it holds at every relation that holds them; no type is
+    declared and no library or axiom is used. A theorem whose hypotheses are
+    rules alone derives a congruence; one that also takes congruences as
+    premises is a derived rule. meta/ holds metatheorems, with inductive types,
+    induction and Lean's core library; no file of lean/ imports it.
+
+    Formalized in lean/: the twelve laws and the rules they give, among them
+    that the six laws that name no letter and any three clauses that are not
+    those of a rotation give the other three; the general rules over any ternary
+    operation and their corollaries at the letters; the clauses at the cubes and
+    at the fifth powers, and at each odd power of the generators up to the 21st,
+    the self-similarity of the title; the relations of the dual braid monoid at
+    xxz, yyx, zzy; for each of the 240 premises of length three that make two
+    letters congruent, its derivation, a collapse rule; and the other
+    derivations that the article's appendix on the formalization gives as
+    compiled, each at the words it names.
+
+    This entry, the second of three of the derivations, states the turns x^3 y^3
+    ~ y^3 z^3 ~ z^3 x^3 and their products; the square of a word of three
+    generators other than a cube, written with such turns; the relations at the
+    odd powers from the eleventh to the 21st; how the cubes, the fifth powers
+    and their images under a -> a^3 stand to a turn; and the relation b a^3 =
+    a^3 t_a(b) with the cube of a, or the cube of that cube, as one word.
+
+    Proved in the article: its metatheorems, statements about what the rules
+    derive, proved by ordinary mathematics. Part of them is formalized in meta/,
+    as the article's appendix on the formalization says; the others stay on
+    paper. (1) For every finite X and every odd k from three on, and in meta/
+    for every X and every odd k, two terms are derived congruent exactly when
+    their strings have one length and one image in the semidirect product H x|
+    G, where H is the free product of cyclic groups of order k, one for each
+    element of X, and G = <t_a | t_a^2 = 1, t_a t_b t_a = t_{t_a(b)}>. The
+    twelve laws derive exactly the equalities of Q_6, a cancellative monoid, and
+    with finitely many premises those of a quotient of its group. The dual braid
+    monoid of three strands embeds in Q_6 by x -> xxz, y -> yyx, z -> zzy. (2)
+    The group of Q_6 modulo its central sixth power is the amalgam of S_3 and
+    Z/6 over Z/2. Up to conjugation its endomorphisms are the identity, the
+    cube, the fifth power and the maps constant on the generators. Where some
+    t_a is not the identity, the maps a -> a^m that keep the relations of M_k(X)
+    are the odd powers and the multiples of 2k. Below 2k the odd ones other than
+    k form (k-1)/2 pairs m, 2k - m, so one pair at k = 3 alone. (3) Let u, v be
+    strings of one length whose images in S_3 differ. A group in which the six
+    relations of x, y, z and u = v hold with the generators distinct is not
+    residually solvable. At length three the premise u ~ v makes generators
+    congruent at 240 of the 243 such unordered pairs, and models keep them apart
+    at the other three. A premise read backwards need not follow, and the
+    Coxeter relations of the trees A_4 and D_4 can be imposed with the
+    generators distinct. The article also proves that the amalgam determines its
+    Bass-Serre tree, whose vertices are its maximal finite subgroups, decides
+    the count of (3) at length five at all but 15 of the 14,283 pairs, and shows
+    that A_1 to A_4 and D_4 are the only trees whose Coxeter relations hold, on
+    reflections laid out along the tree, with the generators distinct. (4) A
+    written congruence added to the laws gives a quotient of the amalgam of (2).
+    The article reads a table of such quotients on one element of the amalgam,
+    and shows that every infinite proper quotient of the amalgam has one end.
+
+    What is known: quandles, their structure monoids and associated groups, dual
+    braid monoids and amalgams are standard, and so are the methods. The group
+    of M_k(X) is the k-th associated group (Lin and Nelson) with all 2k-th
+    powers made equal, and that of Q_6 is itself the third associated group of
+    the dihedral quandle of order three. The article claims neither Q_6 nor the
+    twelve laws as new. A search of the literature found no source for the
+    monoids M_k(X) at k > 1, for the complete Horn theory, for the embedding in
+    (1) or for the statement on residual solvability in (3); whether they are
+    new is not established. The results are for readers of structure monoids of
+    quandles and of set-theoretic solutions of the Yang-Baxter equation, of
+    generalized knot groups, and of dual braid monoids.
+  authors:
+    - "Agostino Russo"
+  # The repository root licence, LICENSE.
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Agostino Russo"
+
+classification:
+  arxiv: ["math.GR", "math.RA", "cs.LO"]
+  msc2020: ["20M05", "20N10", "20N15", "20F36", "20F05", "57K10", "68V20"]
+
+sources:
+  - title: "A self-similar ternary kernel: the laws of three letters under one ternary product"
+    authors:
+      - "Agostino Russo"
+    type: "paper"
+    id: "doi:10.5281/zenodo.25063756"
+    location: "https://doi.org/10.5281/zenodo.25063756"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      The article that this repository formalizes, in the version of its source
+      in latex/, whose numbering the notes follow; the identifier is that of all
+      its versions. Its related work says which facts are classical, and that it
+      claims neither the monoid Q_6 nor the twelve laws as new.
+  - title: "A classifying invariant of knots, the knot quandle"
+    authors:
+      - "David Joyce"
+    type: "paper"
+    id: "doi:10.1016/0022-4049(82)90077-9"
+    location: "https://doi.org/10.1016/0022-4049(82)90077-9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Quandles, involutory quandles and their groups."
+  - title: "Homology of left non-degenerate set-theoretic solutions to the Yang-Baxter equation"
+    authors:
+      - "Victoria Lebed"
+      - "Leandro Vendramin"
+    type: "paper"
+    id: "arXiv:1509.07067"
+    location: "https://arxiv.org/abs/1509.07067"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The structure monoid of a set-theoretic solution of the Yang-Baxter equation, that of a quandle among them, whose relations the clauses state with the acting generator raised to an odd power."
+  - title: "On generalized knot groups"
+    authors:
+      - "Xiao-Song Lin"
+      - "Sam Nelson"
+    type: "paper"
+    id: "arXiv:math/0407050"
+    location: "https://arxiv.org/abs/math/0407050"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The n-th associated group of a quandle, with the generalized knot groups that Wada and Kelly introduced; for an involutory quandle and n = k its relations are b a^k = a^k t_a(b)."
+  - title: "The adjoint group of a Coxeter quandle"
+    authors:
+      - "Toshiyuki Akita"
+    type: "paper"
+    id: "arXiv:1702.07104"
+    location: "https://arxiv.org/abs/1702.07104"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The associated group of the quandle of reflections of a Coxeter group, there called its adjoint group, is a central extension of the Coxeter group; adding that all squares are equal gives the group of M_1(X)."
+  - title: "A new approach to the word and conjugacy problems in the braid groups"
+    authors:
+      - "Joan S. Birman"
+      - "Ki Hyoung Ko"
+      - "Sang Jin Lee"
+    type: "paper"
+    id: "doi:10.1006/aima.1998.1761"
+    location: "https://doi.org/10.1006/aima.1998.1761"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The dual braid monoid B_3^* of three strands, the monoid of its band
+      generators, and its presentation. The theorems of the merge, which state
+      its relations at the words xxz, yyx, zzy, are in the first entry of the
+      derivations, palomar/, and in none of this one.
+  - title: "The dual braid monoid"
+    authors:
+      - "David Bessis"
+    type: "paper"
+    id: "doi:10.1016/j.ansens.2003.01.001"
+    location: "https://doi.org/10.1016/j.ansens.2003.01.001"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The dual braid monoid of a finite Coxeter group; in type A it is the monoid of Birman, Ko and Lee."
+  - title: "Untersuchungen ueber einen verallgemeinerten Gruppenbegriff"
+    authors:
+      - "Wilhelm Doernte"
+    type: "paper"
+    id: "doi:10.1007/BF01180515"
+    location: "https://doi.org/10.1007/BF01180515"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Ternary associativity, which the prelude keeps at every word."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Comparator configuration palomar/Second/comparator.json selects the
+    theorems listed below, all in the namespace TernaryKernel of
+    palomar/Second/Challenge.lean. It is the second of the three Palomar entries
+    of lean/, which Palomar's cap of 1,000 lines on a Challenge file keeps
+    apart: the first is palomar/comparator.json, with the metadata
+    formalization.yaml, and the third palomar/Third/comparator.json, with
+    palomar/Third/formalization.yaml. Each theorem is a derivation of the
+    library, stated as the library states it, at a variable sort of words, a
+    variable ternary operation, three letters that are words and a variable
+    relation, with the laws it takes as hypotheses, and proved in
+    palomar/Second/Solution.lean by that theorem of the library; the Challenge
+    defines nothing and declares no type, and no proof uses an axiom. They
+    formalize, by family: the turns at the letters, with the loops of turns at a
+    host and the turns followed by their reverses (Corollary 3.4, Spine.Centre
+    and Loops); the clauses at the odd powers from the eleventh to the 21st
+    (Derived rule 3.7 and Metatheorem C.2(4), LinearLevels); the cubes against
+    the turn (Proposition 5.5, CubeTurns); and the cube clause at two depths, at
+    a frame and at the letters, and at the second cube (Derived rule 5.12 and
+    Metatheorem 5.11(3), Star).
+
+    Every theorem of the library is a derivation from the rules it names, in the
+    folders ternary/, prelude/, lemmas/, native/, restated/ and results/ of
+    lean/; each file says at its head what it proves. A theorem whose binders
+    are the rules alone derives a congruence, a chain; one with a congruence
+    among its binders is a derived rule, and a collapse rule where it concludes
+    a congruence of two letters from congruences of other words. The checks of
+    lean/check.sh, its audits and its whitelist, are programs of Lean that
+    import Lean and are not part of the library, and the Palomar entry is not
+    part of it either.
+
+    The metatheorems of the article, statements about what the rules derive, are
+    proved there by ordinary mathematics. Part of them is compiled in meta/, a
+    Lake project of its own whose files use inductive types, induction and
+    Lean's core library, with no axiom; it has two Palomar entries of its own,
+    in meta/palomar/. The others are not formalized: they are read in the
+    article, and counts and finite models are computed in Python (tests/).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "TernaryKernel.Spine.Centre.turn2_c"
+    - declaration: "TernaryKernel.Spine.Centre.turn_TB"
+    - declaration: "TernaryKernel.Spine.Centre.turn_cycle_mirror"
+    - declaration: "TernaryKernel.Spine.Centre.turn1_c"
+    - declaration: "TernaryKernel.Spine.Centre.turn_TF"
+    - declaration: "TernaryKernel.Spine.Centre.turn1_a"
+    - declaration: "TernaryKernel.Spine.Centre.turn_FB"
+    - declaration: "TernaryKernel.Spine.Centre.turn1_b"
+    - declaration: "TernaryKernel.Spine.Centre.turn_BT"
+    - declaration: "TernaryKernel.Spine.Centre.turn2_b"
+    - declaration: "TernaryKernel.Spine.Centre.turn_FT"
+    - declaration: "TernaryKernel.Spine.Centre.cube1"
+    - declaration: "TernaryKernel.Spine.Centre.turn_BF"
+    - declaration: "TernaryKernel.Spine.Centre.turn2_a"
+    - declaration: "TernaryKernel.Spine.Centre.prod12"
+    - declaration: "TernaryKernel.Spine.Centre.lapB"
+    - declaration: "TernaryKernel.Spine.Centre.square1"
+    - declaration: "TernaryKernel.Spine.Centre.turn_cycle"
+    - declaration: "TernaryKernel.Spine.Centre.lapF"
+    - declaration: "TernaryKernel.Loops.back_F2"
+    - declaration: "TernaryKernel.Loops.back_B1"
+    - declaration: "TernaryKernel.Loops.lap_F"
+    - declaration: "TernaryKernel.Loops.square_BBT"
+    - declaration: "TernaryKernel.Loops.back_B2"
+    - declaration: "TernaryKernel.Loops.square_TTB"
+    - declaration: "TernaryKernel.Loops.back_F0"
+    - declaration: "TernaryKernel.Loops.square_FTF"
+    - declaration: "TernaryKernel.Loops.hexagon_BTF"
+    - declaration: "TernaryKernel.Loops.back_T2"
+    - declaration: "TernaryKernel.Loops.square_FBB"
+    - declaration: "TernaryKernel.Loops.square_BTB"
+    - declaration: "TernaryKernel.Loops.back_B0"
+    - declaration: "TernaryKernel.Loops.hexagon_BFT"
+    - declaration: "TernaryKernel.Loops.square_BFB"
+    - declaration: "TernaryKernel.Loops.square_TFT"
+    - declaration: "TernaryKernel.Loops.square_FFT"
+    - declaration: "TernaryKernel.Loops.square_TBB"
+    - declaration: "TernaryKernel.Loops.square_BTT"
+    - declaration: "TernaryKernel.Loops.square_BBF"
+    - declaration: "TernaryKernel.Loops.lap_B"
+    - declaration: "TernaryKernel.Loops.back_F1"
+    - declaration: "TernaryKernel.Loops.hexagon_FTB"
+    - declaration: "TernaryKernel.Loops.square_FBF"
+    - declaration: "TernaryKernel.Loops.hexagon_FBT"
+    - declaration: "TernaryKernel.Loops.square_FTT"
+    - declaration: "TernaryKernel.Loops.square_TTF"
+    - declaration: "TernaryKernel.Loops.back_T1"
+    - declaration: "TernaryKernel.Loops.hexagon_TFB"
+    - declaration: "TernaryKernel.Loops.square_FFB"
+    - declaration: "TernaryKernel.Loops.square_BFF"
+    - declaration: "TernaryKernel.Loops.back_T0"
+    - declaration: "TernaryKernel.Loops.square_TFF"
+    - declaration: "TernaryKernel.Loops.square_TBT"
+    - declaration: "TernaryKernel.Loops.turn_FB"
+    - declaration: "TernaryKernel.Loops.hexagon_TBF"
+    - declaration: "TernaryKernel.Loops.turn_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl11_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl13_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl15_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl17_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl19_TF"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_BF"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_BT"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_FB"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_FT"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_TB"
+    - declaration: "TernaryKernel.LinearLevels.lvl21_TF"
+    - declaration: "TernaryKernel.CubeTurns.sc55_TB"
+    - declaration: "TernaryKernel.CubeTurns.revd_BFT"
+    - declaration: "TernaryKernel.CubeTurns.sc35_TB"
+    - declaration: "TernaryKernel.CubeTurns.revd_TBF"
+    - declaration: "TernaryKernel.CubeTurns.revd_FBT"
+    - declaration: "TernaryKernel.CubeTurns.comm_FT_F"
+    - declaration: "TernaryKernel.CubeTurns.comm_FB_F"
+    - declaration: "TernaryKernel.CubeTurns.sc55_FT"
+    - declaration: "TernaryKernel.CubeTurns.revd_FTB"
+    - declaration: "TernaryKernel.CubeTurns.keep_BT"
+    - declaration: "TernaryKernel.CubeTurns.comm_BT_B"
+    - declaration: "TernaryKernel.CubeTurns.comm_BF_F"
+    - declaration: "TernaryKernel.CubeTurns.rev_BFT"
+    - declaration: "TernaryKernel.CubeTurns.revd_TFB"
+    - declaration: "TernaryKernel.CubeTurns.comm_FB_B"
+    - declaration: "TernaryKernel.CubeTurns.revd_BTF"
+    - declaration: "TernaryKernel.CubeTurns.sc55_BT"
+    - declaration: "TernaryKernel.CubeTurns.comm_TF_B"
+    - declaration: "TernaryKernel.CubeTurns.comm_TB_B"
+    - declaration: "TernaryKernel.CubeTurns.keep_BF"
+    - declaration: "TernaryKernel.CubeTurns.comm_BT_F"
+    - declaration: "TernaryKernel.CubeTurns.comm_BT_T"
+    - declaration: "TernaryKernel.CubeTurns.rev_TFB"
+    - declaration: "TernaryKernel.CubeTurns.keep_FB"
+    - declaration: "TernaryKernel.CubeTurns.comm_FT_T"
+    - declaration: "TernaryKernel.CubeTurns.comm_TB_T"
+    - declaration: "TernaryKernel.CubeTurns.sc55_TF"
+    - declaration: "TernaryKernel.CubeTurns.sc35_FB"
+    - declaration: "TernaryKernel.CubeTurns.rev_BTF"
+    - declaration: "TernaryKernel.CubeTurns.rev_FBT"
+    - declaration: "TernaryKernel.CubeTurns.sc35_BF"
+    - declaration: "TernaryKernel.CubeTurns.sc55_BF"
+    - declaration: "TernaryKernel.CubeTurns.comm_FB_T"
+    - declaration: "TernaryKernel.CubeTurns.comm_FT_B"
+    - declaration: "TernaryKernel.CubeTurns.rev_TBF"
+    - declaration: "TernaryKernel.CubeTurns.keep_TF"
+    - declaration: "TernaryKernel.CubeTurns.comm_TB_F"
+    - declaration: "TernaryKernel.CubeTurns.keep_FT"
+    - declaration: "TernaryKernel.CubeTurns.keep_TB"
+    - declaration: "TernaryKernel.CubeTurns.comm_BF_B"
+    - declaration: "TernaryKernel.CubeTurns.comm_TF_T"
+    - declaration: "TernaryKernel.CubeTurns.sc55_FB"
+    - declaration: "TernaryKernel.CubeTurns.rev_FTB"
+    - declaration: "TernaryKernel.CubeTurns.comm_TF_F"
+    - declaration: "TernaryKernel.CubeTurns.sc35_BT"
+    - declaration: "TernaryKernel.CubeTurns.comm_BF_T"
+    - declaration: "TernaryKernel.CubeTurns.sc35_FT"
+    - declaration: "TernaryKernel.CubeTurns.sc35_TF"
+    - declaration: "TernaryKernel.Star.star_frame"
+    - declaration: "TernaryKernel.Star.star_BTF"
+    - declaration: "TernaryKernel.Star.star2_FTB"
+    - declaration: "TernaryKernel.Star.star2_FBT"
+    - declaration: "TernaryKernel.Star.star2_BFT"
+    - declaration: "TernaryKernel.Star.star2_BTF"
+    - declaration: "TernaryKernel.Star.star2_TFB"
+    - declaration: "TernaryKernel.Star.star2_TBF"
+    - declaration: "TernaryKernel.Star.star_FTB"
+    - declaration: "TernaryKernel.Star.star_BFT"
+    - declaration: "TernaryKernel.Star.star_TFB"
+    - declaration: "TernaryKernel.Star.star_TBF"
+    - declaration: "TernaryKernel.Star.star_FBT"
+automation:
+  methods:
+    - method: "agent"
+  spend_usd: "not tracked"
+  notes: >-
+    The author set the questions, definitions and proof architecture of the
+    programme. AI agents (Claude Code with Anthropic's Claude models) worked
+    under this direction: they wrote the derivations and the Lean sources, ran
+    the computations, and proposed and proved intermediate lemmas. Every
+    formalized statement is checked by Lean's kernel with no axiom.
+
+fidelity:
+  divergences: >-
+    The congruences stated are those of the article, and what the article states
+    at every number is stated at written members alone. Some statements differ
+    from the item they are listed under or give less. In the loops of Corollary
+    3.4 each V_i is the string b^k a^3 b^(3-k), k = 0, 1 or 2, which is the
+    article's g a^3 b^3 s_5(g read backwards) up to a power of L = x^6. The
+    theorems Loops.back_* are not in Corollary 3.4. Of Derived rule 3.7 the
+    entry states item (1) alone, at the letters, at m = 11, 13, ..., 21 and in
+    front of every word.
+
+    The article states a derived congruence at the three constants, modulo the
+    twelve laws of the prelude. The library states it at a variable sort of
+    words, a variable operation and three letters that are words, at a relation
+    K that is a variable, with the laws it takes as hypotheses over K, so it
+    holds at every relation that holds them; most files take the eleven-law
+    form, which gives the same congruences (Definition 2.4). The letters are x,
+    y, z in the article and T, F, B in the library; in the files of the cube law
+    (ternary/) a frame of three words x, y, z and a relation R take their place.
+    A string of the article in front of a word w is the term nested to the
+    right, x x x y w = [x x [x y w]], and one behind w the term nested to the
+    left. The cube of a letter a is [a a a], its fifth power [a a [a a a]]. A
+    statement of the article at every word is stated at a word variable, and a
+    family indexed by a number at each member that a file names, one theorem
+    each. The monoids, groups and models of the article are not stated in lean/.
+    In meta/ they are: a word is an inductive type, a monoid or a group is
+    equality on strings by an inductive relation, "the rules derive" is truth at
+    every relation that holds the rules, and a model is named by its values.
+    There the laws are read in an eleven-law form that is proved to hold of the
+    same relations as the twelve, and a general involutory quandle and a general
+    odd exponent are variables.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    No human referee has reviewed this formalization or this file. AI agents
+    (Anthropic's Claude models) that had not written them compared the
+    statements selected here, with the definitions they use, with the article,
+    and read this file; they did not referee the proofs, which rest on Lean's
+    kernel. The mechanical checks are separate from that reading: lean/check.sh
+    builds every file of lean/, checks that no theorem depends on an axiom, that
+    no file declares an inductive type, a structure, a class or an axiom or
+    imports Lean's library, and that every theorem concludes a congruence;
+    meta/check.py builds every file of meta/ and checks that no constant depends
+    on an axiom. Each pins the statements it reads.

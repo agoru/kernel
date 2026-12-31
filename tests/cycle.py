@@ -12,7 +12,8 @@ x -> y -> z -> x, realized by the turn x^3 z^3 (and by x^3 y^3 in the other sens
     and that of Q6, at every pair of words of one length to 5 letters.
  Y3 The full cycle: s_(m+6)(w) = s_m(w) L^|w| at m = 1, 3, 5 and every word to 4 letters.
  Y4 The shadows, pairs of classes of Q6 tied by s_3 and apart: 108 at the length 3 and 7,038 at the length 5; among
-    them (xx, yy) (by the length 2 of their own), the six folds (b a, a tau_a(b)) and the braid relation (xyx, yxy).
+    them (xx, yy) (by the length 2 of their own), the six quandle relations (b a, a tau_a(b)) and the braid relation
+    (xyx, yxy).
  Y5 The half twists, R = x^3 y^3, R' = x^3 z^3: (a^3 L^j)^2 = L^(2j+1) and
     (R L^j)^3 = (R' L^j)^3 = L^(3j+3) at j = 0 to 4; at n = 1, 3, 5, 7, a^(9n) = a^3 L^((3n-1)/2) and
     s_n(R) = R L^(n-1); d = x^3 y^3 x^3 = z^9; R a^9 = r(a)^9 R at each letter; R x^3 = z^9, R y^3 = x^9,
@@ -146,7 +147,7 @@ print('classes', k3, k5, 'shadows', c3, c5)
 check('Y4 108 shadows at the length 3 and 7,038 at 5', (k3, k5, c3, c5) == (27, 207, 108, 7038))
 ex = [('xx', 'yy'), ('xyx', 'yxy')] + [(b + a, a + LET[tau(LET.index(a))[LET.index(b)]]) for a in LET for b in LET
                                        if b != a]
-check('Y4 (xx, yy), the six folds and (xyx, yxy) are shadows',
+check('Y4 (xx, yy), the six quandle relations and (xyx, yxy) are shadows',
       len(ex) == 8 and all(val(u) != val(v) and val(s(3, u)) == val(s(3, v)) for u, v in ex))
 
 
@@ -382,3 +383,4 @@ check('Y8 the graphs of the tetrahedron and of the dodecahedron are cubic and no
       all(all(len(n) == 3 for n in G.values()) and not _bip(G) for G in (K4, DODECA)))
 
 print('ALL', OK)
+sys.exit(0 if OK else 1)

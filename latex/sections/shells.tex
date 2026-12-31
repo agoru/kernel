@@ -1,0 +1,711 @@
+\noindent\emph{Terms of the earlier parts that Part~III uses.} \(G_0=S_3*_{\Z_2}\Z_6\) is the group of \(\mathrm{Q}_6\)
+modulo the central element \(L=x^6\), and \(g_w\) is the image of a string \(w\) in it. On its Bass--Serre tree \(T\), a
+\emph{TriStar} is a vertex whose stabilizer is a conjugate of \(S_3\), a \emph{host} a vertex whose stabilizer is a
+conjugate of \(\langle g_x\rangle\cong\Z_6\), and a \emph{leg} an edge. Below, a \emph{quotient graph} is a graph
+\(T/\Gamma\) with \(\Gamma\le G_0\). The \emph{turn} of a TriStar and the \emph{step} of a host are the rotations of its
+three legs. A \emph{reflection} is a conjugate of \(g_x^3\), and the \emph{label} of two reflections is the order of
+their product, as in a Coxeter graph. \(G_0[m]\) is the largest quotient of \(G_0\) in which the label of \(g_y^3\) and
+\(g_x^2g_y^3g_x^{-2}\) divides \(m\). The \emph{colour} of a leg is a letter, its image under \(G_0\to S_3\), and its
+\emph{phase} is its length modulo three. The \emph{heap} reads a word as its length and its product in \(S_3\), where
+the letters are the transpositions; its quotient graph \(K_{3,3}\) has one leg for each colour and phase.
+
+\section{Shells, and the closings that give them}\label{sec:shells}
+
+\standing{the group \(G_0\) of \(\mathrm{Q}_6\) modulo \(L\), its tree \(T\), and the maps \(\pi\) and \(\lambda\) of
+\cref{prop:shell}; a quotient is named.}
+
+A \emph{shell} is a finite piece of a quotient graph \(T/\Gamma\) with a loop inside. It is open when legs lead out of
+it, and closed when none does. Shells arise in two ways. Written congruences added to the prelude give a normal subgroup
+\(N_0\) of \(G_0\) and the quotient graph \(T/N_0\), which looks the same from every TriStar, so that what closes at one
+place closes at all. When this graph is finite it is a closed shell, and the added congruences are its shell closing.
+The quotients of \cref{tab:regimes} are read in this way as types of shells, ordered by which derives which, with the
+open types and the closed ones apart (\cref{def:shelltype}); the Coxeter types are one case among them
+(\cref{sec:regimebonds}). For a shell in general \(\Gamma\) need not be normal, so a loop is a fact about places, and no
+congruence of words says that it is there. Every open shell occurs in a quotient graph that adds no congruence
+(\cref{prop:shells}(1)), and every finite group can be built into one (\cref{prop:shellfamilies}). So neither the laws
+nor the presence of a loop tells the finite Coxeter groups from the other finite groups. A rule that picks a family
+would be an addition to the laws, for instance a rule on the joints of a shell, and whether there is one is open
+(\cref{prob:shells}).
+
+Every statement of this section is about groups and graphs. It is proved by ordinary mathematics or computed, and none
+of it is compiled in Lean. A shell type is given by premises: the prelude derives none of the added congruences of
+\cref{tab:regimes} (\cref{prop:regimes}(3)), so what holds in a type holds where its congruences are added. The section
+also says what is left outside a shell in a quotient, and which shells a quotient closes (\cref{prop:shells}(3),(4)).
+The definition of a shell is a working one, and what more a shell is stays open. In this section \(\Gamma\le G_0\) acts
+freely on \(T\), so that every TriStar and every host has three legs.
+
+\begin{definition}[a finite piece of a quotient graph with a loop inside (shell)]\label{def:shell}
+A \emph{loop} is a closed walk along legs, from TriStar to host to TriStar, that never turns back. The \emph{boundary}
+of a set of TriStars and hosts of a quotient graph \(T/\Gamma\) is the set of the legs with exactly one end in it. A
+finite connected induced subgraph of a quotient graph that holds a loop is a \emph{shell}, \emph{open} when it has a leg
+in its boundary and \emph{closed} when it has none. The subgraph is the inside of the shell, and the rest of the
+quotient graph is its outside. A closed shell has no outside: it is a finite quotient graph. This is a
+working definition. It reads a shell as TriStars on their hosts and nothing else, with no face, triangle, surface or
+distance; that this is enough is an ansatz and no consequence of the laws (\cref{prob:shells}(1)).
+\end{definition}
+
+\subsection{Shell types: quotients by added congruences}\label{sec:regimes}
+
+Part~II found what the laws leave open. A quotient decides one open point at a time by a premise: it keeps the prelude
+and adds one or two written congruences, the simplest rules that change which written congruences are derived
+(\cref{prop:replacecc}(1)). Several models of Part~II arise in this way, and one element of \(G_0\), the shift, puts them
+in one table.
+
+\begin{definition}[a quotient by added congruences, and the shift]\label{def:regime}
+A \emph{quotient} is the prelude with a set \(\Delta\) of finitely many written congruences \(u\tie v\) added as premises.
+With \(N\) and \(N_0\) as in \cref{thm:anyset}, it derives exactly the equalities of \(G/N\), and \(T/N_0\) is its
+quotient graph: an added congruence holds in every context, so it holds alike at every place of \(T/N_0\). It may also be
+written between two strings of even length, as \(xyyx\tie zzzz\) below; it is then read in front of every word, which by
+(S1) is the same as with one letter behind both sides. The prelude
+alone is the \emph{\rfree} quotient, with \(N_0=1\) and the quotient graph \(T\). Let \(t=g_x^3g_y^3\) and \(c=g_x^2\) be
+the turn and the step of \cref{prop:treelevels}(6), and let \(\theta=tc\). The element \(h=[c,t]=ctc^{-1}\cdot
+t^{-1}=g_x^2g_y^{-2}\) of \(G_0\), the image of the string \(xxyyyy\), is the \emph{shift}. It compares the turns of two
+TriStars at one host, and also the steps of two hosts of one TriStar. What \cref{thm:anyset} says of any added
+congruences holds in every quotient. In particular, if the letters are apart and the two words of each added congruence
+have one length, then \(T\to T/N_0\) is a covering, and the quotient graph keeps three legs at each vertex. The two
+words of an added congruence may differ in length. In every quotient of \cref{tab:regimes} they have one length, and
+\cref{prop:regimebonds}(5) says what the others can change.
+\end{definition}
+
+\begin{definition}[shell types, open and closed]\label{def:shelltype}
+Let a quotient keep the letters apart, the two words of each added congruence of one length, and let \(N_0\ne1\). Its
+quotient graph \(T/N_0\) is connected, and each of its vertices has three legs (\cref{def:regime}). If it is finite, it
+holds a loop, since every finite graph in which each vertex has two legs or more does, so it is a closed shell
+(\cref{def:shell}): the \emph{shell of the quotient}. The added congruences are then its \emph{closing}, and the
+quotient is a \emph{closed shell type}. If \(T/N_0\) is infinite, it is still no tree, since \(N_0\ne1\) acts on \(T\)
+freely (\cref{thm:anyset}(1)), so it holds a loop and shells. A shell in it is not all of it, so every shell in it is
+open, and the quotient is an \emph{open shell type}. Its graph has one end (\cref{prop:ends}). One type \emph{lies
+under} another when its quotient derives the added congruences of the other. The subgroup \(N_0\) of the upper type then
+lies in that of the lower one, and the quotient graph of the upper type covers that of the lower one.
+\end{definition}
+
+The \rfree\ quotient is no shell type: its graph is the tree \(T\), which holds no loop. By \cref{prop:regimes}(3), each of
+the other eleven rows of \cref{tab:regimes} is a shell type, open in the four rows where the index is infinite and closed in
+the seven where it is finite. Every quotient that keeps the letters apart, with added congruences of one length and a
+finite quotient graph, is thus a closed shell type, not only those whose reflections generate a finite Coxeter group.
+
+The word closing has two other uses in \cref{sec:closings}, and we keep the three apart by name. The closing of
+\cref{def:shelltype} is a \emph{shell closing}: one or more congruences, added to the prelude. The \emph{closing at
+\(k\)} is one congruence, \(T^{2k}\tie L^k\), between two words of one length. It is a shell closing exactly when its
+quotient keeps the letters apart and has a finite quotient graph. At \(T=xyz\) and \(k\ge2\) it is not: its group
+\(G_0/N_0\) is \(\Theta_k\), which is infinite (\cref{lem:thetan}(2)). The closing of a realization
+(\cref{prop:reflections}(6)) is a group, and we call it a \emph{Coxeter closing}. The Coxeter closings of \(A_3\) are
+the groups of the \rdfour\ and the \rafour\ type.
+
+The normal closure of \(h\) is \(F_4\) (\cref{tab:subgroups}), so every element of \(G_0\) that keeps all colours and all
+phases is a product of conjugates of \(h\) and \(h^{-1}\). The three conjugates of \(h\) round a TriStar multiply to
+\(1\), and so do the three round a host:
+\[
+h\cdot tht^{-1}\cdot t^2ht^{-2}=1,\qquad c^2hc^{-2}\cdot chc^{-1}\cdot h=1 .
+\]
+
+\subsection{Two questions}\label{sec:regimequestions}
+
+\Cref{prop:regimes}(2) orders the quotients of \cref{tab:regimes}. They answer two questions (\cref{tab:grid}).
+\begin{enumerate}
+\item \emph{How does the shift stand to its copies?} The nearest copies are \(tht^{-1}\), a turn away, \(chc^{-1}\), a
+  step away, and \(\theta h\theta^{-1}\), a step and a turn away. The shift can commute with a copy, or be equal to it.
+\item \emph{What is the label across a host?} Take two TriStars at one host, and one further host of each. The cubes at
+  these two hosts are reflections with label \(\infty\) in the free quotient (\cref{prop:reflections}(1)). The two hosts have either
+  one colour or two, and a quotient can give the product of the cubes the order two or three.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{0.135\textwidth}lllll@{}}
+\toprule
+ & & & & & & & \multicolumn{2}{c@{}}{\shortstack{label, by\\colours}}\\
+\cmidrule(l){8-9}
+type & under & congruences added & said in \(G_0\) & \(N_0\) & index & graph \(T/N_0\) & one & two\\
+\midrule
+\rfree & & none & & \(1\) & \(\infty\) & \(T\) & \(\infty\) & \(\infty\)\\
+\midrule
+\rturn & \rfree & \(xxyxx\tie zzyzz\) & \(h\) commutes with \(tht^{-1}\) & & \(\infty\) & infinite & \(\infty\) & \(3\)\\
+\rtwo & \rturn & that and \(xxyxzxz\tie zyzyxyy\) & and \(g_y^2g_x^2g_y^2\) with \(g_z^2g_x^2g_z^2\) & \(K\) & \(\infty\) & infinite & \(\infty\) & \(3\)\\
+\rsign & \rtwo & that of \rturn, \(xzyxz\tie yyyyy\) & \(h\) commutes with \(tht^{-1}\), \(chc^{-1}\) & & \(\infty\) & infinite & \(\infty\) & \(3\)\\
+\rcrys & \rsign & \(zxxxz\tie yzxzy\) & \(h\) commutes with \(\theta h\theta^{-1}\) & \([F_4,F_4]\) & \(\infty\) & a cover & \(\infty\) & \(3\)\\
+\midrule
+\rnil & \rcrys & \(xyxxy\tie yxxyx\) & \(t^{-1}ht\,h^{-1}\) commutes with \(tc^{-1}\) & \(\gamma_4\) & \(486\) & \(81\) TriStars & \(3\) & \(3\)\\
+\rgray & \rnil & \(yxxxxxy\tie z^7\) & \(h=tht^{-1}\) & \(G_0''\) & \(162\) & Gray & \(3\) & \(3\)\\
+\rbraid & \rnil & \(xyx\tie yxy\) & \(h=chc^{-1}\) & \(H'\) & \(162\) & Gray, dual & \(3\) & \(3\)\\
+\rpappus & \rgray, \rbraid & \(yxy\tie zzz\) & \(h=\theta h\theta^{-1}\) & \(N_{54}\) & \(54\) & Pappus & \(3\) & \(3\)\\
+\rdfour & \rsign & \(xyyx\tie zzzz\) & \(h^2=1\) & & \(576\) & \(96\) TriStars & \(2\) & \(3\)\\
+\rheap & \rpappus, \rdfour & \(xxz\tie yyz\) & \(h=1\) & \(F_4\) & \(18\) & \(K_{3,3}\) & \(1\) & \(3\)\\
+\rafour & \rfree & \(yyxyy\tie zzzzz\) & \((t\cdot ctc^{-1})^2=1\) & & \(360\) & \(60\) TriStars & \(3\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\caption{Shell types, ordered by nesting: the \rfree\ quotient, then the open types, then the closed ones. Each is given
+by the written congruences added to the prelude and by what they say in \(G_0\) (\cref{prop:regimes}), and lies under the
+types of its second column (\cref{prop:quotientorder}(1)). \(K\) is the intersection of the kernels of the three maps of
+\(H=\langle g_x^2\rangle*\langle g_y^2\rangle*\langle g_z^2\rangle\) onto \(\Z_3*\Z_3\) that identify two of the three
+generators. The \(N_0\) of the \rsign\ quotient has index two in \([F_4,F_4]\). The group \(\gamma_4\) is the fourth
+term of the lower central series of \(G_0^+\) (\cref{prop:towerrules}(4)), and the quotient graph of the \rcrys\
+quotient is the maximal abelian cover of \(K_{3,3}\). A finite quotient graph has as many hosts as TriStars. The last
+two columns answer question (2): they give the label of the cubes at its two hosts, that is, the order of their product,
+when these hosts have one colour and when they have two (\cref{prop:regimebonds}).}\label{tab:regimes}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}[t]{@{}llll@{}}
+\toprule
+the shift & a turn away & a step away & a step and a turn away\\
+\midrule
+commutes with its copy & \rturn & \rstep & \rcrys\\
+is its copy & \rgray & \rbraid & \rpappus\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}[t]{@{}lll@{}}
+\toprule
+label across a host & one colour & two colours\\
+\midrule
+\(2\) & \rdfour & \rafour\\
+\(3\) & \(h^3=1\), infinite & \rturn\\
+\bottomrule
+\end{tabular}
+\caption{The two questions of \cref{sec:regimequestions}. The \emph{\rstep} quotient, in which \(h\) commutes with
+\(chc^{-1}\), is not in \cref{tab:regimes} (\cref{prop:regimes}(5)). When the shift commutes with both nearest copies,
+the quotient is the \rsign\ one, and not the \rcrys\ quotient (\cref{prop:regimes}(6)). The cells do not exclude each
+other: a shift that is its copy commutes with it, so each quotient of the second row of the upper table lies under the
+one above it.}\label{tab:grid}
+\end{table}
+
+\begin{metatheorem}[quotients read on the shift]\label{prop:regimes}\leavevmode
+\begin{enumerate}
+\item In each row of \cref{tab:regimes}, \(N_0\) is the normal closure in \(G_0\) of the relation in the third column.
+  The subgroups, indices and quotient graphs are those listed.
+\item From the \rturn\ quotient down to the \rheap, the \rdfour\ quotient left out, each quotient derives the congruences
+  of those above it, except that the
+  \rgray\ and the \rbraid\ quotient do not derive each other's, and none derives those of a quotient below it. The \rdfour\
+  quotient derives the \rturn, the \rtwo\ and the \rsign\ quotient and no other row, and the \rheap\ derives it. The
+  \rafour\ quotient and the other rows but the \rfree\ one do not derive each other's quotients.
+\item The prelude derives none of the added congruences, since their two sides are apart in \(\mathrm{Q}_6\). It refutes
+  none of them either: in every row the prelude holds and the letters are apart.
+\item If \(h\) is equal to \(tht^{-1}\) or to \(chc^{-1}\), then \(h^3=1\).
+\item The \rcrys\ quotient derives that \(h\) commutes with \(chc^{-1}\), and the \rtwo\ quotient does not.
+\item \emph{The two nearest copies.} If \(h\) commutes with \(tht^{-1}\) and with \(chc^{-1}\), it need not commute with
+  \(\theta h\theta^{-1}\). In the \rsign\ quotient \(e=[h,\theta h\theta^{-1}]\) commutes with every element, \(e^2=1\)
+  and \(e\ne1\). So it is the \rcrys\ quotient up to the sign \(e\): its \(N_0\) has index two in \([F_4,F_4]\), and it is
+  the intersection of the \(N_0\) of the \rcrys\ and of the \rdfour\ quotient.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Write the relation beside a congruence \(u\tie v\) of the table as \(r=1\). Then \(r\) is a conjugate in \(G_0\) of
+\(g_ug_v^{-1}\) or of its inverse, by a conjugating string that is checked on normal forms, and in the \rbraid\ quotient
+each of the two is \(1\) on the coset table of the other, both of index \(162\) (\texttt{regimes.py}). The \rcrys\
+quotient is \cref{prop:ecover}(3), and the \rgray, \rbraid, \rpappus\ and \rheap\ quotients are in \cref{tab:subgroups}. In
+the \rnil\ quotient, \(t^{-1}ht\,h^{-1}\) lies in \([F_4,G_0^+]=N_{54}\), the third term of the series
+(\cref{prop:towerrules}(4)), so the commutator lies in \(\gamma_4\), and both have index \(486\). This index and the
+indices \(576\) and \(360\) of the \rdfour\ and the \rafour\ quotient are computed by coset enumeration
+(\texttt{regimes.py}).
+
+In the \rtwo\ quotient, \(N_0\subseteq K\), since both relators are trivial in the three images \(\Z_3*\Z_3\). The converse goes in
+three steps. \(K\) is what the kernels of the three maps have in common. First, modulo \(N_0\), the kernels of two of
+the maps meet in the normal closure \(D\) of one commutator \(X\), and the third is a group \(\Lambda\) with three
+generators. Then \(X\) commutes with these three, by (i) to (vi). So the conjugates of \(X\) by the \(a^ib^j\) generate
+\(D\), and the third map carries them to free generators and is one to one on \(D\), which says that \(D\) and
+\(\Lambda\) meet in \(1\).
+
+For this, let \(a\), \(b\), \(a'\), \(b'\) be the images of the strings \(yyxxxx\),
+\(xxyyxx\), \(zzxxxx\), \(xxzzxx\), a basis of the free group \(F_4\supseteq K\). On it the three maps read \(a=b=1\),
+\(a'=b'=1\), and \(a=a'\), \(b=b'\). Let \(f=(ab)^{-1}\), \(f'=(a'b')^{-1}\), and \(l_a=aa'^{-1}\), \(l_b=bb'^{-1}\),
+\(l_f=ff'^{-1}\). Conjugation by \(g_x^2\) is \(\rho\colon a\to b\to f\to a\), the same on the copies, and conjugation
+by \(g_x^3\) exchanges each with its copy. The two relators have the conjugates \([a,a']\) and \([b,\,a'l_ba'^{-1}]\) in
+\(G_0\) (checked on normal forms, and each step below replayed in the free group, \texttt{twocolour.py}). So in
+\(F_4/N_0\) each of \(a\), \(b\), \(f\) commutes with its copy, and \(b\) commutes with \(l_b\) and with
+\(a'l_ba'^{-1}\). What the relators leave open is how \(a\) stands to \(b'\) and \(b\) to \(a'\). By (i) below this is
+one question, and \(X=a'^{-1}b\,a'\,b^{-1}\) measures it. The elements \(l_a\), \(l_b\), \(l_f\) are what the third map,
+\(a=a'\) and \(b=b'\), sends to \(1\). The third of them is there because \(\rho\) then permutes the three, so that a
+statement about one gives those about the others.
+\begin{itemize}
+\item[(i)] \(X=a^{-1}b'a\,b'^{-1}\). This is \([ab,a'b']=1\).
+\item[(ii)] \(X\) commutes with \(l_b\), since \(b\) and \(a'^{-1}b\,a'\) do.
+\item[(iii)] \(\rho X=b'^{-1}f\,b'f^{-1}=b'^{-1}b^{-1}(a^{-1}b'a)\,b=(bb')^{-1}X\,bb'\), by (i).
+\item[(iv)] \(X\) commutes with \(l_a\). By (ii), \(\rho^2X\) commutes with \(\rho^2l_b=l_a\), and by (iii),
+  \(X=\rho^3X=(aa')^{-1}(\rho^2X)\,aa'\).
+\item[(v)] \(b\,l_a\,b^{-1}=l_b\,l_a\,l_f\,l_a\). The right side is \(bb'^{-1}ab'b^{-1}a'^{-1}\), so the claim is
+  \(a\,(b^{-1}X^{-1}b)\,a^{-1}=b'^{-1}(aX^{-1}a^{-1})\,b'\), that is, \(X\) commutes with
+  \(a^{-1}b'a\,b^{-1}=X\,l_b^{-1}\), and this is (ii).
+\item[(vi)] \(X\) commutes with \(l_f\). By (ii) and (iii), it commutes with \(bb'\,l_f\,(bb')^{-1}\), the inverse of
+  \(b\,l_a\,b^{-1}\cdot l_b\), hence with \(b\,l_a\,b^{-1}\), and (v) gives \(l_f\).
+\end{itemize}
+
+Let \(\Lambda\) be the subgroup that \(l_a\), \(l_b\), \(l_f\) generate. It is kept by \(\rho\), and \(a\,l_a\,a^{-1}=l_a\),
+\(a\,l_b\,a^{-1}=l_f^{-1}l_a^{-1}\), and \(a\,l_f\,a^{-1}=l_a\,l_f\,l_b\,l_f\) by (v). So conjugation by \(\zeta_y=a\,\zeta_x\) carries
+\(\Lambda\) into itself, and onto itself, since \(\zeta_y\) has order three; and \(\zeta_z=l_a^{-1}\zeta_y\). So \(\Lambda\) is
+normal and is the kernel of the third map, and it commutes with \(X\) and with every conjugate of \(X\). By (i), the
+normal closure \(D\) of \(X\) is the intersection of the kernels of the first two maps.
+
+The derived subgroup of the free group on \(a\), \(b\) has the basis \(a^ib^j[a^{-1},b]b^{-j}a^{-i}\). Modulo
+\(\Lambda\) these are the elements \(X_{ij}=a^ib^j\,X\,b^{-j}a^{-i}\), so every element of \(F_4/N_0\) is a product \(P\) of
+elements \(X_{ij}^{\pm1}\), then one \(a^ib^j\), then an element of \(\Lambda\). The last commutes with \(X\), so each
+conjugate of \(X\) is some \(P\,X_{ij}\,P^{-1}\). Hence the \(X_{ij}\) generate \(D\). The third
+map carries them to the basis above, so it is one to one on \(D\). So \(D\cap\Lambda=1\), which says \(K=N_0\).
+
+(2) In the \rcrys\ quotient the layer \(F_4/[F_4,F_4]\) is abelian, and it contains \(h\), its conjugates, and the images
+of \(yyxxyy\) and \(zzxxzz\). So this quotient derives the \rturn\ and the \rtwo\ quotient, and all three are infinite. The
+other derivations are read on the coset tables of the finite rows, where the relator of the one is \(1\) modulo the
+other. The indices tell apart the rows from the \rcrys\ quotient to the \rheap, and the last column of the table, computed
+there, keeps the \rdfour\ and the \rafour\ quotient apart from the others. The congruence of the \rcrys\ quotient fails in
+\(G_0/K\), on normal forms in one of the three groups \(\Z_3*\Z_3\). The second congruence of the \rtwo\ quotient fails in
+a model of the prelude in the \(4\times4\) matrices over the field of five elements, where that of the \rturn\ quotient
+holds (both in \texttt{regimes.py}). The \rsign\ quotient is placed by (6): the \rcrys\ and the \rdfour\ quotient derive the
+\rtwo\ quotient, so the intersection of their \(N_0\) contains \(K\). It is not \(K\), by (5), and it is not
+\([F_4,F_4]\).
+
+(3) The relations of the third column are not trivial in \(G_0\). In
+\(G_0/F_4\cong\Z_3\times S_3\), the \rheap, the letters are apart, and every other row but the \rafour\ quotient maps onto
+this one; in the \rafour\ quotient they are apart as well.
+
+(4) The three conjugates in the product above are then equal.
+
+(5) The first claim is the argument of (2), and the second is read on normal forms in the three groups \(\Z_3*\Z_3\)
+(\texttt{regimes.py}).
+
+(6) Write \(a=h\), \(b=chc^{-1}\), \(a'=tht^{-1}\) and \(b'=tbt^{-1}=\theta h\theta^{-1}\), modulo the \(N_0\) of the
+\rsign\ quotient. Then \(a\) commutes with \(b\) and with \(a'\). Conjugate \([a,b]=1\) by \(t\): \(a'\) commutes with
+\(b'\). Conjugate \([a,a']=1\) by \(c\), where \(ct=a\,tc\): \(b\) commutes with \(ab'a^{-1}\), and so with \(b'\). So
+each of \(a\), \(b'\) commutes with each of \(a'\), \(b\).
+
+The free group \(F_4\) is generated by \([c,t]=a\), \([c^2,t]=ba\), \([c,t^2]=aa'\) and \([c^2,t^2]=ba\,b'a'\), and so by
+\(a\), \(b\), \(a'\), \(b'\). By the products of \(h\) with its copies above, \(c^2ac^{-2}=(ba)^{-1}\) and
+\(t^2at^{-2}=(aa')^{-1}\).
+
+Conjugate \([a,a']=1\) by \(c^2\), where \(c^2t=ba\,tc^2\): \(ba\) commutes with \(b'a'\). This says
+\((ab')(ba')=(b'a)(a'b)\). So \((b'a)^{-1}(ab')=(a'b)(ba')^{-1}\) lies in \(\langle a,b'\rangle\) and in
+\(\langle a',b\rangle\), which commute with each other. It commutes with all four elements, and so it is \(e=[a,b']\).
+
+Conjugate \([a,b]=1\) by \(t^2\), where \(t^2c=(aa')^{-1}ct^2\): \(aa'\) commutes with \(bb'\). This says
+\((ab')(a'b)=(b'a)(ba')\). So \(e=(ba')(a'b)^{-1}=e^{-1}\).
+
+The commutators of the four elements are \(1\) and \(e\), so \([F_4,F_4]/N_0=\{1,e\}\), and \(G_0\) fixes \(e\). In the
+\rdfour\ quotient \(h\) and its conjugates have order two. The product \(aa'\) is the inverse of one of them, so \(a\) and
+\(a'\) commute, and in the same way \(a\) and \(b\) do. By (2) that quotient does not derive the \rcrys\ quotient, so
+\(e\ne1\) there. Hence \(N_0\) lies in both subgroups, and not \(e\), so it is their intersection. The conjugations are
+checked on normal forms, and the two quotients compared on the coset table, in \texttt{deeper.py}.
+\end{proof}
+
+The levels act on these quotients as \cref{thm:anyset} says. The heap holds the added congruences of every row but the
+\rafour\ quotient. So each of them is a shadow (\cref{def:shadow}), a pair apart in \(\mathrm{Q}_6\) and equal in the
+heap. By \cref{thm:anyset}(4), a metatheorem, the prelude alone derives the congruence of the cubes of its two words, by
+a derivation of its own for each row. These derivations are not compiled. The two words of the \rafour\ congruence have
+different products under \(a\mapsto\tau_a\), and there the image of \(G_0'\) is the perfect group \(A_5\). Read at the
+cubes, the \rafour\ congruence is no shadow: as a premise it makes the letters congruent. Indeed, the cube of a letter
+\(a\) is \(g_a^3\), one of the three transpositions of \(S_3=\langle g_x^3,g_y^3,g_z^3\rangle\) (\cref{lem:roots}). So
+the cubes of the two words, both of length five, are elements of \(S_3\) with different products of odd sign. One is the
+other times a rotation \(t^{\pm1}\), which then lies in \(N_0\) (\cref{thm:anyset}(1)). Every row is kept by \(s_5\).
+Indeed, reading backwards fixes the two words of each added congruence or exchanges them, except in the \rtwo, the
+\rsign\ and the \rheap\ quotient. There \(\varphi\) keeps the \(N_0\) of each: \(K\) in the \rtwo, the intersection of
+\cref{prop:regimes}(6) in the \rsign\ and \(F_4\) in the \rheap\ quotient. So in each of these quotients the reverse of
+a derived congruence is derived.
+
+The kernel \(K\) says what the \rtwo\ quotient is: two words of one length are congruent in it exactly when they are
+congruent in each of three quotients, each of which identifies two of the three colours of hosts. With \(F\) the free
+group on \(a\) and \(b\), the group \(F_4/K\) is the image in \(F\times F\times F\) of Sidki's group \(\mathfrak X(F)\),
+which is generated by \(F\) and a copy of it and in which every element commutes with its copy
+\cite{Sidki1980}, \cite[Section~2]{BridsonKochloukova2019}.
+
+\subsection{Labels across a host, and the Dynkin diagrams}\label{sec:regimebonds}
+
+\begin{metatheorem}[labels and diagrams]\label{prop:regimebonds}
+A host is a vertex of \(T\) of type \(\Z_6\), a conjugate of \(\langle g_x\rangle\) being its stabilizer. The
+\emph{label} of two hosts in a quotient is the order, in \(G_0/N_0\), of the product of the two conjugates of \(g_x^3\)
+that fix them.
+\begin{enumerate}
+\item Up to \(G_0\) there are two pairs of hosts at distance four: the hosts \(\langle g_y\rangle\) and
+  \(c\langle g_y\rangle\) of one colour, and \(\langle g_y\rangle\) and \(c\langle g_z\rangle\) of two. The product of the
+  cubes is conjugate to \(h\) at the first pair and to \(t\cdot ctc^{-1}\) at the second. Their orders are those in the
+  last column of \cref{tab:regimes}.
+\item At one colour, the order two is exactly the \rdfour\ quotient, the group \(G_0[2]\) of \cref{sec:reflections}, and
+  the order three gives an infinite group. At two colours, the order two is exactly the \rafour\ quotient, the group
+  \(\Z_3\times S_5\) of \cref{prop:reflections}(6), and the order three is exactly the \rturn\ quotient. Congruences
+  between words of one length, added to one of these two quotients of order two so that the letters stay apart and the
+  label stays at two, give one quotient more: \(G_0[2]\) modulo its centre, of order \(288\), the quotient of
+  \(xxyzx\tie zyzyx\).
+\item Read the conjugates of \(g_x^3\) as nodes, not joined when two commute and joined when their product has order
+  three. The connected Dynkin diagrams of finite type that occur are \(A_1\) and \(A_2\), the second already at each TriStar, in
+  the \rfree\ quotient and from the \rturn\ quotient to the \rheap; \(A_1\), \(A_2\), \(A_3\) and \(D_4\) in the \rdfour\
+  quotient; and \(A_1\) to \(A_4\) in the \rafour\ quotient. The quotient of order \(288\) has the diagrams of the
+  \rdfour\ quotient.
+\item In each quotient from the \rturn\ to the \rcrys, \(g_x^3\), \(g_y^3\) and \(c\,g_z^3c^{-1}\) generate the affine
+  Coxeter group of type \(\Atilde\).
+\item Let \(N\) be a normal subgroup of \(G_0\) and \(N'=N\cap G_0'\), the part of it given by congruences between words
+  of one length. Then \(N/N'\) is central in \(G_0/N'\), and \(G_0/N'\to G_0/N\) is one to one on the conjugates of
+    \(g_x^3\) and keeps the order of every product of two of them. So \(G_0/N\) has the nodes, the labels and the diagrams
+  of \(G_0/N'\).
+\item \emph{Both kinds of pair.} In the \rdfour\ quotient the pairs of two colours have label exactly \(3\), and in the
+  \rafour\ quotient those of one colour do. A further label \(m\) at the other kind keeps the group when \(3\) divides \(m\),
+  and otherwise identifies the letters. Label \(3\) at both kinds does not determine the group. The quotients \(G_0/N_{54}\)
+  and \(G_0/G_0''\), of orders \(54\) and \(162\), and \(E_3=G_0/[F_4,F_4]F_4^3\), of order \(1458\), each have it, with the
+  letters apart. The universal group \(U\) of these labels is infinite: the kernel of \(U\to E_3\) has abelianization
+  \(\Z^6\oplus(\Z/3)^5\oplus\Z/9\), so \(U\) has finite quotients of order \(1458\,k^6\) for every \(k\ge1\), the letters
+  apart. With label \(3\) at the pairs of two colours and label \(4\), \(5\) or \(6\) at those of one colour, the universal
+  group is infinite as well. One label \(2\) at two hosts at distance six does not fix the group: the two ends of a realization of \(A_4\) whose closing is \(\Z_3\times S_5\) have label \(2\) in \(G_0[2]\) as well.
+\item \emph{Every label from two on.} Let \(r\) be the product of the reflections at two hosts with no TriStar in
+  common, and let \(m\ge2\). There is a quotient with a finite quotient graph, given by congruences between words of one
+  length, in which the letters are apart and \(r\) has order exactly \(m\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Two hosts at distance four have one host between them, which \(G_0\) moves to \(\langle g_x\rangle\). There \(c\)
+turns the three TriStars, and \(g_x^3\) exchanges the two other hosts of each of them. This leaves the two pairs, and
+\(c\in H\) keeps the colours. The conjugations are checked on normal forms, and the orders on the coset tables of the
+finite rows (\texttt{regimes.py}); in the four infinite rows, \(h\) has infinite order, since it is not \(1\) in the
+free abelian layer of the \rcrys\ quotient.
+
+(2) The relations are those of \cref{tab:regimes}, since \(h\) commutes with
+\(tht^{-1}\) exactly when \((t\cdot ctc^{-1})^3=1\): the two relators are conjugate, by strings checked on normal forms
+(\texttt{regimes.py}). The third order, \(h^3=1\), is \(G_0[3]\) of \cref{prop:coxspoke}(6). The quotient of order \(288\)
+is read off the list of all normal subgroups of the two groups of orders \(576\) and \(360\) (\texttt{regimes.py}).
+
+(3) A product of two conjugates of \(g_x^3\) has even length, so it lies in \(G_0^+\), and if the two commute and
+differ, it has order two. We show that the image of \(G_0^+\) has no element of order two from the \rfree\ quotient to the
+\rheap, except in the \rsign\ quotient; a connected Dynkin diagram with three nodes or more has two nodes that are not
+joined. In the \rfree\ quotient this is \(G_0^+\cong\Z_3*\Z_3\) \cite{Serre1980}. From the \rnil\ quotient on, the image has
+the odd order \(243\), \(81\), \(27\) or \(9\). In the \rturn, the \rtwo\ and the \rcrys\ quotient, \(F_4\) has index nine
+in \(G_0^+\), so an element of order two lies in \(F_4/N_0\). In the \rcrys\ quotient this group is \(\Z^4\). In the
+\rtwo\ quotient, an element of order two of \(H/K\) is trivial in each of the three images \(\Z_3*\Z_3\), which have
+none, so it is \(1\). In the \rturn\ quotient, \(N_0\) is the normal closure in \(F_4\) of \([a,a']\), \([b,b']\) and
+\([ab,a'b']\): these are, up to conjugation and the inverse, the conjugates of its relator by the \(18\) cosets of
+\(F_4\), written in the free basis (\texttt{regimes.py}). So \(F_4/N_0\) is the free product of \(\langle
+a,a'\rangle\cong\Z^2\) and \(\langle b,b'\rangle\cong\Z^2\) modulo one relator, which is cyclically \(a'^{-1}a\cdot
+b\cdot a'\cdot b'b^{-1}\cdot a^{-1}\cdot b'^{-1}\). It is no proper power, since its three syllables in \(\langle
+a,a'\rangle\) are different. Such a quotient is locally indicable \cite{Howie1982}, so it has no element of finite order
+other than \(1\). In the \rsign\ quotient a connected diagram with three nodes or more would hold \(A_3\), three different
+reflections with products of the orders \(3\), \(3\) and \(2\). They generate \(S_4\), since in every proper quotient of
+the Coxeter group \(S_4\) the two that commute agree. The group of the \rcrys\ quotient is that of the \rsign\ one modulo \(\{1,e\}\), and \(S_4\) has
+no normal subgroup of order two, so this \(S_4\) would embed in it, and its image of \(G_0^+\) has no element of order
+two. In the \rdfour\ and the \rafour\ quotient the conjugates of \(g_x^3\) number twelve and ten, two of them have a
+product of order two or three, and the diagrams are listed by adding one node at a time, there and in the quotient of
+order \(288\) (\texttt{regimes.py}).
+
+(4) The products of
+the three pairs have order three: two of the pairs are at one TriStar, and the third is the pair of two colours of (1).
+So the three generate a quotient of the affine group. The product \(g_x^3g_y^3g_x^3\cdot c\,g_z^3c^{-1}=g_z^3\cdot
+c\,g_z^3c^{-1}\) is the image of a translation, and it is conjugate to \(h\), of infinite order. Every normal subgroup
+of the affine group other than \(1\) contains a power of each translation, so the quotient is the affine group itself.
+
+(5) The length modulo six is the map of \(G_0\) onto its abelianization, so its kernel is \(G_0'\). A commutator of an
+element of \(N\) with one of \(G_0\) lies in \(N\) and in \(G_0'\), so \(N/N'\) is central in \(G_0/N'\). Conjugates of
+\(g_x^3\) have length three modulo six, so a product of two of them, and each power of it, lies in \(G_0'\). Hence it
+lies in \(N\) exactly when it lies in \(N'\).
+
+(6) If \(3\nmid m\), then \((rs)^3=(rs)^m=1\) gives \(rs=1\). In the
+\rdfour\ quotient this says \(ctc^{-1}=t^{-1}\), and as \(c^3=1\), conjugating three times gives \(t=t^{-1}\). In the
+\rafour\ quotient it says \(h=1\), that is, \(ctc^{-1}=t\), and \((t\cdot ctc^{-1})^2=1\) gives \(t^4=1\). As \(t^3=1\),
+\(t=1\) in both, that is, \(g_x^3=g_y^3\), and the letters are equal, by the clauses, as for \(y^3=z^3\) in the proof of
+\cref{prop:forcedobjects}(3). The kernel \(P\) of \(U\to E_3\), of index \(1458\), and its abelianization are computed
+by coset enumeration and Reidemeister--Schreier. The kernel of \(P\to(\Z/k)^6\) through \(P^{\mathrm{ab}}\) modulo its
+torsion is characteristic in \(P\), so it is normal in \(U\), of index \(1458\,k^6\).
+
+Now let the label at one colour be \(m\ge3\). By (2) the label \(3\) at two colours gives the \rturn\ quotient, so the
+universal group is that quotient modulo \(h^m=1\). In the free basis of \(F_4\), the conjugates of \(h\) by the \(18\)
+cosets are \(a\), \(b\), \(ab\), \(a'\), \(b'\), \(a'b'\), \(a'^{-1}a\), \(b'^{-1}b\) and \((a'b')^{-1}ab\), up to
+conjugation and the inverse (\texttt{regimes.py}). Set \(a'=b'=1\). The three commutators that generate \(N_0\) become
+\(1\), and what is left are the relations \(a^m=b^m=(ab)^m=1\). So the image of \(F_4\) in the universal group maps
+onto the triangle group \(D(m,m,m)\), which is infinite at every \(m\ge3\).
+
+The label
+\(2\) at the ends of the realization of \(A_4\) is computed in \texttt{bondtwo.py}, and it gives the label \(2\) at
+hosts at distance four neither at one colour nor at two (in \(G_0[2]\) and in \(\Z_3\times S_5\),
+\texttt{separations.py}).
+
+(7) The product \(r\) lies in \(G_0'\) and has infinite order (\cref{prop:reflections}(1)), and each of the two
+reflections conjugates it to its inverse. So this is \cref{lem:thetan}(1).
+\end{proof}
+
+So \(D_4\) occurs in one quotient of \cref{tab:regimes} and \(A_4\) in another, and neither occurs in the prelude alone,
+where the only finite diagrams are those of a TriStar. Which diagram occurs depends on the congruence that is added
+(\cref{prob:shells}). Quotients that are not in the table can hold them too, as the one of order \(288\) in
+\cref{prop:regimebonds}(2) does. A congruence between words of different lengths can shrink the group and keep all of
+this. For example, \(yzzyxzzxx\tie x\) added to the \rafour\ quotient gives \(S_5\), of order \(120\), with the same ten
+conjugates of \(g_x^3\) and the same labels and diagrams.
+
+\emph{The Coxeter types among the shell types.} The reflections of a closed shell type generate a subgroup of
+\(G_0/N_0\), its \emph{reflection group}. In the \rafour\ type the reflections \(g_x^3\), \(g_y^3\),
+\(g_yg_x^3g_y^{-1}\) and \(g_yg_xg_y^3g_x^{-1}g_y^{-1}\) have the labels of the Coxeter diagram of \(A_4\); in the
+\rdfour\ type \(g_x^3\), \(g_yg_z^3g_y^{-1}\) and \(g_y^2g_x^3g_y^{-2}\), each joined to \(g_y^3\), have those of
+\(D_4\) (computed). So the group of each is a quotient of the Coxeter closing of that realization, of the same order,
+and so it is that closing (\cref{prop:reflections}(6)). It is also the Coxeter closing of a realization of \(A_3\), a
+path of the first, with ends of two colours for the \rafour\ and of one colour for the \rdfour\ type (computed). So the
+Coxeter type is that of the group the reflections generate, not of the realization that is closed. The added congruence
+of the \rafour\ quotient is a shell closing. We call it the \emph{\(A_4\) closing}, and its shell the \emph{shell of the
+\(A_4\) closing}; likewise the \emph{\(D_4\) closing} and the \emph{shell of the \(D_4\) closing}. The shell of the
+\(A_4\) closing has \(60\) TriStars and \(60\) hosts, and its ten reflections generate \(S_5\cong W(A_4)\). It is not
+the open shell of \cref{prop:shellfamilies} into which \(W(A_4)\) is built, which has \(360\) TriStars and \(240\)
+hosts. The shell of the \(D_4\) closing has \(96\) TriStars and \(96\) hosts, and its twelve reflections generate
+\(W(D_4)\), of order \(192\), on which the step acts as the triality. In the other closed types the reflection group is
+\(S_3=W(A_2)\), the group of one TriStar, in the \rheap\ type, and a group that is no finite Coxeter group, of order
+\(18\), \(54\), \(54\) and \(162\), in the \rpappus, \rbraid, \rgray\ and \rnil\ type (computed). In each open type from
+the \rturn\ to the \rcrys, three reflections generate the affine Coxeter group of type \(\Atilde\)
+(\cref{prop:regimebonds}(4)). So the Coxeter types are one case among the shell types, and the \rafour\ and the \rdfour\
+type are the two closed types of a finite Coxeter type other than the \(A_2\) of one TriStar. By
+\cref{prop:reflections}(6), the Coxeter relations of a tree hold on a realization with the letters apart only for
+\(A_1\) to \(A_4\) and \(D_4\).
+
+\subsection{One endless piece}\label{sec:ends}
+
+\begin{metatheorem}[the graph of a quotient has at most one end]\label{prop:ends}
+Let \(N\ne1\) be a normal subgroup of \(G_0\).
+\begin{enumerate}
+\item Whenever \(G_0/N\) acts on a tree without inverting an edge, it fixes a vertex.
+\item The quotient graph \(T/N\) is finite, or, whenever finitely many of its vertices are taken away, exactly one
+  infinite connected piece is left.
+\end{enumerate}
+So among the graphs \(T/N_0\) of the quotients, \(T\) alone can be cut into two or more infinite pieces at a finite part.
+\end{metatheorem}
+
+\begin{proof}
+(1) Let \(G_0\) act through \(G_0/N\) on a tree \(Y\), with no vertex fixed by all of \(G_0\). The finite groups
+\(S_3\) and \(\langle g_x\rangle\) fix vertices of \(Y\) \cite{Serre1980}, and what each of them fixes is a tree.
+The two trees are disjoint, since the two groups generate \(G_0\). Let \([p,q]\) be the path between them, with \(p\)
+fixed by \(S_3\) and \(q\) by \(\langle g_x\rangle\). It is fixed by \(g_x^3\), which lies in both groups. If \(t\)
+fixed its first edge at \(p\), then \(S_3=\langle t,g_x^3\rangle\) would fix the next vertex, which is not in its tree.
+So the paths \([p,q]\), \(t[p,q]\), \(t^2[p,q]\) begin with three different edges, and in the same way the paths
+\([q,p]\), \(c[q,p]\), \(c^2[q,p]\) do. Send the TriStar \(gS_3\) to \(gp\), the host \(g\langle g_x\rangle\) to \(gq\),
+and the leg between \(gS_3\) and \(g\langle g_x\rangle\) to the path \(g[p,q]\). This map of \(T\) into \(Y\)
+commutes with \(G_0\), and it carries a path that never turns back to one that never turns back, so it is one to one on
+vertices. Since \(N\) acts trivially on \(Y\), it fixes every vertex of \(T\). An element that does so is \(1\),
+because the group \(\langle g_x^3\rangle\) of a leg is not normal. So \(N=1\).
+
+(2) The group \(G_0/N\) acts on the connected graph \(T/N\),
+in which each vertex has at most three neighbours, with two orbits of vertices and finite stabilizers. So the two have
+the same number of ends. If this number is two or more, then \(G_0/N\) acts on a tree without inverting an edge and
+without a fixed vertex \cite{Stallings1971}, against (1). An infinite graph of this kind has at least one end, so
+\(T/N\) has one end or is finite.
+\end{proof}
+
+\subsection{The levels of a quotient, and its quotient graph}\label{sec:regimelevels}
+
+A level of a quotient is a substitution of words for the letters at which, in the quotient, the six clauses and the added
+congruences hold. If it carries \(L\) to a power of \(L\), it gives an endomorphism of \(G_0/N_0\). A quotient can have
+levels that the prelude alone does not have. Do they act on the quotient graph, as those of the prelude act on the tree?
+
+\begin{metatheorem}[the levels of a quotient, and its quotient graph]\label{prop:regimelevels}
+Let \(N_0\) be the subgroup of any added congruences (\cref{thm:anyset}), with \(t\) and \(c\) not in \(N_0\), and let
+\(f\) be an endomorphism of \(G_0/N_0\). A \emph{map of the quotient graph along \(f\)} is a map \(F\) of \(T/N_0\) to
+itself with \(F(g\,p)=f(g)\,F(p)\) that sends each vertex to a vertex, and each leg to a vertex or along a path of legs
+that never turns back.
+\begin{enumerate}
+\item If \(f(t)\ne1\) and \(f(c)\ne1\), then such a map exists exactly when \(f\) is an inner automorphism or, if
+  \(\varphi(N_0)=N_0\), the composite of one with \(\varphi\). The map is then an automorphism of the quotient graph. If
+  \(f(t)=1\) or \(f(c)=1\), the image of every such map lies in finitely many legs. So no level rescales the quotient
+  graph of a quotient.
+\item \emph{A quotient inside itself.} Let \(f\) be a one-to-one endomorphism of the group \(E\) of the \rcrys\ quotient. Up
+  to an inner automorphism and \(\varphi\), \(f\) is the identity modulo the layer \(M\) of \cref{prop:ecover}(1), and on
+  \(M\) it is a number \(\kappa\equiv1\) modulo \(1-\omega\) of the factor \(\Z[\omega]\) on which \(c\) acts. The image
+  of \(f\) has index \(n^2\), where \(n=\kappa\bar\kappa\) is the norm. Every such \(\kappa\ne0\) occurs. So \(E\) is isomorphic to subgroups of
+  the indices \(n^2\), for the norms \(n\) of \(\Z[\omega]\) that three does not divide, \(1\), \(4\), \(7\), \(13\) and so on, and
+  to no other subgroup of finite index.
+\item \emph{A quotient read in another.} In the \rpappus\ quotient the three words \(x^7\), \(x^5yy\), \(x^5zz\) satisfy the
+  six clauses and the congruence \(xxz\tie yyz\) of the \rheap. This level keeps \(g_x\) and carries \(t\) to \(h^{-1}\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) Let \(\tau=g_x^3\), and let \(e\) be the leg between the TriStar \(S_3\) and the host \(\langle g_x\rangle\), whose
+points \(\tau\) fixes. The group \(N_0\) acts freely on \(T\) (\cref{thm:anyset}(1)), so the stabilizers in \(G_0/N_0\) of the vertices and legs
+of \(T/N_0\) are the images, one to one, of those in \(G_0\). Let \(f(t)\ne1\) and \(f(c)\ne1\). Then \(f(\tau)\) has order two,
+because \(\tau\) inverts \(t\), and \(f(t)\) has order three. At a host that it fixes, \(f(\tau)\) is the one element of
+order two of a cyclic group of order six, and it fixes the three legs. At a TriStar that it fixes it is a transposition,
+and it fixes one leg. So each connected part of the set of points that \(f(\tau)\) fixes is the closed star of one host.
+
+Let \(F\) be a map along \(f\). Then \(F(e)\) is connected and \(f(\tau)\) fixes its points, so it lies in one of these
+stars, that of a host \(k\). The element \(f(c)\) has order three, commutes with \(f(\tau)\) and fixes \(F(\langle
+g_x\rangle)\). In the stabilizer of a TriStar no element of order three commutes with a transposition, so \(F(\langle
+g_x\rangle)=k\). The vertex \(F(S_3)\) is fixed by \(f(\tau)\) and \(f(t)\), which do not commute, so it is a TriStar at
+\(k\). The leg between the two is \(g\,e\) for some \(g\), and \(F(e)=g\,e\). So \(f(\tau)\), \(f(c)\) and \(f(t)\) are
+the conjugates by \(g\) of \(\tau\), \(c^{\pm1}\) and \(t^{\pm1}\). Conjugation by \(\tau\) inverts \(t\) and fixes
+\(c\), and \(\varphi\) inverts \(c\) and fixes \(t\) and \(\tau\). So \(f\) is of the kind named, and \(F\) is the
+automorphism of the quotient graph that belongs to it, since the two agree on \(e\). Conversely, \(p\mapsto g\,p\) is a
+map along the conjugation by \(g\), and \(\varphi\) has one when it keeps \(N_0\) (\cref{prop:treelevels}(1)).
+
+If \(f(t)=1\) or \(f(c)=1\), the image of \(f\) is generated by \(f(\tau)\) and one element whose cube is \(1\), and it
+has at most six elements. The quotient graph is the union of the legs \(g\,e\), so its image is the union of at most six
+paths \(f(g)\,F(e)\).
+
+(2) Write \(M\) additively. As a module over \(\Z[\omega]\otimes\Z[\omega]\), with \(c\) and \(t\) acting by the two
+\(\omega\), it is free on \(h\), and \(\tau h\tau=t^{-1}h^{-1}t\). The group \(E/M\cong S_3\times\Z_3\) acts faithfully on
+\(M\). Since \(f\) is one to one, \(f(M)\) is free abelian of rank four, as \(M\) is. The group \(f(M)\cap M\) has index at most \(18=|E/M|\) in \(f(M)\), so its
+rank is four, and it has finite index in \(M\). And \(f(M)\) commutes with it. So \(f(M)\) acts trivially on the free abelian group \(M\), that is, \(f(M)\le M\). If \(f(g)\in M\), then \(f(g)\)
+commutes with \(f(M)\), so \(g\) commutes with \(M\), and \(g\in M\). So \(f\) gives an automorphism of
+\(S_3\times\Z_3\). These are the inner ones and their composites with \(\varphi\), and we may take \(f\) to be the
+identity modulo \(M\). Then \(f\) on \(M\) commutes with \(c\), \(t\) and \(\tau\). So it is a number of
+\(\Z[\omega]\otimes\Z[\omega]\) that the conjugation of the second factor fixes, a number \(\kappa\) of the first. The
+commutator \(f(h)\) of \(f(c)\in cM\) and \(f(t)\in tM\) is \(h\) modulo \((1-c)M+(1-t)M\), a subgroup of index three on
+whose quotient \(\kappa\) acts by its residue modulo \(1-\omega\). So \(\kappa\equiv1\). Conversely, let
+\(m=t^{-1}\frac{\kappa-1}{\omega-1}h\), and let \(f\) fix \(c\) and \(\tau\) and carry \(t\) to \(t\,m\). The relations hold:
+\((t\,m)^3=1\) since \(1+t+t^2=0\) on \(M\), and \((\tau t\,m)^2=1\) since \(\tau t\) carries \(m\) to \(-m\). Moreover
+\(f(h)=h+t(c-1)m=\kappa h\). So \(f(F_4)\) is abelian, \(f\) is defined on \(E\), and it is \(\kappa\) on \(M\). It is one to
+one, because its kernel lies in \(M\). Last, \(f(E)\,M=E\) and \(f(E)\cap M=\kappa M\), so the index is that of
+\(\kappa M\) in \(M\), which is \(n^2\). A norm is \(\kappa^2\) modulo \(1-\omega\), so three does not divide it
+exactly when \(\kappa\) or \(-\kappa\) is \(1\) there.
+
+(3) Here \(N_0=N_{54}=[F_4,G_0^+]\) (\cref{prop:towerrules}). So \(h\) commutes with \(c\) and \(t\) in \(G_0/N_{54}\),
+\(h^3=1\) (\cref{prop:regimes}(4)), and \(\tau h\tau=h^{-1}\). So \(c\mapsto c\), \(\tau\mapsto\tau\), \(t\mapsto h^{-1}\)
+respects the relations of \(G_0\), and it carries \(h=[c,t]\) to \(1\), hence \(F_4\) too, of which \(h\) is a normal
+generator. It carries \(g_x=\tau c^{-1}\) to itself, and \(g_y=tg_xt^{-1}\) and \(g_z=t^{-1}g_xt\) to \(h\,g_x\) and
+\(h^{-1}g_x\), which are the images of \(x^5yy\) and \(x^5zz\) since \(g_y^2=h^{-1}g_x^2\) and \(g_z^2=h\,g_x^2\). The three
+words have one length.
+\end{proof}
+
+By (1), the levels of (2) at \(n>1\) and the level of (3) have no map of the quotient graph. In the case \(N_0=1\), (1)
+is \cref{prop:treelevels}(2), and there every endomorphism with \(f(t)\ne1\) and \(f(c)\ne1\) is of the kind named
+(\cref{thm:autend}(3)). The \rcrys\ quotient shows that \cref{prop:treelevels}(3) does not hold for all quotients.
+
+\subsection{No procedure for all quotients}\label{sec:noprocedure}
+
+For the prelude alone, the normal strings of \cref{thm:lawclasses}(2) decide every written congruence. For all quotients
+together there is no such procedure, not even for the question whether the letters are apart.
+
+\begin{metatheorem}[no procedure for all sets of congruences]\label{prop:noprocedure}\leavevmode
+\begin{enumerate}
+\item No procedure tells, for every finite set of written congruences between words of one length, whether the prelude with
+  this set derives that the letters are congruent.
+\item There is one such set for which no procedure tells which written congruences the prelude with it derives.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+Let \(U\) be a group with finitely many generators \(u_1,\dots,u_n\), none of them \(1\), and finitely many relators \(S\), for which no procedure tells
+whether a word \(z\) in the \(u_i\) is \(1\) \cite{Novikov1955,Boone1959}. Let \(M=30(n+16)\), and for \(1\le i\le n+16\) let
+\[
+W_i=\prod_{k=30(i-1)+1}^{30i}(ct)^{M+k}\,c^{-1}t .
+\]
+Write \(w_i=W_i\) for \(i\le n\), and \(q_j=W_{n+j}\) for \(1\le j\le16\). In each \(W_i\) the exponents of \(c\) sum to a
+multiple of three, so it lies in \(G_0'\). An element \(g\) of \(G_0'\) is the image of a string \(w\) whose length is a
+multiple of six, so \(g=1\) is said by \(w\,x\tie x\,x^{|w|}\), a congruence between words of one length. Take as
+\(\Delta\) the congruences that say \(S(w_1,\dots,w_n)=1\), for each \(S\), and
+\[
+t=[z,q_1]\,[z,q_2]\cdots[z,q_{16}],
+\]
+where \(z\) is read at the \(w_i\). If \(z=1\) in \(U\), the last one gives \(t=1\), and the letters are congruent
+(\cref{thm:anyset}(1)). We show that \(t\ne1\) in \(G_0/N_0\) if \(z\ne1\) in \(U\). Then the letters are apart, and (1) follows.
+
+Let \(U'\) be a copy of \(U\), and let \(\sigma\) be the automorphism of the free product \(P=\langle t\rangle*\langle
+c\rangle*U*U'\) that inverts \(t\), fixes \(c\) and exchanges \(U\) and \(U'\). On \(G_0^+=\langle t\rangle*\langle
+c\rangle\) it is the conjugation by \(g_x^3\). So \(G_0^+/N_0\) is \(P\) modulo the relators \(A_i=u_i^{-1}w_i\) and
+\(B=t^{-1}[z,q_1]\cdots[z,q_{16}]\) and their images under \(\sigma\). Each of them has more than six syllables. If
+every piece of them is shorter than a sixth of each relator that it lies in, then a string other than \(1\) that becomes
+\(1\) contains more than half of a relator \cite[Thm.~IV]{Lyndon1966}, so more than three syllables. Hence each factor
+of \(P\) embeds in the quotient (\cite[p.~225]{Lyndon1966}, \cite[Cor.~V.9.4]{LyndonSchupp1977}), and \(t\ne1\). Lengths
+are counted in syllables, and a \emph{piece} is a word that occurs at two places of the relators, their inverses and
+their cyclic permutations, except that its first and its last syllable may be split.
+
+Call \((ct)^{M+k}\) a \emph{run}. No two of the runs of the \(W_i\) have one length, and each is shorter than \(4M+1\). So a word that contains a
+whole run, with a \(c^{-1}\) on both sides, occurs at one place of the \(W_i\), and a word that occurs at two places of them
+holds at most one \(c^{-1}\) and has at most \(8M+3\) syllables. A word that occurs in a \(W_i\) and in the inverse of
+one, or in a \(W_i\) and in the image of one, has at most three syllables, because the exponents of \(t\) differ. One that
+occurs in an inverse and in an image has at most seven: in the inverse there is a run of syllables \(c^{-1}\) between any
+two syllables \(c\), and in the image a run of syllables \(c\) between any two \(c^{-1}\). There remain the pieces with a syllable of \(U\) or \(U'\). By \(\sigma\), let
+it lie in \(U\). On each side of it the piece holds at most a part of a run and one \(c^{-1}\), and so at most \(8M+5\)
+syllables in all, except where one \(q_j\) is read in \(B\) and in \(B^{-1}\). There \(q_j\) stands between \(z\) and \(z^{-1}\) in \(B\) and
+between \(z^{-1}\) and \(z\) in \(B^{-1}\), so the piece ends beside \(q_j\), unless \(z^2=1\). In this last case \(z\,q_j\,z\,q_j^{-1}z\) lies in both, and beyond it the
+piece holds at most a part of a run on each side, since the neighbours \(q_{j-1}\) and \(q_{j+1}\) have changed places.
+So it has at most \(2|q_j|+8M+5\) syllables. Now \(60M<|W_i|\le120M+60\). A piece of \(A_i\) has at most \(8M+5\)
+syllables, less than a sixth of \(60M\). A piece of \(B\) has at most \(248M+125\), less than a sixth of
+\(|B|>1920M\).
+
+(2) Take the congruences \(S(w_1,\dots,w_n)=1\) alone. The \(A_i\) and their images satisfy the same condition, so \(U\)
+embeds in \(G_0^+/N_0\). The congruence that says \(z(w_1,\dots,w_n)=1\) is then derived exactly when \(z=1\) in \(U\).
+\end{proof}
+
+For one added congruence, it is open whether a procedure tells that the letters are congruent (\cref{prob:collapse}).
+
+The two tables do not list all quotients, and the laws single out none of them. With which copy the shift is compared,
+whether the two commute or are equal, and which label is closed, is an assumption in each case (\cref{prob:replace}).
+
+Only the prelude is given, so the statements on shell types are of three kinds. Some assume no added congruence and are
+about \(G_0\) and \(T\). Some are about every set of added congruences. The others hold where the congruences of a row are
+added, and no law derives these. No row is a node of the tree of the states (\cref{prop:statetree}(2)), so no partition
+stands behind them.
+
+\subsection{Shells in the prelude, and the shells a type closes}\label{sec:shellsprelude}
+
+\begin{metatheorem}[shells in the prelude and in the quotients]\label{prop:shells}\leavevmode
+\begin{enumerate}
+\item Every connected induced subgraph of a quotient graph with at least one leg in its boundary, finite or not, is also
+  one of an infinite quotient graph \(T/\Gamma\) that adds no congruence: if \(g,g'\in G_0\) carry every coset \(\Gamma
+  f\) to one coset, \(\Gamma fg=\Gamma fg'\), then \(g=g'\). So the prelude allows every open shell, and no congruence of
+  words tells whether the shell is there. A closed shell always adds a congruence.
+\item The tree \(T\) holds no shell. So nothing in the prelude closes a subgraph on itself: which walks of a quotient
+  graph close is the choice of \(\Gamma\), which is data.
+\item In the quotient graph \(T/N_0\) of a quotient, a shell has at most one infinite piece of the quotient graph outside
+  it, and exactly one when the quotient graph is infinite.
+\item The congruence of the \rturn\ quotient closes some shells. Take the quotient graph of the \rnil, \rgray, \rbraid\ or
+  \rpappus\ quotient without one host, or without one TriStar. Among the quotient graphs \(T/\Gamma\) in which that
+  congruence holds at every place, only the quotient graph it was taken from holds this subgraph.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) A \emph{place} of a quotient graph is a coset \(\Gamma f\). A leg has two places, which \(g_x^3\) exchanges; the six
+places at a TriStar are an orbit of \(S_3\), and the six at a host an orbit of \(\langle g_x\rangle\). Keep the places
+at the vertices of the subgraph, with these two actions on them. At each boundary leg hang the places of the half of
+\(T\) beyond a leg, which begins with a host when the leg is at a TriStar of the subgraph, and with a TriStar when it is
+at a host. Now \(S_3\) and \(\langle g_x\rangle\) act freely on all places and agree on \(g_x^3\), so \(G_0\) acts, and
+it is transitive because the graph is connected. The stabilizer \(\Gamma\) of one place acts freely on \(T\), and
+\(T/\Gamma\) is the graph, with the subgraph in it. Let \(g\ne1\), and write it as a string of letters. In a hung half,
+far enough from the subgraph for the length of the string, the string moves a place as it moves the corresponding place
+of \(T\), so \(g\) does not fix it. Apply this to \(gg'^{-1}\). Two words of one length with one image in \(G_0\) are
+congruent (\cref{lem:roots}(1), \cref{thm:lawclasses}(1)). If the subgraph is a closed shell, then it is \(T/\Gamma\),
+since that graph is connected. So \(\Gamma\) has finite index in the infinite group \(G_0\), and it contains a normal
+subgroup \(N\ne1\) of finite index, each element of which carries every coset to itself.
+
+(2) A tree has no loop.
+
+(3) If the quotient graph of a quotient holds a loop, then \(N_0\ne1\), and
+this is \cref{prop:ends}(2).
+
+(4) Let \(T/\Gamma\) hold the subgraph, and let \(\Gamma\) fix a place of it. The subgraph has all \(n\) places of the
+finite quotient graph, since each place is at a TriStar and at a host. The group \(\Gamma\) contains the closed walks of
+the subgraph from that place, and it contains \(N_0\) of the \rturn\ quotient, because the congruence holds at every
+place. These generate a subgroup of index \(n=486\), \(162\), \(162\) and \(54\) in \(G_0\) (coset enumeration,
+\texttt{regimes.py}). So \(T/\Gamma\) has at most \(n\) places, and \(\Gamma\) is that subgroup.
+\end{proof}
+
+Item (4) holds in every quotient whose congruences give that of the \rturn\ quotient, such as the \rtwo\ quotient. For the
+quotient graph of the \rheap\ without one host or one TriStar the enumeration did not end, and the question is open.
+
+The nodes of a tree placed on single hosts, one reflection on each, satisfy its Coxeter relations with the letters apart
+only for \(A_1\) to \(A_4\) and \(D_4\) (\cref{prop:reflections}(6)). A shell has more room, because a generator can be a
+longer string that is walked inside it.
+
+\begin{metatheorem}[a shell has room for every finite group, and none is singled out]\label{prop:shellfamilies}
+Let \(W\) be a group with generators \(w_1,\dots,w_n\), \(n\ge2\), where one may occur twice.
+\begin{enumerate}
+\item If \(W\) is finite, there are a quotient graph \(T/\Gamma\) that adds no congruence, in the sense of
+  \cref{prop:shells}(1), an open shell \(P\) in it, a place \(a_w\) in \(P\) for each \(w\in W\), all different, and
+  strings \(c_1,\dots,c_n\), such that \(c_j\) leads each \(a_w\) to \(a_{ww_j}\) along places of \(P\). So two products
+  of the \(c_j^{\pm1}\) lead from \(a_1\) to one place exactly when they are equal in \(W\). Every finite Coxeter group
+  is a case.
+\item A finite subgraph holds only finite groups in this way, since its strings permute finitely many places. For an
+  infinite \(W\), such as an affine Coxeter group or an Artin group, (1) holds with an infinite subgraph \(P\).
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+A \emph{strand} is a row of \(2n-2\) hosts of \(T\), each joined to the next by a TriStar. Its hosts have \(2n\) free
+legs. Fix a place \(a\) of the strand, a place \(k_i\) on the \(i\)-th free leg, and a string \(p_i\) that leads from
+\(a\) to \(k_i\) inside the strand. Take one copy of the strand for each \(w\in W\), with the place \(a_w\). For each
+\(w\) and \(j\) add one TriStar. Its six places are the elements of \(S_3\), moved by multiplication on the right. The
+leg of the place \(1\) is the free leg \(j\) of the copy \(w\), with \(1\) at \(k_j\), and the leg of \(r=g_y^3\) is the
+free leg \(n+j\) of the copy \(ww_j\), with \(r\) at \(k_{n+j}\). The third leg is in the boundary. The result \(P\) is
+connected, since the \(w_j\) generate \(W\), and it lies in a quotient graph that adds no congruence
+(\cref{prop:shells}(1)). The string \(c_j=p_j\,r\,p_{n+j}^{-1}\) leads from \(a_w\) to \(k_j\), through the new TriStar
+to the copy \(ww_j\), and there to \(a_{ww_j}\). If \(W\) is finite, so is \(P\), and it holds a loop, since each of its
+vertices has two legs or three in it.
+\end{proof}
+
+The laws single out no group here. The joints of the strands are the multiplication table of \(W\), and any group with
+finitely many generators will do, Coxeter or not. For \(n\ge3\) generators of order two, strands of \(n-2\) hosts and
+one TriStar for each pair \(\{w,ww_j\}\) are enough, and \(c_j\) is then a conjugate of \(g_x^3\). Shells are built and
+walked in \texttt{families.py} for eight groups, among them the Coxeter groups of type \(A_3\), \(B_3\), \(H_3\),
+\(A_4\) and \(D_4\). That of \(A_4\) is open and has \(360\) TriStars and \(240\) hosts, and it is not the shell of the
+\(A_4\) closing (\cref{sec:regimebonds}). So in this section the group is put in with the joints and comes out again,
+and nothing here derives a group from the laws. Whether a rule picks the joints is open (\cref{prob:shells}).

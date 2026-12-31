@@ -18,18 +18,44 @@ every module read, its tree, module, name, verdict, categories, marks, reasons a
 has its constants reported with the verdict SEMANTIC, whatever the command says: a model, a countermodel, a separation
 or a count is read there.
 
+The fence: a gated module imports gated modules, of its tree or of another, and Lean's own library, and nothing else
+(`fence` below, on the row of imports that Lean prints for each module, followed at every depth on the tree's own path). A
+module is its folder and its name; one that some tree reads as semantic, or that no tree reads, is not gated. A constant
+can be named only where its module is imported, at some depth, so no chain and no rule of a gated module uses a
+declaration of a semantic module, whether the declaration would pass or not. A module that Lean would read from another
+folder than the one the manifest names it in, since a folder before it on the path, or the command's own folder, holds
+one of that name, fails the run (`misplaced`): it would not be read at all.
+`[fence]` in the manifest names the folders that are external to the kernel (`external`): no tree may read a module of
+one as gated.
+
 The ledger (TSV: module, declaration or `*`, root cause) lists the failures of the gated modules: a FAIL of a gated
 module passes when each of its root causes is a line of the ledger for its declaration or for `*` of its module. Every
 line of the ledger must be met by a failure. With `--write-ledger`, the ledger of the failures found is written there
 (the lines of a module whose every constant fails written once, for `*`); given with `--ledger`, a line written that is
 not in the given ledger fails, and so does a count of a module the given ledger counts no failure of, or a count larger
 than the given one. With `--targets`, the targets (TSV: module, declaration, statement) are read: a collapse rule of
-that declaration with that statement proves the target (TARGET). With `--collapse`, the record of the collapse rules
-(TSV: folder/module, declaration, statement) must hold one line for each rule of a gated module marked collapse and
-neither nested nor letter-premise, with the statement printed for it, and no other line; `--write-collapse` writes that
-record. The record lists every statement that may prove a target, read with no build.
-The whitelist's own cases (Cases.lean, cases.tsv beside this script) are read on every run, before any tree, and a case
-not read as written fails the run there: a command that misreads its own cases reads no module.
+that declaration with that statement proves the target (TARGET), unless it is marked nested, letter-premise,
+fourth-letter (its exchanges at more than three letters, premises beyond the lines), letter-context
+(a premise that ties two letters put in a context that the pulls take off, given its other premises) or letter-names
+(its three letters not bound as F, B and T, at which a target's statement reads the exchanges it leaves out). With
+`--collapse`, the record of the collapse rules (TSV: folder/module, declaration, statement) must hold one line for each
+rule of a gated module marked collapse and neither nested nor letter-premise, with the statement printed for it, and no
+other line; `--write-collapse` writes that record. The record lists every statement printed in collapse form, those that
+may prove a target among them, read with no build.
+The whitelist's own cases (Cases.lean, CasesNext.lean, cases.tsv beside this script) are read on every run, before any
+tree, and a case not read as written fails the run there: a command that misreads its own cases reads no module. The
+fence is tried on the two files there: it must let CasesNext import Cases when both are gated, and refuse it when Cases
+is not. It is tried too on an import that crosses it at the second step, by a name that another folder holds, and on a
+module with the name of one of the command's.
+
+The three claims (`claims` below), which the article's appendix on the formalization makes of the modules read, are
+read on the rows of every tree, gated and semantic alike, whatever the ledger says: (1) no theorem takes a tie as a
+premise and concludes anything else: every constant is a CHAIN, a RULE, a TARGET, a named word or a named formula, so
+every theorem ends in a tie; (2) no theorem uses a recursor, and nothing is an inductive type: no constant is, or names
+at any depth, an inductive type, a constructor or a recursor (the category `induction`); (3) no module uses Lean's
+core library: each imports modules read by the trees, and nothing else. A claim that does not hold fails the run. The
+claims are tried first on CasesClaims.lean beside this script, which holds one case of each: each claim must find its
+case there, and (2) must not find the case of (1).
 
 With `--keys`, each tree's run of Lean writes beside its output (`WORK/<tree>/WhitelistRun.out`) its exit code
 (`WhitelistRun.rc`) and the key of its inputs (`WhitelistRun.key`): the version and the prefix of Lean, the bytes of the
@@ -48,8 +74,8 @@ store module by module (run_stored below): a tree whose every module has its row
 gives the rows of the modules that have none (`#whitelist ... only`), put together with the others in the order the
 command prints them.
 
-It prints one line per tree and per folder of modules, the failures not in the ledger and the lines of the ledger met by
-none, and ends with `WHITELIST ALL GOOD` (exit 0) or `WHITELIST FAILED` (exit 1). Python's standard library alone;
+It prints one line per tree and per folder of modules, the fence, the failures not in the ledger and the lines of the
+ledger met by none, and ends with `WHITELIST ALL GOOD` (exit 0) or `WHITELIST FAILED` (exit 1). Python's standard library alone;
 Lean 4.35.0 on the path or in ~/.lean/lean-4.35.0-linux/bin.
 """
 import glob, hashlib, os, shutil, subprocess, sys, tomllib
@@ -62,7 +88,8 @@ import leanmemo   # noqa: E402  (../leanmemo.py: the store of the runs of Lean, 
 DRIVER = leanmemo.sha(os.path.abspath(__file__))   # this file, which writes what the command reads and reads its rows
 LEANMEMO = os.path.join(os.path.dirname(HERE), 'leanmemo.py')
 VERDICTS = ('CHAIN', 'TARGET', 'RULE', 'FORMULA', 'WORD', 'FAIL', 'SEMANTIC')
-MARKS = ('collapse', 'nested', 'derived-premise', 'letter-premise')
+MARKS = ('collapse', 'nested', 'derived-premise', 'letter-premise', 'fourth-letter', 'letter-context', 'letter-names',
+         'eleven')
 
 
 def lean():
@@ -125,6 +152,19 @@ def read_targets(path):
     return out
 
 
+def claims(decls, imports, inside):
+    """the three claims of the article's appendix on the formalization, read on the compiled modules. decls: (module,
+    name, verdict as the command gives it, categories); imports: module -> the modules its file imports, as Lean's
+    header of the module holds them; inside: the modules read. Returns, for each claim, the cases where it fails:
+    (1) the constants that are no CHAIN, RULE, TARGET, WORD or FORMULA, so possibly a theorem that ends in no tie;
+    (2) the constants that are, or name at any depth, an inductive type, a constructor or a recursor;
+    (3) the modules that import a module not read, which is Lean's library"""
+    one = sorted((m, n) for m, n, v, c in decls if v not in ('CHAIN', 'RULE', 'TARGET', 'WORD', 'FORMULA'))
+    two = sorted((m, n) for m, n, v, c in decls if 'induction' in c.split(','))
+    three = sorted((m, i) for m, im in imports.items() for i in im if i not in inside)
+    return one, two, three
+
+
 def read_cases(path):
     """the cases: name -> (verdict, marks, law), in the order written"""
     out = {}
@@ -139,6 +179,38 @@ def read_cases(path):
             if parts[0] in out:
                 die(f'{path}:{i}: the case {parts[0]} is written twice')
             out[parts[0]] = (parts[1], parts[2], parts[3] == 'law')
+    return out
+
+
+def read_from(dirs, m):
+    """the folder from which Lean reads the module m, its path being the folders `dirs` ((name, path) pairs, in order): the
+    first that holds the root of its name, as a file or as a folder. None when none does: a module of Lean's own library"""
+    top = m.split('.')[0]
+    return next((n for n, d in dirs if os.path.isfile(os.path.join(d, top + '.olean')) or
+                 os.path.isdir(os.path.join(d, top))), None)
+
+
+def misplaced(files, dirs):
+    """the modules, of the (folder, module) pairs `files`, that Lean does not read from their folder, its path being
+    `dirs`: (folder, module, the folder from which Lean reads one of that name)"""
+    return [(p, m, read_from(dirs, m)) for p, m in files if read_from(dirs, m) != p]
+
+
+def fence(files, imports, gated, where):
+    """the imports that cross the fence in a tree, from its gated modules `files` on, at every depth. imports: (folder,
+    module) -> the modules that file imports; gated: the (folder, module) pairs gated in some tree and semantic in none;
+    where: a module's name -> the folder from which Lean reads it in this tree, None for Lean's own library. A file is
+    named by its folder and its module, since two trees may have a module of one name, and what a module imports is read
+    here, on this tree's path, whatever another tree reads under that name. A gated module may import a gated module and
+    Lean's library alone. Returns (the importing file, the imported one)"""
+    out, seen, todo = [], set(files), sorted(files, reverse=True)
+    while todo:
+        f = todo.pop()
+        for g in ((where(i), i) for i in imports[f] if where(i) is not None):
+            if g not in gated:
+                out.append((f, g))
+            elif g not in seen:
+                seen.add(g); todo.append(g)
     return out
 
 
@@ -270,7 +342,7 @@ def run_stored(L, store, root, cmd, t, d, mods, folder, lp, lines_of):
             f = l.split('\t')
             if f[0] == 'SUMMARY':
                 break   # the last line, the modules read printed on as many lines as Lean takes
-            if f[0] in ('DECL', 'ROOT', 'VIA') and len(f) > 2:
+            if f[0] in ('IMPORT', 'DECL', 'ROOT', 'VIA') and len(f) > 2:
                 rows[f[1]].append(l)
             elif f[0] == 'ORDER' and len(f) == 2 and order is None:
                 order = f[1].split(' ') if f[1] else []
@@ -369,6 +441,12 @@ def main(argv):
             for o in sorted(glob.glob(os.path.join(root, p, '*.olean'))):
                 if o not in read_by_globs:
                     die(f'{os.path.relpath(o, root)} is built on the path of the tree {t["name"]} and read by no tree')
+    # the folders external to the kernel: no module of one is gated
+    external = man.get('fence', {}).get('external', [])
+    for t in trees:
+        for g in t.get('gated', []):
+            if g.split('/')[0] in external:
+                die(f'the tree {t["name"]} reads {g} as gated, and {g.split("/")[0]}/ is external to the kernel')
     os.makedirs(work, exist_ok=True)
     L = lean()
     # the store (../leanmemo.py), when the environment names one and the modules were built in ROOT as its work folder
@@ -391,11 +469,12 @@ def main(argv):
         die(f'the command does not build: {out.strip()[:400]}')
     # the whitelist's own cases (Cases.lean, cases.tsv): every verdict and every mark as written
     cases = read_cases(os.path.join(HERE, 'cases.tsv'))
-    rc, out = lean_stored(os.path.join(cmd, 'Cases.out'), HERE, 'Cases', os.path.join(cmd, 'Cases.olean'), cmd)
-    if rc != 0 or out.strip():
-        die(f'the cases do not build: {out.strip()[:400]}')
+    for m in ('Cases', 'CasesNext'):
+        rc, out = lean_stored(os.path.join(cmd, m + '.out'), HERE, m, os.path.join(cmd, m + '.olean'), cmd)
+        if rc != 0 or out.strip():
+            die(f'the cases do not build: {out.strip()[:400]}')
     with open(os.path.join(cmd, 'CasesRun.lean'), 'w', encoding='utf-8') as fh:
-        fh.write('import Whitelist\nimport Cases\n#whitelist Cases | '
+        fh.write('import Whitelist\nimport Cases\nimport CasesNext\n#whitelist Cases CasesNext | '
                  + ' '.join(n for n, (_, _, law) in cases.items() if law) + '\n')
     rc, out = lean_stored(os.path.join(cmd, 'CasesRun.out'), cmd, 'CasesRun', None, cmd)
     seen = {f[2]: (f[3], f[5]) for f in (l.split('\t') for l in lean_lines(out)) if f[0] == 'DECL' and len(f) == 8}
@@ -405,12 +484,57 @@ def main(argv):
                 for n, (v, m, _) in cases.items() if n in seen and seen[n] != (v, m)]
     case_bad += [f'FAIL whitelist case {n}: not read' for n in cases if n not in seen]
     case_bad += [f'FAIL whitelist case {n}: read, and not written in the cases' for n in seen if n not in cases]
+    # the fence, tried on the two files of the cases: CasesNext imports Cases, which it may only where Cases is gated
+    imports = {('cmd', f[1]): f[2].split() for f in (l.split('\t') for l in lean_lines(out))
+               if f[0] == 'IMPORT' and len(f) == 3}
+    two = [('cmd', 'Cases'), ('cmd', 'CasesNext')]
+    tried = [fence(g, imports, g, lambda i: read_from([('cmd', cmd)], i)) if set(imports) == set(two) else None
+             for g in ({*two}, {two[1]})]
+    if tried != [[], [(two[1], two[0])]]:
+        case_bad.append(f'FAIL whitelist case fence: {tried}, where CasesNext may import Cases only when it is gated')
+    # and on four files: a/M imports N, b/N imports X, and X is the gated b/X on the path `b`, sem/X on the path `sem, b`
+    four = {('a', 'M'): ['N'], ('b', 'N'): ['X'], ('b', 'X'): [], ('sem', 'X'): []}
+    tried = [fence([('a', 'M')], four, set(four) - {('sem', 'X')}, {'N': 'b', 'X': x}.get) for x in ('b', 'sem')]
+    if tried != [[], [(('b', 'N'), ('sem', 'X'))]]:
+        case_bad.append(f'FAIL whitelist case fence at the second step: {tried}, where N may import X only from b/')
+    # and a module with the name of one of the command's, in a folder behind the command's: Lean reads the command's
+    named = os.path.join(work, 'cases')
+    shutil.rmtree(named, ignore_errors=True); os.makedirs(named)
+    for m in ('CasesNext', 'Other'):
+        shutil.copyfile(os.path.join(cmd, 'CasesNext.olean'), os.path.join(named, m + '.olean'))
+    tried = misplaced([('cases', 'CasesNext'), ('cases', 'Other')], [('cmd', cmd), ('cases', named)])
+    if tried != [('cases', 'CasesNext', 'cmd')]:
+        case_bad.append(f'FAIL whitelist case name: {tried}, where CasesNext alone is read from the folder of the command')
+    # the claims, tried on CasesClaims: each finds its case, and (2) not the case of (1)
+    rc, out = lean_stored(os.path.join(cmd, 'CasesClaims.out'), HERE, 'CasesClaims',
+                          os.path.join(cmd, 'CasesClaims.olean'), cmd)
+    if rc != 0 or out.strip():
+        die(f'the cases of the claims do not build: {out.strip()[:400]}')
+    with open(os.path.join(cmd, 'ClaimsRun.lean'), 'w', encoding='utf-8') as fh:
+        fh.write('import Whitelist\nimport CasesClaims\n#whitelist CasesClaims\n')
+    rc, out = lean_stored(os.path.join(cmd, 'ClaimsRun.out'), cmd, 'ClaimsRun', None, cmd)
+    cl = [l.split('\t') for l in lean_lines(out)]
+    got = claims([(f[1], f[2], f[3], f[4]) for f in cl if f[0] == 'DECL' and len(f) == 8],
+                 {f[1]: f[2].split() for f in cl if f[0] == 'IMPORT' and len(f) == 3}, {'CasesClaims'})
+    if rc != 0 or not got[0]:
+        case_bad.append(f'FAIL whitelist case claim (1): {got[0][:4]}, where it must find WhitelistClaims.notTie')
+    elif ('CasesClaims', 'WhitelistClaims.notTie') not in got[0]:
+        case_bad.append(f'FAIL whitelist case claim (1): {got[0][:4]}, where it must find WhitelistClaims.notTie')
+    for n in ('WhitelistClaims.byRec', 'WhitelistClaims.Word'):
+        if ('CasesClaims', n) not in got[1]:
+            case_bad.append(f'FAIL whitelist case claim (2): {got[1][:4]}, where it must find {n}')
+    if ('CasesClaims', 'WhitelistClaims.notTie') in got[1]:
+        case_bad.append('FAIL whitelist case claim (2): it finds WhitelistClaims.notTie, which names no inductive type')
+    if not any(m == 'CasesClaims' and i.split('.')[0] == 'Init' for m, i in got[2]):
+        case_bad.append(f'FAIL whitelist case claim (3): {got[2][:4]}, where it must find that CasesClaims imports Init')
     print(f'whitelist cases: {len(cases)} written, {len(cases) - len(case_bad)} as written')
     for l in case_bad:
         print(l)
     if case_bad:
         print('WHITELIST FAILED'); sys.exit(1)
     rows, roots, vias, semantic_mods, gated_mods, folder = [], defaultdict(list), defaultdict(list), set(), set(), {}
+    claim_decls = []   # (folder/module, name, the command's verdict, categories): semantic modules too
+    imported, reads = {}, {}   # (folder, module) -> the modules that file imports; tree -> the folders of Lean's path there
     for t in trees:
         name = t['name']
         exclude = {p for g in t.get('exclude', []) for p in glob.glob(os.path.join(root, g))}
@@ -431,7 +555,10 @@ def main(argv):
             fh.write('import Whitelist\n' + ''.join(f'import {m}\n' for m in mods))
             fh.write(OPTIONS + '#whitelist ' + ' '.join(mods)
                      + (' | ' + ' '.join(t['laws']) if t.get('laws') else '') + '\n')
-        lp = ':'.join([cmd] + [os.path.join(root, p) for p in t['path']])
+        reads[name] = [("the command's folder", cmd)] + [(p, os.path.join(root, p)) for p in t['path']]
+        for p, m, q in misplaced(gated_f + sem_f, reads[name]):
+            die(f'the tree {name} names {p}/{m}, and Lean reads {m} there from {q}')
+        lp = ':'.join(p for _, p in reads[name])
         key = tree_key(lean_id, src, [('cmd', cmd)] + [(p, os.path.join(root, p)) for p in t['path']]) if keys else None
         got_ = held(os.path.join(reuse, name), key) if reuse and key else None
         stored = None
@@ -458,11 +585,17 @@ def main(argv):
         summ = [l for l in lines if l.startswith('SUMMARY\t')]
         if rc != 0 or len(summ) != 1:
             die(f'Lean on the tree {name} exits {rc} with no one summary: {out.strip()[:600]}')
+        imports = {}
         for l in lines:
             f = l.split('\t')
-            if f[0] == 'DECL':
+            if f[0] == 'IMPORT':
+                if len(f) != 3 or f[1] in imports:
+                    die(f'a row of the imports of the tree {name} cannot be read: {l[:200]}')
+                imports[f[1]] = f[2].split()
+            elif f[0] == 'DECL':
                 if len(f) != 8 or f[3] not in VERDICTS:
                     die(f'a row of the tree {name} cannot be read: {l[:200]}')
+                claim_decls.append((f'{folder.get((name, f[1]), "?")}/{f[1]}', f[2], f[3], f[4]))
                 if (name, f[1]) in semantic_mods:
                     f[3] = 'SEMANTIC'
                 rows.append([name, folder.get((name, f[1]), '?')] + f[1:])
@@ -474,8 +607,20 @@ def main(argv):
                 if len(f) != 5:
                     die(f'a row of the tree {name} cannot be read: {l[:200]}')
                 vias[(name, f[1], f[2])].append((f[3], f[4]))
+        if set(imports) != set(mods):
+            die(f'the tree {name}: no row of the imports of {sorted(set(mods) - set(imports))[:4]}')
+        imported.update({(folder[(name, m)], m): v for m, v in imports.items()})
+    # the fence: what each gated module imports is gated in some tree and semantic in none, or of Lean's library
+    semantic_f = {(folder[k], k[1]) for k in semantic_mods}
+    gated_f = {(folder[k], k[1]) for k in gated_mods} - semantic_f
+    crossed = {(t['name'], f, g) for t in trees for f, g in fence(
+        [(folder[k], k[1]) for k in gated_mods if k[0] == t['name']], imported, gated_f,
+        lambda i: read_from(reads[t['name']], i))}
+    fence_bad = [f'FAIL whitelist fence: {f[0]}/{f[1]} ({n}) is gated and imports {g[0]}/{g[1]}, '
+                 f'which {"is semantic" if g in semantic_f else "is gated in no tree"}' for n, f, g in sorted(crossed)]
     # the targets: the declaration of a target proves it (TARGET) when it is a rule of a gated module, marked collapse
-    # and neither nested nor letter-premise, and its statement is the target's
+    # and neither nested, letter-premise, fourth-letter, letter-context nor letter-names, and its statement is the
+    # target's
     targets = read_targets(targets_path)
     gated_rows = {(f'{r_[1]}/{r_[2]}', r_[3]): r_ for r_ in rows if (r_[0], r_[2]) in gated_mods}
     target_bad, n_open = [], 0
@@ -489,12 +634,19 @@ def main(argv):
                'it is no collapse rule' if 'collapse' not in marks else
                'a premise beyond the lines is no tie (nested)' if 'nested' in marks else
                'a premise beyond the lines ties two letters (letter-premise)' if 'letter-premise' in marks else
+               'its exchanges are at more than three letters (fourth-letter)'
+               if 'fourth-letter' in marks else
+               'a premise beyond the lines ties two letters in a context, given its other premises (letter-context)'
+               if 'letter-context' in marks else
+               'its letters are not bound as F, B and T, at which a target reads the exchanges it leaves out'
+               ' (letter-names)' if 'letter-names' in marks else
                f'its statement is {r_[8]}, the target says {want}' if r_[8] != want else None)
         if why:
             target_bad.append(f'FAIL whitelist target {m} {n}: {why}')
         else:
             r_[4] = 'TARGET'
-    # the record of the collapse rules that may prove a target: each, its module and its printed statement
+    # the record of the collapse rules, printed in collapse form (those that may prove a target among them): each, its
+    # module and its printed statement
     rec = sorted(f'{r_[1]}/{r_[2]}\t{r_[3]}\t{r_[8]}' for r_ in rows
                  if (r_[0], r_[2]) in gated_mods and r_[4] in ('RULE', 'TARGET') and r_[8] != '-'
                  and 'collapse' in r_[6].split(',') and not {'nested', 'letter-premise'} & set(r_[6].split(',')))
@@ -502,9 +654,10 @@ def main(argv):
         die('two collapse rules of one module have one name')
     if wcollapse:
         with open(wcollapse, 'w', encoding='utf-8') as fh:
-            fh.write('# The collapse rules that may prove a target (whitelist.py, Whitelist.lean): folder/module, the\n'
-                     '# declaration, and its statement as the whitelist prints it. Written by whitelist.py --write-collapse;\n'
-                     '# every rule of a gated module marked collapse and neither nested nor letter-premise, and no other.\n')
+            fh.write('# The collapse rules printed in collapse form, those that may prove a target among them (whitelist.py,\n'
+                     '# Whitelist.lean): folder/module, the declaration, and its statement as the whitelist prints it. Written\n'
+                     '# by whitelist.py --write-collapse; every rule of a gated module marked collapse and neither nested nor\n'
+                     '# letter-premise, and no other.\n')
             fh.write(''.join(l + '\n' for l in rec))
         print(f'whitelist collapse record written: {len(rec)} lines')
         collapse_path = collapse_path or wcollapse
@@ -546,6 +699,24 @@ def main(argv):
         print(f"whitelist {k[1]}/ ({k[0]}): " + ', '.join(f'{v} {c[v]}' for v in VERDICTS if c[v])
               + ''.join(f', {x} {c[x]}' for x in MARKS if c[x]) + counted
               + (f' (failures by category: {cats})' if cats else ''))
+    print(f'whitelist fence: {len(gated_mods)} gated modules, {len(crossed)} imports that cross it; external: '
+          f'{", ".join(f"{x}/" for x in external) or "none named"}')
+    for l in fence_bad[:40]:
+        print(l)
+    # the claims, on every module read, gated or semantic
+    inside = {m for _, m in folder}   # the modules read, by name, in every tree
+    by_mod = {f'{f}/{m}': im for (f, m), im in imported.items()}
+    c1, c2, c3 = claims(claim_decls, by_mod, inside)
+    claim_bad = ([f'FAIL whitelist claim (1): {m} {n}: no tie in Horn form, no named word or formula' for m, n in c1[:20]]
+                 + [f'FAIL whitelist claim (2): {m} {n}: an inductive type, a constructor or a recursor, or names one'
+                    for m, n in c2[:20]]
+                 + [f'FAIL whitelist claim (3): {m} imports {i}, which no tree reads (Lean\'s library, or a module excluded)'
+                    for m, i in c3[:20]])
+    print(f'whitelist claims: (1) {len(claim_decls) - len(c1)} of {len(claim_decls)} constants a theorem ending in a '
+          f'tie, a named word or a named formula; (2) {len(c2)} that are or name an inductive type, a constructor or a '
+          f'recursor; (3) {len(by_mod)} modules, {len({m for m, _ in c3})} importing Lean\'s library')
+    for l in claim_bad:
+        print(l)
     print(f'whitelist targets: {len(targets)} written, {len(targets) - n_open - len(target_bad)} proved, {n_open} open')
     for l in target_bad:
         print(l)
@@ -627,7 +798,7 @@ def main(argv):
                 print(f'FAIL whitelist {mod} {name}: {r_[5]}: {miss[0]}' + (f' (and {len(miss) - 1} more)' if len(miss) > 1 else ''))
     if bad > 40:
         print(f'FAIL whitelist: {bad - 40} more failures not in the ledger')
-    bad += len(target_bad) + len(case_bad) + len(grown) + len(collapse_bad)
+    bad += len(target_bad) + len(case_bad) + len(grown) + len(collapse_bad) + len(fence_bad) + len(c1) + len(c2) + len(c3)
     stale = sorted((m, n, c) for (m, n), cs in led.items() for c in cs if (m, n, c) not in used)
     for m, n, c in stale[:40]:
         print(f'FAIL whitelist ledger: {m}\t{n}\t{c}: no failure rests on it now; strike the line')

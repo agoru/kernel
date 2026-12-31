@@ -1,4 +1,4 @@
-"""The eleven rules and the join at a premise of length five, in the model H (python3 -I finality.py; standard library only, with
+"""The eleven rules at a premise of length five, in the model H (python3 -I finality.py; standard library only, with
 collapse.py and cosets.py beside it).
 
 G0 = W x| S3 is the group of Q6 modulo L, W = Z3 * Z3 * Z3 with generators a, b, c (cosets.py: the letter x is

@@ -2,51 +2,43 @@
 # one environment of Lean, its LEAN_PATH (`path`) and the modules it reads (`gated`, `semantic`: globs of .olean
 # files), every path relative to that work folder.
 
-# The cube law over the kernel's inductive word (ternary/), the dual braid monoid's law (braid/, steps/), and the
-# bridge, the free models and the counts read with Lean's core library: semantic.
+# The cube law (ternary/), over a variable sort of words and a variable act.
 [[tree]]
 name = "kernel"
-path = ["ternary", "braid", "steps", "bridge"]
-gated = ["ternary/*.olean", "braid/*.olean", "steps/*.olean"]
-semantic = ["bridge/*.olean"]
+path = ["ternary"]
+gated = ["ternary/*.olean"]
 
-# native/: results in the kernel's form, over a variable sort of words (the prelude's modules on its path).
+# native/: results in the kernel's form, over a variable sort of words (the prelude's modules on its path), and their
+# readings over the lines.
 [[tree]]
 name = "native"
 path = ["native", "prelude"]
 gated = ["native/*.olean"]
 
-# The prelude of eleven lines over a variable sort of words, the kernel's modules written again over it (prelude/check.sh
-# writes them into prelude/), the lemmas and the results, with the files their checks write and build in the work
-# folder. ScanCmd, the scan's command, imports Lean: no module to read.
+# The prelude of twelve lines over a variable sort of words, the kernel's modules written again over the eleven
+# (prelude/check.sh writes them into prelude/), the lemmas and the results, with the files their checks write and build in
+# the work folder, and the chains over the prelude (restated/). ScanCmd, the scan's command, imports Lean: no module to read.
 [[tree]]
 name = "lines"
-path = ["prelude", "lemmas", "results"]
-gated = ["prelude/*.olean", "lemmas/*.olean", "results/*.olean"]
-exclude = ["prelude/ScanCmd.olean", "results/Apart.olean", "results/AptChains.olean"]
-# The laws derived from the lines: reflexivity, symmetry, transitivity; the nest moved to the third place and the glue;
+path = ["prelude", "lemmas", "results", "restated"]
+gated = ["prelude/*.olean", "lemmas/*.olean", "results/*.olean", "restated/*.olean"]
+exclude = ["prelude/ScanCmd.olean"]
+# The laws derived from the lines: the letter-free lines of the eleven and of the nine that the prelude does not write,
+# the two pulls and the meet, and the outer associativity, each its theorem over the prelude; reflexivity, symmetry, transitivity over the eleven; the nest moved to the third place and the glue;
 # the carry at the first and at the third place, and in the three places at once; the exchange at every word from its
-# closed tie at the pivot. A premise one of them, or a line, derives in one application is no nesting.
-laws = ["Tristar3.Base6.refl", "Tristar3.Base6.symm", "Tristar3.Base6.trans", "Tristar3.Base6.n23",
-        "Tristar3.Base6.glue_of", "Tristar3.Base6.c1_of", "Tristar3.Base6.c3_of", "Tristar3.Readings.cong",
-        "Tristar3.Base6.exch_of"]
+# closed tie at the pivot; these as restated/ writes them again over the prelude (`LAWS` of restated/same_restated.py). A
+# premise one of them, or a line, derives in one application is no nesting.
+laws = ["Tristar3.PreludeLines.pullF_of", "Tristar3.PreludeLines.pullB_of", "Tristar3.PreludeLines.meet_of",
+        "Tristar3.PreludeLines.glue_of",
+        "Tristar3.Restated.Base6.refl", "Tristar3.Restated.Base6.symm", "Tristar3.Restated.Base6.trans",
+        "Tristar3.Restated.Base6.n23", "Tristar3.Restated.Base6.glue_of", "Tristar3.Restated.Base6.c1_of",
+        "Tristar3.Restated.Base6.c3_of", "Tristar3.Restated.Readings.cong", "Tristar3.Restated.Base6.exch_of"]
 
-# The apartness beside the tie: `Apart.lean` and `AptChains.lean` take a second relation (`Ap`, `Apt`) among their
-# hypotheses, with its lines dual to the prelude's: a second relation beside the tie, read as semantic, external to the
-# kernel. Its derivations read backwards, over the tie alone, are gated in
-# `ApartCollapse.lean` and `BackChains.lean` (tree `lines`).
-[[tree]]
-name = "apart"
-path = ["prelude", "lemmas", "results"]
-semantic = ["results/Apart.olean", "results/AptChains.olean"]
-
-# meta/: the metatheorems, statements about the rules proved with models (no chain concludes a tie, no collapse rule
-# takes it to two letters), read with Lean's core library: semantic, on a tree of its own, so that no gated module can
-# import it (check.sh checks that meta/ is on this tree's path alone).
-[[tree]]
-name = "meta"
-path = ["meta"]
-semantic = ["meta/*.olean"]
+# The fence: no gated module imports one that is not gated, and no tree reads a module of a folder named here as gated
+# (whitelist.py). No folder of lean/ is external to the kernel: every module built is gated, but the scan's command
+# (`exclude` above), which imports Lean and declares nothing to read.
+[fence]
+external = []
 
 # The cover: every folder of lean/ that holds a Lean file is on a tree's path, or one of these, which check.sh does
 # not build as modules to read: the audits' commands, the whitelist's own command, and the Palomar entry.

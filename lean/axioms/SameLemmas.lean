@@ -3,8 +3,6 @@ module
 public meta import Lean
 import all SixRead
 import all SixSpine
-import all Loops
-import all LoopsChain
 open Lean Meta Elab Command
 
 /-!
@@ -12,10 +10,9 @@ open Lean Meta Elab Command
 
 Run by `lemmas/check.sh`. The kernel's theorems as corollaries of the general lemmas (`Tristar3.Spine.Kernel`, from
 `lemmas/SixSpine.lean`) against the kernel's theorems read over the lines (`Tristar3.RG.Six`, from
-`prelude/SixRead.lean`), and the closing loops (`Tristar3.Loops`, from `lemmas/Loops.lean`) against the chains that
-state them (`Tristar3.LoopsChain`, written by `lemmas/src/gen_loops.py`). Each constant's type, the letters and the
-lines it takes included, must be its source's, binder names and binder kinds included (`Expr.equal`), and the two
-namespaces must hold the same names. Prints `SAME:<corollaries>:<same>:<loops>:<same>:<differences>`.
+`prelude/SixRead.lean`), those of either that its file holds. Each constant's type, the letters and the lines it
+takes included, must be its source's, binder names and binder kinds included (`Expr.equal`), and the two namespaces must
+hold the same names. Prints `SAME:<corollaries>:<same>:<differences>`.
 -/
 
 /-- The constants under `a`, each with the constant of the same name under `b`: how many there are, how many have the
@@ -39,13 +36,10 @@ meta def sameNs (env : Environment) (a b : Name) : Nat × Nat × Array String :=
       if (env.find? (c.replacePrefix b a)).isNone then out := out.push s!"{c}|not in {a}"
   return (n, same, out)
 
-/-- `#same a b c d`: the constants under `a` against those under `b`, and those under `c` against those under `d`. -/
-elab "#same " a:ident b:ident c:ident d:ident : command => do
-  let env ← getEnv
-  let (n1, s1, o1) := sameNs env a.getId b.getId
-  let (n2, s2, o2) := sameNs env c.getId d.getId
-  let all := (o1 ++ o2).qsort (· < ·)
-  for l in all do IO.println l
-  IO.println s!"SAME:{n1}:{s1}:{n2}:{s2}:{all.size}"
+/-- `#same a b`: the constants under `a` against those under `b`. -/
+elab "#same " a:ident b:ident : command => do
+  let (n, same, out) := sameNs (← getEnv) a.getId b.getId
+  for l in out.qsort (· < ·) do IO.println l
+  IO.println s!"SAME:{n}:{same}:{out.size}"
 
-#same Tristar3.Spine.Kernel Tristar3.RG.Six Tristar3.Loops Tristar3.LoopsChain
+#same Tristar3.Spine.Kernel Tristar3.RG.Six

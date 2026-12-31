@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Second.Challenge",
+  "solution_module": "Second.Solution",
+  "theorem_names": [
+    "TernaryKernel.closing_five",
+    "TernaryKernel.copies_five",
+    "TernaryKernel.closing_seven",
+    "TernaryKernel.copies_seven",
+    "TernaryKernel.theta_rest_count",
+    "TernaryKernel.theta_rest",
+    "TernaryKernel.p162_not_gstar",
+    "TernaryKernel.gstar_not_p162",
+    "TernaryKernel.p162_not_p54",
+    "TernaryKernel.p162_not_p18",
+    "TernaryKernel.p54_not_p18",
+    "TernaryKernel.gstar_not_p18",
+    "TernaryKernel.crossing_involution",
+    "TernaryKernel.crossing_length",
+    "TernaryKernel.crossing_carries",
+    "TernaryKernel.crossing_carries_back",
+    "TernaryKernel.crossing_not_hom",
+    "TernaryKernel.no_hom",
+    "TernaryKernel.no_anti",
+    "TernaryKernel.no_cancel",
+    "TernaryKernel.no_cancel_lap",
+    "TernaryKernel.power_alone",
+    "TernaryKernel.sheets_rules",
+    "TernaryKernel.merge_read",
+    "TernaryKernel.doubled_lap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

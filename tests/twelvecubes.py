@@ -31,7 +31,7 @@ P holds the six pairs, K contains the commutators of a free basis, hence [F4, F4
  T6 The cube congruence along the host step, (c v)^3 ~ c^3 at v in the layer F4. For every
     reduced word v of length at most two in the basis, (c v)^3 lies in [F4, F4], so the rule holds on every G0/N with
     [F4, F4] <= N <= F4. It fails in Q6: at v = u1 = yyyyxx, (xx yyyyxx)^3 and x^24 differ in G0 and agree modulo
-    [F4, F4]. The pair (xxyy)^3 x, x^13 of the proof also differs in G0 and agrees modulo [F4, F4], as the cube of xxyy,
+    [F4, F4]. The pair (xxyy)^3 x, x^13 also differs in G0 and agrees modulo [F4, F4], as the cube of xxyy,
     whose image in G0^+/F4 is a non-zero element of <c>; but yy is not in F4 (its exponent sum is 2).
  T7 Modulo gamma_3, the normal closure of the instances is the part of Lambda^2 M fixed by c, of rank four. The images
     of the instances at the v of T6 and of their conjugates are each fixed by Lambda^2 of the matrix of c (as (c v)^3

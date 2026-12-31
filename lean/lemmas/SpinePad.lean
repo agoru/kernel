@@ -7,18 +7,11 @@ public import Base6
 /-! The pad is the one shape of a pull. The base lemmas that move a tie into the third place
 (`Base6.c3_of`), the middle nesting into the third place (`Base6.n23`) and a tie into the first place
 (`Base6.c1_of`) are each one pad, written here at their own statements over the core lines, and the glue is the nest
-and one of them; beside each, the base's own proof at the same statement (`_base`). With the flips of `Spine`
+and one of them. With the flips of `Spine`
 (`flip2FB` ... `flip6BF`, the pad and its mirror), `SpineSix.flip_rows` and `SpineSix.midpull`, every pull of the
 spine and its base is one pad: a tie carried into the middle place of `[w _ e]`, the two sides regrouped in front of
 the pad `t e`, the pad pulled off (behind, or in front: `Spine.padF`, the pad at the mirror). Only the reflexive tie
-(the nest met with itself, then a pull) and the regroupings that feed a pad are not pads. No axiom.
-
-A theorem whose statement is that of a theorem before it (in this file or in one it imports) read at a
-relabelling of the letters `F`, `B`, `T`, its word variables put to words and its sides possibly exchanged, over
-lines among its own, is that theorem applied (one application: the letters relabelled, each exchange as its
-image, each word variable as its word, under `Base6.symm` when the sides are exchanged), unless its own proof
-is as short or shorter; where it has a doc comment, that comment names the theorem it is read from.
--/
+(the nest met with itself, then a pull) and the regroupings that feed a pad are not pads. No axiom. -/
 
 @[expose] public section
 
@@ -74,8 +67,6 @@ theorem glue_of (c2 : ∀ u v a c : Word, K u v → K (tri a u c) (tri a v c))
     (nest : ∀ a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e)) (a b c d e : Word) :
     K (tri (tri a b c) d e) (tri a b (tri c d e)) :=
   Spine.trans (refl meet nest pullF) meet (nest a b c d e) (n23 c2 pullF pullB meet nest a b c d e)
-
-/-! The base's own proofs, at the same statements -/
 
 theorem n23_base (c2 : ∀ u v a c : Word, K u v → K (tri a u c) (tri a v c))
     (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v)

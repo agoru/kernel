@@ -1,32 +1,21 @@
 \subsection{The derived rules of the prelude}\label{sec:cubelaw}
 
-This subsection gives the twenty-one rules that the prelude derives and that the proofs apply (\cref{thm:prelude}(1)),
-and shows that a non-cyclic triple of clauses gives the other three ((2)); a theorem passes to a substitution once the six
-cube clauses hold there ((M2)).
-
-For a letter \(a\) of a substitution \((X,Y,Z)\), we write \(\tau_a\) for the exchange of the two other letters, which
-keeps \(a\). For \(m\ge1\), we write \(s_m\) for the substitution \(a\mapsto a^m\) of the letters, under which a word is
-read through its string. We write \(\bar w\) for the string of \(w\) read backwards.
-
-\emph{The prelude at a substitution.} Consider a substitution \((X,Y,Z)\) of three terms (\cref{def:substitution}), put
-for the letters \(x\), \(y\), \(z\). Its \emph{letters} are \(X\), \(Y\) and \(Z\), and every other symbol below ranges
-over all terms. The \emph{prelude at \((X,Y,Z)\)} is the core together with the six cube clauses written at the pivots
-\(X\), \(Y\) and \(Z\). The core names no letter, so it holds at every substitution, and the prelude at the letters is
-\(\mathcal K_{11}\). Each rule below is a quasi-identity, that is, a Horn clause in the language of one ternary
-operation over three constants. We write it as an inference, with the premises above the line and the conclusion below
-it. A rule with no premise is an identity, and we write it without an inference line. Two terms are congruent modulo a
-set of rules when every relation on terms that holds the rules relates them. The tags read as follows. TA is ternary
-associativity. SD is the commutation at the letter that is self-dual in its exchange. PB is pull-back: \(\tie\) contains
-its inverse image under each context \(\tri{c}{c}{\cdot}\) and \(\tri{\cdot}{c}{c}\).
+This subsection collects the rules that the proofs apply, and reads them at a substitution \((X,Y,Z)\) of three terms put
+for the letters. The \emph{letters} of the substitution are \(X\), \(Y\) and \(Z\), \(\tau_a\) exchanges the two of them
+other than \(a\), and every other symbol ranges over all terms. The \emph{prelude at \((X,Y,Z)\)} is the core together with
+the six cube clauses written at \((X,Y,Z)\); the core names no letter, so it holds there. For \(m\ge1\), \(s_m\) is the
+substitution \(a\mapsto a^m\) of the letters, under which a word is read through its string, and \(\bar w\) is the string
+of \(w\) read backwards. Each rule below is a quasi-identity, written as an inference with the premises above the line; a
+rule with no premise is an identity. The tags read as follows: TA is ternary associativity, SD the commutation at the
+letter that is self-dual in its exchange, and PB pull-back, since \(\tie\) contains its inverse image under each context
+\(\tri{c}{c}{\cdot}\) and \(\tri{\cdot}{c}{c}\).
 
 \begin{derivedrule}[the prelude and its derived rules]\label{thm:prelude}\leavevmode
 \begin{enumerate}
 \item The following twenty-one rules, of four kinds, are derived from the prelude at the letters:
   \begin{enumerate}
-  \item[(form)] Reflexivity, the Euclidean rule, and compatibility with the operation in its three places; there is no
-    rule of closure under a duality. These are three rules. The Euclidean rule is written here with the common term on
-    the left. With reflexivity it is equivalent to the form of \cref{def:prelude}, since each form gives symmetry and
-    then the other form:
+  \item[(form)] Reflexivity, the Euclidean rule, here with the common term on the left, and compatibility with the
+    operation in its three places; there is no rule of closure under a duality. These are three rules:
     \[
     w\tie w\qquad\qquad\frac{s\tie a\qquad s\tie c}{a\tie c}\qquad\qquad
     \frac{u\tie u'\qquad c\tie c'\qquad v\tie v'}{\tri{u}{c}{v}\tie\tri{u'}{c'}{v'}}
@@ -51,99 +40,56 @@ its inverse image under each context \(\tri{c}{c}{\cdot}\) and \(\tri{\cdot}{c}{
 \end{derivedrule}
 
 \begin{proof}
-(1) We write the derivations out. Each line applies one rule of the prelude, named on the right, to the lines before it,
-and a line that begins with \(\tie\) follows from the one before it by transitivity.
-
-\emph{Reflexivity.} Let \(c\) be a word, \(P=\tri{\tri{c}{c}{c}}{c}{c}\) and \(Q=\tri{c}{\tri{c}{c}{c}}{c}\). Then
-\[\begin{aligned}
-P&\tie Q&&\text{associativity,}\\
-P&\tie P&&\text{the Euclidean rule at }P\tie Q\text{ and }P\tie Q,\\
-\tri{c}{c}{c}&\tie\tri{c}{c}{c}&&\text{right cancellation along }c\,c,\\
-c&\tie c&&\text{left cancellation along }c\,c.
-\end{aligned}\]
-
-\emph{Symmetry and transitivity.} From \(u\tie v\) and \(v\tie v\), the Euclidean rule gives \(v\tie u\). From
-\(v\tie w\), symmetry gives \(w\tie v\), and from \(u\tie v\) and \(w\tie v\) the Euclidean rule then gives \(u\tie w\).
-
-\emph{The second link of the nesting}, \(\tri{a}{\tri{b}{c}{d}}{e}\tie\tri{a}{b}{\tri{c}{d}{e}}\). Let \(f\), \(g\) be
-words. Then
-\[\begin{aligned}
-\tri{\tri{a}{\tri{b}{c}{d}}{e}}{f}{g}&\tie\tri{a}{\tri{\tri{b}{c}{d}}{e}{f}}{g}&&\text{associativity,}\\
-&\tie\tri{a}{\tri{b}{\tri{c}{d}{e}}{f}}{g}&&\text{associativity in the middle place, by compatibility,}\\
-&\tie\tri{\tri{a}{b}{\tri{c}{d}{e}}}{f}{g}&&\text{associativity and symmetry,}\\
-\tri{a}{\tri{b}{c}{d}}{e}&\tie\tri{a}{b}{\tri{c}{d}{e}}&&\text{right cancellation along }f\,g.
-\end{aligned}\]
-Hence any two bracketings of one string of words are congruent. Below, we identify a word with its string and write
+(1) Reflexivity, compatibility in the outer places and the two cancellations are derived in \cref{sec:signature}. From
+\(s\tie a\), symmetry gives \(a\tie s\), and with \(s\tie c\) transitivity gives \(a\tie c\). By the two links, any two
+bracketings of one string of words are congruent, so below we identify a word with its string and write
 \(\tri{a}{b}{\tri{c}{d}{e}}\) as \(a\,b\,c\,d\,e\).
 
-\emph{Compatibility in the outer places.} Let \(u\tie v\). For the right place,
-\[\begin{aligned}
-\tri{c}{u}{d}&\tie\tri{c}{v}{d}&&\text{compatibility,}\\
-\tri{a}{\tri{c}{u}{d}}{e}&\tie\tri{a}{\tri{c}{v}{d}}{e}&&\text{compatibility,}\\
-\tri{\tri{a}{c}{u}}{d}{e}&\tie\tri{\tri{a}{c}{v}}{d}{e}&&\text{associativity at both sides,}\\
-\tri{a}{c}{u}&\tie\tri{a}{c}{v}&&\text{right cancellation along }d\,e;
-\end{aligned}\]
-for the left place,
-\[\begin{aligned}
-\tri{q}{u}{b}&\tie\tri{q}{v}{b}&&\text{compatibility,}\\
-\tri{p}{\tri{q}{u}{b}}{c}&\tie\tri{p}{\tri{q}{v}{b}}{c}&&\text{compatibility,}\\
-\tri{p}{q}{\tri{u}{b}{c}}&\tie\tri{p}{q}{\tri{v}{b}{c}}&&\text{the second link at both sides,}\\
-\tri{u}{b}{c}&\tie\tri{v}{b}{c}&&\text{left cancellation along }p\,q.
-\end{aligned}\]
-Transitivity then composes the three places.
+\emph{The cube clauses in front of every word} are those of the prelude by the \emph{flip}, (S1) of \cref{lem:general}: the
+clause at the pivot \(a\) is \(P\,a\tie P'\,a\), with \(P=b\,aaa\) and \(P'=aaa\,\tau_a(b)\).
 
-\emph{The cube clauses in front of every word}, by the \emph{flip} ((S1) of \cref{lem:general}). The clause at the pivot
-\(a\) is \(P\,a\tie P'\,a\), with \(P=b\,aaa\) and \(P'=aaa\,\tau_a(b)\). At every word \(w\) and every word \(t\),
-\[\begin{aligned}
-\tri{w}{P\,a}{e}&\tie\tri{w}{P'a}{e}&&\text{compatibility, the strings }w\,P\,a\,e\text{ and }w\,P'a\,e,\\
-w\,P&\tie w\,P'&&\text{right cancellation along }a\,e,\\
-\tri{e}{w\,P}{t}&\tie\tri{e}{w\,P'}{t}&&\text{compatibility,}\\
-P\,t&\tie P'\,t&&\text{left cancellation along }e\,w.
-\end{aligned}\]
-
-\emph{The rest} are instances. The nesting at a letter is associativity, and its second link, with a letter in the
-middle. The cancellation along a doubled letter is left or right cancellation along \(c\,c\). (2) The derivations are
-compiled in the formalization (\cref{app:formal}). There is one for each of the eighteen non-cyclic triples and each
-clause that the triple gives, and each is a relabelling of one derivation for a triple of one of the three kinds.
+The nesting at a letter is associativity, and its second link, with a letter in the middle, and the cancellation along a
+doubled letter is left or right cancellation along \(c\,c\). (2) This is \cref{lem:centre}(C5) at \((X,Y,Z)\). In the formalization (\cref{app:formal}), each of the three clauses that each of the
+eighteen non-cyclic triples gives is compiled as one derivation from the core.
 \end{proof}
 
-Each theorem of the formalization that is stated over the rules of (1) therefore holds over the prelude at the letters.
-The fifteen rules other than the clauses hold at every substitution. At a substitution of other words, the six clauses
-are not rules; at the cubes and at the fifth powers of the letters, they are chains
-(\cref{thm:cubesfifths}).
+The fifteen rules other than the clauses hold at every substitution. At a substitution of other words, the six clauses are
+no rules; at the cubes and at the fifth powers of the letters, they are chains (\cref{thm:cubesfifths}).
 
 \begin{metatheorem}[the presentations, the classes and the groups of the prelude]\label{thm:presentations}\leavevmode
 \begin{enumerate}
 \item With the core, a cyclic triple of cube clauses gives no other clause; a model shows this. The core together with a
-  non-cyclic triple therefore gives eighteen presentations of eight rules. The six relabellings of the letters act on
-  these eighteen with no fixed point, so none is singled out, and the eleven rules are the presentation that no
-  relabelling moves.
-\item In each presentation, each of the eight rules fails alone in a model of the other seven.
-\item At the letters, \(\mathcal K_{11}\vdash u\tie v\) exactly when the strings of \(u\) and \(v\) are equal in
-  \(\mathrm{Q}_6\), so these rules have the classes of \cref{thm:lawclasses}. They identify no two letters, because they
-  hold, with the letters apart, in the heap beside the length \(\mathcal H_\infty\) (\cref{rem:prelude}).
+  non-cyclic triple therefore gives eighteen presentations of nine laws. No relabelling of the letters other than the
+  identity fixes one of these eighteen, and among the presentations by the core and cube clauses, the prelude, the core
+  with the six clauses, is the one that no relabelling moves.
+\item Each of the six laws of the core fails alone in a model of the eleven other laws of the prelude. In each of the
+  eighteen presentations, each of the nine laws fails alone in a model of the other eight.
+\item At the letters, the prelude derives \(u\tie v\) exactly when the strings of \(u\) and \(v\) are equal in
+  \(\mathrm{Q}_6\) (\cref{thm:lawclasses}). It identifies no two letters, because it holds, with the letters apart, in the
+  heap \(\mathcal H_\infty\) (\cref{rem:prelude}).
 \item Let a group read each word as the product of its letters. If the group holds the six clauses, then it holds the
   prelude.
 \end{enumerate}
 \end{metatheorem}
 
 \begin{proof}
-(1) For each cyclic triple, a model holds the triple and fails the other three clauses. For the triple
-\(z\,xxx\tie xxx\,y\), \(x\,yyy\tie yyy\,z\), \(y\,zzz\tie zzz\,x\), the model is the group of order \(150\) generated
-by \(x=(1,2)(3,13,12,6,9,8,7,15,4,11)(5,14)\), \(y=(1,11,2,15,5,8,10,6,14,13)(3,4)(7,12)\) and
-\(z=(1,9,14,12,10,3,5,4,2,7)(6,11)(8,15)\), read beside the length; a word is the composite of its letters, the first
-applied first, as in every group of permutations below (computed in \texttt{models.py}). For the other triple, the model is the relabelling of this one. A relabelling other than the
-identity is a rotation or a transposition. A triple fixed by a rotation is cyclic. A triple fixed by a transposition is
-a union of its orbits, which are pairs, so it has even size. Hence no relabelling other than the identity fixes a
-non-cyclic triple. (2) Each rule fails in the model given for it in \cref{tab:independence}, and that model holds the
-seven others. (3) \(\mathrm{Q}_6\) holds the eleven rules. Compatibility and the Euclidean rule hold as equality,
-associativity holds as the associativity of strings, the clauses hold as its relations, and the two cancellations hold
-as its cancellation on both sides (\cref{thm:lawclasses}(2)). So the eleven rules derive only congruences of words that
-are equal in \(\mathrm{Q}_6\), and by \cref{thm:prelude}(1) and \cref{thm:lawclasses}(1) they derive all of them. The
-heap \(\mathcal H_\infty\) is a group that reads a word as the product of its letters, and it holds the six clauses,
-because \(\tau_a\) is conjugation by the transposition of \(a\). By (4) it holds the prelude, and it reads the three
-letters as three transpositions. (4) In a group, \(\tri{u}{c}{w}=ucw\) is associative, compatibility and the Euclidean rule hold as equality, and
-left and right cancellation along two words \(a\), \(b\) hold because \(ab\) is invertible.
+(1) For each cyclic triple, a model holds the triple and fails the other three clauses. For the triple \(z\,xxx\tie
+xxx\,y\), \(x\,yyy\tie yyy\,z\), \(y\,zzz\tie zzz\,x\), the model is a group of order \(150\), three permutations of
+fifteen points, read beside the length (\cref{sec:modeldata}; computed in \texttt{models.py}). As in every group of
+permutations below, a word is the composite of its letters, the first applied first. For the other triple, the model is
+the relabelling of this one. The reason is the braid group \(\Bthree\): it is generated by the cubes of the
+letters in the group of one triple, where \(x^6\ne y^6\) (\cref{thm:oneorientation}(1)). But the triple with one clause
+more gives the other clauses, and the six give \(x^6\tie y^6\) (\cref{lem:centre}(C3)). A relabelling other than
+the identity is a rotation or a transposition. A triple fixed by a rotation is cyclic. A triple fixed by a transposition
+is a union of its orbits, which are pairs, so it has even size. Hence no relabelling other than the identity fixes a
+non-cyclic triple.
+
+(2) Each law fails in the model given for it in \cref{tab:independence}, and that model holds the others: for a law of
+the core, the five others and the six clauses. (3) is \cref{thm:lawclasses}(1). The heap \(\mathcal H_\infty\) is a
+group that reads a word as the product of its letters, and it holds the six clauses, because \(\tau_a\) is conjugation
+by the transposition of \(a\). By (4) it holds the prelude, and it reads the three letters as three transpositions. (4)
+In a group, \(\tri{u}{c}{w}=ucw\) is associative, compatibility, symmetry and transitivity hold as equality, and middle
+cancellation between two words \(a\), \(b\) holds because \(a\) and \(b\) are invertible.
 \end{proof}
 
 \begin{table}[ht]
@@ -151,22 +97,40 @@ left and right cancellation along two words \(a\), \(b\) hold because \(ab\) is 
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
 \toprule
-the rule that fails & a model of the seven other rules of a presentation\\
-\midrule compatibility & the odd positive integers, \(\tri{a}{b}{c}=a+b+c\), every letter \(1\), with \(1\) and \(3\) congruent\\ the Euclidean rule & the odd positive integers, \(\tri{a}{b}{c}=a+b+c\), every letter \(1\), two numbers congruent when they differ by at
-most \(2\)\\
-associativity & \(\Z_5\), \(\tri{a}{b}{c}=a+b+2c\), every letter \(1\)\\
-left cancellation & \(\{0,1\}\), \(\tri{a}{b}{c}=a\), every letter \(0\); it fails at \(1\), which no word reaches\\
-right cancellation & \(\{0,1\}\), \(\tri{a}{b}{c}=c\), the letters \(0\), \(1\), \(1\); the clauses hold, since both
-sides end in the pivot\\
-each clause of each non-cyclic triple & one of four models listed in the text, with its letters relabelled\\
+the law that fails & a model of the other laws\\
+\midrule compatibility & the strings of \(0\) and \(1\) of odd length, \(\tri{a}{b}{c}\) the string
+\(abc\), every letter \(0\), two strings congruent when they are equal but for the last place; it fails at \(1\), which no
+word reaches\\
+middle cancellation & \(\{0,1,2\}\), \(\tri{a}{b}{c}=0\), the letters \(0\), \(1\), \(2\)\\
+symmetry & the odd positive integers, \(\tri{a}{b}{c}=a+b+c\), every letter \(1\), \(a\) congruent to \(b\) when
+\(a\le b\)\\
+associativity & the pairs over \(\Z_2\), \(\tri{(h,l)}{(h',l')}{(h'',l'')}=(h+l+h'+h'',\,l')\), every letter \((0,0)\), two
+pairs congruent when their sums \(h+l\) are equal\\
+its second link & the same, the operation written backwards\\
+transitivity & \(\Z_5\), \(\tri{a}{b}{c}=a+b+c\), every letter \(1\), two numbers congruent when they differ by \(-1\),
+\(0\) or \(1\)\\
+each clause of each non-cyclic triple & one of four models described in the text, with its letters relabelled\\
 \bottomrule
 \end{tabular}
-\caption{The eight rules of a presentation of the prelude are independent (\cref{thm:presentations}(2)). Each rule fails
-alone in a model of the seven others, and in each model the congruence is equality unless the row says otherwise. Every
-model except the one for left cancellation is generated by its letters and fails its rule at words. Over the cube law,
-the cancellation in front follows from the one behind at written words, but not at variables
-(\cref{rem:cubelaw}(4)).}\label{tab:independence}
+\caption{The laws of the core fail one at a time, and the nine laws of each of the eighteen presentations are independent
+(\cref{thm:presentations}(2)). Each model of the first six rows holds the five other laws of the core and the six clauses
+(\texttt{parts.py}), and each of the last row the core and the two other clauses of the triple. In each model the congruence
+is equality unless the row says otherwise. Every model except those of compatibility, associativity and its second link is
+generated by its letters and fails its law at words. Over the cube law, the cancellation in front follows from the one behind at written words, but not
+at variables (\cref{rem:cubelaw}(4)).}\label{tab:independence}
 \end{table}
+
+Outer associativity fails in the models for associativity and for its second link, so neither link gives it with the other
+laws of the prelude (\texttt{parts.py}).
+
+For compatibility, associativity and its second link, the model fails the law at an element that no word reaches. So
+these three laws are independent as rules at word variables. Whether the other laws derive each of their instances at
+written words is not settled here.
+
+The laws of the core stay independent when written congruences are added. In each of the first six rows the three letters
+can be taken to be one element: they are, except in the model for middle cancellation, where \(0\) can stand for all
+three. Any two words of one length then have one value. So no law of the core follows from the other eleven laws and any
+set of written congruences between words of one length (\texttt{parts.py}).
 
 The last row of \cref{tab:independence} uses four models, each of which fails one clause of a non-cyclic triple:
 \begin{itemize}
@@ -184,59 +148,49 @@ other three.
 
 \subsubsection*{The cube clauses and the letters}\label{sec:tristar}
 
-A presentation of the prelude writes eight rules, and among them are three of the clauses, forming a non-cyclic triple
-(\cref{thm:prelude}(2), \cref{thm:presentations}(1),(2)). The prelude writes all six clauses, which form the one set of
-clauses that every relabelling fixes (\cref{thm:presentations}(1)). No prelude rule is a closing, a braid
-relation or a relation of sixth powers.
-
 \begin{metatheorem}[the cube clauses and the letters]\label{prop:cubeclauses}\label{prop:twistleg}\leavevmode
 \begin{enumerate}
-\item No set of cube clauses is both fixed by a relabelling other than the identity and made of independent rules that give
+\item No set of cube clauses is both fixed by a relabelling other than the identity and made of independent clauses that give
   the six with \(\mathcal K_0\).
-\item A single identity that every relabelling maps to itself names no letter. With \(\mathcal K_0\), no identity that names
-  no letter and holds in \(\mathrm{Q}_6\) gives a cube clause.
-\item A \emph{turn} \(R=xxx\,yyy\) (the other is \(R'=xxx\,zzz\)) carries each letter \(b\) across it to
-  \(\tau_y(\tau_x(b))\), and \(R\,R\,R\tie x^{18}\), which is one chain of \cref{cor:turns}. With \(\mathcal K_0\) and
-  two clauses, the sixth-power relation fails in a model.
+\item A single identity that every relabelling maps to itself names no letter. With \(\mathcal K_0\), no rule that names
+  no letter and holds in \(\mathrm{Q}_6\), with premises or without, gives a cube clause.
+\item A \emph{turn} \(R=xxx\,yyy\) (the other is \(R'=xxx\,zzz\)) has \(b\,R\tie R\,\tau_y(\tau_x(b))\) at each letter
+  \(b\), and \(R\,R\,R\tie x^{18}\), which is one chain of \cref{cor:turns}. With \(\mathcal K_0\) and two clauses, the
+  sixth-power relation fails in a model.
 \end{enumerate}
 \end{metatheorem}
 
 \begin{proof}
-(1) The relabellings act simply transitively on the six clauses. A set fixed by a rotation is a union of cyclic
-triples, and these give no other clause (\cref{thm:presentations}(1)). A set fixed by a transposition is a union of
-pairs, and up to relabelling the pairs are of three kinds: the two clauses at the same cube, the two that carry one
-letter, and two that exchange their letters. A pair gives no third clause. In \(S_5\), the permutations
-\(x=(1\,4\,5)(2\,3)\), \(y=(1\,2)(3\,4\,5)\), \(z=(1\,3)\) hold
-exactly the clauses at the cube of \(z\); \(x=(1\,2\,5\,3)\), \(y=(1\,4\,3\,2)\), \(z=(1\,5\,2\,4)\) hold exactly
-\(z\,xxx\tie xxx\,y\) and \(z\,yyy\tie yyy\,x\); and \(x=(1\,2\,3\,4)\), \(y=(1\,3\,5\,2)\), \(z=(1\,4\,2\,5)\) hold
-exactly \(y\,xxx\tie xxx\,z\) and \(x\,yyy\tie yyy\,z\) (computed in \texttt{models.py}). Four clauses contain a non-cyclic triple, which
-gives the fourth, so six clauses are not independent. (2) A rotation moves every letter, so it changes every rule that
-names a letter. A group that reads a word as the product of its letters holds \(\mathcal K_0\) and every identity with
-no letter that is true in \(\mathrm{Q}_6\). The products of \(A=xxy\) and \(B=xyy\) have no run of three equal letters,
-so they are distinct normal forms (\cref{thm:lawclasses}), and \(A\) and \(B\) generate a free monoid. So do the words
-\(A\,B^{2i-1}A\) of odd length in it. Read at these words, such an identity has the same variables in the same order on
-its two sides, so it holds in every group. In \(S_5\), \(x=(2\,4\,3\,5)\), \(y=(1\,4\,3\,2)\), \(z=(1\,5\,4\,2\,3)\)
-fail every clause (computed in \texttt{models.py}). (3) In \(S_5\), \(x=(1\,2\,5\,3\,4)\), \(y=(1\,3\,4)(2\,5)\), \(z=(1\,5\,2\,3\,4)\) hold
-the two clauses at \(y^3\); there \(y^6\) is the identity and \(x^6\) is not (computed in \texttt{models.py}).
+(1) The relabellings act simply transitively on the six clauses. A set fixed by a rotation is a union of cyclic triples,
+and these give no other clause (\cref{thm:presentations}(1)). A set fixed by a transposition is a union of pairs, and up
+to relabelling the pairs are of three kinds: the two clauses at the same cube, the two that carry one letter, and two
+that exchange their letters. A pair gives no third clause. For each kind, three permutations in \(S_5\) hold exactly the
+two clauses of such a pair (\cref{sec:modeldata}). Four clauses contain a non-cyclic triple, which gives the fourth, so
+six clauses are not independent.
+
+(2) A rotation moves every letter, so it changes every rule that names a letter. The products of \(A=xxy\) and \(B=xyy\)
+have no run of three equal letters, so they are distinct normal strings (\cref{thm:lawclasses}), and \(A\) and \(B\)
+generate a free monoid. So do the words \(A\,B^{2i-1}A\) of odd length in it. Take three of them for the letters. The
+words built from them are a copy, inside \(\mathrm{Q}_6\), of the strings of odd length in three letters. A rule with no
+letter that holds in \(\mathrm{Q}_6\) holds in this copy, and so does \(\mathcal K_0\). Each cube clause fails there,
+since its two sides are different strings. For identities a finite model does the same. Take an identity with no letter
+that holds in \(\mathrm{Q}_6\). Read at these words, it has the same variables in the same order on its two sides, so it
+holds in every group. But three permutations in \(S_5\) fail every clause (\cref{sec:modeldata}).
+
+(3) Three permutations in \(S_5\) hold the
+two clauses at \(y^3\) and have \(y^6=1\) and \(x^6\ne1\) (\cref{sec:modeldata}).
 \end{proof}
 
-A prelude whose clauses give all six therefore has three options. It can write all six, three of which follow from the
-others. It can write one non-cyclic triple, one of eighteen, which no relabelling other than the identity fixes. Or it
-can replace the clauses by a rule that is not a clause. The prelude takes the first option.
+So a prelude that gives all six clauses writes the six, three of which follow from the others, or one of the eighteen
+triples, which some relabelling moves, or a rule that is no clause. The prelude takes the first way.
 
-The two cancellations say that every context of two words is one to one on classes. The rules (PB) say the same of the
-contexts of a doubled letter; this is \emph{cancellativity}, and the two cancellations give it. Consider three
-statements about a context: that it carries congruent words to congruent words, the converse, and that every word
-congruent to an image is itself an image. The first is compatibility and the second is cancellation. The third asks for
-a word in its conclusion, so it is not a Horn rule. One letter is not a context of the operation, since a word has odd
-length, so the doubled letter is the narrowest context. A statement that reads the derived congruence as a premise is
-not internal; it is a metatheorem (\cref{rem:twolengths}).
+Left and right cancellation say that every context of two words is one to one on classes, and middle cancellation says it
+of a context with one word on each side. Since a word has odd length, one letter is no context, and the doubled letter of
+(PB) is the narrowest one. That a word congruent to an image is itself an image is a third statement about a context; it
+asks for a word in its conclusion, so it is no Horn rule.
 
-Twelve maps of the letters keep the rules of \cref{thm:prelude}(1) together with the clauses behind: the six
-relabellings, and the six relabellings followed by reading every compound term backwards. Reading backwards carries the
-front clauses to the back ones (\cref{cor:behind}), (D) to (D\('\)), and the nesting to itself. So reading backwards
-carries each derivation to a derivation of the congruence read backwards, by one application of it at the reversed
-operation (\cref{rem:patterns}(2)). At a congruence taken as a premise, the mirror is derived where a written context
-carries it (\cref{prop:mirrorfrag}), but it is not a derived rule (\cref{prop:m882}, \cref{prob:mirror}). The rules mark
-no letter, since each letter is self-dual in its own typing.
+Twelve maps of the letters keep the rules of \cref{thm:prelude}(1) together with the clauses behind. They are the six
+relabellings, and these followed by reading every compound term backwards. Reading backwards exchanges the clauses in
+front with those behind (\cref{cor:behind}) and (D) with (D\('\)), and it keeps the nesting. What reading backwards does
+to a derivation, and to a premise, is \cref{sec:mirrorpremise}.
 

@@ -1,627 +1,881 @@
 module
 
 /-!
-# A Horn theory of one ternary operation, and the monoids of involutory quandles that it presents
+# The derivations of the ternary kernel: what the twelve laws derive
 
-An involutory quandle is a set `X` with an involution `τ_a` for each element `a`, such that `τ_a(a) = a` and
-`τ_(τ_a(b)) = τ_a τ_b τ_a`; the reflections of a Coxeter group, under conjugation, are one. Its structure monoid
-`⟨X | b a = a τ_a(b)⟩⁺` is that of the solution of the Yang–Baxter equation that `X` gives. Here the generators act by
-their `k`-th powers, `k` odd:
+This is the Palomar entry of the derivations of the article "A self-similar ternary kernel: the laws of three letters
+under one ternary product" (doi:10.5281/zenodo.25063756); the numbers are those of the article.
 
-  `M_k(X) = ⟨X | b a^k = a^k τ_a(b), a^(2k) = b^(2k)⟩⁺`.
+The kernel has one ternary operation `[u c w]`, here `tri u c w`, on a sort of words, three letters and one relation
+`~`, here `K`; a pair `u ~ v` is a tie. Its prelude is twelve laws (Definition 2.4). Here, as in the article's
+formalization, the sort of words, the operation, the letters and the relation are variables, and the laws are
+hypotheses: no type of words is declared, so there is no recursor and no induction to use, and no statement names an
+empty word. Every theorem below is a derivation: its hypotheses are laws, written as the prelude writes them and under
+its names, word variables and, for a derived rule, ties of words; its conclusion is a tie. The file defines nothing. The
+signature and the laws are variables, declared at the head of each section, and each theorem includes the laws it takes,
+and no others.
 
-The theory has one ternary operation `[u c w]` and one relation `~` on the words, the closed terms over `X`; a pair
-`u ~ v` is called a tie. Its core is five Horn rules: compatibility, ternary associativity, left and right cancellation,
-and the Euclidean rule. Its other rules are the relations of `M_k(X)`. It has no unit, no inverse, no negation and no
-induction. At the transpositions `x`, `y`, `z` of `S₃` and `k = 3`, the core and the six relations `b a³ ~ a³ τ_a(b)` are
-eleven rules, the prelude. The theorems say what the rules derive and where they stop. They are the main claims of the
-article that are formalized; the numbers are those of the article.
+The twelve laws, over the words `Word`, the operation `tri`, the letters `F`, `B`, `T` and the relation `K` (the article
+prints the letters `T`, `F`, `B` as `x`, `y`, `z`, and the exchanges `eBTF`, `eFTB`, `eTFB`, `eBFT`, `eTBF`, `eFBT` as
+`ezxy`, `eyxz`, `exyz`, `ezyx`, `exzy`, `eyzx`): compatibility and cancellation in the middle place (`pushM`, `pullM`),
+symmetry (`sym`), the six exchanges, each a closed tie at its pivot, `[p q [q q q]] ~ [q q [q r q]]` with front `p`,
+cube `q` and back `r`, one for each order of the letters, associativity and its second link (`nest`, `tsen`), and
+transitivity (`trans`). A few theorems take laws of the eleven-law form and of a nine-law form that the twelve do not
+write: `carry` (compatibility, `pushM` under another name) and `pullF`, `pullB` (cancellation in the last and in the
+first place). The first section derives the eleven-law form's laws from the twelve, and the laws of the twelve that the
+nine do not write from the nine.
 
-**One invariant.** Over any involutory quandle and at any odd `k`, the rules derive `u ~ v` exactly when the two strings
-have one length and one image under a homomorphism into the free product of cyclic groups of order `k` extended by the
-group of the quandle (4.2(6), `quandle_invariant`). The eleven rules derive exactly the equalities of the cancellative
-monoid `Q6 = M_3({x, y, z})`, whose elements of each length are counted (4.3, `word_problem`, `q6_cancel`, `q6_number`).
-With finitely many premises they derive exactly the equalities of a quotient of its group (4.5, `premises`, `models`).
-The dual braid monoid of three strands embeds in `Q6` (5.17, `merge_embeds`).
+The theorems are grouped under the statements of the article that they formalize:
 
-**Endomorphisms and power maps.** The group of `Q6` modulo its central sixth power is the amalgam of `S₃` and `ℤ/6`
-over `ℤ/2` (4.4(1), `amalgam_factors`, `amalgam`). Its endomorphisms are, up to conjugation, the identity, the cube, the
-fifth power and the maps constant on the generators (5.10(3), `endomorphisms`). Where some `τ_a` is not the identity, the
-maps `a ↦ a^m` that keep the relations of `M_k(X)` are the odd ones and the multiples of `2k`; the odd ones below `2k`,
-other than `k`, form the `(k - 1)/2` pairs `m`, `2k - m`, so exactly one pair at `k = 3` alone (4.2(5), `keeps_iff`,
-`one_pair`).
+* The prelude's parts (Definition 2.4).
+* The general lemmas over the core (Derived rule 3.1).
+* The centre (Derived rule 3.2; Derived rule 3.7, item 1).
+* Three clauses give the other three (Derived rule 2.5, item 2).
+* The clauses in front of every word (Derived rule 2.5).
+* The clauses behind every word (Derived rule 3.5).
+* The sixth-power relation (Derived rule 3.6).
+* The clauses at the cubes (Theorem 5.7).
+* The clauses at the fifth powers (Theorem 5.7).
+* The merge (Theorem 5.19).
+* The odd powers up to the ninth (Derived rule 3.7; Metatheorem C.2, item 4).
 
-**One more equation.** Let `u`, `v` be strings of one length whose images in `S₃` differ. A group in which the six relations
-and `u = v` hold with the generators distinct is not residually solvable (6.7(2), `not_residually_solvable`). At length
-three, `u ~ v` makes the generators equal at 240 of the 243 such pairs, and the three others are named (6.3(4),
-`collapse_three`, `collapse_count`, `exceptions`). A premise read backwards need not follow (6.11, `reversal_fails`). The
-Coxeter relations of the trees `D4` and `A4` can be imposed with the generators distinct (7.4, `coxeter_D4`,
-`coxeter_A4`).
+More of the article's derivations are in two other entries of this project, which Palomar's cap of 1,000 lines on a
+Challenge file keeps apart: the turns, the odd powers from the eleventh to the 21st, the cubes against the turn and the
+cube clause at two depths in `palomar/Second/`, and the short strings, the folds at a letter congruent to its cube and
+the far clauses in `palomar/Third/`.
 
-**Derivations.** The statements above say exactly what the rules derive, so they are proved about the rules, by ordinary
-mathematics. What the rules derive holds at any three words of any type (`derives_at`), and the last section derives there,
-from the rules alone, the parts of these statements that are ties: the prelude from eight rules (2.5(2), `three_clauses`),
-the rules again at the cubes, the fifth powers and each odd power of the generators up to the 21st, the self-similarity of
-the title (5.8, 4.2(5), `power_levels`), the products of the cubes, those of `S₃` (4.4(1), `cubes_S3`), the dual braid relations (5.20,
-`merge_relations`), and each of the 240 identifications of the generators (6.3(4), `collapse_words`). The three
-clauses of a rotation of the generators give no other, and two clauses give no third one that is not with them in a
-rotation (2.6, `rotation_alone`, `two_clauses`).
+The proofs in `Solution` use no axiom. Palomar's checkers read the core library of Lean that the exported environment
+carries, so the configuration permits its three standard axioms; no theorem here depends on any.
+
+What the laws derive exactly (the classes of the monoid `Q6` and their number, the group reading with premises), the
+invariant over involutory quandles, the amalgam and its endomorphisms, the embedding of the dual braid monoid, the
+collapse of 240 of the 243 pairs of length three and the separating models are metatheorems, proved by induction about
+the laws. They are not stated here: the entries of the separate project `meta/` of the repository state them.
 -/
+
+set_option linter.unusedVariables false
 
 @[expose] public section
 
-/-! ## The basic objects
-
-The three letters, the group `S₃` and groups on a type. The file imports nothing, so these are written out. -/
-
-namespace Tristar3.Bridge
-
-/-- The three letters. -/
-inductive G : Type where
-  | x | y | z
-
-set_option genInjectivity false in
-/-- The six permutations of the letters: the identity, the exchange `tx` of `y` and `z`, the exchanges `ty` and `tz`, the
-rotation `tn : x ↦ y ↦ z ↦ x`, and its inverse `tm`. -/
-inductive Pm : Type where
-  | e | tx | ty | tz | tn | tm
-
-/-- The composite `p ∘ q` in `S₃`: `q` first, then `p`. -/
-def Pm.comp : Pm → Pm → Pm
-  | .e, .e => .e | .e, .tx => .tx | .e, .ty => .ty | .e, .tz => .tz | .e, .tn => .tn | .e, .tm => .tm
-  | .tx, .e => .tx | .tx, .tx => .e | .tx, .ty => .tn | .tx, .tz => .tm | .tx, .tn => .ty | .tx, .tm => .tz
-  | .ty, .e => .ty | .ty, .tx => .tm | .ty, .ty => .e | .ty, .tz => .tn | .ty, .tn => .tz | .ty, .tm => .tx
-  | .tz, .e => .tz | .tz, .tx => .tn | .tz, .ty => .tm | .tz, .tz => .e | .tz, .tn => .tx | .tz, .tm => .ty
-  | .tn, .e => .tn | .tn, .tx => .tz | .tn, .ty => .tx | .tn, .tz => .ty | .tn, .tn => .tm | .tn, .tm => .e
-  | .tm, .e => .tm | .tm, .tx => .ty | .tm, .ty => .tz | .tm, .tz => .tx | .tm, .tn => .e | .tm, .tm => .tn
-
-set_option genInjectivity false in
-/-- A group on a type: its product, unit and inverse, and its laws. -/
-structure Gp (α : Type) where
-  mul : α → α → α
-  one : α
-  inv : α → α
-  assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
-  one_mul : ∀ a, mul one a = a
-  mul_one : ∀ a, mul a one = a
-  inv_mul : ∀ a, mul (inv a) a = one
-  mul_inv : ∀ a, mul a (inv a) = one
-
-/-- The product of a list of elements of a group. -/
-def Gp.pr {α : Type} (g : Gp α) (l : List α) : α := l.foldr g.mul g.one
-
-/-- The derived series of a group: every element at `0`, and at `n + 1` the subgroup generated by the commutators of the
-elements at `n`. -/
-inductive Dn {α : Type} (g : Gp α) : Nat → α → Prop where
-  | all (a : α) : Dn g 0 a
-  | comm {n : Nat} {a b : α} : Dn g n a → Dn g n b → Dn g (n + 1) (g.pr [a, b, g.inv a, g.inv b])
-  | one (n : Nat) : Dn g (n + 1) g.one
-  | mul {n : Nat} {a b : α} : Dn g (n + 1) a → Dn g (n + 1) b → Dn g (n + 1) (g.mul a b)
-  | inv {n : Nat} {a : α} : Dn g (n + 1) a → Dn g (n + 1) (g.inv a)
-
-/-- Residually solvable: only the unit lies in every member of the derived series. -/
-def RSolv {α : Type} (g : Gp α) : Prop := ∀ c, (∀ n, Dn g n c) → c = g.one
-
-end Tristar3.Bridge
-
 namespace TernaryKernel
 
-/-- The three letters `x`, `y`, `z`. -/
-abbrev Letter : Type := Tristar3.Bridge.G
+section
 
-/-- The group `S₃`, as the permutations of the letters. -/
-abbrev S3 : Type := Tristar3.Bridge.Pm
+variable {Word : Type} (tri : Word → Word → Word → Word) (F B T : Word) (K : Word → Word → Prop)
+variable (pushM : ∀ (u v a c : Word), K u v → K (tri a u c) (tri a v c))
+variable (pullM : ∀ (a b u v : Word), K (tri a u b) (tri a v b) → K u v)
+variable (sym : ∀ (a b : Word), K a b → K b a)
+variable (nest : ∀ (a b l d e : Word), K (tri (tri a b l) d e) (tri a (tri b l d) e))
+variable (tsen : ∀ (a b l d e : Word), K (tri a (tri b l d) e) (tri a b (tri l d e)))
+variable (trans : ∀ (a b c : Word), K a b → K b c → K a c)
+variable (eTFB : K (tri T F (tri F F F)) (tri F F (tri F B F)))
+variable (eTBF : K (tri T B (tri B B B)) (tri B B (tri B F B)))
+variable (eFBT : K (tri F B (tri B B B)) (tri B B (tri B T B)))
+variable (carry : ∀ (u v a c : Word), K u v → K (tri a u c) (tri a v c))
+variable (pullF : ∀ (a b u v : Word), K (tri a b u) (tri a b v) → K u v)
+variable (pullB : ∀ (a b u v : Word), K (tri u a b) (tri v a b) → K u v)
 
-/-- Groups on a type. -/
-abbrev Group (α : Type) : Type := Tristar3.Bridge.Gp α
+/-! ## The prelude's parts (Definition 2.4)
 
-/-- `tau a` exchanges the two letters other than `a`. -/
-def tau : Letter → Letter → Letter
-  | .x, .x => .x | .x, .y => .z | .x, .z => .y
-  | .y, .x => .z | .y, .y => .y | .y, .z => .x
-  | .z, .x => .y | .z, .y => .x | .z, .z => .z
+The three laws of the eleven-law form that the twelve do not write, left and right cancellation and the meet (two words
+congruent to a third are congruent), from the twelve, with reflexivity, the outer associativity and compatibility in the
+outer places; and middle cancellation, the second link and the three exchanges that the nine lines of
+`prelude/Nine.lean` do not write, from those nine. So the twelve and the nine derive each other's laws, and the twelve
+those of the eleven. Each is `Tristar3.PreludeLines.<name>`. -/
 
-/-- The rotation `x ↦ z ↦ y ↦ x` of the letters. -/
-def rot : Letter → Letter
-  | .x => .z | .y => .x | .z => .y
+include tri K pullM sym nest trans in
+theorem PreludeLines.refl_of (d : Word) : K d d := sorry
 
-/-! ## The rules -/
+include tri K nest tsen trans in
+theorem PreludeLines.glue_of (a b l d e : Word) : K (tri (tri a b l) d e) (tri a b (tri l d e)) := sorry
 
-/-- The core: five Horn rules on a relation `K`, for one ternary operation `tri`. They name no letter. -/
-structure Core {W : Type} (tri : W → W → W → W) (K : W → W → Prop) : Prop where
-  /-- compatibility in the middle place -/
-  compat : ∀ u v a c : W, K u v → K (tri a u c) (tri a v c)
-  /-- left cancellation -/
-  cancel_left : ∀ a b u v : W, K (tri a b u) (tri a b v) → K u v
-  /-- right cancellation -/
-  cancel_right : ∀ a b u v : W, K (tri u a b) (tri v a b) → K u v
-  /-- the Euclidean rule -/
-  euclid : ∀ a b c : W, K a c → K b c → K a b
-  /-- ternary associativity -/
-  assoc : ∀ a b c d e : W, K (tri (tri a b c) d e) (tri a (tri b c d) e)
+include tri K pushM pullM sym nest trans in
+theorem PreludeLines.pushF_of (a b u v : Word) (h : K u v) : K (tri a b u) (tri a b v) := sorry
 
-/-- The left side of the cube clause of `p = (a, b)`, at three words `X x`, `X y`, `X z`: `b a³` in front of `a`. -/
-def lhs {W : Type} (tri : W → W → W → W) (X : Letter → W) (p : Letter × Letter) : W :=
-  tri (X p.2) (X p.1) (tri (X p.1) (X p.1) (X p.1))
+include tri K pushM pullM sym tsen trans in
+theorem PreludeLines.pushB_of (a b u v : Word) (h : K u v) : K (tri u a b) (tri v a b) := sorry
 
-/-- The right side of the cube clause of `p = (a, b)`: `a³ τ_a(b)` in front of `a`. -/
-def rhs {W : Type} (tri : W → W → W → W) (X : Letter → W) (p : Letter × Letter) : W :=
-  tri (X p.1) (X p.1) (tri (X p.1) (X (tau p.1 p.2)) (X p.1))
+include tri K pushM pullM sym nest trans in
+theorem PreludeLines.pullF_of (a b u v : Word) (h : K (tri a b u) (tri a b v)) : K u v := sorry
 
-/-- The prelude at three words `X x`, `X y`, `X z`, eleven rules: the core and the six cube clauses `b a³ ~ a³ τ_a(b)`, one
-for each letter `a` and each other letter `b`. -/
-structure Prelude {W : Type} (tri : W → W → W → W) (X : Letter → W) (K : W → W → Prop) : Prop extends Core tri K where
-  clause : ∀ a b : Letter, a ≠ b → K (lhs tri X (a, b)) (rhs tri X (a, b))
+include tri K pushM pullM sym tsen trans in
+theorem PreludeLines.pullB_of (a b u v : Word) (h : K (tri u a b) (tri v a b)) : K u v := sorry
 
-/-- A word over a set of letters: a closed term of the ternary operation. -/
-inductive Word (X : Type) : Type where
-  | letter (a : X)
-  | tri (u c v : Word X)
-
-/-- The string of letters of a word. -/
-def Word.str {X : Type} : Word X → List X
-  | .letter a => [a]
-  | .tri u c v => u.str ++ (c.str ++ v.str)
-
-/-- The eleven rules, for a relation on the words over the three letters. -/
-abbrev Eleven : (Word Letter → Word Letter → Prop) → Prop := Prelude Word.tri Word.letter
-
-/-- The rules `H` derive `u ~ v` from the premises `P`: every relation that holds the rules and ties the two words of each
-pair of `P` ties `u` and `v`. The rules are Horn clauses, so this is the least such relation. -/
-def Derives {X : Type} (H : (Word X → Word X → Prop) → Prop) (P : List (Word X × Word X)) (u v : Word X) : Prop :=
-  ∀ K : Word X → Word X → Prop, H K → (∀ p : Word X × Word X, p ∈ P → K p.1 p.2) → K u v
-
-/-- Equality in the monoid presented by the generators `A` and the relations `R`: the least congruence on strings that
-holds the relations. -/
-inductive Pres {A : Type} (R : List A → List A → Prop) : List A → List A → Prop where
-  | refl (s : List A) : Pres R s s
-  | rel (l r : List A) {s t : List A} : R s t → Pres R (l ++ (s ++ r)) (l ++ (t ++ r))
-  | symm {s t : List A} : Pres R s t → Pres R t s
-  | trans {s t r : List A} : Pres R s t → Pres R t r → Pres R s r
-
-/-! ## Involutory quandles, and the invariant (Metatheorem 4.2) -/
-
-/-- An involutory quandle: at each letter `a` an involution `tau a` that fixes `a`, with
-`tau (tau a b) = tau a ∘ tau b ∘ tau a`. -/
-structure Quandle (X : Type) where
-  tau : X → X → X
-  fix : ∀ a, tau a a = a
-  invol : ∀ a b, tau a (tau a b) = b
-  dist : ∀ a b c, tau (tau a b) c = tau a (tau b (tau a c))
-
-/-- The quandle of the three letters, that of the three transpositions of `S₃`. -/
-def letters : Quandle Letter where
-  tau := tau
-  fix a := by cases a <;> rfl
-  invol a b := by cases a <;> cases b <;> rfl
-  dist a b c := by cases a <;> cases b <;> cases c <;> rfl
-
-/-- The odd number `2 j + 1`; the exponent is `k = odd j`. -/
-def odd (j : Nat) : Nat := j + j + 1
+include K sym trans in
+theorem PreludeLines.meet_of (a b c : Word) (h1 : K a c) (h2 : K b c) : K a b := sorry
 
 section
-variable {X : Type}
+include tri K sym nest trans carry pullF pullB
+theorem PreludeLines.pullM_of (a b u v : Word) (h : K (tri a u b) (tri a v b)) : K u v := sorry
+theorem PreludeLines.tsen_of (a b l d e : Word) : K (tri a (tri b l d) e) (tri a b (tri l d e)) := sorry
+end
 
-/-- The relations of the monoid `M_k(X) = ⟨X | b a^k = a^k τ_a(b), a^(2k) = b^(2k)⟩⁺` at `k = odd j`. -/
-inductive MonoidRel (q : Quandle X) (j : Nat) : List X → List X → Prop where
-  | clause (a b : X) : MonoidRel q j (b :: List.replicate (odd j) a) (List.replicate (odd j) a ++ [q.tau a b])
-  | power (a b : X) : MonoidRel q j (List.replicate (odd j + odd j) a) (List.replicate (odd j + odd j) b)
-
-/-- The word `a^(2n) w`. -/
-def front (a : X) : Nat → Word X → Word X
-  | 0, w => w
-  | n + 1, w => .tri (.letter a) (.letter a) (front a n w)
-
-/-- The rules over an involutory quandle at the exponent `k = odd j`: the core, the clauses `b a^k ~ a^k τ_a(b)` and the
-ties `a^(2k) ~ b^(2k)`, in front of every word. -/
-structure Rules (q : Quandle X) (j : Nat) (K : Word X → Word X → Prop) : Prop extends Core Word.tri K where
-  clause : ∀ (a b : X) (w : Word X),
-    K (.tri (.letter b) (.letter a) (front a j w)) (front a j (.tri (.letter a) (.letter (q.tau a b)) w))
-  power : ∀ (a b : X) (w : Word X), K (front a (odd j) w) (front b (odd j) w)
-
-/-- The relations of the group of the quandle, `⟨t_a, a ∈ X | t_a², t_a t_b t_a = t_(τ_a(b))⟩`. -/
-inductive QuandleGroup (q : Quandle X) : List X → List X → Prop where
-  | sq (a : X) : QuandleGroup q [a, a] []
-  | conj (a b : X) : QuandleGroup q [a, b, a] [q.tau a b]
-
-variable [DecidableEq X]
-
-/-- The product `s_a h` in the free product of the cyclic groups `⟨s_a | s_a^k⟩`, `a ∈ X`. An element `h` is written as its
-reduced word, a list of syllables `(b, e)` for `s_b^e`, `0 < e < k`, no two neighbours with one letter. -/
-def mulGen (k : Nat) (a : X) : List (X × Nat) → List (X × Nat)
-  | [] => if k = 1 then [] else [(a, 1)]
-  | (b, e) :: h =>
-    if a = b then (if e + 1 = k then h else (a, e + 1) :: h)
-    else if k = 1 then (b, e) :: h else (a, 1) :: (b, e) :: h
-
-/-- The free product component of the invariant: the letter `a` acts by `h ↦ s_a τ_a(h)`, where `τ_a` carries `s_b` to
-`s_(τ_a(b))`. -/
-def freePart (q : Quandle X) (k : Nat) (s : List X) : List (X × Nat) :=
-  s.foldr (fun a h => mulGen k a (h.map fun p => (q.tau a p.1, p.2))) []
-
-/-- The invariant agrees at two strings. It is the homomorphism from `M_k(X)` into the free product of the groups `ℤ/k`,
-one for each letter, extended by the group of the quandle, beside the length. -/
-def SameInvariant (q : Quandle X) (j : Nat) (s t : List X) : Prop :=
-  freePart q (odd j) s = freePart q (odd j) t ∧ Pres (QuandleGroup q) s t ∧ s.length = t.length
-
-/-- **One invariant decides the rules** (Metatheorem 4.2(6)). Over any involutory quandle and at any odd exponent, the rules
-derive a tie of two words exactly when the invariant agrees at their strings. -/
-theorem quandle_invariant {q : Quandle X} {j : Nat} {u v : Word X} :
-    Derives (Rules q j) [] u v ↔ SameInvariant q j u.str v.str := sorry
+section
+include tri F B T K sym nest trans eTFB eTBF eFBT carry pullF pullB
+theorem PreludeLines.eBTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem PreludeLines.eFTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem PreludeLines.eBFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+end
 
 end
 
-/-! ## The monoid `Q6` of the eleven rules (Metatheorems 2.6(3), 4.3, 4.5) -/
+section
 
-/-- The relations of `Q6 = ⟨x, y, z | b a³ = a³ τ_a(b), x⁶ = y⁶ = z⁶⟩⁺`, the monoid `M_3` of the three letters. -/
-abbrev Q6 : List Letter → List Letter → Prop := MonoidRel letters 1
+variable {Word : Type} (tri : Word → Word → Word → Word) (F B T : Word) (K : Word → Word → Prop)
+variable (pushM : ∀ (u v a c : Word), K u v → K (tri a u c) (tri a v c))
+variable (pullM : ∀ (a b u v : Word), K (tri a u b) (tri a v b) → K u v)
+variable (sym : ∀ (a b : Word), K a b → K b a)
+variable (nest : ∀ (a b l d e : Word), K (tri (tri a b l) d e) (tri a (tri b l d) e))
+variable (tsen : ∀ (a b l d e : Word), K (tri a (tri b l d) e) (tri a b (tri l d e)))
+variable (trans : ∀ (a b c : Word), K a b → K b c → K a c)
 
-/-- **The classes of the prelude** (Metatheorem 4.3(1)). The eleven rules derive a tie of two words exactly when their
-strings are equal in `Q6`. -/
-theorem word_problem {u v : Word Letter} : Derives Eleven [] u v ↔ Pres Q6 u.str v.str := sorry
+/-! ## The general lemmas over the core (Derived rule 3.1)
 
-/-- The eleven rules tie no two letters, so they do not collapse. -/
-theorem letters_apart {a b : Letter} (h : a ≠ b) : ¬ Derives Eleven [] (.letter a) (.letter b) := sorry
-
-/-- `Q6` is cancellative (Metatheorem 4.3(2)). -/
-theorem q6_cancel (w : List Letter) {u v : List Letter} :
-    (Pres Q6 (w ++ u) (w ++ v) → Pres Q6 u v) ∧ (Pres Q6 (u ++ w) (v ++ w) → Pres Q6 u v) := sorry
-
-/-- The sequence `0, 3, 9, 27, 75, 207, ...`: at `n`, `((1 + √3)^(n+1) + (1 - √3)^(n+1)) / 2 - 1`. -/
-def num : Nat → Nat
-  | 0 => 0
-  | 1 => 3
-  | n + 2 => 2 * num (n + 1) + 2 * num n + 3
-
-/-- `Q6` has `num (n + 1)` elements of length `n + 1` (Metatheorem 4.3(2)): a list of `num (n + 1)` strings of `n + 1`
-letters, no two equal in `Q6`, to one of which every string of `n + 1` letters is equal. -/
-theorem q6_number (n : Nat) : ∃ l : List (List Letter), l.length = num (n + 1) ∧ (∀ w, w ∈ l → w.length = n + 1) ∧
-    l.Pairwise (fun u v => ¬ Pres Q6 u v) ∧ ∀ w : List Letter, w.length = n + 1 → ∃ v, v ∈ l ∧ Pres Q6 w v := sorry
-
-/-- A string of letters as a string of letters `(a, false)` and inverses `(a, true)`. -/
-def pos (s : List Letter) : List (Letter × Bool) := s.map fun a => (a, false)
-
-/-- The relations of the group of `Q6` with the ties of a list `P` as further relations. -/
-inductive GroupRel (P : List (Word Letter × Word Letter)) : List (Letter × Bool) → List (Letter × Bool) → Prop where
-  | inv (a : Letter) (e : Bool) : GroupRel P [(a, e), (a, !e)] []
-  | q6 {s t : List Letter} : Q6 s t → GroupRel P (pos s) (pos t)
-  | prem {p : Word Letter × Word Letter} : p ∈ P → GroupRel P (pos p.1.str) (pos p.2.str)
-
-/-- **Premises** (Metatheorem 4.5(2)). The eleven rules with finitely many premises derive a tie of two words exactly when
-their strings are equal in the group of `Q6` with the premises as further relations. -/
-theorem premises {P : List (Word Letter × Word Letter)} {u v : Word Letter} :
-    Derives Eleven P u v ↔ Pres (GroupRel P) (pos u.str) (pos v.str) := sorry
-
-/-- **Models on the words** (Metatheorem 4.5(1)). A relation that holds the eleven rules ties two words exactly when they are
-equal in the group of `Q6` with finitely many pairs that it ties as further relations. -/
-theorem models {K : Word Letter → Word Letter → Prop} (h : Eleven K) (u v : Word Letter) :
-    K u v ↔ ∃ P : List (Word Letter × Word Letter),
-      (∀ p : Word Letter × Word Letter, p ∈ P → K p.1 p.2) ∧ Pres (GroupRel P) (pos u.str) (pos v.str) := sorry
-
-/-! ## The dual braid monoid of three strands (Metatheorem 5.17) -/
-
-/-- The relations of the dual braid monoid of three strands, `⟨x, y, z | yx = xz = zy⟩⁺`, the monoid of Birman, Ko and Lee
-on its band generators. -/
-inductive DualBraid : List Letter → List Letter → Prop where
-  | yx_xz : DualBraid [.y, .x] [.x, .z]
-  | xz_zy : DualBraid [.x, .z] [.z, .y]
-
-/-- The map `x ↦ xxz`, `y ↦ yyx`, `z ↦ zzy`, on strings. -/
-def merge (s : List Letter) : List Letter := s.flatMap fun a => [a, a, rot a]
-
-/-- **The dual braid monoid of three strands embeds in `Q6`**: the map `x ↦ xxz`, `y ↦ yyx`, `z ↦ zzy` is a well-defined
-and injective homomorphism. -/
-theorem merge_embeds {u v : List Letter} : Pres Q6 (merge u) (merge v) ↔ Pres DualBraid u v := sorry
-
-/-! ## The group of `Q6` modulo the sixth power, and its endomorphisms (Metatheorems 4.4(1) and 5.10(3)) -/
-
-/-- The relations of `G₀`, the group of `Q6` modulo its central sixth power. Every letter has the inverse `a⁵`, so the
-strings of letters give the whole group. -/
-inductive G0 : List Letter → List Letter → Prop where
-  | q6 {s t : List Letter} : Q6 s t → G0 s t
-  | sixth (a : Letter) : G0 (List.replicate 6 a) []
-
-/-- The exchange `tau a`, as an element of `S₃`. -/
-def swap : Letter → S3
-  | .x => .tx | .y => .ty | .z => .tz
-
-/-- A product of cubes of letters for each element of `S₃`. -/
-def cubes : S3 → List Letter
-  | .e => [] | .tx => [.x, .x, .x] | .ty => [.y, .y, .y] | .tz => [.z, .z, .z]
-  | .tn => [.x, .x, .x, .y, .y, .y] | .tm => [.y, .y, .y, .x, .x, .x]
-
-/-- The two factors: the cubes of the letters generate a copy of `S₃` in `G₀`, and `x` has order six there. They share
-`cubes .tx = x³`. -/
-theorem amalgam_factors : (∀ p q : S3, Pres G0 (cubes p ++ cubes q) (cubes (p.comp q))) ∧
-    (∀ p q : S3, Pres G0 (cubes p) (cubes q) → p = q) ∧
-    ∀ n, 0 < n → n < 6 → ¬ Pres G0 (List.replicate n .x) [] := sorry
-
-/-- **`G₀` is the amalgam of `S₃` and `ℤ/6` over `ℤ/2`** (Metatheorem 4.4(1)), by its universal property: a homomorphism `f`
-from `S₃` to a group and an element `c` with `c³ = f (swap x)` extend to a homomorphism from `G₀`, given by its values `X`
-at the letters, in exactly one way. -/
-theorem amalgam {A : Type} {g : Group A} {f : S3 → A} {c : A} (hf : ∀ p q, f (p.comp q) = g.mul (f p) (f q))
-    (hc : g.pr [c, c, c] = f (swap .x)) :
-    ∃ X : Letter → A, ((∀ s t, Pres G0 s t → g.pr (s.map X) = g.pr (t.map X)) ∧
-        (∀ p, g.pr ((cubes p).map X) = f p) ∧ X .x = c) ∧
-      ∀ X' : Letter → A, (∀ s t, Pres G0 s t → g.pr (s.map X') = g.pr (t.map X')) →
-        (∀ p, g.pr ((cubes p).map X') = f p) → X' .x = c → ∀ a, X' a = X a := sorry
-
-/-- An endomorphism of `G₀`, given by a string `f a` for each letter `a`: the relations hold at the three strings. -/
-def Endo (f : Letter → List Letter) : Prop := ∀ s t, G0 s t → Pres G0 (s.flatMap f) (t.flatMap f)
-
-/-- **The endomorphisms of `G₀`** (Metatheorem 5.10(3)). They are the maps constant at an element whose sixth power is the
-unit and, up to conjugation, the identity, the cube and the fifth power, `a ↦ a^m` at `m = 1, 3, 5`. -/
-theorem endomorphisms {f : Letter → List Letter} :
-    Endo f ↔ (∃ w, Pres G0 (w ++ (w ++ (w ++ (w ++ (w ++ w))))) [] ∧ ∀ a, Pres G0 (f a) w) ∨
-      ∃ m, (m = 1 ∨ m = 3 ∨ m = 5) ∧ ∃ k k', Pres G0 (k ++ k') [] ∧
-        ∀ a, Pres G0 (f a) (k ++ (List.replicate m a ++ k')) := sorry
-
-/-- The kinds are apart: two of the conjugates of `a ↦ a^m`, `m = 1, 3, 5`, that agree at a letter have one `m`, and none is
-constant. -/
-theorem endomorphisms_apart {m n : Nat} (hm : m = 1 ∨ m = 3 ∨ m = 5) (hn : n = 1 ∨ n = 3 ∨ n = 5)
-    {k k' l l' : List Letter} (h : Pres G0 (k ++ k') []) (h' : Pres G0 (l ++ l') []) :
-    (∀ a, Pres G0 (k ++ (List.replicate m a ++ k')) (l ++ (List.replicate n a ++ l')) → m = n) ∧
-      ¬ Pres G0 (k ++ (List.replicate m .x ++ k')) (k ++ (List.replicate m .y ++ k')) := sorry
-
-/-! ## The power maps (Metatheorem 4.2(5)) -/
+Over the six laws that name no letter, every letter a word variable: one word gives every word, carriers in a row, a
+word carried, and every place pushes and pulls. Each is `Tristar3.Core.<name>`. -/
 
 section
-variable {X : Type}
+include tri K pushM pullM sym nest tsen trans
+theorem Core.refl (d : Word) : K d d := sorry
+theorem Core.glue (a b l d e : Word) : K (tri (tri a b l) d e) (tri a b (tri l d e)) := sorry
+theorem Core.pushF (a b : Word) {u v : Word} (h : K u v) : K (tri a b u) (tri a b v) := sorry
+theorem Core.pushB (a b : Word) {u v : Word} (h : K u v) : K (tri u a b) (tri v a b) := sorry
+theorem Core.pullF {a b u v : Word} (h : K (tri a b u) (tri a b v)) : K u v := sorry
+theorem Core.pullB {a b u v : Word} (h : K (tri u a b) (tri v a b)) : K u v := sorry
+theorem Core.behind {p q r s w : Word} (h : K (tri p q w) (tri r s w)) (V : Word) : K (tri V p q) (tri V r s) := sorry
+theorem Core.front {p q r s w : Word} (h : K (tri w p q) (tri w r s)) (V : Word) : K (tri p q V) (tri r s V) := sorry
+theorem Core.every {p q r s w : Word} (h : K (tri p q w) (tri r s w)) (V : Word) : K (tri p q V) (tri r s V) := sorry
+theorem Core.neutral_behind {p q w : Word} (h : K (tri p q w) w) (V : Word) : K (tri V p q) V := sorry
+theorem Core.neutral_front {p q w : Word} (h : K (tri w p q) w) (V : Word) : K (tri p q V) V := sorry
+theorem Core.row4 {p q r s p' q' r' s' w : Word} (h : K (tri p q (tri r s w)) (tri p' q' (tri r' s' w))) (V : Word) :
+    K (tri (tri p q r) s V) (tri (tri p' q' r') s' V) := sorry
+theorem Core.every4 {p q r s p' q' r' s' w : Word} (h : K (tri p q (tri r s w)) (tri p' q' (tri r' s' w))) (V : Word)
+    : K (tri p q (tri r s V)) (tri p' q' (tri r' s' V)) := sorry
+theorem Core.in4 {p q r s p' q' r' s' w : Word} (h : K (tri p q (tri r s w)) (tri p' q' (tri r' s' w))) (x y V : Word)
+    : K (tri x p (tri q r (tri s y V))) (tri x p' (tri q' r' (tri s' y V))) := sorry
+theorem Core.end4 {p q r s p' q' r' s' w : Word} (h : K (tri p q (tri r s w)) (tri p' q' (tri r' s' w))) (x : Word) :
+    K (tri x p (tri q r s)) (tri x p' (tri q' r' s')) := sorry
+theorem Core.row6 {p q r s t u p' q' r' s' t' u' w : Word} (h : K (tri p q (tri r s (tri t u w))) (tri p' q' (tri r'
+    s' (tri t' u' w)))) (V : Word) : K (tri (tri (tri p q r) s t) u V) (tri (tri (tri p' q' r') s' t') u' V) := sorry
+theorem Core.every6 {p q r s t u p' q' r' s' t' u' w : Word} (h : K (tri p q (tri r s (tri t u w))) (tri p' q' (tri r'
+    s' (tri t' u' w)))) (V : Word) : K (tri p q (tri r s (tri t u V))) (tri p' q' (tri r' s' (tri t' u' V))) := sorry
+theorem Core.in6 {p q r s t u p' q' r' s' t' u' w : Word} (h : K (tri p q (tri r s (tri t u w))) (tri p' q' (tri r' s'
+    (tri t' u' w)))) (x y V : Word) : K (tri x p (tri q r (tri s t (tri u y V)))) (tri x p' (tri q' r' (tri s' t' (tri
+    u' y V)))) := sorry
+theorem Core.end6 {p q r s t u p' q' r' s' t' u' w : Word} (h : K (tri p q (tri r s (tri t u w))) (tri p' q' (tri r'
+    s' (tri t' u' w)))) (x : Word) : K (tri x p (tri q r (tri s t u))) (tri x p' (tri q' r' (tri s' t' u'))) := sorry
+theorem Core.carry_tie {t t' a a' b b' w : Word} (ht : K t t') (ha : K a a') (hb : K b b') (h : K (tri t a w) (tri b t
+    w)) (V : Word) : K (tri t' a' V) (tri b' t' V) := sorry
+theorem Core.carry_word {t a b c a' b' c' u v w : Word} (ha : K (tri t a u) (tri a' t u)) (hb : K (tri t b v) (tri b'
+    t v)) (hc : K (tri t c w) (tri c' t w)) (V : Word) : K (tri t (tri a b c) V) (tri (tri a' b' c') t V) := sorry
+theorem Core.carry_act {r s t a b c d u v w : Word} (hr : K (tri r c u) (tri d r u)) (hs : K (tri s b v) (tri c s v))
+    (ht : K (tri t a w) (tri b t w)) (V : Word) : K (tri (tri r s t) a V) (tri d (tri r s t) V) := sorry
+theorem Core.carry_row {s t a b c v w : Word} (hs : K (tri s b v) (tri c s v)) (ht : K (tri t a w) (tri b t w)) : K
+    (tri s t a) (tri c s t) := sorry
+theorem Core.carry_past {m n t a b c w : Word} (hr : K (tri m n b) (tri c m n)) (ht : K (tri t a w) (tri b t w)) (V :
+    Word) : K (tri (tri m n t) a V) (tri c (tri m n t) V) := sorry
+theorem Core.row_word {m n a b c a' b' c' : Word} (ha : K (tri m n a) (tri a' m n)) (hb : K (tri m n b) (tri b' m n))
+    (hc : K (tri m n c) (tri c' m n)) : K (tri m n (tri a b c)) (tri (tri a' b' c') m n) := sorry
+theorem Core.carry_rowed {m n t a b w : Word} (hr : K (tri m n t) (tri t m n)) (h : K (tri t a w) (tri b t w)) (V :
+    Word) : K (tri t (tri m n a) V) (tri (tri m n b) t V) := sorry
+theorem Core.carry_to {t a a' b b' v w : Word} (h : K (tri t a v) (tri b t v)) (h' : K (tri t a' w) (tri b' t w)) (e :
+    K a a') : K b b' := sorry
+theorem Core.carry_from {t a a' b b' v w : Word} (h : K (tri t a v) (tri b t v)) (h' : K (tri t a' w) (tri b' t w)) (e
+    : K b b') : K a a' := sorry
+theorem Core.carry_carry {s t a b t' a' b' u v w x : Word} (ht : K (tri s t u) (tri t' s u)) (ha : K (tri s a v) (tri
+    a' s v)) (hb : K (tri s b w) (tri b' s w)) (h : K (tri t a x) (tri b t x)) (V : Word) : K (tri t' a' V) (tri b' t'
+    V) := sorry
+theorem Core.carry_back {s t a b t' a' b' u v w x : Word} (ht : K (tri s t u) (tri t' s u)) (ha : K (tri s a v) (tri
+    a' s v)) (hb : K (tri s b w) (tri b' s w)) (h : K (tri t' a' x) (tri b' t' x)) (V : Word) : K (tri t a V) (tri b t
+    V) := sorry
+theorem Core.carry_past_back {m n t a b c w : Word} (hr : K (tri m n b) (tri c m n)) (h : K (tri (tri m n t) a w) (tri
+    c (tri m n t) w)) (V : Word) : K (tri t a V) (tri b t V) := sorry
+theorem Core.carry_carry_to {s t a b t' a' b' u v w x : Word} (ht : K (tri s t u) (tri t' s u)) (ha : K (tri s a v)
+    (tri a' s v)) (h : K (tri t a x) (tri b t x)) (h' : K (tri t' a' w) (tri b' t' w)) (V : Word) : K (tri s b V) (tri
+    b' s V) := sorry
+theorem Core.carry_carry_from {s t a b t' a' b' u v w x : Word} (ht : K (tri s t u) (tri t' s u)) (hb : K (tri s b v)
+    (tri b' s v)) (h : K (tri t a x) (tri b t x)) (h' : K (tri t' a' w) (tri b' t' w)) (V : Word) : K (tri s a V) (tri
+    a' s V) := sorry
+end
 
-/-- The power map `a ↦ a^m` on strings. -/
-def power (m : Nat) (s : List X) : List X := s.flatMap fun a => List.replicate m a
+/-! ## The centre (Derived rule 3.2; Derived rule 3.7, item 1)
 
-/-- Each letter `a` of a word replaced by the word `a^(2i+1)`. -/
-def Word.power (i : Nat) : Word X → Word X
-  | .letter a => front a i (.letter a)
-  | .tri u c v => .tri (u.power i) (c.power i) (v.power i)
+Over the six laws that name no letter, at word variables. A word `t` carries `a` to `b` when `[t a w] ~ [b t w]`, and
+passes `a` when it carries it to itself; a pair `m n` passes `a` when `[m n a] ~ [a m n]`. An exchange `[p q [q q q]] ~
+[q q [q r q]]`, a premise in the form of the prelude at `p`, `q`, `r`, says that the cube of `q` carries `r` to `p`
+(`of_exchange`, and back, `to_exchange` and `level`). The turns (C1): `cube_carry`, `turn`. The pass (C2): `pass`,
+`lap_pass`; the cube of a word passes it (`own`); a carrier whose square passes `a` carries back (`back`, and
+`exchange_back` for an exchange). The sixth powers (C3): `lap`, `lap_third`, `laps`, `lap6`; a word twice, three times,
+is its cube twice (`six`); a pair tied to the sixth power of `a` passes `a` (`lap_own`). The step of two (C4), from `s`
+to `[q q s]`: `power_step`, by lemmas on a pair that passes a word, put in front of it or of a carrier (`row`,
+`power_row`, `cube_row`, `past`, `shift`), with its first two uses, the clauses at the cubes and at the fifth powers
+(`cubes`, `fifths`). Three clauses that give the other three (C5): `pair_1` to `pair_6`, `mixed_1` to `mixed_3`. The
+braid relation `a b a ~ b a b` (`braid`), that of two cubes (`cubes_braid`), and three times `a b` as three times `a a`
+(`turn3`). The merge at word variables (Theorem 5.19): `q q p p p r ~ q^3 p^3` in front of every word (`merge`), and so,
+as strings, `q q p p p r ~ p p r r r q` there (`merged`). Each is `Tristar3.Frame.<name>`. -/
 
-/-- The power map `a ↦ a^m` keeps the equalities of the monoid `M_k(X)`. -/
-def Keeps (q : Quandle X) (j m : Nat) : Prop :=
-  ∀ s t : List X, Pres (MonoidRel q j) s t → Pres (MonoidRel q j) (power m s) (power m t)
-
-variable [DecidableEq X]
-
-/-- Every odd power map carries derived ties to derived ties: what the rules derive, they derive again with each letter
-replaced by its `(2i+1)`-th power. -/
-theorem power_level {q : Quandle X} {j : Nat} (i : Nat) {u v : Word X} (h : Derives (Rules q j) [] u v) :
-    Derives (Rules q j) [] (u.power i) (v.power i) := sorry
-
-/-- Where some involution moves a letter, the power maps that keep `M_k(X)` are the odd ones and the multiples of `2k`. -/
-theorem keeps_iff {q : Quandle X} {j : Nat} {a b : X} (hab : q.tau a b ≠ b) {m : Nat} :
-    Keeps q j m ↔ (∃ i, m = odd i) ∨ ∃ i, m = i * (odd j + odd j) := sorry
-
-/-- The exponents `m` and `2k - m` are kept together. The pairs of the duality `m ↦ 2k - m`, by their members `m < k`: there
-is exactly one exactly at `k = 3`. -/
-theorem one_pair {q : Quandle X} {j : Nat} {a b : X} (hab : q.tau a b ≠ b) :
-    (∃ m, (1 ≤ m ∧ m < odd j ∧ Keeps q j m) ∧ ∀ n, 1 ≤ n → n < odd j → Keeps q j n → n = m) ↔ odd j = 3 := sorry
+section
+include tri K pushM pullM sym nest tsen trans
+theorem Frame.pass {a x y v w : Word} (h : K (tri a x v) (tri y a v)) (h' : K (tri a y w) (tri x a w)) : K (tri a a x)
+    (tri x a a) := sorry
+theorem Frame.lap {a b c u v w : Word} (h1 : K (tri c a u) (tri b c u)) (h2 : K (tri c b v) (tri a c v)) (h3 : K (tri
+    a c w) (tri b a w)) (V : Word) : K (tri c c V) (tri b b V) := sorry
+theorem Frame.braid {a b c u v w : Word} (h1 : K (tri a b u) (tri c a u)) (h2 : K (tri b a v) (tri c b v)) (l : K (tri
+    a a w) (tri b b w)) : K (tri a b a) (tri b a b) := sorry
+theorem Frame.turn3 {a b w : Word} (br : K (tri a b a) (tri b a b)) (p : K (tri a a b) (tri b a a)) (l : K (tri a a w)
+    (tri b b w)) (V : Word) : K (tri a b (tri a b (tri a b V))) (tri a a (tri a a (tri a a V))) := sorry
+theorem Frame.own (a V : Word) : K (tri (tri a a a) a V) (tri a (tri a a a) V) := sorry
+theorem Frame.six (a V : Word) : K (tri a a (tri a a (tri a a V))) (tri (tri a a a) (tri a a a) V) := sorry
+theorem Frame.cube_row {m n t : Word} (h : K (tri m n t) (tri t m n)) : K (tri (tri m n t) (tri m n t) (tri m n t))
+    (tri m n (tri m n (tri m n (tri t t t)))) := sorry
+theorem Frame.of_exchange {p q r : Word} (e : K (tri p q (tri q q q)) (tri q q (tri q r q))) (V : Word) : K (tri (tri
+    q q q) r V) (tri p (tri q q q) V) := sorry
+theorem Frame.to_exchange {p q r w : Word} (h : K (tri (tri q q q) r w) (tri p (tri q q q) w)) (V : Word) : K (tri p q
+    (tri q q V)) (tri q q (tri q r V)) := sorry
+theorem Frame.past {m n t t' a b w : Word} (c : K (tri m n b) (tri b m n)) (e : K t' (tri m n t)) (h : K (tri t a w)
+    (tri b t w)) (V : Word) : K (tri t' a V) (tri b t' V) := sorry
+theorem Frame.row {m n r : Word} (h : K (tri m n r) (tri r m n)) : K (tri m n (tri m n r)) (tri (tri m n r) m n) :=
+    sorry
+theorem Frame.shift {m n p q r w : Word} (hp : K (tri m n p) (tri p m n)) (hr : K (tri m n r) (tri r m n)) (h : K (tri
+    (tri p p p) q w) (tri r (tri p p p) w)) (V : Word) : K (tri (tri (tri m n p) (tri m n p) (tri m n p)) (tri m n q)
+    V) (tri (tri m n r) (tri (tri m n p) (tri m n p) (tri m n p)) V) := sorry
+theorem Frame.back {t a b v : Word} (h : K (tri t a v) (tri b t v)) (l : K (tri t t a) (tri a t t)) (V : Word) : K
+    (tri t b V) (tri a t V) := sorry
+theorem Frame.exchange_back {p q r : Word} (e : K (tri p q (tri q q q)) (tri q q (tri q r q))) (l : K (tri (tri q q q)
+    (tri q q q) r) (tri r (tri q q q) (tri q q q))) (V : Word) : K (tri r q (tri q q V)) (tri q q (tri q p V)) :=
+    sorry
+theorem Frame.lap_pass {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q
+    q)) (tri q q (tri q p q))) : K (tri (tri q q q) (tri q q q) p) (tri p (tri q q q) (tri q q q)) := sorry
+theorem Frame.power_row {q s : Word} (h : K (tri q q s) (tri s q q)) : K (tri q q (tri q q s)) (tri (tri q q s) q q)
+    := sorry
+theorem Frame.power_step {p q r s w : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri
+    q q q)) (tri q q (tri q p q))) (hs : K (tri q q s) (tri s q q)) (h : K (tri (tri s s s) r w) (tri p (tri s s s)
+    w)) (V : Word) : K (tri (tri (tri q q s) (tri q q s) (tri q q s)) r V) (tri p (tri (tri q q s) (tri q q s) (tri q
+    q s)) V) := sorry
+theorem Frame.level {P R S w : Word} (h : K (tri (tri S S S) R w) (tri P (tri S S S) w)) (V : Word) : K (tri P S (tri
+    S S V)) (tri S S (tri S R V)) := sorry
+theorem Frame.cubes {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (V : Word) : K (tri (tri p p p) (tri q q q) (tri (tri q q q) (tri q q q) V)) (tri (tri q q
+    q) (tri q q q) (tri (tri q q q) (tri r r r) V)) := sorry
+theorem Frame.fifths {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (V : Word) : K (tri (tri p p (tri p p p)) (tri q q (tri q q q)) (tri (tri q q (tri q q q))
+    (tri q q (tri q q q)) V)) (tri (tri q q (tri q q q)) (tri q q (tri q q q)) (tri (tri q q (tri q q q)) (tri r r
+    (tri r r r)) V)) := sorry
+theorem Frame.cube_carry {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (V : Word) : K (tri (tri
+    q q q) (tri r r r) V) (tri (tri p p p) (tri q q q) V) := sorry
+theorem Frame.laps {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri p r (tri r r r)) (tri r r (tri r q r))) (V : Word) : K (tri (tri q q q) (tri q
+    q q) V) (tri (tri p p p) (tri p p p) V) := sorry
+theorem Frame.turn {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (V : Word) : K (tri p p (tri p
+    q (tri q q V))) (tri q q (tri q r (tri r r V))) := sorry
+theorem Frame.cubes_braid {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q
+    q q)) (tri q q (tri q p q))) (e3 : K (tri p r (tri r r r)) (tri r r (tri r q r))) (e4 : K (tri r p (tri p p p))
+    (tri p p (tri p q p))) : K (tri (tri p p p) (tri q q q) (tri p p p)) (tri (tri q q q) (tri p p p) (tri q q q)) :=
+    sorry
+theorem Frame.lap6 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri p r (tri r r r)) (tri r r (tri r q r))) (V : Word) : K (tri q q (tri q q (tri
+    q q V))) (tri p p (tri p p (tri p p V))) := sorry
+theorem Frame.merge {p q r : Word} (e : K (tri q p (tri p p p)) (tri p p (tri p r p))) (V : Word) : K (tri q q (tri p
+    p (tri p r V))) (tri q q (tri q p (tri p p V))) := sorry
+theorem Frame.merged {p q r : Word} (e : K (tri q p (tri p p p)) (tri p p (tri p r p))) (e' : K (tri p r (tri r r r))
+    (tri r r (tri r q r))) (V : Word) : K (tri q q (tri p p (tri p r V))) (tri p p (tri r r (tri r q V))) := sorry
+theorem Frame.lap_own {a m n w : Word} (l : K (tri m n w) (tri (tri a a a) (tri a a a) w)) : K (tri m n a) (tri a m n)
+    := sorry
+theorem Frame.lap_third {a b c u v w : Word} (h1 : K (tri b c u) (tri a b u)) (h2 : K (tri b a v) (tri c b v)) (h3 : K
+    (tri c b w) (tri a c w)) (V : Word) : K (tri b b V) (tri c c V) := sorry
+theorem Frame.pair_1 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri q r (tri r r r)) (tri r r
+    (tri r p r)) := sorry
+theorem Frame.pair_2 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri r p (tri p p p)) (tri p p
+    (tri p q p)) := sorry
+theorem Frame.pair_3 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri p r (tri r r r)) (tri r r
+    (tri r q r)) := sorry
+theorem Frame.pair_4 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri r p (tri p p p)) (tri p p (tri p q p))) : K (tri p r (tri r r r)) (tri r r
+    (tri r q r)) := sorry
+theorem Frame.pair_5 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri r p (tri p p p)) (tri p p (tri p q p))) : K (tri q p (tri p p p)) (tri p p
+    (tri p r p)) := sorry
+theorem Frame.pair_6 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri r q (tri q q q))
+    (tri q q (tri q p q))) (e3 : K (tri r p (tri p p p)) (tri p p (tri p q p))) : K (tri q r (tri r r r)) (tri r r
+    (tri r p r)) := sorry
+theorem Frame.mixed_1 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri p r (tri r r
+    r)) (tri r r (tri r q r))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri r q (tri q q q)) (tri q q
+    (tri q p q)) := sorry
+theorem Frame.mixed_2 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri p r (tri r r
+    r)) (tri r r (tri r q r))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri q r (tri r r r)) (tri r r
+    (tri r p r)) := sorry
+theorem Frame.mixed_3 {p q r : Word} (e1 : K (tri p q (tri q q q)) (tri q q (tri q r q))) (e2 : K (tri p r (tri r r
+    r)) (tri r r (tri r q r))) (e3 : K (tri q p (tri p p p)) (tri p p (tri p r p))) : K (tri r p (tri p p p)) (tri p p
+    (tri p q p)) := sorry
+end
 
 end
 
-/-- The permutation of a string: the product in `S₃` of the exchanges of its letters. -/
-def perm (s : List Letter) : S3 := s.foldr (fun a p => (swap a).comp p) .e
+section
 
-/-- On `Q6` the power map is one to one at `m ≡ 1, 5` modulo six. -/
-theorem power_injective {m n : Nat} (h : m = n * 6 + 1 ∨ m = n * 6 + 5) {s t : List Letter} :
-    Pres Q6 (power m s) (power m t) ↔ Pres Q6 s t := sorry
+variable {Word : Type} (tri : Word → Word → Word → Word) (F B T : Word) (K : Word → Word → Prop)
+variable (pushM : ∀ (u v a c : Word), K u v → K (tri a u c) (tri a v c))
+variable (pullM : ∀ (a b u v : Word), K (tri a u b) (tri a v b) → K u v)
+variable (sym : ∀ (a b : Word), K a b → K b a)
+variable (nest : ∀ (a b l d e : Word), K (tri (tri a b l) d e) (tri a (tri b l d) e))
+variable (tsen : ∀ (a b l d e : Word), K (tri a (tri b l d) e) (tri a b (tri l d e)))
+variable (trans : ∀ (a b c : Word), K a b → K b c → K a c)
+variable (eBTF : K (tri B T (tri T T T)) (tri T T (tri T F T)))
+variable (eFTB : K (tri F T (tri T T T)) (tri T T (tri T B T)))
+variable (eTFB : K (tri T F (tri F F F)) (tri F F (tri F B F)))
+variable (eBFT : K (tri B F (tri F F F)) (tri F F (tri F T F)))
+variable (eTBF : K (tri T B (tri B B B)) (tri B B (tri B F B)))
+variable (eFBT : K (tri F B (tri B B B)) (tri B B (tri B T B)))
 
-/-- At `m ≡ 3` modulo six it identifies exactly the strings of one length and one permutation. -/
-theorem power_three {m n : Nat} (h : m = n * 6 + 3) {s t : List Letter} :
-    Pres Q6 (power m s) (power m t) ↔ perm s = perm t ∧ s.length = t.length := sorry
+/-! ## Three clauses give the other three (Derived rule 2.5, item 2)
 
-/-! ## One more tie: residually solvable models (Metatheorem 6.7(2)) -/
-
-/-- The six cube relations `b a³ = a³ τ_a(b)` at three elements `X x`, `X y`, `X z` of a group. -/
-def CubeRelations {α : Type} (g : Group α) (X : Letter → α) : Prop :=
-  ∀ a b, g.pr [X b, X a, X a, X a] = g.pr [X a, X a, X a, X (tau a b)]
-
-/-- **A premise that separates the letters forces a group that is not residually solvable.** Let `u`, `v` be strings of one
-length whose permutations differ. A group with the cube relations at three elements, not all equal, at which `u` and `v` have
-one product, is not residually solvable. -/
-theorem not_residually_solvable {α : Type} {g : Group α} {X : Letter → α} (h : CubeRelations g X) {u v : List Letter}
-    (hl : u.length = v.length) (hs : perm u ≠ perm v) (e : g.pr (u.map X) = g.pr (v.map X)) (ha : X .x ≠ X .y) :
-    ¬ Tristar3.Bridge.RSolv g := sorry
-
-/-- At strings of one length, this holds exactly at the pairs whose permutations differ: these are the pairs at which every
-residually solvable group with the cube relations and `u = v` makes the three elements equal. -/
-theorem residually_solvable_iff {u v : List Letter} (hl : u.length = v.length) :
-    perm u ≠ perm v ↔ ∀ (α : Type) (g : Group α) (X : Letter → α), CubeRelations g X → Tristar3.Bridge.RSolv g →
-      g.pr (u.map X) = g.pr (v.map X) → X .x = X .y ∧ X .y = X .z := sorry
-
-/-! ## One more tie of two words of three letters (Metatheorem 6.3(4)) -/
-
-/-- The word `[a b c]`. -/
-def word3 (a b c : Letter) : Word Letter := .tri (.letter a) (.letter b) (.letter c)
-
-/-- The eleven rules with the premise `u ~ v` tie every two letters: the premise collapses the theory. -/
-def Collapse (u v : Word Letter) : Prop := ∀ a b : Letter, Derives Eleven [(u, v)] (.letter a) (.letter b)
-
-/-- A premise that ties two different letters ties them all. -/
-theorem collapse_two {u v : Word Letter} :
-    Collapse u v ↔ ∃ a b : Letter, a ≠ b ∧ Derives Eleven [(u, v)] (.letter a) (.letter b) := sorry
-
-/-- **The premises of three letters.** `[a b c] ~ [d e f]` collapses the theory exactly when the permutations of the
-two words differ and they are not `[a b a]` and `[d b d]` at three different letters `a`, `b`, `d`. -/
-theorem collapse_three (a b c d e f : Letter) :
-    Collapse (word3 a b c) (word3 d e f) ↔ perm [a, b, c] ≠ perm [d, e, f] ∧
-      ¬ (a = c ∧ d = f ∧ b = e ∧ a ≠ b ∧ b ≠ d ∧ a ≠ d) := sorry
-
-/-- Their number. Of the unordered pairs of words of three letters, 243 have different permutations, and 240 collapse the theory:
-the list of each. -/
-theorem collapse_count :
-    (∃ l : List ((Letter × Letter × Letter) × (Letter × Letter × Letter)), l.length = 243 ∧ l.Nodup ∧
-      (∀ u v, (u, v) ∈ l → (v, u) ∈ l → False) ∧
-      ∀ u v, perm [u.1, u.2.1, u.2.2] ≠ perm [v.1, v.2.1, v.2.2] ↔ (u, v) ∈ l ∨ (v, u) ∈ l) ∧
-    ∃ l : List ((Letter × Letter × Letter) × (Letter × Letter × Letter)), l.length = 240 ∧ l.Nodup ∧
-      (∀ u v, (u, v) ∈ l → (v, u) ∈ l → False) ∧
-      ∀ u v, Collapse (word3 u.1 u.2.1 u.2.2) (word3 v.1 v.2.1 v.2.2) ↔ (u, v) ∈ l ∨ (v, u) ∈ l := sorry
-
-/-- A word with pairs of words in front: `[a b [c d [... w]]]`. -/
-def behind : List (Word Letter × Word Letter) → Word Letter → Word Letter
-  | [], w => w
-  | p :: l, w => .tri p.1 p.2 (behind l w)
-
-/-- The three exceptions `[a b a] ~ [d b d]` collapse the theory behind no pairs of words. -/
-theorem exceptions {a b d : Letter} (n : a ≠ b) (m : b ≠ d) (k : a ≠ d) (l : List (Word Letter × Word Letter)) :
-    ¬ Collapse (behind l (word3 a b a)) (behind l (word3 d b d)) := sorry
-
-/-! ## Reading a premise backwards (Metatheorem 6.11(3, 4)) -/
-
-/-- A word read backwards. -/
-def Word.reverse : Word Letter → Word Letter
-  | .letter a => .letter a
-  | .tri u c v => .tri v.reverse c.reverse u.reverse
-
-/-- The word `x x x x y`. -/
-def w₁ : Word Letter := .tri (.letter .x) (.letter .x) (word3 .x .x .y)
-
-/-- The word `y z x x z`. -/
-def w₂ : Word Letter := .tri (.letter .y) (.letter .z) (word3 .x .x .z)
-
-/-- **A premise read backwards is not derived**, at every odd length from five on: behind any pairs of words `l`, neither
-the tie of `l x x x x y` and `l y z x x z` nor the tie of their reversals gives the other. -/
-theorem reversal_fails (l : List (Word Letter × Word Letter)) :
-    ¬ Derives Eleven [((behind l w₁).reverse, (behind l w₂).reverse)] (behind l w₁) (behind l w₂) ∧
-      ¬ Derives Eleven [(behind l w₁, behind l w₂)] (behind l w₁).reverse (behind l w₂).reverse := sorry
-
-/-! ## Coxeter relations (Metatheorem 7.4(4, 6)) -/
-
-/-- In `Q6`, the Coxeter relations of two joined nodes, the sixth power read as the unit: each string has its square a power
-of `x⁶`, and `r s r = s r s` up to powers of `x⁶` that make the lengths equal. The strings have length three modulo six. -/
-def Joined (r s : List Letter) : Prop :=
-  Pres Q6 (r ++ r) (List.replicate (r.length + r.length) .x) ∧
-    Pres Q6 (s ++ s) (List.replicate (s.length + s.length) .x) ∧
-    Pres Q6 (r ++ (s ++ (r ++ List.replicate (s.length + 3) .x))) (s ++ (r ++ (s ++ List.replicate (r.length + 3) .x)))
-
-/-- A string of an even number of letters in front of a word. -/
-def row : List Letter → Word Letter → Word Letter
-  | [], w => w
-  | [_], w => w
-  | a :: b :: s, w => .tri (.letter a) (.letter b) (row s w)
-
-/-- The tie that makes two strings commute. -/
-def commute (r s : List Letter) : Word Letter × Word Letter := (row (r ++ s) (.letter .x), row (s ++ r) (.letter .x))
-
-/-- The outer nodes of a tree `D4` with the centre `x³`: `y³`, `x² y³ x⁴`, `x⁴ y³ x²`. -/
-def arm : Letter → List Letter
-  | .x => [.y, .y, .y]
-  | .y => [.x, .x, .y, .y, .y, .x, .x, .x, .x]
-  | .z => [.x, .x, .x, .x, .y, .y, .y, .x, .x]
-
-/-- **The tree `D4`.** The relations of its edges hold in `Q6`, and with the commuting of its outer nodes as three premises
-the eleven rules tie no two letters. -/
-theorem coxeter_D4 : (∀ a, Joined [.x, .x, .x] (arm a)) ∧ ∀ a b : Letter, a ≠ b →
-    ¬ Derives Eleven [commute (arm .x) (arm .y), commute (arm .x) (arm .z), commute (arm .y) (arm .z)]
-      (.letter a) (.letter b) := sorry
-
-/-- The nodes of a tree `A4`, in order: `y³`, `x³`, `x² z³ x⁴`, `x² z² y³ z⁴ x⁴`. -/
-def node : Nat → List Letter
-  | 0 => [.y, .y, .y]
-  | 1 => [.x, .x, .x]
-  | 2 => [.x, .x, .z, .z, .z, .x, .x, .x, .x]
-  | _ => [.x, .x, .z, .z, .y, .y, .y, .z, .z, .z, .z, .x, .x, .x, .x]
-
-/-- **The tree `A4`.** The relations of its edges hold in `Q6`, and with the commuting of the nodes that are not joined as
-three premises the eleven rules tie no two letters. -/
-theorem coxeter_A4 : (Joined (node 0) (node 1) ∧ Joined (node 1) (node 2) ∧ Joined (node 2) (node 3)) ∧
-    ∀ a b : Letter, a ≠ b →
-      ¬ Derives Eleven [commute (node 0) (node 2), commute (node 0) (node 3), commute (node 1) (node 3)]
-        (.letter a) (.letter b) := sorry
-
-/-! ## One shape: what the rules derive at any words
-
-Here the words are any type `W`, with any operation `tri` and any relation `K`; the rules are hypotheses, and `X` gives the
-three words at which the clauses are read. Each proof applies the rules and nothing else about `W`. -/
-
-/-- The value of a word at three words `X x`, `X y`, `X z` of any type `W` with a ternary operation. -/
-def Word.at {W : Type} (tri : W → W → W → W) (X : Letter → W) : Word Letter → W
-  | .letter a => X a
-  | .tri u c v => tri (u.at tri X) (c.at tri X) (v.at tri X)
-
-/-- **What the rules derive holds at any words.** The eleven rules derive `u ~ v` from the premises `P` exactly when the tie
-holds at every three words, of any type, that hold the rules and the premises. The metatheorems above say which ties are
-derived; the theorems below are such ties, for any three words, each with a derivation from the rules. -/
-theorem derives_at {P : List (Word Letter × Word Letter)} {u v : Word Letter} :
-    Derives Eleven P u v ↔ ∀ (W : Type) (tri : W → W → W → W) (X : Letter → W) (K : W → W → Prop), Prelude tri X K →
-      (∀ p : Word Letter × Word Letter, p ∈ P → K (p.1.at tri X) (p.2.at tri X)) → K (u.at tri X) (v.at tri X) := sorry
+At the letters, any three of the six exchanges that are not a cyclic triple give each of the other three, with the six
+laws that name no letter: the 54 derivations, three for each of the 18 such triples. Each is
+`Tristar3.Restated.RG.Any3.<name>`. -/
 
 section
-variable {W : Type} {tri : W → W → W → W} {X : Letter → W} {K : W → W → Prop}
-
-/-- The core gives a congruence, in the three places, and associativity in its other form (Rule 2.5(1)). -/
-theorem congruence (h : Core tri K) : (∀ u, K u u) ∧ (∀ u v, K u v → K v u) ∧ (∀ u v w, K u v → K v w → K u w) ∧
-    (∀ u u' c c' v v', K u u' → K c c' → K v v' → K (tri u c v) (tri u' c' v')) ∧
-    ∀ a b c d e, K (tri a (tri b c d) e) (tri a b (tri c d e)) := sorry
-
-/-- Three clauses of a rotation of the letters: each is that of `(a, rot a)`, or each is that of `(rot a, a)`. -/
-def Cyclic (p q r : Letter × Letter) : Prop :=
-  (p.2 = rot p.1 ∧ q.2 = rot q.1 ∧ r.2 = rot r.1) ∨ (p.1 = rot p.2 ∧ q.1 = rot q.2 ∧ r.1 = rot r.2)
-
-/-- **Eighteen presentations by eight rules** (Rule 2.5(2)). With the core, any three cube clauses that are not those of a
-rotation of the letters give the other three. -/
-theorem three_clauses (h : Core tri K) {p q r : Letter × Letter} (hp : p.1 ≠ p.2) (hq : q.1 ≠ q.2) (hr : r.1 ≠ r.2)
-    (pq : p ≠ q) (pr : p ≠ r) (qr : q ≠ r) (n : ¬ Cyclic p q r) (kp : K (lhs tri X p) (rhs tri X p))
-    (kq : K (lhs tri X q) (rhs tri X q)) (kr : K (lhs tri X r) (rhs tri X r)) : Prelude tri X K := sorry
-
-/-- The clauses in front of every word and behind every word (Rule 3.5), and the sixth powers of the letters, equal in front
-of every word and behind every word (Rule 3.6). -/
-theorem every_word (h : Prelude tri X K) (a b : Letter) (w : W) :
-    K (tri (X b) (X a) (tri (X a) (X a) w)) (tri (X a) (X a) (tri (X a) (X (tau a b)) w)) ∧
-    K (tri (tri w (X b) (X a)) (X a) (X a)) (tri (tri w (X a) (X a)) (X a) (X (tau a b))) ∧
-    K (tri (X a) (X a) (tri (X a) (X a) (tri (X a) (X a) w))) (tri (X b) (X b) (tri (X b) (X b) (tri (X b) (X b) w))) ∧
-    K (tri (tri (tri w (X a) (X a)) (X a) (X a)) (X a) (X a)) (tri (tri (tri w (X b) (X b)) (X b) (X b)) (X b) (X b)) :=
-  sorry
-
-/-- The word `a^(2i+1)`: `a` behind `i` pairs `a a`. -/
-def oddPower (tri : W → W → W → W) (a : W) : Nat → W
-  | 0 => a
-  | i + 1 => tri a a (oddPower tri a i)
-
-/-- **Self-similarity** (Theorem 5.8 at the cubes and the fifth powers, Metatheorem 4.2(5)). The eleven rules hold again at
-the `m`-th powers of the three words, `m = 2i + 1`, at each odd `m` up to 21, and with them every theorem of this section.
-Each clause at each `m` has a derivation of its own; `power_level` is the statement at every odd `m`. -/
-theorem power_levels (h : Prelude tri X K) {i : Nat} (hi : i ≤ 10) : Prelude tri (fun a => oddPower tri (X a) i) K := sorry
-
-/-- **The cubes multiply as `S₃`** (Metatheorem 4.4(1), Metatheorem 7.4(4)), in front of every word: `a³ b³ a³ ~ a⁶ c³` with
-`c = τ_a(b)`, and `a³ b³ a³ ~ b³ a³ b³`, the Coxeter relation of type `A2`. The square of a cube is the sixth power of
-`every_word`. -/
-theorem cubes_S3 (h : Prelude tri X K) (a b : Letter) (v w : W) :
-    K (tri (X a) (X a) (tri (X a) (X b) (tri (X b) (X b) (tri (X a) (X a) (tri (X a) v w)))))
-        (tri (X a) (X a) (tri (X a) (X a) (tri (X a) (X a) (tri (X (tau a b)) (X (tau a b)) (tri (X (tau a b)) v w))))) ∧
-      K (tri (X a) (X a) (tri (X a) (X b) (tri (X b) (X b) (tri (X a) (X a) (tri (X a) v w)))))
-        (tri (X b) (X b) (tri (X b) (X a) (tri (X a) (X a) (tri (X b) (X b) (tri (X b) v w))))) := sorry
-
-/-- **The dual braid relations** (Theorem 5.20). At the words `X' = xxz`, `Y' = yyx`, `Z' = zzy` the rules derive
-`Y' X' ~ X' Z' ~ Z' Y'`, in front of every word and behind every word. -/
-theorem merge_relations (h : Prelude tri X K) (w : W) :
-    let m := fun a : Letter => tri (X a) (X a) (X (rot a))
-    (K (tri (m .y) (m .x) w) (tri (m .x) (m .z) w) ∧ K (tri (m .x) (m .z) w) (tri (m .z) (m .y) w)) ∧
-      K (tri w (m .y) (m .x)) (tri w (m .x) (m .z)) ∧ K (tri w (m .x) (m .z)) (tri w (m .z) (m .y)) := sorry
-
-/-- **The premises of three letters** (Metatheorem 6.3(4)): each of the 240 premises of `collapse_three` gives a tie of every
-two of the three words, by a derivation from the rules. -/
-theorem collapse_words (h : Prelude tri X K) {a b c d e f : Letter} (n : perm [a, b, c] ≠ perm [d, e, f])
-    (m : ¬ (a = c ∧ d = f ∧ b = e ∧ a ≠ b ∧ b ≠ d ∧ a ≠ d)) (k : K (tri (X a) (X b) (X c)) (tri (X d) (X e) (X f)))
-    (g g' : Letter) : K (X g) (X g') := sorry
-
+include tri F B T K pushM pullM sym nest tsen trans eBTF eTBF eFBT
+theorem RG.Any3.of_BTF_FBT_TBF_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BTF_FBT_TBF_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_BTF_FBT_TBF_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
 end
 
-/-! The presentations are least (Metatheorem 2.6(1, 2), in part), over the words of the three letters. -/
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eBFT eFBT
+theorem RG.Any3.of_BFT_BTF_FBT_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BFT_BTF_FBT_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BFT_BTF_FBT_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+end
 
-/-- The cube clause of `p`, as a pair of words. -/
-def clause (p : Letter × Letter) : Word Letter × Word Letter := (lhs Word.tri Word.letter p, rhs Word.tri Word.letter p)
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB eFBT
+theorem RG.Any3.of_BTF_FBT_FTB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BTF_FBT_FTB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_BTF_FBT_FTB_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+end
 
-/-- With the core, the three clauses of a rotation of the letters give no other clause. -/
-theorem rotation_alone {a b : Letter} (n : a ≠ b) :
-    (Derives (Core Word.tri) [clause (.x, .z), clause (.y, .x), clause (.z, .y)] (clause (a, b)).1 (clause (a, b)).2 →
-        b = rot a) ∧
-      (Derives (Core Word.tri) [clause (.x, .y), clause (.y, .z), clause (.z, .x)] (clause (a, b)).1 (clause (a, b)).2 →
-        a = rot b) := sorry
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eTFB eBFT
+theorem RG.Any3.of_BFT_BTF_TFB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BFT_BTF_TFB_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_BFT_BTF_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+end
 
-/-- With the core, two clauses give no third one that is not with them in a rotation. So each of the three clauses of
-`three_clauses` is needed. -/
-theorem two_clauses {p q r : Letter × Letter} (hp : p.1 ≠ p.2) (hq : q.1 ≠ q.2) (hr : r.1 ≠ r.2) (rp : r ≠ p)
-    (rq : r ≠ q) (n : ¬ Cyclic p q r) :
-    ¬ Derives (Core Word.tri) [clause p, clause q] (clause r).1 (clause r).2 := sorry
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eTFB eTBF
+theorem RG.Any3.of_BTF_TBF_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+theorem RG.Any3.of_BTF_TBF_TFB_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_BTF_TBF_TFB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBFT eTBF eFBT
+theorem RG.Any3.of_BFT_FBT_TBF_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_BFT_FBT_TBF_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BFT_FBT_TBF_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT eTBF
+theorem RG.Any3.of_BFT_TBF_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+theorem RG.Any3.of_BFT_TBF_TFB_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_BFT_TBF_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB eTBF
+theorem RG.Any3.of_BTF_FTB_TBF_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+theorem RG.Any3.of_BTF_FTB_TBF_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_BTF_FTB_TBF_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTBF eFBT
+theorem RG.Any3.of_FBT_FTB_TBF_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem RG.Any3.of_FBT_FTB_TBF_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_FBT_FTB_TBF_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT eFBT
+theorem RG.Any3.of_BFT_FBT_TFB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BFT_FBT_TFB_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_BFT_FBT_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eBFT eTBF
+theorem RG.Any3.of_BFT_BTF_TBF_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+theorem RG.Any3.of_BFT_BTF_TBF_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BFT_BTF_TBF_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eFBT
+theorem RG.Any3.of_FBT_FTB_TFB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_FBT_FTB_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem RG.Any3.of_FBT_FTB_TFB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB eBFT
+theorem RG.Any3.of_BFT_BTF_FTB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BFT_BTF_FTB_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BFT_BTF_FTB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eTBF eFBT
+theorem RG.Any3.of_FBT_TBF_TFB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_FBT_TBF_TFB_FTB : K (tri F T (tri T T T)) (tri T T (tri T B T)) := sorry
+theorem RG.Any3.of_FBT_TBF_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eBFT eFBT
+theorem RG.Any3.of_BFT_FBT_FTB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem RG.Any3.of_BFT_FBT_FTB_TFB : K (tri T F (tri F F F)) (tri F F (tri F B F)) := sorry
+theorem RG.Any3.of_BFT_FBT_FTB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eTBF
+theorem RG.Any3.of_FTB_TBF_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem RG.Any3.of_FTB_TBF_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+theorem RG.Any3.of_FTB_TBF_TFB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB eTFB
+theorem RG.Any3.of_BTF_FTB_TFB_BFT : K (tri B F (tri F F F)) (tri F F (tri F T F)) := sorry
+theorem RG.Any3.of_BTF_FTB_TFB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BTF_FTB_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eBFT
+theorem RG.Any3.of_BFT_FTB_TFB_BTF : K (tri B T (tri T T T)) (tri T T (tri T F T)) := sorry
+theorem RG.Any3.of_BFT_FTB_TFB_TBF : K (tri T B (tri B B B)) (tri B B (tri B F B)) := sorry
+theorem RG.Any3.of_BFT_FTB_TFB_FBT : K (tri F B (tri B B B)) (tri B B (tri B T B)) := sorry
+end
+
+/-! ## The clauses in front of every word (Derived rule 2.5)
+
+Each exchange in front of every word `w`. Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+include tri F B T K pushM pullM sym nest tsen trans eTBF in
+theorem Spine.Kernel.tie_F_zzzy (w : Word) : K (tri B B (tri B F w)) (tri T B (tri B B w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eTFB in
+theorem Spine.Kernel.tie_F_yyyz (w : Word) : K (tri F F (tri F B w)) (tri T F (tri F F w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFBT in
+theorem Spine.Kernel.tie_F_zzzx (w : Word) : K (tri B B (tri B T w)) (tri F B (tri B B w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBFT in
+theorem Spine.Kernel.tie_F_yyyx (w : Word) : K (tri F F (tri F T w)) (tri B F (tri F F w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF in
+theorem Spine.Kernel.tie_F_xxxy (w : Word) : K (tri T T (tri T F w)) (tri B T (tri T T w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB in
+theorem Spine.Kernel.tie_F_xxxz (w : Word) : K (tri T T (tri T B w)) (tri F T (tri T T w)) := sorry
+
+/-! ## The clauses behind every word (Derived rule 3.5)
+
+Each clause behind every word `w`, in the two forms. Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF
+theorem Spine.Kernel.tie_B_xzzz (w : Word) : K (tri (tri w T B) B B) (tri (tri w B B) B F) := sorry
+theorem Spine.Kernel.tie_B_zzzy (w : Word) : K (tri (tri w B B) B F) (tri (tri w T B) B B) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB
+theorem Spine.Kernel.tie_B_yyyz (w : Word) : K (tri (tri w F F) F B) (tri (tri w T F) F F) := sorry
+theorem Spine.Kernel.tie_B_xyyy (w : Word) : K (tri (tri w T F) F F) (tri (tri w F F) F B) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFBT
+theorem Spine.Kernel.tie_B_yzzz (w : Word) : K (tri (tri w F B) B B) (tri (tri w B B) B T) := sorry
+theorem Spine.Kernel.tie_B_zzzx (w : Word) : K (tri (tri w B B) B T) (tri (tri w F B) B B) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBFT
+theorem Spine.Kernel.tie_B_zyyy (w : Word) : K (tri (tri w B F) F F) (tri (tri w F F) F T) := sorry
+theorem Spine.Kernel.tie_B_yyyx (w : Word) : K (tri (tri w F F) F T) (tri (tri w B F) F F) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF
+theorem Spine.Kernel.tie_B_xxxy (w : Word) : K (tri (tri w T T) T F) (tri (tri w B T) T T) := sorry
+theorem Spine.Kernel.tie_B_zxxx (w : Word) : K (tri (tri w B T) T T) (tri (tri w T T) T F) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB
+theorem Spine.Kernel.tie_B_yxxx (w : Word) : K (tri (tri w F T) T T) (tri (tri w T T) T B) := sorry
+theorem Spine.Kernel.tie_B_xxxz (w : Word) : K (tri (tri w T T) T B) (tri (tri w F T) T T) := sorry
+end
+
+/-! ## The sixth-power relation (Derived rule 3.6)
+
+The sixth powers of two letters congruent in front of every word (`tie_SF_*`) and behind it (`tie_SB_*`), at the six
+ordered pairs. Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eFBT in
+theorem Spine.Kernel.tie_SF_z_x (W : Word) : K (tri B B (tri B B (tri B B W))) (tri T T (tri T T (tri T T W))) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eFBT in
+theorem Spine.Kernel.tie_SF_x_z (W : Word) : K (tri T T (tri T T (tri T T W))) (tri B B (tri B B (tri B B W))) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eBFT eTBF in
+theorem Spine.Kernel.tie_SF_x_y (W : Word) : K (tri T T (tri T T (tri T T W))) (tri F F (tri F F (tri F F W))) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eBFT eTBF in
+theorem Spine.Kernel.tie_SF_y_x (W : Word) : K (tri F F (tri F F (tri F F W))) (tri T T (tri T T (tri T T W))) :=
+    sorry
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eTFB eTBF
+theorem Spine.Kernel.tie_SF_z_y (W : Word) : K (tri B B (tri B B (tri B B W))) (tri F F (tri F F (tri F F W))) :=
+    sorry
+theorem Spine.Kernel.tie_SF_y_z (W : Word) : K (tri F F (tri F F (tri F F W))) (tri B B (tri B B (tri B B W))) :=
+    sorry
+end
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eFBT in
+theorem Spine.Kernel.tie_SB_y_x (W : Word) : K (tri (tri (tri W F F) F F) F F) (tri (tri (tri W T T) T T) T T) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTFB eFBT in
+theorem Spine.Kernel.tie_SB_x_y (W : Word) : K (tri (tri (tri W T T) T T) T T) (tri (tri (tri W F F) F F) F F) :=
+    sorry
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eBFT eFBT
+theorem Spine.Kernel.tie_SB_z_y (W : Word) : K (tri (tri (tri W B B) B B) B B) (tri (tri (tri W F F) F F) F F) :=
+    sorry
+theorem Spine.Kernel.tie_SB_y_z (W : Word) : K (tri (tri (tri W F F) F F) F F) (tri (tri (tri W B B) B B) B B) :=
+    sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eBFT eTBF
+theorem Spine.Kernel.tie_SB_x_z (W : Word) : K (tri (tri (tri W T T) T T) T T) (tri (tri (tri W B B) B B) B B) :=
+    sorry
+theorem Spine.Kernel.tie_SB_z_x (W : Word) : K (tri (tri (tri W B B) B B) B B) (tri (tri (tri W T T) T T) T T) :=
+    sorry
+end
+
+/-! ## The clauses at the cubes (Theorem 5.7)
+
+The six cube clauses at the cubes of the letters, in front of every word (`colour_F_*`) and behind it (`colour_B_*`).
+Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB in
+theorem Spine.Kernel.colour_F_zx (w : Word) : K (tri (tri B B B) (tri T T T) (tri (tri T T T) (tri T T T) w)) (tri
+    (tri T T T) (tri T T T) (tri (tri T T T) (tri F F F) w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB in
+theorem Spine.Kernel.colour_F_yx (w : Word) : K (tri (tri F F F) (tri T T T) (tri (tri T T T) (tri T T T) w)) (tri
+    (tri T T T) (tri T T T) (tri (tri T T T) (tri B B B) w)) := sorry
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT
+theorem Spine.Kernel.colour_F_zy (w : Word) : K (tri (tri B B B) (tri F F F) (tri (tri F F F) (tri F F F) w)) (tri
+    (tri F F F) (tri F F F) (tri (tri F F F) (tri T T T) w)) := sorry
+theorem Spine.Kernel.colour_F_xy (w : Word) : K (tri (tri T T T) (tri F F F) (tri (tri F F F) (tri F F F) w)) (tri
+    (tri F F F) (tri F F F) (tri (tri F F F) (tri B B B) w)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF eFBT
+theorem Spine.Kernel.colour_F_xz (w : Word) : K (tri (tri T T T) (tri B B B) (tri (tri B B B) (tri B B B) w)) (tri
+    (tri B B B) (tri B B B) (tri (tri B B B) (tri F F F) w)) := sorry
+theorem Spine.Kernel.colour_F_yz (w : Word) : K (tri (tri F F F) (tri B B B) (tri (tri B B B) (tri B B B) w)) (tri
+    (tri B B B) (tri B B B) (tri (tri B B B) (tri T T T) w)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB
+theorem Spine.Kernel.colour_B_yx (w : Word) : K (tri (tri w (tri F F F) (tri T T T)) (tri T T T) (tri T T T)) (tri
+    (tri w (tri T T T) (tri T T T)) (tri T T T) (tri B B B)) := sorry
+theorem Spine.Kernel.colour_B_zx (w : Word) : K (tri (tri w (tri B B B) (tri T T T)) (tri T T T) (tri T T T)) (tri
+    (tri w (tri T T T) (tri T T T)) (tri T T T) (tri F F F)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT
+theorem Spine.Kernel.colour_B_xy (w : Word) : K (tri (tri w (tri T T T) (tri F F F)) (tri F F F) (tri F F F)) (tri
+    (tri w (tri F F F) (tri F F F)) (tri F F F) (tri B B B)) := sorry
+theorem Spine.Kernel.colour_B_zy (w : Word) : K (tri (tri w (tri B B B) (tri F F F)) (tri F F F) (tri F F F)) (tri
+    (tri w (tri F F F) (tri F F F)) (tri F F F) (tri T T T)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF eFBT
+theorem Spine.Kernel.colour_B_yz (w : Word) : K (tri (tri w (tri F F F) (tri B B B)) (tri B B B) (tri B B B)) (tri
+    (tri w (tri B B B) (tri B B B)) (tri B B B) (tri T T T)) := sorry
+theorem Spine.Kernel.colour_B_xz (w : Word) : K (tri (tri w (tri T T T) (tri B B B)) (tri B B B) (tri B B B)) (tri
+    (tri w (tri B B B) (tri B B B)) (tri B B B) (tri F F F)) := sorry
+end
+
+/-! ## The clauses at the fifth powers (Theorem 5.7)
+
+The six cube clauses at the fifth powers of the letters, in front of every word (`lv5F_*`) and behind it (`lv5B_*`).
+Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB in
+theorem Spine.Kernel.lv5F_yx (w : Word) : K (tri (tri F F (tri F F F)) (tri T T (tri T T T)) (tri (tri T T (tri T T
+    T)) (tri T T (tri T T T)) w)) (tri (tri T T (tri T T T)) (tri T T (tri T T T)) (tri (tri T T (tri T T T)) (tri B B
+    (tri B B B)) w)) := sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB in
+theorem Spine.Kernel.lv5F_zx (w : Word) : K (tri (tri B B (tri B B B)) (tri T T (tri T T T)) (tri (tri T T (tri T T
+    T)) (tri T T (tri T T T)) w)) (tri (tri T T (tri T T T)) (tri T T (tri T T T)) (tri (tri T T (tri T T T)) (tri F F
+    (tri F F F)) w)) := sorry
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT
+theorem Spine.Kernel.lv5F_zy (w : Word) : K (tri (tri B B (tri B B B)) (tri F F (tri F F F)) (tri (tri F F (tri F F
+    F)) (tri F F (tri F F F)) w)) (tri (tri F F (tri F F F)) (tri F F (tri F F F)) (tri (tri F F (tri F F F)) (tri T T
+    (tri T T T)) w)) := sorry
+theorem Spine.Kernel.lv5F_xy (w : Word) : K (tri (tri T T (tri T T T)) (tri F F (tri F F F)) (tri (tri F F (tri F F
+    F)) (tri F F (tri F F F)) w)) (tri (tri F F (tri F F F)) (tri F F (tri F F F)) (tri (tri F F (tri F F F)) (tri B B
+    (tri B B B)) w)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF eFBT
+theorem Spine.Kernel.lv5F_yz (w : Word) : K (tri (tri F F (tri F F F)) (tri B B (tri B B B)) (tri (tri B B (tri B B
+    B)) (tri B B (tri B B B)) w)) (tri (tri B B (tri B B B)) (tri B B (tri B B B)) (tri (tri B B (tri B B B)) (tri T T
+    (tri T T T)) w)) := sorry
+theorem Spine.Kernel.lv5F_xz (w : Word) : K (tri (tri T T (tri T T T)) (tri B B (tri B B B)) (tri (tri B B (tri B B
+    B)) (tri B B (tri B B B)) w)) (tri (tri B B (tri B B B)) (tri B B (tri B B B)) (tri (tri B B (tri B B B)) (tri F F
+    (tri F F F)) w)) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB
+theorem Spine.Kernel.lv5B_zx (w : Word) : K (tri (tri w (tri B B (tri B B B)) (tri T T (tri T T T))) (tri T T (tri T T
+    T)) (tri T T (tri T T T))) (tri (tri w (tri T T (tri T T T)) (tri T T (tri T T T))) (tri T T (tri T T T)) (tri F F
+    (tri F F F))) := sorry
+theorem Spine.Kernel.lv5B_yx (w : Word) : K (tri (tri w (tri F F (tri F F F)) (tri T T (tri T T T))) (tri T T (tri T T
+    T)) (tri T T (tri T T T))) (tri (tri w (tri T T (tri T T T)) (tri T T (tri T T T))) (tri T T (tri T T T)) (tri B B
+    (tri B B B))) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTFB eBFT
+theorem Spine.Kernel.lv5B_xy (w : Word) : K (tri (tri w (tri T T (tri T T T)) (tri F F (tri F F F))) (tri F F (tri F F
+    F)) (tri F F (tri F F F))) (tri (tri w (tri F F (tri F F F)) (tri F F (tri F F F))) (tri F F (tri F F F)) (tri B B
+    (tri B B B))) := sorry
+theorem Spine.Kernel.lv5B_zy (w : Word) : K (tri (tri w (tri B B (tri B B B)) (tri F F (tri F F F))) (tri F F (tri F F
+    F)) (tri F F (tri F F F))) (tri (tri w (tri F F (tri F F F)) (tri F F (tri F F F))) (tri F F (tri F F F)) (tri T T
+    (tri T T T))) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF eFBT
+theorem Spine.Kernel.lv5B_yz (w : Word) : K (tri (tri w (tri F F (tri F F F)) (tri B B (tri B B B))) (tri B B (tri B B
+    B)) (tri B B (tri B B B))) (tri (tri w (tri B B (tri B B B)) (tri B B (tri B B B))) (tri B B (tri B B B)) (tri T T
+    (tri T T T))) := sorry
+theorem Spine.Kernel.lv5B_xz (w : Word) : K (tri (tri w (tri T T (tri T T T)) (tri B B (tri B B B))) (tri B B (tri B B
+    B)) (tri B B (tri B B B))) (tri (tri w (tri B B (tri B B B)) (tri B B (tri B B B))) (tri B B (tri B B B)) (tri F F
+    (tri F F F))) := sorry
+end
+
+/-! ## The merge (Theorem 5.19)
+
+At the merged letters `x x z`, `y y x`, `z z y` (here `T T B`, `F F T`, `B B F`): the clauses of the dual braid monoid
+in front of every word and behind it (`mq_F1`, `mq_F2`, `mq_B1`, `mq_B2`), the nesting at each merged letter and at the
+word of the three (`mq_N12_*`, `mq_N23_*`), and congruences with no premise that are steps of the cancellations along a
+doubled merged letter (`mq_pbF_*`, `mq_pbB_*`); the cancellations themselves are `PreludeLines.pullF_of` and
+`PreludeLines.pullB_of` at merged words. Each is `Tristar3.Restated.Spine.Kernel.<name>`. -/
+
+section
+include tri B T K pushM pullM sym nest tsen trans
+theorem Spine.Kernel.mq_pbF_X_1 (W : Word) : K (tri (tri T T B) (tri T T B) W) (tri T T (tri B T (tri T B W))) :=
+    sorry
+theorem Spine.Kernel.mq_N12_X (a b d e : Word) : K (tri (tri a b (tri T T B)) d e) (tri a (tri b (tri T T B) d) e) :=
+    sorry
+theorem Spine.Kernel.mq_N23_X (a b d e : Word) : K (tri a (tri b (tri T T B) d) e) (tri a b (tri (tri T T B) d e)) :=
+    sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBFT eTBF
+theorem Spine.Kernel.mq_B2 (w : Word) : K (tri w (tri T T B) (tri B B F)) (tri w (tri B B F) (tri F F T)) := sorry
+theorem Spine.Kernel.mq_F2 (w : Word) : K (tri (tri T T B) (tri B B F) w) (tri (tri B B F) (tri F F T) w) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eFTB eTBF
+theorem Spine.Kernel.mq_B1 (w : Word) : K (tri w (tri F F T) (tri T T B)) (tri w (tri T T B) (tri B B F)) := sorry
+theorem Spine.Kernel.mq_F1 (w : Word) : K (tri (tri F F T) (tri T T B) w) (tri (tri T T B) (tri B B F) w) := sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eTBF
+theorem Spine.Kernel.mq_pbB_X_1 (W : Word) : K (tri (tri W (tri T T B) (tri T T B)) B B) (tri (tri (tri (tri W B B) B
+    F) F B) F F) := sorry
+theorem Spine.Kernel.mq_pbB_X_2 (W : Word) : K (tri (tri (tri W B B) B F) F B) (tri (tri (tri W T T) B B) B B) :=
+    sorry
+end
+
+include tri F B T K pushM pullM sym nest tsen trans eTFB in
+theorem Spine.Kernel.mq_pbF_Z_2 (W : Word) : K (tri F F (tri F B (tri B F W))) (tri T T (tri F F (tri F F W))) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFBT in
+theorem Spine.Kernel.mq_pbF_X_2 (W : Word) : K (tri B B (tri B T (tri T B W))) (tri F F (tri B B (tri B B W))) :=
+    sorry
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBFT
+theorem Spine.Kernel.mq_pbB_Z_1 (W : Word) : K (tri (tri W (tri B B F) (tri B B F)) F F) (tri (tri (tri (tri W F F) F
+    T) T F) T T) := sorry
+theorem Spine.Kernel.mq_pbB_Z_2 (W : Word) : K (tri (tri (tri W F F) F T) T F) (tri (tri (tri W B B) F F) F F) :=
+    sorry
+end
+
+include tri F B T K pushM pullM sym nest tsen trans eBTF in
+theorem Spine.Kernel.mq_pbF_Y_2 (W : Word) : K (tri T T (tri T F (tri F T W))) (tri B B (tri T T (tri T T W))) :=
+    sorry
+
+include tri F B T K pushM pullM sym nest tsen trans eFTB in
+theorem Spine.Kernel.mq_pbB_Y_1 (W : Word) : K (tri (tri W (tri F F T) (tri F F T)) T T) (tri (tri (tri (tri W F F) T
+    T) T T) B B) := sorry
+
+section
+include tri F T K pushM pullM sym nest tsen trans
+theorem Spine.Kernel.mq_pbF_Y_1 (W : Word) : K (tri (tri F F T) (tri F F T) W) (tri F F (tri T F (tri F T W))) :=
+    sorry
+theorem Spine.Kernel.mq_N12_Y (a b d e : Word) : K (tri (tri a b (tri F F T)) d e) (tri a (tri b (tri F F T) d) e) :=
+    sorry
+theorem Spine.Kernel.mq_N23_Y (a b d e : Word) : K (tri a (tri b (tri F F T) d) e) (tri a b (tri (tri F F T) d e)) :=
+    sorry
+end
+
+section
+include tri F B T K pushM pullM sym nest tsen trans
+theorem Spine.Kernel.mq_N12_XYZ (a b d e : Word) : K (tri (tri a b (tri (tri T T B) (tri F F T) (tri B B F))) d e)
+    (tri a (tri b (tri (tri T T B) (tri F F T) (tri B B F)) d) e) := sorry
+theorem Spine.Kernel.mq_N12_Z (a b d e : Word) : K (tri (tri a b (tri B B F)) d e) (tri a (tri b (tri B B F) d) e) :=
+    sorry
+theorem Spine.Kernel.mq_N23_Z (a b d e : Word) : K (tri a (tri b (tri B B F) d) e) (tri a b (tri (tri B B F) d e)) :=
+    sorry
+theorem Spine.Kernel.mq_N23_XYZ (a b d e : Word) : K (tri a (tri b (tri (tri T T B) (tri F F T) (tri B B F)) d) e)
+    (tri a b (tri (tri (tri T T B) (tri F F T) (tri B B F)) d e)) := sorry
+theorem Spine.Kernel.mq_pbF_Z_1 (W : Word) : K (tri (tri B B F) (tri B B F) W) (tri B B (tri F B (tri B F W))) :=
+    sorry
+end
+
+/-! ## The odd powers up to the ninth (Derived rule 3.7; Metatheorem C.2, item 4)
+
+The clauses at the `m`-th powers of the letters, `m = 3, 5, 7, 9`, in front of every word (`lvl<m>_*`), and two equal
+letters past the cube of another, `b b a^3 u w ~ a^3 c c u w`, `c` the twist of `b` at `a` (`pass2_*`). The step of two
+powers is `Frame.power_step`, at word variables. The members from the eleventh to the 21st are in the second entry,
+`palomar/Second/`. Each is `Tristar3.Restated.LinearLevels.<name>`. -/
+
+section
+include tri F B T K pushM pullM sym nest tsen trans eBTF eFTB eTFB eBFT eTBF eFBT
+theorem LinearLevels.lvl3_BF (w : Word) : K (tri (tri B B B) (tri F F F) (tri (tri F F F) (tri F F F) w)) (tri (tri F
+    F F) (tri F F F) (tri (tri F F F) (tri T T T) w)) := sorry
+theorem LinearLevels.lvl3_BT (w : Word) : K (tri (tri B B B) (tri T T T) (tri (tri T T T) (tri T T T) w)) (tri (tri T
+    T T) (tri T T T) (tri (tri T T T) (tri F F F) w)) := sorry
+theorem LinearLevels.lvl3_FB (w : Word) : K (tri (tri F F F) (tri B B B) (tri (tri B B B) (tri B B B) w)) (tri (tri B
+    B B) (tri B B B) (tri (tri B B B) (tri T T T) w)) := sorry
+theorem LinearLevels.lvl3_FT (w : Word) : K (tri (tri F F F) (tri T T T) (tri (tri T T T) (tri T T T) w)) (tri (tri T
+    T T) (tri T T T) (tri (tri T T T) (tri B B B) w)) := sorry
+theorem LinearLevels.lvl3_TB (w : Word) : K (tri (tri T T T) (tri B B B) (tri (tri B B B) (tri B B B) w)) (tri (tri B
+    B B) (tri B B B) (tri (tri B B B) (tri F F F) w)) := sorry
+theorem LinearLevels.lvl3_TF (w : Word) : K (tri (tri T T T) (tri F F F) (tri (tri F F F) (tri F F F) w)) (tri (tri F
+    F F) (tri F F F) (tri (tri F F F) (tri B B B) w)) := sorry
+theorem LinearLevels.lvl5_BF (w : Word) : K (tri (tri B B (tri B B B)) (tri F F (tri F F F)) (tri (tri F F (tri F F
+    F)) (tri F F (tri F F F)) w)) (tri (tri F F (tri F F F)) (tri F F (tri F F F)) (tri (tri F F (tri F F F)) (tri T T
+    (tri T T T)) w)) := sorry
+theorem LinearLevels.lvl5_BT (w : Word) : K (tri (tri B B (tri B B B)) (tri T T (tri T T T)) (tri (tri T T (tri T T
+    T)) (tri T T (tri T T T)) w)) (tri (tri T T (tri T T T)) (tri T T (tri T T T)) (tri (tri T T (tri T T T)) (tri F F
+    (tri F F F)) w)) := sorry
+theorem LinearLevels.lvl5_FB (w : Word) : K (tri (tri F F (tri F F F)) (tri B B (tri B B B)) (tri (tri B B (tri B B
+    B)) (tri B B (tri B B B)) w)) (tri (tri B B (tri B B B)) (tri B B (tri B B B)) (tri (tri B B (tri B B B)) (tri T T
+    (tri T T T)) w)) := sorry
+theorem LinearLevels.lvl5_FT (w : Word) : K (tri (tri F F (tri F F F)) (tri T T (tri T T T)) (tri (tri T T (tri T T
+    T)) (tri T T (tri T T T)) w)) (tri (tri T T (tri T T T)) (tri T T (tri T T T)) (tri (tri T T (tri T T T)) (tri B B
+    (tri B B B)) w)) := sorry
+theorem LinearLevels.lvl5_TB (w : Word) : K (tri (tri T T (tri T T T)) (tri B B (tri B B B)) (tri (tri B B (tri B B
+    B)) (tri B B (tri B B B)) w)) (tri (tri B B (tri B B B)) (tri B B (tri B B B)) (tri (tri B B (tri B B B)) (tri F F
+    (tri F F F)) w)) := sorry
+theorem LinearLevels.lvl5_TF (w : Word) : K (tri (tri T T (tri T T T)) (tri F F (tri F F F)) (tri (tri F F (tri F F
+    F)) (tri F F (tri F F F)) w)) (tri (tri F F (tri F F F)) (tri F F (tri F F F)) (tri (tri F F (tri F F F)) (tri B B
+    (tri B B B)) w)) := sorry
+theorem LinearLevels.lvl7_BF (w : Word) : K (tri (tri B B (tri B B (tri B B B))) (tri F F (tri F F (tri F F F))) (tri
+    (tri F F (tri F F (tri F F F))) (tri F F (tri F F (tri F F F))) w)) (tri (tri F F (tri F F (tri F F F))) (tri F F
+    (tri F F (tri F F F))) (tri (tri F F (tri F F (tri F F F))) (tri T T (tri T T (tri T T T))) w)) := sorry
+theorem LinearLevels.lvl7_BT (w : Word) : K (tri (tri B B (tri B B (tri B B B))) (tri T T (tri T T (tri T T T))) (tri
+    (tri T T (tri T T (tri T T T))) (tri T T (tri T T (tri T T T))) w)) (tri (tri T T (tri T T (tri T T T))) (tri T T
+    (tri T T (tri T T T))) (tri (tri T T (tri T T (tri T T T))) (tri F F (tri F F (tri F F F))) w)) := sorry
+theorem LinearLevels.lvl7_FB (w : Word) : K (tri (tri F F (tri F F (tri F F F))) (tri B B (tri B B (tri B B B))) (tri
+    (tri B B (tri B B (tri B B B))) (tri B B (tri B B (tri B B B))) w)) (tri (tri B B (tri B B (tri B B B))) (tri B B
+    (tri B B (tri B B B))) (tri (tri B B (tri B B (tri B B B))) (tri T T (tri T T (tri T T T))) w)) := sorry
+theorem LinearLevels.lvl7_FT (w : Word) : K (tri (tri F F (tri F F (tri F F F))) (tri T T (tri T T (tri T T T))) (tri
+    (tri T T (tri T T (tri T T T))) (tri T T (tri T T (tri T T T))) w)) (tri (tri T T (tri T T (tri T T T))) (tri T T
+    (tri T T (tri T T T))) (tri (tri T T (tri T T (tri T T T))) (tri B B (tri B B (tri B B B))) w)) := sorry
+theorem LinearLevels.lvl7_TB (w : Word) : K (tri (tri T T (tri T T (tri T T T))) (tri B B (tri B B (tri B B B))) (tri
+    (tri B B (tri B B (tri B B B))) (tri B B (tri B B (tri B B B))) w)) (tri (tri B B (tri B B (tri B B B))) (tri B B
+    (tri B B (tri B B B))) (tri (tri B B (tri B B (tri B B B))) (tri F F (tri F F (tri F F F))) w)) := sorry
+theorem LinearLevels.lvl7_TF (w : Word) : K (tri (tri T T (tri T T (tri T T T))) (tri F F (tri F F (tri F F F))) (tri
+    (tri F F (tri F F (tri F F F))) (tri F F (tri F F (tri F F F))) w)) (tri (tri F F (tri F F (tri F F F))) (tri F F
+    (tri F F (tri F F F))) (tri (tri F F (tri F F (tri F F F))) (tri B B (tri B B (tri B B B))) w)) := sorry
+theorem LinearLevels.lvl9_BF (w : Word) : K (tri (tri B B (tri B B (tri B B (tri B B B)))) (tri F F (tri F F (tri F F
+    (tri F F F)))) (tri (tri F F (tri F F (tri F F (tri F F F)))) (tri F F (tri F F (tri F F (tri F F F)))) w)) (tri
+    (tri F F (tri F F (tri F F (tri F F F)))) (tri F F (tri F F (tri F F (tri F F F)))) (tri (tri F F (tri F F (tri F
+    F (tri F F F)))) (tri T T (tri T T (tri T T (tri T T T)))) w)) := sorry
+theorem LinearLevels.lvl9_BT (w : Word) : K (tri (tri B B (tri B B (tri B B (tri B B B)))) (tri T T (tri T T (tri T T
+    (tri T T T)))) (tri (tri T T (tri T T (tri T T (tri T T T)))) (tri T T (tri T T (tri T T (tri T T T)))) w)) (tri
+    (tri T T (tri T T (tri T T (tri T T T)))) (tri T T (tri T T (tri T T (tri T T T)))) (tri (tri T T (tri T T (tri T
+    T (tri T T T)))) (tri F F (tri F F (tri F F (tri F F F)))) w)) := sorry
+theorem LinearLevels.lvl9_FB (w : Word) : K (tri (tri F F (tri F F (tri F F (tri F F F)))) (tri B B (tri B B (tri B B
+    (tri B B B)))) (tri (tri B B (tri B B (tri B B (tri B B B)))) (tri B B (tri B B (tri B B (tri B B B)))) w)) (tri
+    (tri B B (tri B B (tri B B (tri B B B)))) (tri B B (tri B B (tri B B (tri B B B)))) (tri (tri B B (tri B B (tri B
+    B (tri B B B)))) (tri T T (tri T T (tri T T (tri T T T)))) w)) := sorry
+theorem LinearLevels.lvl9_FT (w : Word) : K (tri (tri F F (tri F F (tri F F (tri F F F)))) (tri T T (tri T T (tri T T
+    (tri T T T)))) (tri (tri T T (tri T T (tri T T (tri T T T)))) (tri T T (tri T T (tri T T (tri T T T)))) w)) (tri
+    (tri T T (tri T T (tri T T (tri T T T)))) (tri T T (tri T T (tri T T (tri T T T)))) (tri (tri T T (tri T T (tri T
+    T (tri T T T)))) (tri B B (tri B B (tri B B (tri B B B)))) w)) := sorry
+theorem LinearLevels.lvl9_TB (w : Word) : K (tri (tri T T (tri T T (tri T T (tri T T T)))) (tri B B (tri B B (tri B B
+    (tri B B B)))) (tri (tri B B (tri B B (tri B B (tri B B B)))) (tri B B (tri B B (tri B B (tri B B B)))) w)) (tri
+    (tri B B (tri B B (tri B B (tri B B B)))) (tri B B (tri B B (tri B B (tri B B B)))) (tri (tri B B (tri B B (tri B
+    B (tri B B B)))) (tri F F (tri F F (tri F F (tri F F F)))) w)) := sorry
+theorem LinearLevels.lvl9_TF (w : Word) : K (tri (tri T T (tri T T (tri T T (tri T T T)))) (tri F F (tri F F (tri F F
+    (tri F F F)))) (tri (tri F F (tri F F (tri F F (tri F F F)))) (tri F F (tri F F (tri F F (tri F F F)))) w)) (tri
+    (tri F F (tri F F (tri F F (tri F F F)))) (tri F F (tri F F (tri F F (tri F F F)))) (tri (tri F F (tri F F (tri F
+    F (tri F F F)))) (tri B B (tri B B (tri B B (tri B B B)))) w)) := sorry
+theorem LinearLevels.pass2_BFT (u w : Word) : K (tri B B (tri F F (tri F u w))) (tri F F (tri F T (tri T u w))) :=
+    sorry
+theorem LinearLevels.pass2_BTF (u w : Word) : K (tri B B (tri T T (tri T u w))) (tri T T (tri T F (tri F u w))) :=
+    sorry
+theorem LinearLevels.pass2_FBT (u w : Word) : K (tri F F (tri B B (tri B u w))) (tri B B (tri B T (tri T u w))) :=
+    sorry
+theorem LinearLevels.pass2_FTB (u w : Word) : K (tri F F (tri T T (tri T u w))) (tri T T (tri T B (tri B u w))) :=
+    sorry
+theorem LinearLevels.pass2_TBF (u w : Word) : K (tri T T (tri B B (tri B u w))) (tri B B (tri B F (tri F u w))) :=
+    sorry
+theorem LinearLevels.pass2_TFB (u w : Word) : K (tri T T (tri F F (tri F u w))) (tri F F (tri F B (tri B u w))) :=
+    sorry
+end
+
+end
 
 end TernaryKernel

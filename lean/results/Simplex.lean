@@ -15,16 +15,6 @@ namespace Simplex
 
 variable {Word : Type} {tri : Word → Word → Word → Word} {K : Word → Word → Prop}
 
-/-- a word passes its own cube: `[x [x x x] g] ~ [[x x x] x g]`, both the word `x x x x g` (lines alone) -/
-theorem own_cube (carry : ∀ u v a c : Word, K u v → K (tri a u c) (tri a v c))
-    (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v)
-    (pullB : ∀ a b u v : Word, K (tri u a b) (tri v a b) → K u v)
-    (meet : ∀ a b c : Word, K a c → K b c → K a b)
-    (nest : ∀ a b l d e : Word, K (tri (tri a b l) d e) (tri a (tri b l d) e)) (x g : Word) :
-    K (tri x (tri x x x) g) (tri (tri x x x) x g) :=
-  Base6.trans meet nest pullF (Base6.n23 carry pullF pullB meet nest x x x x g)
-    (Base6.symm meet nest pullF (Base6.glue_of carry pullF pullB meet nest x x x x g))
-
 /-- tied words have tied cubes (lines alone) -/
 theorem cube_tie (carry : ∀ u v a c : Word, K u v → K (tri a u c) (tri a v c))
     (pullF : ∀ a b u v : Word, K (tri a b u) (tri a b v) → K u v)
@@ -67,6 +57,5 @@ theorem far_loads (carry : ∀ u v a c : Word, K u v → K (tri a u c) (tri a v 
 end Simplex
 end Tristar3
 
-#print axioms Tristar3.Simplex.own_cube
 #print axioms Tristar3.Simplex.cube_tie
 #print axioms Tristar3.Simplex.far_loads

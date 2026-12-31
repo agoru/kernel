@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A self-similar ternary kernel: what premises do not give, the crossing map and a reading through 27 states"
+  description: >-
+    Let X be an involutory quandle, a set with an involution t_a for each
+    element a such that t_a(a) = a and t_{t_a(b)} = t_a t_b t_a; the reflections
+    of a Coxeter group are one. For k odd let M_k(X) = <X | b a^k = a^k t_a(b),
+    a^(2k) = b^(2k)>+. The first relations are those of the k-th associated
+    group of X, from which the generalized knot groups of Wada and Kelly come;
+    at k = 1 they present the structure monoid of X. The article asks what a
+    positive Horn theory derives from all the relations of M_k(X): one ternary
+    operation, associative and cancellative, with no unit, inverse, negation or
+    induction. For the transpositions x, y, z of S_3 and k = 3 its axioms are
+    twelve laws, the equality of the sixth powers being derived, and M_3({x, y,
+    z}) is called Q_6.
+
+    The formalization has two parts. lean/ holds derivations alone. Each theorem
+    there is stated over a variable sort of words, a variable ternary operation,
+    three letters that are words and a variable relation, with the rules it uses
+    as hypotheses, so it holds at every relation that holds them; no type is
+    declared and no library or axiom is used. A theorem whose hypotheses are
+    rules alone derives a congruence; one that also takes congruences as
+    premises is a derived rule. meta/ holds metatheorems, with inductive types,
+    induction and Lean's core library; no file of lean/ imports it.
+
+    Formalized in lean/: the twelve laws and the rules they give, among them
+    that the six laws that name no letter and any three clauses that are not
+    those of a rotation give the other three; the general rules over any ternary
+    operation and their corollaries at the letters; the clauses at the cubes and
+    at the fifth powers, and at each odd power of the generators up to the 21st,
+    the self-similarity of the title; the relations of the dual braid monoid at
+    xxz, yyx, zzy; for each of the 240 premises of length three that make two
+    letters congruent, its derivation, a collapse rule; and the other
+    derivations that the article's appendix on the formalization gives as
+    compiled, each at the words it names.
+
+    Proved in the article: its metatheorems, statements about what the rules
+    derive, proved by ordinary mathematics. Part of them is formalized in meta/,
+    as the article's appendix on the formalization says; the others stay on
+    paper. (1) For every finite X and every odd k from three on, and in meta/
+    for every X and every odd k, two terms are derived congruent exactly when
+    their strings have one length and one image in the semidirect product H x|
+    G, where H is the free product of cyclic groups of order k, one for each
+    element of X, and G = <t_a | t_a^2 = 1, t_a t_b t_a = t_{t_a(b)}>. The
+    twelve laws derive exactly the equalities of Q_6, a cancellative monoid, and
+    with finitely many premises those of a quotient of its group. The dual braid
+    monoid of three strands embeds in Q_6 by x -> xxz, y -> yyx, z -> zzy. (2)
+    The group of Q_6 modulo its central sixth power is the amalgam of S_3 and
+    Z/6 over Z/2. Up to conjugation its endomorphisms are the identity, the
+    cube, the fifth power and the maps constant on the generators. Where some
+    t_a is not the identity, the maps a -> a^m that keep the relations of M_k(X)
+    are the odd powers and the multiples of 2k. Below 2k the odd ones other than
+    k form (k-1)/2 pairs m, 2k - m, so one pair at k = 3 alone. (3) Let u, v be
+    strings of one length whose images in S_3 differ. A group in which the six
+    relations of x, y, z and u = v hold with the generators distinct is not
+    residually solvable. At length three the premise u ~ v makes generators
+    congruent at 240 of the 243 such unordered pairs, and models keep them apart
+    at the other three. A premise read backwards need not follow, and the
+    Coxeter relations of the trees A_4 and D_4 can be imposed with the
+    generators distinct. The article also proves that the amalgam determines its
+    Bass-Serre tree, whose vertices are its maximal finite subgroups, decides
+    the count of (3) at length five at all but 15 of the 14,283 pairs, and shows
+    that A_1 to A_4 and D_4 are the only trees whose Coxeter relations hold, on
+    reflections laid out along the tree, with the generators distinct. (4) A
+    written congruence added to the laws gives a quotient of the amalgam of (2).
+    The article reads a table of such quotients on one element of the amalgam,
+    and shows that every infinite proper quotient of the amalgam has one end.
+
+    This entry, the second of two of the metatheorems, states: a bijection that
+    keeps the length, the crossing map, which carries equality in M_k(X) onto
+    equality in a twin monoid <X | a b^k = t_a(b)^k a, a^(2k) = b^(2k)>+ and
+    back, over every X and every odd k, where at the three generators and k = 3
+    the two monoids are neither isomorphic nor anti-isomorphic; that identities
+    none of whose sides is a variable give no cancellation; a reading of the
+    relations of Q_6 through 27 states into the dual braid monoid of three
+    strands; that the equality (xyz)^(2n) = x^(6n) in front of every word does
+    not give (xyz)^2 = x^6, at n = 5 and n = 7; and, of nine equalities of words
+    of length five and of four families of equalities that define finite
+    quotients of the group of Q_6 modulo its central sixth power, which others
+    they do not give.
+
+    What is known: quandles, their structure monoids and associated groups, dual
+    braid monoids and amalgams are standard, and so are the methods. The group
+    of M_k(X) is the k-th associated group (Lin and Nelson) with all 2k-th
+    powers made equal, and that of Q_6 is itself the third associated group of
+    the dihedral quandle of order three. The article claims neither Q_6 nor the
+    twelve laws as new. A search of the literature found no source for the
+    monoids M_k(X) at k > 1, for the complete Horn theory, for the embedding in
+    (1) or for the statement on residual solvability in (3); whether they are
+    new is not established. The results are for readers of structure monoids of
+    quandles and of set-theoretic solutions of the Yang-Baxter equation, of
+    generalized knot groups, and of dual braid monoids.
+  authors:
+    - "Agostino Russo"
+  # The repository root licence, LICENSE.
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Agostino Russo"
+
+classification:
+  arxiv: ["math.GR", "math.RA", "cs.LO"]
+  msc2020: ["20M05", "20N10", "20N15", "20F36", "20F05", "57K10", "68V20"]
+
+sources:
+  - title: "A self-similar ternary kernel: the laws of three letters under one ternary product"
+    authors:
+      - "Agostino Russo"
+    type: "paper"
+    id: "doi:10.5281/zenodo.25063756"
+    location: "https://doi.org/10.5281/zenodo.25063756"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      The article that this repository formalizes, in the version of its source
+      in latex/, whose numbering the notes follow; the identifier is that of all
+      its versions. Its related work says which facts are classical, and that it
+      claims neither the monoid Q_6 nor the twelve laws as new.
+  - title: "A classifying invariant of knots, the knot quandle"
+    authors:
+      - "David Joyce"
+    type: "paper"
+    id: "doi:10.1016/0022-4049(82)90077-9"
+    location: "https://doi.org/10.1016/0022-4049(82)90077-9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Quandles, involutory quandles and their groups."
+  - title: "Homology of left non-degenerate set-theoretic solutions to the Yang-Baxter equation"
+    authors:
+      - "Victoria Lebed"
+      - "Leandro Vendramin"
+    type: "paper"
+    id: "arXiv:1509.07067"
+    location: "https://arxiv.org/abs/1509.07067"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The structure monoid of a set-theoretic solution of the Yang-Baxter equation, that of a quandle among them, whose relations the clauses state with the acting generator raised to an odd power; and the guitar map, which the crossing map is (Remark B.5 of the article)."
+  - title: "On generalized knot groups"
+    authors:
+      - "Xiao-Song Lin"
+      - "Sam Nelson"
+    type: "paper"
+    id: "arXiv:math/0407050"
+    location: "https://arxiv.org/abs/math/0407050"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The n-th associated group of a quandle, with the generalized knot groups that Wada and Kelly introduced; for an involutory quandle and n = k its relations are b a^k = a^k t_a(b)."
+  - title: "The adjoint group of a Coxeter quandle"
+    authors:
+      - "Toshiyuki Akita"
+    type: "paper"
+    id: "arXiv:1702.07104"
+    location: "https://arxiv.org/abs/1702.07104"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The associated group of the quandle of reflections of a Coxeter group, there called its adjoint group, is a central extension of the Coxeter group; adding that all squares are equal gives the group of M_1(X)."
+  - title: "A new approach to the word and conjugacy problems in the braid groups"
+    authors:
+      - "Joan S. Birman"
+      - "Ki Hyoung Ko"
+      - "Sang Jin Lee"
+    type: "paper"
+    id: "doi:10.1006/aima.1998.1761"
+    location: "https://doi.org/10.1006/aima.1998.1761"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The dual braid monoid B_3^* of three strands, the monoid of its band
+      generators, and its presentation, into which the 27 states read:
+      sheets_rules, merge_read and doubled_lap state equalities of it. No fact
+      of the source is a step of a proof.
+  - title: "The dual braid monoid"
+    authors:
+      - "David Bessis"
+    type: "paper"
+    id: "doi:10.1016/j.ansens.2003.01.001"
+    location: "https://doi.org/10.1016/j.ansens.2003.01.001"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The dual braid monoid of a finite Coxeter group; in type A it is the monoid of Birman, Ko and Lee."
+  - title: "Untersuchungen ueber einen verallgemeinerten Gruppenbegriff"
+    authors:
+      - "Wilhelm Doernte"
+    type: "paper"
+    id: "doi:10.1007/BF01180515"
+    location: "https://doi.org/10.1007/BF01180515"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Ternary associativity, which the prelude keeps at every word."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    This file is the metadata of the second Palomar entry of meta/, the Lake
+    project of the metatheorems; the first is palomar/comparator.json, with the
+    metadata meta/formalization.yaml, and lean/formalization.yaml and the files
+    of lean/palomar/ are those of the derivations, entries of their own. The
+    Comparator configuration palomar/Second/comparator.json selects the main
+    results, the theorems listed below, all in the namespace TernaryKernel of
+    palomar/Second/Challenge.lean. They are metatheorems, statements about what
+    the twelve laws derive, and their proofs use induction: on words, strings,
+    derivations and numbers, with the inductive types and the library of Lean's
+    core, and no axiom. The Challenge states them over the definitions of the
+    library, copied into the file word for word under their own names in the
+    namespace Tristar3.Meta: the three letters, the words as an inductive type
+    of terms over the letters and word variables, the twelve laws at three words
+    of any type, "the twelve laws give" as truth at every relation that holds
+    them and the premises, the families of premises and the pairs of words each
+    metatheorem names, and each monoid as an inductive equality on strings.
+    palomar/Second/Solution.lean proves each by the theorems of models/ and
+    base/, which read the laws in the eleven-law form, and carries each
+    statement that premises do not give a tie to the twelve by not_implies12 of
+    meta/models/MetaTwelve.lean: a family of ties gives the same ties over the
+    twelve laws and over the eleven.
+
+    The main results, by metatheorem: what a closing does not give, at n = 5 and
+    at n = 7, the closing at the square (closing_five, closing_seven,
+    Metatheorem 6.4(2)) and the cancellation of n copies (copies_five,
+    copies_seven, Metatheorem 6.3(3)); at length five, the nine pairs give none
+    of the 687 pairs of a written list (theta_rest_count, theta_rest,
+    Metatheorem 6.8(2)), which are the other pairs that lengths and vectors
+    identify by a computation outside Lean (tests/finality.py); which
+    congruences of the layers do not give which, at every relabelling and every
+    word (p162_not_gstar, gstar_not_p162, p162_not_p54, p162_not_p18,
+    p54_not_p18, gstar_not_p18, Metatheorem D.4(2) for the first two, and D.4(1)
+    with Table 5 for the other four); the crossing map, an involution that keeps
+    the length and carries equality in M_k(X) onto equality in its twin monoid
+    and back, over any involutory quandle and at any odd exponent, and at the
+    three letters no map of monoids, so that Q_6 and the twin monoid are neither
+    isomorphic nor anti-isomorphic (crossing_involution, crossing_length,
+    crossing_carries, crossing_carries_back, crossing_not_hom, no_hom, no_anti,
+    Metatheorem B.4(1), (2), and over any involutory quandle Remark B.5);
+    identities none of whose sides is a word variable give no cancellation, that
+    of the lap among them (no_cancel, no_cancel_lap, Metatheorem B.6); the cube
+    clauses, the twin clauses and a cube past a cube keep each power of one
+    letter alone (power_alone, Metatheorem B.9(1)); and the reading of the cube
+    law through 27 states into the dual braid monoid of three strands, with the
+    merge, which reads a letter times the cube of its Garside element, and the
+    three strings of doubled letters that are that cube (sheets_rules,
+    merge_read, doubled_lap, Metatheorem C.5(2), (3) and the identity in the
+    proof of (4)).
+
+    The other items of these metatheorems, and the other metatheorems, are
+    proved or computed in the article, whose appendix on the formalization says
+    which are compiled in meta/. The files of base/, monoid/ and models/ outside
+    the selected theorems' proofs are not part of the entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "TernaryKernel.closing_five"
+    - declaration: "TernaryKernel.copies_five"
+    - declaration: "TernaryKernel.closing_seven"
+    - declaration: "TernaryKernel.copies_seven"
+    - declaration: "TernaryKernel.theta_rest_count"
+    - declaration: "TernaryKernel.theta_rest"
+    - declaration: "TernaryKernel.p162_not_gstar"
+    - declaration: "TernaryKernel.gstar_not_p162"
+    - declaration: "TernaryKernel.p162_not_p54"
+    - declaration: "TernaryKernel.p162_not_p18"
+    - declaration: "TernaryKernel.p54_not_p18"
+    - declaration: "TernaryKernel.gstar_not_p18"
+    - declaration: "TernaryKernel.crossing_involution"
+    - declaration: "TernaryKernel.crossing_length"
+    - declaration: "TernaryKernel.crossing_carries"
+    - declaration: "TernaryKernel.crossing_carries_back"
+    - declaration: "TernaryKernel.crossing_not_hom"
+    - declaration: "TernaryKernel.no_hom"
+    - declaration: "TernaryKernel.no_anti"
+    - declaration: "TernaryKernel.no_cancel"
+    - declaration: "TernaryKernel.no_cancel_lap"
+    - declaration: "TernaryKernel.power_alone"
+    - declaration: "TernaryKernel.sheets_rules"
+    - declaration: "TernaryKernel.merge_read"
+    - declaration: "TernaryKernel.doubled_lap"
+
+automation:
+  methods:
+    - method: "agent"
+  spend_usd: "not tracked"
+  notes: >-
+    The author set the questions, definitions and proof architecture of the
+    programme. AI agents (Claude Code with Anthropic's Claude models) worked
+    under this direction: they wrote the derivations and the Lean sources, ran
+    the computations, and proposed and proved intermediate lemmas. Every
+    formalized statement is checked by Lean's kernel with no axiom.
+
+fidelity:
+  divergences: >-
+    The article states the metatheorems over the prelude, about the congruences
+    of words it derives. The Challenge states them over a type of terms Tm,
+    whose leaves are the three letters, written T, F, B, which are x, y, z of
+    the article, and word variables v n. "The twelve laws with the family P give
+    a ~ b" (Implies12) is read as: at every type of words, operation, three
+    words F, B, T and relation that holds the laws, and P at every value of the
+    word variables, a and b are tied at every value. The library of meta/ reads
+    the laws in the eleven-law form, which lines_iff proves to hold of the same
+    relations; not_implies12 carries each statement to the twelve. A monoid of
+    the article is the least congruence on strings that holds its relations, an
+    inductive relation. A general involutory quandle and a general odd exponent
+    are variables.
+
+    Some theorems state less than the item whose number they carry, which the
+    article proves in full. closing_five and closing_seven are Metatheorem
+    6.4(2) at n = 5 and n = 7, not at every n from two on, and leave out that
+    the group of the closing is infinite. copies_five and copies_seven are
+    6.3(3) at p = 5 and p = 7, not at every prime from five on, and leave out
+    that the cancellation is admissible and the case of three copies. theta_rest
+    is 6.8(2) at a list written in the file: that its 687 pairs are all the
+    pairs that lengths and vectors identify and the model keeps apart is
+    computed in tests/finality.py and not stated in Lean. Metatheorem D.4(2)
+    states the two theorems between (P162) and (G*); the four others follow from
+    D.4(1) and Table 5, and the article's appendix on the formalization lists
+    them. doubled_lap is the identity that the proof of C.5(4) uses, and not
+    that item, that the cancellations read as the one along the cube of the
+    Garside element.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    No human referee has reviewed this formalization or this file. AI agents
+    (Anthropic's Claude models) that had not written them compared the
+    statements selected here, with the definitions they use, with the article,
+    and read this file; they did not referee the proofs, which rest on Lean's
+    kernel. The mechanical checks are separate from that reading: meta/check.py
+    builds every file of base/, monoid/ and models/ and checks that no constant
+    depends on an axiom; lake build Palomar builds the entry, whose Solution
+    palomar/Second/Solution.lean prints the axioms of each selected theorem,
+    none; and Lean's comparator with its external kernels checks that the
+    Solution proves the statements of the Challenge.

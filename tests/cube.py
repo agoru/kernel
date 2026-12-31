@@ -12,7 +12,7 @@ Q6 is P1 with SQ, Tw is T1 with SQ, and X their meet (equal in both). The model 
 count, a -> (s_a^-1, tau_a); a separation read in it is a separation in Q6, since it holds every relation of Q6.
 Checks, exact to the counts named:
  L1 Q6 has 3, 9, 27, 75, 207, 567, 1551, 4239, 11583 classes at counts 1 to 9; the model holds P1 and SQ and takes
-    one value on each class and different values on different classes; the fold fails at the letters: b a and
+    one value on each class and different values on different classes; the quandle relation fails at the letters: b a and
     a tau_a(b) are apart at each a, b, and the twin's a b and tau_a(b) a are apart in Tw;
  L2 P1 alone: x^6, y^6, z^6 are three classes, each central at count 7;
  L3 on the strings of odd count, with the act's congruence (two letters at a time, at either end or one at each), P1
@@ -33,8 +33,8 @@ Checks, exact to the counts named:
  S1 the scale maps s_m (a -> a^m): at m = 5, 7, 11, 13 distinct classes of count 1 to 7 have distinct images in the
     model; at m = 3 the 9 classes of count 2 and the 27 of count 3 each go to 3 classes of Q6, and at m = 9 to 3 values
     of the model; at m = 2 a tie of count 4 has images apart in the model;
- S2 the frames of three words of count 5 at which P1 and SQ hold, read in the model: 213, of which 207 constant and
-    the six a -> pi(a)^5; with --full, at count 7: 1593, of which 1551 constant, six a -> pi(a) P, and 36 others,
+ S2 the levels of three words of count 5, those at which P1 and SQ hold, read in the model: 213, of which 207
+    constant and the six a -> pi(a)^5; with --full, at count 7: 1593, of which 1551 constant, six a -> pi(a) P, and 36 others,
     each a -> pi(a) P conjugated by a power of a letter, (x^7, x^5yx, x^5zx) among them;
  S3 the family Q_2k (a^k b = c a^k, a^2k shared) at k = 3, 5, 7: the model (Z_k*Z_k*Z_k) x| S3 holds it and separates
     its classes to count 7; it cancels at both ends to count 7; an even m < 4k not divisible by 2k breaks a clause in the
@@ -65,10 +65,8 @@ ordered pairs of loads, m lll = lll l(m)l, the six far clauses m lll = lll m amo
     factors permuted by their labels) with the count holds it and parts its classes to count 6;
  H3 on the tuples of k transpositions of S4, k = 2, 3, 4, the moves (t, s) -> (tst, t) at two neighbours (three clause
     steps on cubes) and (t, t) -> (r, r) (the square) leave one orbit for each product.
- H4 in the model of H2, the join on the words of three loads: at the four TriStars the loads read as the letters of Q6
-    (the same partition at lengths 1, 3, 5, 7), so their words hold the join; at each of the 16 other triples it fails
-    on their words, at the 12 with a far pair (l, m) by [m^3 l m^3] = [l^3 l l^3] and at the 4 loads of one host at
-    length 7 (fffaaab, aaabbbb, aaa, aaa at the loads a, b, f of the host 2, carried to the others).
+ H4 in the model of H2, at each of the four TriStars, the words of its three loads read as the letters of Q6: the same
+    partition at lengths 1, 3, 5, 7.
 Exit 1 on a FAIL; the last line is ALL True or ALL False."""
 import itertools
 import sys
@@ -413,7 +411,7 @@ check('S1 s_2 parts the tie yxxx = xxxz: its images are apart in the model',
       Q6[4].root(u) == Q6[4].root(v) and ev(d2(u)) != ev(d2(v)))
 
 
-# ---- S2: the level frames
+# ---- S2: the levels
 def census(n):
     val = {}
     for s in Q6[n].items:
@@ -445,7 +443,7 @@ def perms():
 f5, n5 = census(5)
 const5 = sum(1 for a, b, c in f5 if a == b == c)
 pow5 = {tuple(ev(pi[a] * 5) for a in L) for pi in perms()}
-check('S2 the frames of count 5: 213, 207 constant and the six a -> pi(a)^5',
+check('S2 the levels of count 5: 213, 207 constant and the six a -> pi(a)^5',
       len(f5) == 213 and const5 == 207 == n5 and pow5 <= set(f5) and len(pow5) == 6, (len(f5), const5))
 if FULL:
     f7, n7 = census(7)
@@ -460,7 +458,7 @@ if FULL:
             for f in powp:
                 conj.add(tuple(gmul(gmul(gi, v, 3), g, 3) for v in f))
     example = (ev('x' * 7), ev('xxxxxyx'), ev('xxxxxzx')) in others
-    check('S2 (--full) the frames of count 7: 1593, 1551 constant, the six a -> pi(a) P, and 36 others, each a -> pi(a) P '
+    check('S2 (--full) the levels of count 7: 1593, 1551 constant, the six a -> pi(a) P, and 36 others, each a -> pi(a) P '
           'conjugated by a power of a letter, (x^7, x^5yx, x^5zx) among them',
           len(f7) == 1593 and const7 == 1551 == n7 and powp <= set(f7) and len(powp) == 6 and len(others) == 36 and
           others <= conj and example, (len(f7), const7, len(others)))
@@ -537,7 +535,7 @@ def chi(s):
 
 TWREL = rules(T1, SQ)
 TW = {n: closure(n, TWREL) for n in range(1, 10)}
-check('L1 the fold fails at the letters: b a and a tau_a(b) are apart in Q6 at each a, b, and the twin\'s a b and '
+check('L1 the quandle relation fails at the letters: b a and a tau_a(b) are apart in Q6 at each a, b, and the twin\'s a b and '
       'tau_a(b) a apart in Tw', all(Q6[2].root(b + a) != Q6[2].root(a + tau(a, b))
                                                     and TW[2].root(a + b) != TW[2].root(tau(a, b) + a)
                                                     for a in L for b in L if a != b))
@@ -792,7 +790,7 @@ for n in range(1, 7):
         val.setdefault(S4C[n].root(w), set()).add(s4ev(w))
     vals = [next(iter(v)) for v in val.values()]
     sep4 &= all(len(v) == 1 for v in val.values()) and len(set(vals)) == len(vals)
-check('H2 the shell law at all 30 pairs with the square: its classes, the glued law\'s, its cancellation, its model',
+check('H2 S4 with the square: its classes and those of GLUED with the square, its cancellation, its model',
       sc == [6, 36, 216, 1266, 7416, 43422] and GC == [6, 36, 216, 1272, 7488, 44067] and canc and holds4 and sep4,
       (sc, GC))
 
@@ -821,24 +819,12 @@ for k in (2, 3, 4):
 check('H3 the moves of Hurwitz and the square leave one orbit of k transpositions for each product, k = 2, 3, 4',
       orbit_ok)
 
-# ---- H4: the join on the words of three loads, in the model of H2
+# ---- H4: the words of the loads of a TriStar, in the model of H2
 TRISTARS = ['abe', 'adf', 'cde', 'bcf']
 
 
 def s4word(w):
     return (len(w), s4ev(w))
-
-
-def joinfails(u, v, x, y):
-    """u, v, x, y words of odd length with [u x u] = [v y v] and [x x x] = [y y y] in the model and u, v apart"""
-    odd = all(len(t) % 2 == 1 for t in (u, v, x, y))
-    return (odd and s4word(u + x + u) == s4word(v + y + v) and s4word(x * 3) == s4word(y * 3)
-            and s4word(u) != s4word(v))
-
-
-def relabel(p, w):
-    """the word w with each load carried by the permutation p of the four hosts"""
-    return ''.join(NAME[tuple(sorted(p[i] for i in LOADS[l]))] for l in w)
 
 
 q6part = {n: {} for n in (1, 3, 5, 7)}
@@ -852,24 +838,7 @@ for T in TRISTARS:
     for n, cls in q6part.items():
         img = [{s4word(''.join(m[c] for c in w)) for w in ws} for ws in cls.values()]
         tri_ok &= all(len(i) == 1 for i in img) and len({next(iter(i)) for i in img}) == len(img)
-STAR = ('fffaaab', 'aaabbbb', 'aaa', 'aaa')
-others = [''.join(t) for t in itertools.combinations(SL, 3) if ''.join(t) not in TRISTARS]
-fail_ok = len(others) == 16
-nfar = nstar = 0
-for T in others:
-    far = [(l, m) for l, m in FAR if l in T and m in T]
-    if far:
-        l, mm = far[0]
-        nfar += 1
-        fail_ok &= joinfails(mm * 3, l * 3, l, l)
-    else:
-        hits = [p for p in itertools.permutations(range(4)) if set(relabel(p, 'abf')) == set(T)]
-        nstar += 1
-        fail_ok &= bool(hits) and joinfails(*(relabel(hits[0], t) for t in STAR))
-check('H4 in the model of H2 the words of the loads of each TriStar read as the letters of Q6 (lengths 1, 3, 5, 7), so '
-      'hold the join; at each of the 16 other triples of loads the join fails on its words: at the 12 with a far pair '
-      '(l, m) by [m^3 l m^3] = [l^3 l l^3], at the 4 loads of a host at length 7',
-      tri_ok and fail_ok and nfar == 12 and nstar == 4, (nfar, nstar))
+check('H4 in the model of H2 the words of the loads of each TriStar read as the letters of Q6, lengths 1, 3, 5, 7', tri_ok)
 
 print('ALL', ok)
 sys.exit(0 if ok else 1)

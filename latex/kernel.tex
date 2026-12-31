@@ -10,6 +10,42 @@
 \usepackage{fancyvrb}
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,nosort]{cleveref}
+\usepackage{etoolbox}
+\makeatletter
+% A heading, or a theorem head, that another heading, a theorem or a list follows at once stays on the page of the next
+% line.
+\newif\if@headonly
+\patchcmd{\@startsection}{\if@noskipsec \leavevmode \fi}{\@headonlyfalse\if@noskipsec \@headonlytrue\leavevmode \fi}{}%
+  {\errmessage{patch of startsection failed}}
+\patchcmd{\@startsection}{\addpenalty\@secpenalty}{\if@headonly\nobreak\else\addpenalty\@secpenalty\fi}{}%
+  {\errmessage{patch of startsection failed}}
+\let\kernel@trivlist\@trivlist
+\def\@trivlist{\@headonlyfalse
+  \if@noskipsec \@headonlytrue
+  \else\ifhmode\ifnum\lastnodetype=13 \ifnum\lastpenalty=10007 \@headonlytrue\fi\fi\fi\fi
+  \kernel@trivlist}
+\patchcmd{\@item}{\addpenalty\@beginparpenalty}{\if@headonly\nobreak\@nobreaktrue\else\addpenalty\@beginparpenalty\fi}{}%
+  {\errmessage{patch of item failed}}
+\patchcmd{\deferred@thm@head}{\addpenalty\@beginparpenalty}%
+  {\if@headonly\nobreak\@nobreaktrue\else\addpenalty\@beginparpenalty\fi}{}{\errmessage{patch of theorem head failed}}
+\dth@everypar={%
+  \@minipagefalse \global\@newlistfalse
+  \@noparitemfalse
+  \if@inlabel
+    \global\@inlabelfalse
+    \begingroup \setbox\z@\lastbox
+     \ifvoid\z@ \kern-\itemindent \fi
+    \endgroup
+    \unhbox\@labels\penalty10007
+  \fi
+  \if@nobreak \@nobreakfalse \clubpenalty\@M
+  \else \clubpenalty\@clubpenalty \everypar{}%
+  \fi
+}%
+% A caption below a table stands off its last rule: half of the space that the class puts under the caption is above it.
+\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{.5\belowcaptionskip}%
+  \pretocmd{\@makecaption}{\vskip\belowcaptionskip}{}{\errmessage{patch of makecaption failed}}}
+\makeatother
 \hypersetup{pdftitle={A self-similar ternary kernel: the laws of three letters under one ternary product},pdfauthor={Agostino Russo}}
 \input{macros}
 
@@ -29,7 +65,7 @@
 \thanks{DOI (all versions): \url{https://doi.org/10.5281/zenodo.25063756}.}
 \thanks{Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).}
 
-\date{21 December 2026}
+\date{30 December 2026}
 
 \begin{document}
 
@@ -48,7 +84,7 @@
 \tableofcontents
 
 \input{sections/intro}
-\part*{Part I. What the rules derive}
+\part*{Part I. What the laws derive}
 \input{sections/prelude}
 \input{sections/lawdef}
 \input{sections/general}
@@ -57,16 +93,21 @@
 \input{sections/three}
 \input{sections/core}
 \input{sections/dualbraid}
-\part*{Part II. Where the rules stop}
+\part*{Part II. Where the laws stop}
 \input{sections/carries}
 \input{sections/closings}
 \input{sections/tetra}
 \input{sections/group}
+\part*{Part III. Shells and regimes}
+\input{sections/shells}
+\input{sections/regimes}
 \addtocontents{toc}{\protect\medskip}
 \input{sections/problems}
 
 \appendix
 \crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\crefalias{subsubsection}{appendix}
 \part*{Appendices}
 \input{sections/formal}
 \input{sections/neighbours}

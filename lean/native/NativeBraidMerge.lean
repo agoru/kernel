@@ -11,13 +11,10 @@ Each of M's ties at its own law (`NativeBraidLaw`), read at the merged frame `(X
 application: its rules there are the kernel's theorems at that frame (`Q6Quot`): the form is the kernel's own, the
 nesting at `X`, `Y`, `Z` is `mq_N12_*`, `mq_N23_*`, and M's four clauses are `mq_F1`, `mq_F2`, `mq_B1`, `mq_B2`.
 So each of M's ties of the TriStar at its frame with words alone, but those of the nesting at every word, is a
-theorem of the kernel's law at the merged frame, `merge_<module>_<name>`. A clause behind M's, where a chain uses
-one, reaches the kernel's pull-back behind through `mq_B1` and `mq_B2`.
+theorem of the kernel's law at the merged frame, its name that of the tie after `merge_`. A clause behind M's, where a
+chain uses one, reaches the kernel's pull-back behind through `mq_B1` and `mq_B2`.
 
-Beside them, the ties of `QTie` (`braid/Posits3`, the kernel's cube clauses at the frame with the nesting at every
-word and the read-back at every pair): each of its ties at its frame with words alone whose chain needs neither is a
-theorem of the kernel's law at the same frame, with no merge, `kernel_<module>_<name>`. Its ties of the nesting at
-every word (`qN12` of `Posits3`, `qN23` of `Posits3`, `qlift` of `Twist3`) are not written.
+Beside them, the theorems `kernel_*` are ties that the kernel's law derives at the frame itself, with no merge.
 
 This is one direction: a tie of M holds at the merged frame. That the merged frame ties no two words that M keeps
 apart is not stated here.
@@ -56,7 +53,7 @@ variable {x y z : Word} {R : Word → Word → Prop}
   (tie_pbB_z : ∀ {u v : Word}, R (tri u z z) (tri v z z) → R u v)
 
 include tie_refl in
-/-- `srefl` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_srefl` -/
+/-- `Braid.Centre3_srefl` at the merged frame -/
 theorem merge_Centre3_srefl (a : Word) :
     R a
       a :=
@@ -64,7 +61,7 @@ theorem merge_Centre3_srefl (a : Word) :
     tie_refl a
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `sF_xz_yx` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_xz_yx` -/
+/-- `Braid.Centre3_sF_xz_yx` at the merged frame -/
 theorem merge_Centre3_sF_xz_yx (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri y y x) (tri x x z) w) :=
@@ -74,7 +71,7 @@ theorem merge_Centre3_sF_xz_yx (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `sF_yx_zy` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_yx_zy` -/
+/-- `Braid.Centre3_sF_yx_zy` at the merged frame -/
 theorem merge_Centre3_sF_yx_zy (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -85,7 +82,7 @@ theorem merge_Centre3_sF_yx_zy (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `sB_xz_yx` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_xz_yx` -/
+/-- `Braid.Centre3_sB_xz_yx` at the merged frame -/
 theorem merge_Centre3_sB_xz_yx (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri y y x) (tri x x z)) :=
@@ -95,7 +92,7 @@ theorem merge_Centre3_sB_xz_yx (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `sB_yx_zy` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_yx_zy` -/
+/-- `Braid.Centre3_sB_yx_zy` at the merged frame -/
 theorem merge_Centre3_sB_yx_zy (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri z z y) (tri y y x)) :=
@@ -106,7 +103,7 @@ theorem merge_Centre3_sB_yx_zy (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `sF_xz_zy` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_xz_zy` -/
+/-- `Braid.Centre3_sF_xz_zy` at the merged frame -/
 theorem merge_Centre3_sF_xz_zy (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -114,7 +111,7 @@ theorem merge_Centre3_sF_xz_zy (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `sF_yx_xz` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_yx_xz` -/
+/-- `Braid.Centre3_sF_yx_xz` at the merged frame -/
 theorem merge_Centre3_sF_yx_xz (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -122,7 +119,7 @@ theorem merge_Centre3_sF_yx_xz (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `sF_zy_yx` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_zy_yx` -/
+/-- `Braid.Centre3_sF_zy_yx` at the merged frame -/
 theorem merge_Centre3_sF_zy_yx (w : Word) :
     R (tri (tri z z y) (tri y y x) w)
       (tri (tri y y x) (tri x x z) w) :=
@@ -133,7 +130,7 @@ theorem merge_Centre3_sF_zy_yx (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `sF_zy_xz` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sF_zy_xz` -/
+/-- `Braid.Centre3_sF_zy_xz` at the merged frame -/
 theorem merge_Centre3_sF_zy_xz (w : Word) :
     R (tri (tri z z y) (tri y y x) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -143,7 +140,7 @@ theorem merge_Centre3_sF_zy_xz (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `sB_xz_zy` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_xz_zy` -/
+/-- `Braid.Centre3_sB_xz_zy` at the merged frame -/
 theorem merge_Centre3_sB_xz_zy (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri z z y) (tri y y x)) :=
@@ -151,7 +148,7 @@ theorem merge_Centre3_sB_xz_zy (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `sB_yx_xz` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_yx_xz` -/
+/-- `Braid.Centre3_sB_yx_xz` at the merged frame -/
 theorem merge_Centre3_sB_yx_xz (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri x x z) (tri z z y)) :=
@@ -159,7 +156,7 @@ theorem merge_Centre3_sB_yx_xz (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `sB_zy_yx` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_zy_yx` -/
+/-- `Braid.Centre3_sB_zy_yx` at the merged frame -/
 theorem merge_Centre3_sB_zy_yx (w : Word) :
     R (tri w (tri z z y) (tri y y x))
       (tri w (tri y y x) (tri x x z)) :=
@@ -170,7 +167,7 @@ theorem merge_Centre3_sB_zy_yx (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `sB_zy_xz` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_sB_zy_xz` -/
+/-- `Braid.Centre3_sB_zy_xz` at the merged frame -/
 theorem merge_Centre3_sB_zy_xz (w : Word) :
     R (tri w (tri z z y) (tri y y x))
       (tri w (tri x x z) (tri z z y)) :=
@@ -180,7 +177,7 @@ theorem merge_Centre3_sB_zy_xz (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `atom_left` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_atom_left` -/
+/-- `Braid.Centre3_atom_left` at the merged frame -/
 theorem merge_Centre3_atom_left :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri y y x) (tri x x z)) :=
@@ -188,7 +185,7 @@ theorem merge_Centre3_atom_left :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `atom_right` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_atom_right` -/
+/-- `Braid.Centre3_atom_right` at the merged frame -/
 theorem merge_Centre3_atom_right :
     R (tri (tri z z y) (tri x x z) (tri z z y))
       (tri (tri z z y) (tri y y x) (tri x x z)) :=
@@ -198,7 +195,7 @@ theorem merge_Centre3_atom_right :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `meet_duals` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_meet_duals` -/
+/-- `Braid.Centre3_meet_duals` at the merged frame -/
 theorem merge_Centre3_meet_duals :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
@@ -209,7 +206,7 @@ theorem merge_Centre3_meet_duals :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `meet_left` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_meet_left` -/
+/-- `Braid.Centre3_meet_left` at the merged frame -/
 theorem merge_Centre3_meet_left :
     R (tri (tri x x z) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -221,7 +218,7 @@ theorem merge_Centre3_meet_left :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `meet_right` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_meet_right` -/
+/-- `Braid.Centre3_meet_right` at the merged frame -/
 theorem merge_Centre3_meet_right :
     R (tri (tri y y x) (tri z z y) (tri y y x))
       (tri (tri z z y) (tri y y x) (tri z z y)) :=
@@ -233,7 +230,7 @@ theorem merge_Centre3_meet_right :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `cross_x` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_cross_x` -/
+/-- `Braid.Centre3_cross_x` at the merged frame -/
 theorem merge_Centre3_cross_x :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
@@ -244,7 +241,7 @@ theorem merge_Centre3_cross_x :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `cross_z` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_cross_z` -/
+/-- `Braid.Centre3_cross_z` at the merged frame -/
 theorem merge_Centre3_cross_z :
     R (tri (tri x x z) (tri z z y) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -254,7 +251,7 @@ theorem merge_Centre3_cross_z :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `cross_y` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_cross_y` -/
+/-- `Braid.Centre3_cross_y` at the merged frame -/
 theorem merge_Centre3_cross_y :
     R (tri (tri x x z) (tri z z y) (tri y y x))
       (tri (tri x x z) (tri x x z) (tri z z y)) :=
@@ -264,7 +261,7 @@ theorem merge_Centre3_cross_y :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_x` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_lap_x` -/
+/-- `Braid.Centre3_lap_x` at the merged frame -/
 theorem merge_Centre3_lap_x :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri x x z))))
       (tri (tri (tri (tri x x z) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -282,7 +279,7 @@ theorem merge_Centre3_lap_x :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_z` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_lap_z` -/
+/-- `Braid.Centre3_lap_z` at the merged frame -/
 theorem merge_Centre3_lap_z :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri z z y))))
       (tri (tri (tri (tri z z y) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -302,7 +299,7 @@ theorem merge_Centre3_lap_z :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_y` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_lap_y` -/
+/-- `Braid.Centre3_lap_y` at the merged frame -/
 theorem merge_Centre3_lap_y :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri y y x))))
       (tri (tri (tri (tri y y x) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -320,11 +317,11 @@ theorem merge_Centre3_lap_y :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `undo3_meet` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_undo3_meet` -/
-theorem merge_Centre3_undo3_meet (w : Word) :
+/-- `Braid.Centre3_xz3_zx3_front` at the merged frame -/
+theorem merge_Centre3_xz3_zx3_front (w : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w)))
       (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) w))) :=
-  Braid.Centre3_undo3_meet (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
+  Braid.Centre3_xz3_zx3_front (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
     tie_refl
     tie_meet
     tie_cong
@@ -340,11 +337,11 @@ theorem merge_Centre3_undo3_meet (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `odnu3_meet` of `braid/Centre3` at the merged frame, by one application of `Braid.Centre3_odnu3_meet` -/
-theorem merge_Centre3_odnu3_meet (w : Word) :
+/-- `Braid.Centre3_zx3_xz3_behind` at the merged frame -/
+theorem merge_Centre3_zx3_xz3_behind (w : Word) :
     R (tri (tri (tri w (tri z z y) (tri x x z)) (tri z z y) (tri x x z)) (tri z z y) (tri x x z))
       (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
-  Braid.Centre3_odnu3_meet (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
+  Braid.Centre3_zx3_xz3_behind (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
     tie_refl
     tie_meet
     tie_cong
@@ -360,7 +357,7 @@ theorem merge_Centre3_odnu3_meet (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `cube_row_x` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_cube_row_x` -/
+/-- `Braid.Cube3_cube_row_x` at the merged frame -/
 theorem merge_Cube3_cube_row_x (W : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri y y x) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -380,7 +377,7 @@ theorem merge_Cube3_cube_row_x (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `row_cube_x` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_row_cube_x` -/
+/-- `Braid.Cube3_row_cube_x` at the merged frame -/
 theorem merge_Cube3_row_cube_x (W : Word) :
     R (tri (tri z z y) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -400,7 +397,7 @@ theorem merge_Cube3_row_cube_x (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `cube_row_y` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_cube_row_y` -/
+/-- `Braid.Cube3_cube_row_y` at the merged frame -/
 theorem merge_Cube3_cube_row_y (W : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -420,7 +417,7 @@ theorem merge_Cube3_cube_row_y (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `row_cube_y` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_row_cube_y` -/
+/-- `Braid.Cube3_row_cube_y` at the merged frame -/
 theorem merge_Cube3_row_cube_y (W : Word) :
     R (tri (tri x x z) (tri y y x) (tri (tri z z y) (tri y y x) (tri (tri y y x) (tri y y x) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -440,7 +437,7 @@ theorem merge_Cube3_row_cube_y (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `cube_row_z` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_cube_row_z` -/
+/-- `Braid.Cube3_cube_row_z` at the merged frame -/
 theorem merge_Cube3_cube_row_z (W : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri z z y) (tri y y x) (tri (tri z z y) (tri x x z) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -460,7 +457,7 @@ theorem merge_Cube3_cube_row_z (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `row_cube_z` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_row_cube_z` -/
+/-- `Braid.Cube3_row_cube_z` at the merged frame -/
 theorem merge_Cube3_row_cube_z (W : Word) :
     R (tri (tri y y x) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri z z y) (tri z z y) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -480,7 +477,7 @@ theorem merge_Cube3_row_cube_z (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `six_rows_x` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_six_rows_x` -/
+/-- `Braid.Cube3_six_rows_x` at the merged frame -/
 theorem merge_Cube3_six_rows_x (W : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri x x z) (tri x x z) (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri y y x) (tri z z y) (tri (tri x x z) (tri y y x) W))))))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)))))) :=
@@ -500,7 +497,7 @@ theorem merge_Cube3_six_rows_x (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `six_rows_y` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_six_rows_y` -/
+/-- `Braid.Cube3_six_rows_y` at the merged frame -/
 theorem merge_Cube3_six_rows_y (W : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri y y x) (tri y y x) (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri (tri z z y) (tri x x z) (tri (tri y y x) (tri z z y) W))))))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)))))) :=
@@ -520,7 +517,7 @@ theorem merge_Cube3_six_rows_y (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `six_rows_z` of `braid/Cube3` at the merged frame, by one application of `Braid.Cube3_six_rows_z` -/
+/-- `Braid.Cube3_six_rows_z` at the merged frame -/
 theorem merge_Cube3_six_rows_z (W : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri z z y) (tri z z y) (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri (tri x x z) (tri y y x) (tri (tri z z y) (tri x x z) W))))))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)))))) :=
@@ -540,7 +537,7 @@ theorem merge_Cube3_six_rows_z (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl in
-/-- `erefl` of `braid/Letters3` at the merged frame, by one application of `Braid.Letters3_erefl` -/
+/-- `Braid.Letters3_erefl` at the merged frame -/
 theorem merge_Letters3_erefl :
     R (tri x x z)
       (tri x x z) :=
@@ -548,7 +545,7 @@ theorem merge_Letters3_erefl :
     tie_refl
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `pturn_y` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_pturn_y` -/
+/-- `Braid.Levels3_pturn_y` at the merged frame -/
 theorem merge_Levels3_pturn_y :
     R (tri (tri y y x) (tri x x z) (tri y y x))
       (tri (tri x x z) (tri y y x) (tri x x z)) :=
@@ -560,7 +557,7 @@ theorem merge_Levels3_pturn_y :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `pturn_x` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_pturn_x` -/
+/-- `Braid.Levels3_pturn_x` at the merged frame -/
 theorem merge_Levels3_pturn_x :
     R (tri (tri y y x) (tri x x z) (tri x x z))
       (tri (tri z z y) (tri y y x) (tri x x z)) :=
@@ -571,7 +568,7 @@ theorem merge_Levels3_pturn_x :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `pturn_z` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_pturn_z` -/
+/-- `Braid.Levels3_pturn_z` at the merged frame -/
 theorem merge_Levels3_pturn_z :
     R (tri (tri y y x) (tri x x z) (tri z z y))
       (tri (tri y y x) (tri y y x) (tri x x z)) :=
@@ -581,7 +578,7 @@ theorem merge_Levels3_pturn_z :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xy_f1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xy_f1` -/
+/-- `Braid.Levels3_plvl_xy_f1` at the merged frame -/
 theorem merge_Levels3_plvl_xy_f1 (w : Word) :
     R (tri (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) w)
       (tri (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) w) :=
@@ -591,17 +588,14 @@ theorem merge_Levels3_plvl_xy_f1 (w : Word) :
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
-    (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xy_f2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xy_f2` -/
+/-- `Braid.Levels3_plvl_xy_f2` at the merged frame -/
 theorem merge_Levels3_plvl_xy_f2 (w : Word) :
     R (tri (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) w)
       (tri (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) w) :=
@@ -611,9 +605,7 @@ theorem merge_Levels3_plvl_xy_f2 (w : Word) :
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
@@ -621,7 +613,7 @@ theorem merge_Levels3_plvl_xy_f2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xy_b1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xy_b1` -/
+/-- `Braid.Levels3_plvl_xy_b1` at the merged frame -/
 theorem merge_Levels3_plvl_xy_b1 (w : Word) :
     R (tri w (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))))
       (tri w (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z)))) :=
@@ -631,7 +623,6 @@ theorem merge_Levels3_plvl_xy_b1 (w : Word) :
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
@@ -641,7 +632,7 @@ theorem merge_Levels3_plvl_xy_b1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xy_b2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xy_b2` -/
+/-- `Braid.Levels3_plvl_xy_b2` at the merged frame -/
 theorem merge_Levels3_plvl_xy_b2 (w : Word) :
     R (tri w (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))))
       (tri w (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z))) (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri y y x) (tri x x z)))) :=
@@ -651,9 +642,7 @@ theorem merge_Levels3_plvl_xy_b2 (w : Word) :
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
@@ -661,7 +650,7 @@ theorem merge_Levels3_plvl_xy_b2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xz_f1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xz_f1` -/
+/-- `Braid.Levels3_plvl_xz_f1` at the merged frame -/
 theorem merge_Levels3_plvl_xz_f1 (w : Word) :
     R (tri (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) w)
       (tri (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) w) :=
@@ -669,10 +658,8 @@ theorem merge_Levels3_plvl_xz_f1 (w : Word) :
     tie_refl
     tie_meet
     tie_cong
-    (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
-    (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
@@ -681,7 +668,7 @@ theorem merge_Levels3_plvl_xz_f1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xz_f2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xz_f2` -/
+/-- `Braid.Levels3_plvl_xz_f2` at the merged frame -/
 theorem merge_Levels3_plvl_xz_f2 (w : Word) :
     R (tri (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) w)
       (tri (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) w) :=
@@ -689,19 +676,17 @@ theorem merge_Levels3_plvl_xz_f2 (w : Word) :
     tie_refl
     tie_meet
     tie_cong
-    (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xz_b1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xz_b1` -/
+/-- `Braid.Levels3_plvl_xz_b1` at the merged frame -/
 theorem merge_Levels3_plvl_xz_b1 (w : Word) :
     R (tri w (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))))
       (tri w (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x)))) :=
@@ -709,7 +694,6 @@ theorem merge_Levels3_plvl_xz_b1 (w : Word) :
     tie_refl
     tie_meet
     tie_cong
-    (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
@@ -721,7 +705,7 @@ theorem merge_Levels3_plvl_xz_b1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_xz_b2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_xz_b2` -/
+/-- `Braid.Levels3_plvl_xz_b2` at the merged frame -/
 theorem merge_Levels3_plvl_xz_b2 (w : Word) :
     R (tri w (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))))
       (tri w (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x))) (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri z z y) (tri y y x)))) :=
@@ -729,19 +713,17 @@ theorem merge_Levels3_plvl_xz_b2 (w : Word) :
     tie_refl
     tie_meet
     tie_cong
-    (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_yz_f1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_yz_f1` -/
+/-- `Braid.Levels3_plvl_yz_f1` at the merged frame -/
 theorem merge_Levels3_plvl_yz_f1 (w : Word) :
     R (tri (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) w)
       (tri (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) w) :=
@@ -750,18 +732,15 @@ theorem merge_Levels3_plvl_yz_f1 (w : Word) :
     tie_meet
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
-    (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_yz_f2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_yz_f2` -/
+/-- `Braid.Levels3_plvl_yz_f2` at the merged frame -/
 theorem merge_Levels3_plvl_yz_f2 (w : Word) :
     R (tri (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) w)
       (tri (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) w) :=
@@ -770,9 +749,7 @@ theorem merge_Levels3_plvl_yz_f2 (w : Word) :
     tie_meet
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
-    (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
@@ -781,7 +758,7 @@ theorem merge_Levels3_plvl_yz_f2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_yz_b1` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_yz_b1` -/
+/-- `Braid.Levels3_plvl_yz_b1` at the merged frame -/
 theorem merge_Levels3_plvl_yz_b1 (w : Word) :
     R (tri w (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))))
       (tri w (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y)))) :=
@@ -790,7 +767,6 @@ theorem merge_Levels3_plvl_yz_b1 (w : Word) :
     tie_meet
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
@@ -801,7 +777,7 @@ theorem merge_Levels3_plvl_yz_b1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plvl_yz_b2` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plvl_yz_b2` -/
+/-- `Braid.Levels3_plvl_yz_b2` at the merged frame -/
 theorem merge_Levels3_plvl_yz_b2 (w : Word) :
     R (tri w (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))))
       (tri w (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y))) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri z z y)))) :=
@@ -810,9 +786,7 @@ theorem merge_Levels3_plvl_yz_b2 (w : Word) :
     tie_meet
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
     (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
-    (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
@@ -821,7 +795,7 @@ theorem merge_Levels3_plvl_yz_b2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plap_x` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plap_x` -/
+/-- `Braid.Levels3_plap_x` at the merged frame -/
 theorem merge_Levels3_plap_x :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri x x z))))
       (tri (tri (tri (tri x x z) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -839,7 +813,7 @@ theorem merge_Levels3_plap_x :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plap_y` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plap_y` -/
+/-- `Braid.Levels3_plap_y` at the merged frame -/
 theorem merge_Levels3_plap_y :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri y y x))))
       (tri (tri (tri (tri y y x) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -857,7 +831,7 @@ theorem merge_Levels3_plap_y :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `plap_z` of `braid/Levels3` at the merged frame, by one application of `Braid.Levels3_plap_z` -/
+/-- `Braid.Levels3_plap_z` at the merged frame -/
 theorem merge_Levels3_plap_z :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri z z y))))
       (tri (tri (tri (tri z z y) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -877,7 +851,7 @@ theorem merge_Levels3_plap_z :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `pass_xz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_xz` -/
+/-- `Braid.NF3_pass_xz` at the merged frame -/
 theorem merge_NF3_pass_xz (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -887,7 +861,7 @@ theorem merge_NF3_pass_xz (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `pass_xy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_xy` -/
+/-- `Braid.NF3_pass_xy` at the merged frame -/
 theorem merge_NF3_pass_xy (W : Word) :
     R (tri (tri x x z) (tri y y x) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)) :=
@@ -906,7 +880,7 @@ theorem merge_NF3_pass_xy (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `pass_xx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_xx` -/
+/-- `Braid.NF3_pass_xx` at the merged frame -/
 theorem merge_NF3_pass_xx (W : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W)) :=
@@ -923,7 +897,7 @@ theorem merge_NF3_pass_xx (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `pass_yz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_yz` -/
+/-- `Braid.NF3_pass_yz` at the merged frame -/
 theorem merge_NF3_pass_yz (W : Word) :
     R (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W)) :=
@@ -938,7 +912,7 @@ theorem merge_NF3_pass_yz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `pass_yy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_yy` -/
+/-- `Braid.NF3_pass_yy` at the merged frame -/
 theorem merge_NF3_pass_yy (W : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W)) :=
@@ -954,7 +928,7 @@ theorem merge_NF3_pass_yy (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `pass_yx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_yx` -/
+/-- `Braid.NF3_pass_yx` at the merged frame -/
 theorem merge_NF3_pass_yx (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri y y x) W)) :=
@@ -966,7 +940,7 @@ theorem merge_NF3_pass_yx (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `pass_zz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_zz` -/
+/-- `Braid.NF3_pass_zz` at the merged frame -/
 theorem merge_NF3_pass_zz (W : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)) :=
@@ -986,7 +960,7 @@ theorem merge_NF3_pass_zz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `pass_zy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_zy` -/
+/-- `Braid.NF3_pass_zy` at the merged frame -/
 theorem merge_NF3_pass_zy (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri z z y) W)) :=
@@ -998,7 +972,7 @@ theorem merge_NF3_pass_zy (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `pass_zx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_pass_zx` -/
+/-- `Braid.NF3_pass_zx` at the merged frame -/
 theorem merge_NF3_pass_zx (W : Word) :
     R (tri (tri z z y) (tri x x z) (tri (tri y y x) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W)) :=
@@ -1015,7 +989,7 @@ theorem merge_NF3_pass_zx (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzxx` -/
+/-- `Braid.NF3_base4_xzxx` at the merged frame -/
 theorem merge_NF3_base4_xzxx (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)) :=
@@ -1025,7 +999,7 @@ theorem merge_NF3_base4_xzxx (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzxy` -/
+/-- `Braid.NF3_base4_xzxy` at the merged frame -/
 theorem merge_NF3_base4_xzxy (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W)) :=
@@ -1035,7 +1009,7 @@ theorem merge_NF3_base4_xzxy (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzyy` -/
+/-- `Braid.NF3_base4_xzyy` at the merged frame -/
 theorem merge_NF3_base4_xzyy (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W)) :=
@@ -1045,7 +1019,7 @@ theorem merge_NF3_base4_xzyy (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzyz` -/
+/-- `Braid.NF3_base4_xzyz` at the merged frame -/
 theorem merge_NF3_base4_xzyz (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri y y x) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)) :=
@@ -1055,7 +1029,7 @@ theorem merge_NF3_base4_xzyz (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzzz` -/
+/-- `Braid.NF3_base4_xzzz` at the merged frame -/
 theorem merge_NF3_base4_xzzz (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri z z y) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W)) :=
@@ -1065,7 +1039,7 @@ theorem merge_NF3_base4_xzzz (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base4_xzzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xzzx` -/
+/-- `Braid.NF3_base4_xzzx` at the merged frame -/
 theorem merge_NF3_base4_xzzx (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri z z y) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W)) :=
@@ -1075,7 +1049,7 @@ theorem merge_NF3_base4_xzzx (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base4_xyxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xyxx` -/
+/-- `Braid.NF3_base4_xyxx` at the merged frame -/
 theorem merge_NF3_base4_xyxx (W : Word) :
     R (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1094,7 +1068,7 @@ theorem merge_NF3_base4_xyxx (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base4_xyxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xyxy` -/
+/-- `Braid.NF3_base4_xyxy` at the merged frame -/
 theorem merge_NF3_base4_xyxy (W : Word) :
     R (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W)) :=
@@ -1113,7 +1087,7 @@ theorem merge_NF3_base4_xyxy (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base4_xxzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xxzz` -/
+/-- `Braid.NF3_base4_xxzz` at the merged frame -/
 theorem merge_NF3_base4_xxzz (W : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)) :=
@@ -1129,7 +1103,7 @@ theorem merge_NF3_base4_xxzz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base4_xxzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_xxzx` -/
+/-- `Braid.NF3_base4_xxzx` at the merged frame -/
 theorem merge_NF3_base4_xxzx (W : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1145,7 +1119,7 @@ theorem merge_NF3_base4_xxzx (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base4_yzyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yzyy` -/
+/-- `Braid.NF3_base4_yzyy` at the merged frame -/
 theorem merge_NF3_base4_yzyy (W : Word) :
     R (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1162,7 +1136,7 @@ theorem merge_NF3_base4_yzyy (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base4_yzyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yzyz` -/
+/-- `Braid.NF3_base4_yzyz` at the merged frame -/
 theorem merge_NF3_base4_yzyz (W : Word) :
     R (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W)) :=
@@ -1177,7 +1151,7 @@ theorem merge_NF3_base4_yzyz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `base4_yyxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yyxx` -/
+/-- `Braid.NF3_base4_yyxx` at the merged frame -/
 theorem merge_NF3_base4_yyxx (W : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W)) :=
@@ -1192,7 +1166,7 @@ theorem merge_NF3_base4_yyxx (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `base4_yyxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yyxy` -/
+/-- `Braid.NF3_base4_yyxy` at the merged frame -/
 theorem merge_NF3_base4_yyxy (W : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1209,7 +1183,7 @@ theorem merge_NF3_base4_yyxy (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl in
-/-- `base4_yxxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxxx` -/
+/-- `Braid.NF3_base4_yxxx` at the merged frame -/
 theorem merge_NF3_base4_yxxx (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)) :=
@@ -1217,7 +1191,7 @@ theorem merge_NF3_base4_yxxx (W : Word) :
     tie_refl W
 
 include tie_refl in
-/-- `base4_yxxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxxy` -/
+/-- `Braid.NF3_base4_yxxy` at the merged frame -/
 theorem merge_NF3_base4_yxxy (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W)) :=
@@ -1225,7 +1199,7 @@ theorem merge_NF3_base4_yxxy (W : Word) :
     tie_refl W
 
 include tie_refl in
-/-- `base4_yxyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxyy` -/
+/-- `Braid.NF3_base4_yxyy` at the merged frame -/
 theorem merge_NF3_base4_yxyy (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W)) :=
@@ -1233,7 +1207,7 @@ theorem merge_NF3_base4_yxyy (W : Word) :
     tie_refl W
 
 include tie_refl in
-/-- `base4_yxyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxyz` -/
+/-- `Braid.NF3_base4_yxyz` at the merged frame -/
 theorem merge_NF3_base4_yxyz (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)) :=
@@ -1241,7 +1215,7 @@ theorem merge_NF3_base4_yxyz (W : Word) :
     tie_refl W
 
 include tie_refl in
-/-- `base4_yxzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxzz` -/
+/-- `Braid.NF3_base4_yxzz` at the merged frame -/
 theorem merge_NF3_base4_yxzz (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W)) :=
@@ -1249,7 +1223,7 @@ theorem merge_NF3_base4_yxzz (W : Word) :
     tie_refl W
 
 include tie_refl in
-/-- `base4_yxzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_yxzx` -/
+/-- `Braid.NF3_base4_yxzx` at the merged frame -/
 theorem merge_NF3_base4_yxzx (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W)) :=
@@ -1257,7 +1231,7 @@ theorem merge_NF3_base4_yxzx (W : Word) :
     tie_refl W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base4_zzyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zzyy` -/
+/-- `Braid.NF3_base4_zzyy` at the merged frame -/
 theorem merge_NF3_base4_zzyy (W : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W)) :=
@@ -1277,7 +1251,7 @@ theorem merge_NF3_base4_zzyy (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base4_zzyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zzyz` -/
+/-- `Braid.NF3_base4_zzyz` at the merged frame -/
 theorem merge_NF3_base4_zzyz (W : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1297,7 +1271,7 @@ theorem merge_NF3_base4_zzyz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyxx` -/
+/-- `Braid.NF3_base4_zyxx` at the merged frame -/
 theorem merge_NF3_base4_zyxx (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)) :=
@@ -1308,7 +1282,7 @@ theorem merge_NF3_base4_zyxx (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyxy` -/
+/-- `Braid.NF3_base4_zyxy` at the merged frame -/
 theorem merge_NF3_base4_zyxy (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri x x z) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri y y x) W)) :=
@@ -1319,7 +1293,7 @@ theorem merge_NF3_base4_zyxy (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyyy` -/
+/-- `Braid.NF3_base4_zyyy` at the merged frame -/
 theorem merge_NF3_base4_zyyy (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri y y x) (tri y y x) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri y y x) W)) :=
@@ -1330,7 +1304,7 @@ theorem merge_NF3_base4_zyyy (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyyz` -/
+/-- `Braid.NF3_base4_zyyz` at the merged frame -/
 theorem merge_NF3_base4_zyyz (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri y y x) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri z z y) W)) :=
@@ -1341,7 +1315,7 @@ theorem merge_NF3_base4_zyyz (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyzz` -/
+/-- `Braid.NF3_base4_zyzz` at the merged frame -/
 theorem merge_NF3_base4_zyzz (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri z z y) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri z z y) W)) :=
@@ -1352,7 +1326,7 @@ theorem merge_NF3_base4_zyzz (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base4_zyzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zyzx` -/
+/-- `Braid.NF3_base4_zyzx` at the merged frame -/
 theorem merge_NF3_base4_zyzx (W : Word) :
     R (tri (tri z z y) (tri y y x) (tri (tri z z y) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) W)) :=
@@ -1363,7 +1337,7 @@ theorem merge_NF3_base4_zyzx (W : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `base4_zxzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zxzz` -/
+/-- `Braid.NF3_base4_zxzz` at the merged frame -/
 theorem merge_NF3_base4_zxzz (W : Word) :
     R (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri z z y) W))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W)) :=
@@ -1380,7 +1354,7 @@ theorem merge_NF3_base4_zxzz (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `base4_zxzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base4_zxzx` -/
+/-- `Braid.NF3_base4_zxzx` at the merged frame -/
 theorem merge_NF3_base4_zxzx (W : Word) :
     R (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) W))
       (tri (tri y y x) (tri x x z) (tri (tri x x z) (tri x x z) W)) :=
@@ -1397,7 +1371,7 @@ theorem merge_NF3_base4_zxzx (W : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base3_xzx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_xzx` -/
+/-- `Braid.NF3_base3_xzx` at the merged frame -/
 theorem merge_NF3_base3_xzx :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -1407,7 +1381,7 @@ theorem merge_NF3_base3_xzx :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base3_xzy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_xzy` -/
+/-- `Braid.NF3_base3_xzy` at the merged frame -/
 theorem merge_NF3_base3_xzy :
     R (tri (tri x x z) (tri z z y) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -1417,7 +1391,7 @@ theorem merge_NF3_base3_xzy :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `base3_xzz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_xzz` -/
+/-- `Braid.NF3_base3_xzz` at the merged frame -/
 theorem merge_NF3_base3_xzz :
     R (tri (tri x x z) (tri z z y) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -1427,7 +1401,7 @@ theorem merge_NF3_base3_xzz :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base3_xyx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_xyx` -/
+/-- `Braid.NF3_base3_xyx` at the merged frame -/
 theorem merge_NF3_base3_xyx :
     R (tri (tri x x z) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -1439,7 +1413,7 @@ theorem merge_NF3_base3_xyx :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base3_xxz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_xxz` -/
+/-- `Braid.NF3_base3_xxz` at the merged frame -/
 theorem merge_NF3_base3_xxz :
     R (tri (tri x x z) (tri x x z) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -1450,7 +1424,7 @@ theorem merge_NF3_base3_xxz :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `base3_yzy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_yzy` -/
+/-- `Braid.NF3_base3_yzy` at the merged frame -/
 theorem merge_NF3_base3_yzy :
     R (tri (tri y y x) (tri z z y) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -1460,7 +1434,7 @@ theorem merge_NF3_base3_yzy :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `base3_yyx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_yyx` -/
+/-- `Braid.NF3_base3_yyx` at the merged frame -/
 theorem merge_NF3_base3_yyx :
     R (tri (tri y y x) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -1468,7 +1442,7 @@ theorem merge_NF3_base3_yyx :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl in
-/-- `base3_yxx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_yxx` -/
+/-- `Braid.NF3_base3_yxx` at the merged frame -/
 theorem merge_NF3_base3_yxx :
     R (tri (tri y y x) (tri x x z) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -1476,7 +1450,7 @@ theorem merge_NF3_base3_yxx :
     tie_refl
 
 include tie_refl in
-/-- `base3_yxy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_yxy` -/
+/-- `Braid.NF3_base3_yxy` at the merged frame -/
 theorem merge_NF3_base3_yxy :
     R (tri (tri y y x) (tri x x z) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -1484,7 +1458,7 @@ theorem merge_NF3_base3_yxy :
     tie_refl
 
 include tie_refl in
-/-- `base3_yxz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_yxz` -/
+/-- `Braid.NF3_base3_yxz` at the merged frame -/
 theorem merge_NF3_base3_yxz :
     R (tri (tri y y x) (tri x x z) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -1492,7 +1466,7 @@ theorem merge_NF3_base3_yxz :
     tie_refl
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `base3_zzy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_zzy` -/
+/-- `Braid.NF3_base3_zzy` at the merged frame -/
 theorem merge_NF3_base3_zzy :
     R (tri (tri z z y) (tri z z y) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -1505,7 +1479,7 @@ theorem merge_NF3_base3_zzy :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base3_zyx` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_zyx` -/
+/-- `Braid.NF3_base3_zyx` at the merged frame -/
 theorem merge_NF3_base3_zyx :
     R (tri (tri z z y) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -1516,7 +1490,7 @@ theorem merge_NF3_base3_zyx :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base3_zyy` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_zyy` -/
+/-- `Braid.NF3_base3_zyy` at the merged frame -/
 theorem merge_NF3_base3_zyy :
     R (tri (tri z z y) (tri y y x) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -1527,7 +1501,7 @@ theorem merge_NF3_base3_zyy :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `base3_zyz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_zyz` -/
+/-- `Braid.NF3_base3_zyz` at the merged frame -/
 theorem merge_NF3_base3_zyz :
     R (tri (tri z z y) (tri y y x) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -1538,7 +1512,7 @@ theorem merge_NF3_base3_zyz :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `base3_zxz` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_base3_zxz` -/
+/-- `Braid.NF3_base3_zxz` at the merged frame -/
 theorem merge_NF3_base3_zxz :
     R (tri (tri z z y) (tri x x z) (tri z z y))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -1550,7 +1524,7 @@ theorem merge_NF3_base3_zxz :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `centre_meets_front` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_centre_meets_front` -/
+/-- `Braid.NF3_centre_meets_front` at the merged frame -/
 theorem merge_NF3_centre_meets_front (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri y y x) (tri x x z) w) :=
@@ -1560,7 +1534,7 @@ theorem merge_NF3_centre_meets_front (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `centre_meets_back` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_centre_meets_back` -/
+/-- `Braid.NF3_centre_meets_back` at the merged frame -/
 theorem merge_NF3_centre_meets_back (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri y y x) (tri x x z)) :=
@@ -1570,7 +1544,7 @@ theorem merge_NF3_centre_meets_back (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `centre_turns_A` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_centre_turns_A` -/
+/-- `Braid.NF3_centre_turns_A` at the merged frame -/
 theorem merge_NF3_centre_turns_A (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri x x z) P W))
       (tri (tri z z y) (tri z z y) (tri (tri y y x) P W)) :=
@@ -1590,7 +1564,7 @@ theorem merge_NF3_centre_turns_A (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `centre_turns_B` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_centre_turns_B` -/
+/-- `Braid.NF3_centre_turns_B` at the merged frame -/
 theorem merge_NF3_centre_turns_B (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri z z y) P W))
       (tri (tri y y x) (tri z z y) (tri (tri y y x) P W)) :=
@@ -1605,7 +1579,7 @@ theorem merge_NF3_centre_turns_B (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `centre_turns_C` of `braid/NF3` at the merged frame, by one application of `Braid.NF3_centre_turns_C` -/
+/-- `Braid.NF3_centre_turns_C` at the merged frame -/
 theorem merge_NF3_centre_turns_C (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) P W))
       (tri (tri x x z) (tri z z y) (tri (tri y y x) P W)) :=
@@ -1613,7 +1587,7 @@ theorem merge_NF3_centre_turns_C (P : Word) (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) P W
 
 include tie_refl in
-/-- `ltrefl` of `braid/Nest3` at the merged frame, by one application of `Braid.Nest3_ltrefl` -/
+/-- `Braid.Nest3_ltrefl` at the merged frame -/
 theorem merge_Nest3_ltrefl (a : Word) :
     R a
       a :=
@@ -1621,7 +1595,7 @@ theorem merge_Nest3_ltrefl (a : Word) :
     tie_refl a
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `ltF1` of `braid/Nest3` at the merged frame, by one application of `Braid.Nest3_ltF1` -/
+/-- `Braid.Nest3_ltF1` at the merged frame -/
 theorem merge_Nest3_ltF1 (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -1629,7 +1603,7 @@ theorem merge_Nest3_ltF1 (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `ltF2` of `braid/Nest3` at the merged frame, by one application of `Braid.Nest3_ltF2` -/
+/-- `Braid.Nest3_ltF2` at the merged frame -/
 theorem merge_Nest3_ltF2 (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -1637,7 +1611,7 @@ theorem merge_Nest3_ltF2 (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `ltB1` of `braid/Nest3` at the merged frame, by one application of `Braid.Nest3_ltB1` -/
+/-- `Braid.Nest3_ltB1` at the merged frame -/
 theorem merge_Nest3_ltB1 (w : Word) :
     R (tri w (tri z z y) (tri y y x))
       (tri w (tri x x z) (tri z z y)) :=
@@ -1647,7 +1621,7 @@ theorem merge_Nest3_ltB1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `ltB2` of `braid/Nest3` at the merged frame, by one application of `Braid.Nest3_ltB2` -/
+/-- `Braid.Nest3_ltB2` at the merged frame -/
 theorem merge_Nest3_ltB2 (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri y y x) (tri x x z)) :=
@@ -1657,7 +1631,7 @@ theorem merge_Nest3_ltB2 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z in
-/-- `step_in` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_step_in` -/
+/-- `Braid.Rung3_step_in` at the merged frame -/
 theorem merge_Rung3_step_in (u : Word) (c : Word) (v : Word) :
     R (tri u (tri (tri x x z) (tri z z y) c) v)
       (tri (tri u (tri x x z) (tri z z y)) c v) :=
@@ -1668,7 +1642,7 @@ theorem merge_Rung3_step_in (u : Word) (c : Word) (v : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) u c v
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `half_l1` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_l1` -/
+/-- `Braid.Rung3_half_l1` at the merged frame -/
 theorem merge_Rung3_half_l1 (w : Word) :
     R (tri (tri (tri x x z) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri y y x)) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1685,7 +1659,7 @@ theorem merge_Rung3_half_l1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `half_l2` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_l2` -/
+/-- `Braid.Rung3_half_l2` at the merged frame -/
 theorem merge_Rung3_half_l2 (w : Word) :
     R (tri (tri (tri y y x) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri z z y)) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1702,7 +1676,7 @@ theorem merge_Rung3_half_l2 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `half_l3` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_l3` -/
+/-- `Braid.Rung3_half_l3` at the merged frame -/
 theorem merge_Rung3_half_l3 (w : Word) :
     R (tri (tri (tri z z y) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri x x z)) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1722,7 +1696,7 @@ theorem merge_Rung3_half_l3 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `half_r1` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_r1` -/
+/-- `Braid.Rung3_half_r1` at the merged frame -/
 theorem merge_Rung3_half_r1 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri y y x)) (tri (tri x x z) (tri x x z) (tri z z y)))
       (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -1737,22 +1711,15 @@ theorem merge_Rung3_half_r1 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `half_r2` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_r2` -/
+/-- `Braid.Rung3_half_r2` at the merged frame -/
 theorem merge_Rung3_half_r2 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri z z y)) (tri (tri y y x) (tri x x z) (tri z z y)))
       (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
   Braid.Rung3_half_r2 (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
-    tie_refl
-    tie_meet
-    tie_cong
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
-    (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
+    tie_refl tie_meet tie_cong (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y) (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z) (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y) (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z in
-/-- `half_r3` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_half_r3` -/
+/-- `Braid.Rung3_half_r3` at the merged frame -/
 theorem merge_Rung3_half_r3 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri x x z)) (tri (tri z z y) (tri x x z) (tri z z y)))
       (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -1763,7 +1730,7 @@ theorem merge_Rung3_half_r3 (w : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `turn_l1` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_l1` -/
+/-- `Braid.Rung3_turn_l1` at the merged frame -/
 theorem merge_Rung3_turn_l1 (w : Word) :
     R (tri (tri (tri (tri y y x) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri y y x))) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))))) :=
@@ -1783,7 +1750,7 @@ theorem merge_Rung3_turn_l1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `turn_l2` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_l2` -/
+/-- `Braid.Rung3_turn_l2` at the merged frame -/
 theorem merge_Rung3_turn_l2 (w : Word) :
     R (tri (tri (tri (tri x x z) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri x x z))) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))))) :=
@@ -1803,7 +1770,7 @@ theorem merge_Rung3_turn_l2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `turn_l3` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_l3` -/
+/-- `Braid.Rung3_turn_l3` at the merged frame -/
 theorem merge_Rung3_turn_l3 (w : Word) :
     R (tri (tri (tri (tri z z y) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri z z y))) w)
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))))) :=
@@ -1823,7 +1790,7 @@ theorem merge_Rung3_turn_l3 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z in
-/-- `turn_r1` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_r1` -/
+/-- `Braid.Rung3_turn_r1` at the merged frame -/
 theorem merge_Rung3_turn_r1 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri x x z))) (tri (tri (tri z z y) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)))
       (tri (tri (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -1835,22 +1802,15 @@ theorem merge_Rung3_turn_r1 (w : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `turn_r2` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_r2` -/
+/-- `Braid.Rung3_turn_r2` at the merged frame -/
 theorem merge_Rung3_turn_r2 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri z z y))) (tri (tri (tri y y x) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)))
       (tri (tri (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
   Braid.Rung3_turn_r2 (x := (tri x x z)) (y := (tri y y x)) (z := (tri z z y))
-    tie_refl
-    tie_meet
-    tie_cong
-    (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
-    (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
+    tie_refl tie_meet tie_cong (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y) (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z) (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y) (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `turn_r3` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_turn_r3` -/
+/-- `Braid.Rung3_turn_r3` at the merged frame -/
 theorem merge_Rung3_turn_r3 (w : Word) :
     R (tri w (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri y y x))) (tri (tri (tri x x z) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)))
       (tri (tri (tri (tri (tri w (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) (tri x x z) (tri z z y)) :=
@@ -1865,7 +1825,7 @@ theorem merge_Rung3_turn_r3 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `pure1` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_pure1` -/
+/-- `Braid.Rung3_pure1` at the merged frame -/
 theorem merge_Rung3_pure1 (w : Word) :
     R (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri x x z) w)))
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1885,7 +1845,7 @@ theorem merge_Rung3_pure1 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `pure2` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_pure2` -/
+/-- `Braid.Rung3_pure2` at the merged frame -/
 theorem merge_Rung3_pure2 (w : Word) :
     R (tri (tri y y x) (tri y y x) (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri z z y) w)))
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1902,7 +1862,7 @@ theorem merge_Rung3_pure2 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `pure3` of `braid/Rung3` at the merged frame, by one application of `Braid.Rung3_pure3` -/
+/-- `Braid.Rung3_pure3` at the merged frame -/
 theorem merge_Rung3_pure3 (w : Word) :
     R (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri z z y) (tri (tri y y x) (tri y y x) w)))
       (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri z z y) w))) :=
@@ -1919,7 +1879,7 @@ theorem merge_Rung3_pure3 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl in
-/-- `erefl` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_erefl` -/
+/-- `Braid.Tri3_erefl` at the merged frame -/
 theorem merge_Tri3_erefl (w : Word) :
     R w
       w :=
@@ -1927,7 +1887,7 @@ theorem merge_Tri3_erefl (w : Word) :
     tie_refl w
 
 include tie_refl in
-/-- `trefl` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_trefl` -/
+/-- `Braid.Tri3_trefl` at the merged frame -/
 theorem merge_Tri3_trefl (w : Word) :
     R w
       w :=
@@ -1935,7 +1895,7 @@ theorem merge_Tri3_trefl (w : Word) :
     tie_refl w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `tF1` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF1` -/
+/-- `Braid.Tri3_tF1` at the merged frame -/
 theorem merge_Tri3_tF1 (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -1943,7 +1903,7 @@ theorem merge_Tri3_tF1 (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `tF2` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF2` -/
+/-- `Braid.Tri3_tF2` at the merged frame -/
 theorem merge_Tri3_tF2 (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -1951,7 +1911,7 @@ theorem merge_Tri3_tF2 (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `tB1` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB1` -/
+/-- `Braid.Tri3_tB1` at the merged frame -/
 theorem merge_Tri3_tB1 (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri x x z) (tri z z y)) :=
@@ -1959,7 +1919,7 @@ theorem merge_Tri3_tB1 (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `tB2` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB2` -/
+/-- `Braid.Tri3_tB2` at the merged frame -/
 theorem merge_Tri3_tB2 (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri z z y) (tri y y x)) :=
@@ -1967,7 +1927,7 @@ theorem merge_Tri3_tB2 (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `tF_yx_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_yx_xz` -/
+/-- `Braid.Tri3_tF_yx_xz` at the merged frame -/
 theorem merge_Tri3_tF_yx_xz (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -1975,7 +1935,7 @@ theorem merge_Tri3_tF_yx_xz (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `tF_yx_zy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_yx_zy` -/
+/-- `Braid.Tri3_tF_yx_zy` at the merged frame -/
 theorem merge_Tri3_tF_yx_zy (w : Word) :
     R (tri (tri y y x) (tri x x z) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -1986,7 +1946,7 @@ theorem merge_Tri3_tF_yx_zy (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `tF_xz_yx` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_xz_yx` -/
+/-- `Braid.Tri3_tF_xz_yx` at the merged frame -/
 theorem merge_Tri3_tF_xz_yx (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri y y x) (tri x x z) w) :=
@@ -1996,7 +1956,7 @@ theorem merge_Tri3_tF_xz_yx (w : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `tF_xz_zy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_xz_zy` -/
+/-- `Braid.Tri3_tF_xz_zy` at the merged frame -/
 theorem merge_Tri3_tF_xz_zy (w : Word) :
     R (tri (tri x x z) (tri z z y) w)
       (tri (tri z z y) (tri y y x) w) :=
@@ -2004,7 +1964,7 @@ theorem merge_Tri3_tF_xz_zy (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz in
-/-- `tF_zy_yx` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_zy_yx` -/
+/-- `Braid.Tri3_tF_zy_yx` at the merged frame -/
 theorem merge_Tri3_tF_zy_yx (w : Word) :
     R (tri (tri z z y) (tri y y x) w)
       (tri (tri y y x) (tri x x z) w) :=
@@ -2015,7 +1975,7 @@ theorem merge_Tri3_tF_zy_yx (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `tF_zy_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tF_zy_xz` -/
+/-- `Braid.Tri3_tF_zy_xz` at the merged frame -/
 theorem merge_Tri3_tF_zy_xz (w : Word) :
     R (tri (tri z z y) (tri y y x) w)
       (tri (tri x x z) (tri z z y) w) :=
@@ -2025,7 +1985,7 @@ theorem merge_Tri3_tF_zy_xz (w : Word) :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `tB_yx_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_yx_xz` -/
+/-- `Braid.Tri3_tB_yx_xz` at the merged frame -/
 theorem merge_Tri3_tB_yx_xz (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri x x z) (tri z z y)) :=
@@ -2033,7 +1993,7 @@ theorem merge_Tri3_tB_yx_xz (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `tB_yx_zy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_yx_zy` -/
+/-- `Braid.Tri3_tB_yx_zy` at the merged frame -/
 theorem merge_Tri3_tB_yx_zy (w : Word) :
     R (tri w (tri y y x) (tri x x z))
       (tri w (tri z z y) (tri y y x)) :=
@@ -2044,7 +2004,7 @@ theorem merge_Tri3_tB_yx_zy (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `tB_xz_yx` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_xz_yx` -/
+/-- `Braid.Tri3_tB_xz_yx` at the merged frame -/
 theorem merge_Tri3_tB_xz_yx (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri y y x) (tri x x z)) :=
@@ -2054,7 +2014,7 @@ theorem merge_Tri3_tB_xz_yx (w : Word) :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `tB_xz_zy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_xz_zy` -/
+/-- `Braid.Tri3_tB_xz_zy` at the merged frame -/
 theorem merge_Tri3_tB_xz_zy (w : Word) :
     R (tri w (tri x x z) (tri z z y))
       (tri w (tri z z y) (tri y y x)) :=
@@ -2062,7 +2022,7 @@ theorem merge_Tri3_tB_xz_zy (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `tB_zy_yx` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_zy_yx` -/
+/-- `Braid.Tri3_tB_zy_yx` at the merged frame -/
 theorem merge_Tri3_tB_zy_yx (w : Word) :
     R (tri w (tri z z y) (tri y y x))
       (tri w (tri y y x) (tri x x z)) :=
@@ -2073,7 +2033,7 @@ theorem merge_Tri3_tB_zy_yx (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `tB_zy_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tB_zy_xz` -/
+/-- `Braid.Tri3_tB_zy_xz` at the merged frame -/
 theorem merge_Tri3_tB_zy_xz (w : Word) :
     R (tri w (tri z z y) (tri y y x))
       (tri w (tri x x z) (tri z z y)) :=
@@ -2083,7 +2043,7 @@ theorem merge_Tri3_tB_zy_xz (w : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) w
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `meet_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_xz` -/
+/-- `Braid.Tri3_meet_xz` at the merged frame -/
 theorem merge_Tri3_meet_xz :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
@@ -2094,7 +2054,7 @@ theorem merge_Tri3_meet_xz :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `meet_xy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_xy` -/
+/-- `Braid.Tri3_meet_xy` at the merged frame -/
 theorem merge_Tri3_meet_xy :
     R (tri (tri x x z) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri y y x)) :=
@@ -2106,7 +2066,7 @@ theorem merge_Tri3_meet_xy :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `meet_yz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_yz` -/
+/-- `Braid.Tri3_meet_yz` at the merged frame -/
 theorem merge_Tri3_meet_yz :
     R (tri (tri y y x) (tri z z y) (tri y y x))
       (tri (tri z z y) (tri y y x) (tri z z y)) :=
@@ -2118,7 +2078,7 @@ theorem merge_Tri3_meet_yz :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `tristar_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tristar_xz` -/
+/-- `Braid.Tri3_tristar_xz` at the merged frame -/
 theorem merge_Tri3_tristar_xz :
     R (tri (tri z z y) (tri y y x) (tri x x z))
       (tri (tri x x z) (tri z z y) (tri x x z)) :=
@@ -2128,7 +2088,7 @@ theorem merge_Tri3_tristar_xz :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `tristar_zz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_tristar_zz` -/
+/-- `Braid.Tri3_tristar_zz` at the merged frame -/
 theorem merge_Tri3_tristar_zz :
     R (tri (tri z z y) (tri y y x) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
@@ -2136,7 +2096,7 @@ theorem merge_Tri3_tristar_zz :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `turn_x` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_turn_x` -/
+/-- `Braid.Tri3_turn_x` at the merged frame -/
 theorem merge_Tri3_turn_x (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri x x z) P W))
       (tri (tri z z y) (tri z z y) (tri (tri y y x) P W)) :=
@@ -2156,7 +2116,7 @@ theorem merge_Tri3_turn_x (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `turn_z` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_turn_z` -/
+/-- `Braid.Tri3_turn_z` at the merged frame -/
 theorem merge_Tri3_turn_z (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri z z y) P W))
       (tri (tri y y x) (tri z z y) (tri (tri y y x) P W)) :=
@@ -2171,7 +2131,7 @@ theorem merge_Tri3_turn_z (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `turn_y` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_turn_y` -/
+/-- `Braid.Tri3_turn_y` at the merged frame -/
 theorem merge_Tri3_turn_y (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) P W))
       (tri (tri x x z) (tri z z y) (tri (tri y y x) P W)) :=
@@ -2179,7 +2139,7 @@ theorem merge_Tri3_turn_y (P : Word) (W : Word) :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `lap_xz_comb` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_xz_comb` -/
+/-- `Braid.Tri3_lap_xz_comb` at the merged frame -/
 theorem merge_Tri3_lap_xz_comb (W : Word) :
     R (tri (tri x x z) (tri z z y) (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2195,7 +2155,7 @@ theorem merge_Tri3_lap_xz_comb (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_xy_comb` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_xy_comb` -/
+/-- `Braid.Tri3_lap_xy_comb` at the merged frame -/
 theorem merge_Tri3_lap_xy_comb (W : Word) :
     R (tri (tri x x z) (tri y y x) (tri (tri x x z) (tri x x z) (tri (tri y y x) (tri x x z) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2214,7 +2174,7 @@ theorem merge_Tri3_lap_xy_comb (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `lap_yz_comb` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_yz_comb` -/
+/-- `Braid.Tri3_lap_yz_comb` at the merged frame -/
 theorem merge_Tri3_lap_yz_comb (W : Word) :
     R (tri (tri y y x) (tri z z y) (tri (tri y y x) (tri y y x) (tri (tri z z y) (tri y y x) W)))
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2231,7 +2191,7 @@ theorem merge_Tri3_lap_yz_comb (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_central_x` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_central_x` -/
+/-- `Braid.Tri3_lap_central_x` at the merged frame -/
 theorem merge_Tri3_lap_central_x (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri x x z) P W))))
       (tri (tri x x z) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) P W)))) :=
@@ -2251,7 +2211,7 @@ theorem merge_Tri3_lap_central_x (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_central_y` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_central_y` -/
+/-- `Braid.Tri3_lap_central_y` at the merged frame -/
 theorem merge_Tri3_lap_central_y (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) P W))))
       (tri (tri y y x) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) P W)))) :=
@@ -2271,7 +2231,7 @@ theorem merge_Tri3_lap_central_y (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_central_z` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_central_z` -/
+/-- `Braid.Tri3_lap_central_z` at the merged frame -/
 theorem merge_Tri3_lap_central_z (P : Word) (W : Word) :
     R (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri z z y) P W))))
       (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) (tri x x z) (tri (tri z z y) P W)))) :=
@@ -2291,7 +2251,7 @@ theorem merge_Tri3_lap_central_z (P : Word) (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) P W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `lap_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_xz` -/
+/-- `Braid.Tri3_lap_xz` at the merged frame -/
 theorem merge_Tri3_lap_xz (W : Word) :
     R (tri (tri (tri x x z) (tri z z y) (tri x x z)) (tri (tri x x z) (tri z z y) (tri x x z)) W)
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2309,7 +2269,7 @@ theorem merge_Tri3_lap_xz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `lap_xy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_xy` -/
+/-- `Braid.Tri3_lap_xy` at the merged frame -/
 theorem merge_Tri3_lap_xy (W : Word) :
     R (tri (tri (tri x x z) (tri y y x) (tri x x z)) (tri (tri x x z) (tri y y x) (tri x x z)) W)
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2328,7 +2288,7 @@ theorem merge_Tri3_lap_xy (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `lap_yz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_lap_yz` -/
+/-- `Braid.Tri3_lap_yz` at the merged frame -/
 theorem merge_Tri3_lap_yz (W : Word) :
     R (tri (tri (tri y y x) (tri z z y) (tri y y x)) (tri (tri y y x) (tri z z y) (tri y y x)) W)
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2345,7 +2305,7 @@ theorem merge_Tri3_lap_yz (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `one_lap` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_one_lap` -/
+/-- `Braid.Tri3_one_lap` at the merged frame -/
 theorem merge_Tri3_one_lap (W : Word) :
     R (tri (tri (tri x x z) (tri z z y) (tri x x z)) (tri (tri x x z) (tri z z y) (tri x x z)) W)
       (tri (tri (tri x x z) (tri y y x) (tri x x z)) (tri (tri x x z) (tri y y x) (tri x x z)) W) :=
@@ -2355,16 +2315,13 @@ theorem merge_Tri3_one_lap (W : Word) :
     tie_cong
     (mq_N12_X tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x)
     (mq_N12_Y tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y)
-    (mq_N12_Z tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z)
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x)
-    (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y)
-    (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z)
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz in
-/-- `meet_turn_xz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_turn_xz` -/
+/-- `Braid.Tri3_meet_turn_xz` at the merged frame -/
 theorem merge_Tri3_meet_turn_xz :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri x x z)) :=
@@ -2374,7 +2331,7 @@ theorem merge_Tri3_meet_turn_xz :
     (mq_F1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `meet_turn_xz'` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_turn_xz'` -/
+/-- `Braid.Tri3_meet_turn_xz'` at the merged frame -/
 theorem merge_Tri3_meet_turn_xz' :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri z z y) (tri y y x)) :=
@@ -2386,7 +2343,7 @@ theorem merge_Tri3_meet_turn_xz' :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x tie_pbB_z in
-/-- `meet_turn_xy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_turn_xy` -/
+/-- `Braid.Tri3_meet_turn_xy` at the merged frame -/
 theorem merge_Tri3_meet_turn_xy :
     R (tri (tri x x z) (tri y y x) (tri x x z))
       (tri (tri x x z) (tri z z y) (tri y y x)) :=
@@ -2397,7 +2354,7 @@ theorem merge_Tri3_meet_turn_xy :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `meet_turn_yz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_meet_turn_yz` -/
+/-- `Braid.Tri3_meet_turn_yz` at the merged frame -/
 theorem merge_Tri3_meet_turn_yz :
     R (tri (tri y y x) (tri z z y) (tri y y x))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -2407,7 +2364,7 @@ theorem merge_Tri3_meet_turn_yz :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `count3_zyy` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_count3_zyy` -/
+/-- `Braid.Tri3_count3_zyy` at the merged frame -/
 theorem merge_Tri3_count3_zyy :
     R (tri (tri z z y) (tri y y x) (tri y y x))
       (tri (tri x x z) (tri z z y) (tri y y x)) :=
@@ -2417,7 +2374,7 @@ theorem merge_Tri3_count3_zyy :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `count3_xxz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_count3_xxz` -/
+/-- `Braid.Tri3_count3_xxz` at the merged frame -/
 theorem merge_Tri3_count3_xxz :
     R (tri (tri x x z) (tri x x z) (tri z z y))
       (tri (tri x x z) (tri z z y) (tri y y x)) :=
@@ -2425,7 +2382,7 @@ theorem merge_Tri3_count3_xxz :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z)
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `count3_xzz` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_count3_xzz` -/
+/-- `Braid.Tri3_count3_xzz` at the merged frame -/
 theorem merge_Tri3_count3_xzz :
     R (tri (tri x x z) (tri z z y) (tri z z y))
       (tri (tri z z y) (tri y y x) (tri z z y)) :=
@@ -2433,7 +2390,7 @@ theorem merge_Tri3_count3_xzz :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x in
-/-- `count3_yyx` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_count3_yyx` -/
+/-- `Braid.Tri3_count3_yyx` at the merged frame -/
 theorem merge_Tri3_count3_yyx :
     R (tri (tri y y x) (tri y y x) (tri x x z))
       (tri (tri y y x) (tri x x z) (tri z z y)) :=
@@ -2441,7 +2398,7 @@ theorem merge_Tri3_count3_yyx :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_x in
-/-- `ABC_meet` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_ABC_meet` -/
+/-- `Braid.Tri3_ABC_meet` at the merged frame -/
 theorem merge_Tri3_ABC_meet :
     R (tri (tri x x z) (tri z z y) (tri x x z))
       (tri (tri z z y) (tri x x z) (tri z z y)) :=
@@ -2452,7 +2409,7 @@ theorem merge_Tri3_ABC_meet :
     (mq_B1 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z tie_F_yxxx tie_F_xzzz tie_pbB_x)
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz in
-/-- `ABC_tristar` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_ABC_tristar` -/
+/-- `Braid.Tri3_ABC_tristar` at the merged frame -/
 theorem merge_Tri3_ABC_tristar :
     R (tri (tri z z y) (tri y y x) (tri x x z))
       (tri (tri x x z) (tri z z y) (tri x x z)) :=
@@ -2462,7 +2419,7 @@ theorem merge_Tri3_ABC_tristar :
     (mq_F2 tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_xzzz tie_pbB_z in
-/-- `ABC_lap` of `braid/Tri3` at the merged frame, by one application of `Braid.Tri3_ABC_lap` -/
+/-- `Braid.Tri3_ABC_lap` at the merged frame -/
 theorem merge_Tri3_ABC_lap (W : Word) :
     R (tri (tri (tri x x z) (tri z z y) (tri x x z)) (tri (tri x x z) (tri z z y) (tri x x z)) W)
       (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) (tri (tri y y x) (tri x x z) W))) :=
@@ -2480,7 +2437,7 @@ theorem merge_Tri3_ABC_lap (W : Word) :
     (mq_B2 tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z tie_F_zyyy tie_F_xzzz tie_pbB_z) W
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_y tie_N23_z in
-/-- `wclose_comb_x` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_x` -/
+/-- `Braid.Twelve3_wclose_comb_x` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_x (w' : Word) :
     R (tri (tri (tri w' (tri y y x) (tri z z y)) (tri x x z) (tri y y x)) (tri z z y) (tri x x z))
       (tri w' (tri y y x) (tri (tri z z y) (tri x x z) (tri (tri y y x) (tri z z y) (tri x x z)))) :=
@@ -2493,7 +2450,7 @@ theorem merge_Twelve3_wclose_comb_x (w' : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) w'
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z in
-/-- `wclose_comb_x'` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_x'` -/
+/-- `Braid.Twelve3_wclose_comb_x'` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_x' (w' : Word) :
     R (tri (tri (tri w' (tri z z y) (tri z z y)) (tri z z y) (tri z z y)) (tri z z y) (tri z z y))
       (tri w' (tri z z y) (tri (tri z z y) (tri z z y) (tri (tri z z y) (tri z z y) (tri z z y)))) :=
@@ -2504,7 +2461,7 @@ theorem merge_Twelve3_wclose_comb_x' (w' : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) w'
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y in
-/-- `wclose_comb_y` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_y` -/
+/-- `Braid.Twelve3_wclose_comb_y` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_y (w' : Word) :
     R (tri (tri (tri w' (tri x x z) (tri y y x)) (tri z z y) (tri x x z)) (tri y y x) (tri z z y))
       (tri w' (tri x x z) (tri (tri y y x) (tri z z y) (tri (tri x x z) (tri y y x) (tri z z y)))) :=
@@ -2517,7 +2474,7 @@ theorem merge_Twelve3_wclose_comb_y (w' : Word) :
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y) w'
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y in
-/-- `wclose_comb_y'` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_y'` -/
+/-- `Braid.Twelve3_wclose_comb_y'` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_y' (w' : Word) :
     R (tri (tri (tri w' (tri y y x) (tri y y x)) (tri y y x) (tri y y x)) (tri y y x) (tri y y x))
       (tri w' (tri y y x) (tri (tri y y x) (tri y y x) (tri (tri y y x) (tri y y x) (tri y y x)))) :=
@@ -2528,7 +2485,7 @@ theorem merge_Twelve3_wclose_comb_y' (w' : Word) :
     (mq_N23_Y tie_refl tie_meet tie_cong tie_N12_x tie_N23_y) w'
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_z in
-/-- `wclose_comb_z` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_z` -/
+/-- `Braid.Twelve3_wclose_comb_z` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_z (w' : Word) :
     R (tri (tri (tri w' (tri z z y) (tri x x z)) (tri y y x) (tri z z y)) (tri x x z) (tri y y x))
       (tri w' (tri z z y) (tri (tri x x z) (tri y y x) (tri (tri z z y) (tri x x z) (tri y y x)))) :=
@@ -2541,7 +2498,7 @@ theorem merge_Twelve3_wclose_comb_z (w' : Word) :
     (mq_N23_Z tie_refl tie_meet tie_cong tie_N12_y tie_N23_z) w'
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x in
-/-- `wclose_comb_z'` of `braid/Twelve3` at the merged frame, by one application of `Braid.Twelve3_wclose_comb_z'` -/
+/-- `Braid.Twelve3_wclose_comb_z'` at the merged frame -/
 theorem merge_Twelve3_wclose_comb_z' (w' : Word) :
     R (tri (tri (tri w' (tri x x z) (tri x x z)) (tri x x z) (tri x x z)) (tri x x z) (tri x x z))
       (tri w' (tri x x z) (tri (tri x x z) (tri x x z) (tri (tri x x z) (tri x x z) (tri x x z)))) :=
@@ -2552,57 +2509,49 @@ theorem merge_Twelve3_wclose_comb_z' (w' : Word) :
     (mq_N23_X tie_refl tie_meet tie_cong tie_N12_z tie_N23_x) w'
 
 include tie_refl in
-/-- `qrefl` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qrefl (w : Word) :
+theorem kernel_Rules3_qrefl (w : Word) :
     R w
       w :=
   (tie_refl w)
 
 include tie_refl tie_meet tie_F_zxxx in
-/-- `qF_xy` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_xy (w : Word) :
+theorem kernel_Rules3_qF_xy (w : Word) :
     R (tri x x (tri x y w))
       (tri z x (tri x x w)) :=
   (tie_back tie_refl tie_meet (tie_F_zxxx w))
 
 include tie_refl tie_meet tie_F_yxxx in
-/-- `qF_xz` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_xz (w : Word) :
+theorem kernel_Rules3_qF_xz (w : Word) :
     R (tri x x (tri x z w))
       (tri y x (tri x x w)) :=
   (tie_back tie_refl tie_meet (tie_F_yxxx w))
 
 include tie_refl tie_meet tie_F_zyyy in
-/-- `qF_yx` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_yx (w : Word) :
+theorem kernel_Rules3_qF_yx (w : Word) :
     R (tri y y (tri y x w))
       (tri z y (tri y y w)) :=
   (tie_back tie_refl tie_meet (tie_F_zyyy w))
 
 include tie_refl tie_meet tie_F_xyyy in
-/-- `qF_yz` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_yz (w : Word) :
+theorem kernel_Rules3_qF_yz (w : Word) :
     R (tri y y (tri y z w))
       (tri x y (tri y y w)) :=
   (tie_back tie_refl tie_meet (tie_F_xyyy w))
 
 include tie_refl tie_meet tie_F_yzzz in
-/-- `qF_zx` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_zx (w : Word) :
+theorem kernel_Rules3_qF_zx (w : Word) :
     R (tri z z (tri z x w))
       (tri y z (tri z z w)) :=
   (tie_back tie_refl tie_meet (tie_F_yzzz w))
 
 include tie_refl tie_meet tie_F_xzzz in
-/-- `qF_zy` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qF_zy (w : Word) :
+theorem kernel_Rules3_qF_zy (w : Word) :
     R (tri z z (tri z y w))
       (tri x z (tri z z w)) :=
   (tie_back tie_refl tie_meet (tie_F_xzzz w))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_x tie_F_zxxx tie_pbB_x in
-/-- `qB_xy` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_xy (w : Word) :
+theorem kernel_Rules3_qB_xy (w : Word) :
     R (tri (tri w x x) x y)
       (tri (tri w z x) x x) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w x x y)
@@ -2612,8 +2561,7 @@ theorem kernel_Posits3_qB_xy (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w z x x))))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_x tie_F_yxxx tie_pbB_x in
-/-- `qB_xz` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_xz (w : Word) :
+theorem kernel_Rules3_qB_xz (w : Word) :
     R (tri (tri w x x) x z)
       (tri (tri w y x) x x) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w x x z)
@@ -2623,8 +2571,7 @@ theorem kernel_Posits3_qB_xz (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_x tie_N23_x w y x x))))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N23_y tie_F_zyyy tie_pbB_y in
-/-- `qB_yx` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_yx (w : Word) :
+theorem kernel_Rules3_qB_yx (w : Word) :
     R (tri (tri w y y) y x)
       (tri (tri w z y) y y) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y w y y x)
@@ -2634,8 +2581,7 @@ theorem kernel_Posits3_qB_yx (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y w z y y))))
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_y tie_F_xyyy tie_pbB_y in
-/-- `qB_yz` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_yz (w : Word) :
+theorem kernel_Rules3_qB_yz (w : Word) :
     R (tri (tri w y y) y z)
       (tri (tri w x y) y y) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y w y y z)
@@ -2645,8 +2591,7 @@ theorem kernel_Posits3_qB_yz (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y w x y y))))
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_z tie_N23_z tie_F_yzzz tie_pbB_z in
-/-- `qB_zx` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_zx (w : Word) :
+theorem kernel_Rules3_qB_zx (w : Word) :
     R (tri (tri w z z) z x)
       (tri (tri w y z) z z) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w z z x)
@@ -2656,8 +2601,7 @@ theorem kernel_Posits3_qB_zx (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w y z z))))
 
 include tie_refl tie_meet tie_cong tie_N12_y tie_N12_z tie_N23_z tie_F_xzzz tie_pbB_z in
-/-- `qB_zy` of `braid/Posits3` (a tie of `QTie`), at the kernel's law at the same frame -/
-theorem kernel_Posits3_qB_zy (w : Word) :
+theorem kernel_Rules3_qB_zy (w : Word) :
     R (tri (tri w z z) z y)
       (tri (tri w x z) z z) :=
   (tie_trans tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w z z y)
@@ -2667,14 +2611,12 @@ theorem kernel_Posits3_qB_zy (w : Word) :
     (tie_back tie_refl tie_meet (tie_lift_x tie_refl tie_meet tie_N12_z tie_N23_z w x z z))))
 
 include tie_refl tie_meet tie_cong tie_N23_x tie_N23_y tie_N23_z tie_F_zxxx tie_F_zyyy tie_F_xzzz tie_pbF_z in
-/-- `square_xy` of `braid/Twist3` (a tie of `QTie`), at the kernel's law at the same frame -/
 theorem kernel_Twist3_square_xy (W : Word) :
     R (tri x x (tri x x (tri x x W)))
       (tri y y (tri y y (tri y y W))) :=
   ((tie_SF_x_y tie_refl tie_meet tie_cong tie_N23_x tie_N23_y tie_N23_z tie_F_zxxx tie_F_zyyy tie_F_xzzz tie_pbF_z) W)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_zyyy tie_F_yzzz tie_pbB_x in
-/-- `square_xy_back` of `braid/Twist3` (a tie of `QTie`), at the kernel's law at the same frame -/
 theorem kernel_Twist3_square_xy_back (W : Word) :
     R (tri (tri (tri W z z) z z) z z)
       (tri (tri (tri W y y) y y) y y) :=
@@ -2689,14 +2631,12 @@ theorem kernel_Twist3_square_xy_back (W : Word) :
     (tie_lift_x tie_refl tie_meet tie_N12_y tie_N23_y W y y (tri y y y))))))
 
 include tie_refl tie_meet tie_cong tie_N23_x tie_N23_y tie_N23_z tie_F_zxxx tie_F_xyyy tie_F_xzzz tie_pbF_x in
-/-- `square_yz` of `braid/Twist3` (a tie of `QTie`), at the kernel's law at the same frame -/
 theorem kernel_Twist3_square_yz (W : Word) :
     R (tri y y (tri y y (tri y y W)))
       (tri z z (tri z z (tri z z W))) :=
   ((tie_SF_y_z tie_refl tie_meet tie_cong tie_N23_x tie_N23_y tie_N23_z tie_F_zxxx tie_F_xyyy tie_F_xzzz tie_pbF_x) W)
 
 include tie_refl tie_meet tie_cong tie_N12_x tie_N12_y tie_N12_z tie_N23_x tie_N23_y tie_N23_z tie_F_yxxx tie_F_xyyy tie_F_yzzz tie_pbB_z in
-/-- `square_yz_back` of `braid/Twist3` (a tie of `QTie`), at the kernel's law at the same frame -/
 theorem kernel_Twist3_square_yz_back (W : Word) :
     R (tri (tri (tri W y y) y y) y y)
       (tri (tri (tri W x x) x x) x x) :=

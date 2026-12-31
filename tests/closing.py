@@ -12,10 +12,7 @@ span of these vectors and their images under S3 (the normal closure). Checks, ex
   (C2) the six cube clauses p q^3 ~ q^3 r (p, q, r the three letters) hold, so with the group's carry, meet, nest and
        pulls the model holds the eleven lines; the closings hold at the 27 words and k = 1, 2, 3;
   (C3) xx and yy are apart, so the closings do not give the tie of squares; the three letters are apart;
-  (C4) on the values of the words of odd count to nine, the cube map is one to one and each map u -> u a u is one to
-       one: the two instances of the join, and so the join, hold on those words. Every word has an
-       odd count; with a middle of even count, which no word has, the cancellation of palindromes fails here (y yy y
-       and z yy z are equal, y and z apart).
+  (C4) on the values of the words of odd length to nine, the cube map is one to one: cube roots are unique there.
 A separation here is a fact of this model, never a step of the kernel. Exit 1 on a FAIL; the last line is
 ALL True or ALL False."""
 import itertools
@@ -121,15 +118,6 @@ def main():
             bad += 1
         cubes.setdefault(c, key(u))
     check('C4 cube roots unique, failures 0:', bad == 0)
-    bad = 0
-    for a in reps:
-        seen = {}
-        for u in reps:
-            k = key(u + a + u)
-            if k in seen and seen[k] != key(u):
-                bad += 1
-            seen.setdefault(k, key(u))
-    check('C4 palindromes cancel, failures 0:', bad == 0)
     print('ALL', ok)
     return ok
 

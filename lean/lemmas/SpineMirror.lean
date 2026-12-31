@@ -11,14 +11,7 @@ at every word by `Base6.exch_of`), and a word letter by letter (`conj_tri`, once
 in the word); the catalyst then takes the premise `u ~ v` to `τ(u) ~ τ(v)`, `τ` the twist at `T` (exchanging `F` and
 `B`). The instance is the article's: `[F T B] ~ [[F T B] T [F T B]]`, of counts three and seven, gives
 `[B T F] ~ [[B T F] T [B T F]]`. Each other pair of written words self-dual at `T` is one more such application, a
-chain at each pair; no theorem here quantifies over the words. No axiom.
-
-A theorem whose statement is that of a theorem before it (in this file or in one it imports) read at a
-relabelling of the letters `F`, `B`, `T`, its word variables put to words and its sides possibly exchanged, over
-lines among its own, is that theorem applied (one application: the letters relabelled, each exchange as its
-image, each word variable as its word, under `Base6.symm` when the sides are exchanged), unless its own proof
-is as short or shorter; where it has a doc comment, that comment names the theorem it is read from.
--/
+chain at each pair; no theorem here quantifies over the words. No axiom. -/
 
 @[expose] public section
 

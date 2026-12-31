@@ -15,8 +15,11 @@ model alone. The checks:
       clause y xxx ~ xxx z fails;
  PT   the letters and one more element, every act that element: every part but the pull-backs holds; the pull-back
       ties x to y;
- CNT  the relation |u| <= |v| of the counts: every part but the meet holds on the pool, the plain pull-backs among
-      them; x <= xxx and x <= x, and not xxx <= x;
+ CNT  the relation |u| <= |v| of the counts: every part but the meet and symmetry holds on the pool, transitivity and
+      the plain pull-backs among them; x <= xxx and x <= x, and not xxx <= x;
+ DIF  the relation ||u| - |v|| <= 2 of the counts: every part but the meet, transitivity and the copy along a -> a^5
+      holds on the pool, symmetry among them; x ~ xxx ~ xxxxx and xxxxx ~ xxx, and not x ~ xxxxx, so transitivity and
+      the meet fail;
  CON  the strings equal in Q6, read in its faithful model (Z3 * Z3 * Z3, S3 and the count), with the letters x and
       y tied besides: refl, the meet, the nesting, the clauses and both pull-backs hold on the pool, and compatibility
       fails, x ~ y and not [x x x] ~ [y x x];
@@ -56,10 +59,10 @@ model alone. The checks:
       the copy a -> a^5 the conjugation by M; with w = xxyxyz and K = (17^7 - 1)/8, w^K is the scalar 2, the tie
       w^(2K) x ~ x^7 holds, its copy holds, and read backwards it is -x^7, so the mirror fails;
  MIR  the words of at most five letters read backwards as an exchange of the letters: 39 palindromes, 13 kept by the
-      frame's duality D_a at each letter a, and none read backwards as a turn of the three letters;
+      letters' duality D_a at each letter a, and none read backwards as a turn of the three letters;
  S7   x = (2 3 4 5 6 7), y = (1 2 3 7 5 6), z = (1 5 6 4 2 3) on seven points, a word the composite of its letters, the
       last applied first: the six clauses and x^6 = 1 hold, the letters and the cubes are three apiece, the ties
-      XX ~ YZ, YY ~ ZX, ZZ ~ XY at the merged frame (xxz, yyx, zzy) and at the mirror merge (xxy, zzx, yyz) hold and
+      XX ~ YZ, YY ~ ZX, ZZ ~ XY at the merged letters (xxz, yyx, zzy) and at the mirror merge (xxy, zzx, yyz) hold and
       none at the frame of the cubes; the group is S7, of order
       5040.
  FRB  {0, 1}, the act the largest of its places, x = z = 1, y = 0: of the twelve lines of the centre and the load
@@ -73,16 +76,14 @@ model alone. The checks:
       exactly a pair of each kind, x = (2 4 3 5), y = (1 4 3 2), z = (1 5 4 2 3) hold no clause, and
       x = (1 2 5 3 4), y = (1 3 4)(2 5), z = (1 5 2 3 4) hold the two clauses at y^3 with y^6 = 1 and x^6 not;
  CYC  the group of order 150 on fifteen points beside the length, the first letter applied first: it holds the cyclic
-      triple z xxx ~ xxx y, x yyy ~ yyy z, y zzz ~ zzz x and fails the other three clauses; the values of the words
-      of each odd length are those of length 9 from length 9 on, and at each odd length the cube and u -> u a u, at
-      every value a, are one to one on them, so the join holds (the lengths add);
+      triple z xxx ~ xxx y, x yyy ~ yyy z, y zzz ~ zzz x and fails the other three clauses;
  APX  the 27 words [u c w] of three letters: at each letter a, [a a a] is the one the twist at a keeps letter by
       letter, and the one kept by all four maps at the load (no change, the twist, the reading backwards with the
       twist, the reading backwards).
  NST  a word read as its count, odd, and a transposition of S3, the act adding the counts and composing; x, y, z at
       count three, a, b, c the words of count one with their loads. With the act moved to c at (a, b, X) the nesting
       from the left at X fails, at (X, a, b) the nesting from the right, and every other of the twelve lines holds.
-      A move needs two places of count one and a frame letter, and in no line but the one broken do
+      A move needs two places of count one and a letter, and in no line but the one broken do
       its acts meet them, so the check to count seven is the whole check.
  ELV  the eleven rules of the law, each failing alone: the nestings in the models of NST, which also hold the lap rule
       and the pull-back behind; the clause z xxx in S3 with x = z the identity and y a transposition, and x yyy with x
@@ -191,6 +192,8 @@ def parts(tied, pool=POOL, small=SMALL):
     """Which parts of the law a relation on words holds, on the pool."""
     refl = all(tied(u, u) for u in pool)
     meet = all(tied(a, c) for s in small for a in small for c in small if tied(s, a) and tied(s, c))
+    sym = all(tied(b, a) for a in small for b in small if tied(a, b))
+    trans = all(tied(a, c) for a in small for b in small for c in small if tied(a, b) and tied(b, c))
     cong = all(tied((u, c, v), (u2, c2, v2)) for u, u2 in itertools.product(SMALL[:6], repeat=2) if tied(u, u2)
                for c, c2 in itertools.product(LET, repeat=2) if tied(c, c2)
                for v, v2 in itertools.product(LET, repeat=2) if tied(v, v2))
@@ -202,7 +205,7 @@ def parts(tied, pool=POOL, small=SMALL):
     mir = all(tied(rev(u), rev(v)) for u in small for v in small if tied(u, v))
     tw = all(tied(relabel(u, m), relabel(v, m)) for m in images.values() for u in small for v in small if tied(u, v))
     f5 = all(tied(fifth(u), fifth(v)) for u in small for v in small if tied(u, v))
-    return dict(refl=refl, meet=meet, cong=cong, nest=nest, clause=clause, pbf=pbf, pbb=pbb, mirror=mir, twists=tw,
+    return dict(refl=refl, meet=meet, sym=sym, trans=trans, cong=cong, nest=nest, clause=clause, pbf=pbf, pbb=pbb, mirror=mir, twists=tw,
                 f5=f5)
 
 
@@ -220,8 +223,16 @@ check('PT', all(v for k, v in p.items() if k not in ('pbf', 'pbb')) and not p['p
 
 count = lambda t: len(leaves(t))
 p = parts(lambda u, v: count(u) <= count(v))
-check('CNT', all(v for k, v in p.items() if k != 'meet') and not p['meet'],
-      'the relation |u| <= |v|: every part but the meet holds; x <= xxx, x <= x, and not xxx <= x')
+check('CNT', all(v for k, v in p.items() if k not in ('meet', 'sym')) and not p['meet'] and not p['sym'],
+      'the relation |u| <= |v|: every part but the meet and symmetry holds; x <= xxx, x <= x, and not xxx <= x')
+
+dif = lambda u, v: abs(count(u) - count(v)) <= 2
+p = parts(dif)
+x3, x5 = ('x', 'x', 'x'), ('x', 'x', ('x', 'x', 'x'))
+check('DIF', all(v for k, v in p.items() if k not in ('meet', 'trans', 'f5')) and dif('x', x3) and dif(x3, x5)
+      and dif(x5, x3) and not dif('x', x5),
+      'the relation ||u| - |v|| <= 2: every part but the meet, transitivity and the copy along a -> a^5 holds on the '
+      'pool; x ~ xxx ~ xxxxx and xxxxx ~ xxx, and not x ~ xxxxx, so transitivity and the meet fail')
 
 # Q6 in its faithful model: a letter a goes to (s_a^-1, tau_a, 1) in ((Z3 * Z3 * Z3) x| S3) x Z
 def q6_val(w):
@@ -646,7 +657,7 @@ check('F17', order3 and cl8 and lap8 and apart8 and copy8 and wK == scal(2, I8, 
       'conjugation by M %s; w^K = 2 %s; w^(2K) x ~ x^7 %s, its copy %s, read backwards -x^7 %s; counts differ by %d '
       'modulo 4' % (cl8, lap8, apart8, copy8, wK == scal(2, I8, q), tie8, copied8, mirror_fails8, diff))
 
-# ---------------------------------------------------------------- a frame of seven places
+# ---------------------------------------------------------------- the letters on seven places
 def pcomp(p, q):
     return tuple(p[i] for i in q)            # p after q: the last letter of a word acts first
 
@@ -687,7 +698,7 @@ while todo:
             todo.append(h)
 check('S7', s7_clauses and s7_lap and s7_apart and s7_tie and s7_cubes and len(grp) == 5040,
       'x = (2 3 4 5 6 7), y = (1 2 3 7 5 6), z = (1 5 6 4 2 3) on seven points: the six clauses %s, x^6 = y^6 = z^6 = 1 '
-      '%s, letters and cubes three apiece %s; the ties XX ~ YZ, YY ~ ZX, ZZ ~ XY at the two merged frames hold %s, and at '
+      '%s, letters and cubes three apiece %s; the ties XX ~ YZ, YY ~ ZX, ZZ ~ XY at the two merges hold %s, and at '
       'the frame of the cubes none holds %s; the group has %d elements' % (s7_clauses, s7_lap, s7_apart, s7_tie,
                                                                           s7_cubes, len(grp)))
 
@@ -705,7 +716,7 @@ check('MIR', len(POOL) == 759 and len(pal) == 39 and all(len(kept[a]) == 13 for 
       'backwards as the twist at a), [y x z] and [[y x z] x [y x z]] among them, and none reads backwards as a turn')
 # ---------------------------------------------------------------- the twelve lines of the centre and the load triplet
 # The centre: the congruence and the read-backs with the meet, in front along xx and behind along yy. The load triplet
-# at the frames (x; y, z), (y; x, z), (z; x, y): the nesting from both sides at the letter and the clauses
+# at the orders (x; y, z), (y; x, z), (z; x, y): the nesting from both sides at the letter and the clauses
 # z xxx ~ xxx y, z yyy ~ yyy x, y zzz ~ zzz x in front of every word. In a model read on a finite carrier, each line is
 # checked at every element.
 FRONT_CLAUSES = [('z', 'x', 'y'), ('z', 'y', 'x'), ('y', 'z', 'x')]   # (Z, X, Y): the clause Z X^3 w ~ X^3 Y w
@@ -827,7 +838,7 @@ check('TWL', transitive and rot_fixed and all(trans_ok) and four_noncyclic and a
       'triple %s; S5: a pair of each kind held exactly %s, no clause %s, the two at y^3 with y^6 = 1, x^6 not %s'
       % (transitive, rot_fixed, trans_ok, four_noncyclic, pairs_exact, none_ok, turn_ok))
 
-# the cyclic triple with the join: the group of order 150 on fifteen points beside the length
+# the cyclic triple: the group of order 150 on fifteen points beside the length
 IMG150 = {'x': cycles_on(15, (1, 2), (3, 13, 12, 6, 9, 8, 7, 15, 4, 11), (5, 14)),
           'y': cycles_on(15, (1, 11, 2, 15, 5, 8, 10, 6, 14, 13), (3, 4), (7, 12)),
           'z': cycles_on(15, (1, 9, 14, 12, 10, 3, 5, 4, 2, 7), (6, 11), (8, 15))}
@@ -840,22 +851,10 @@ while front150 and len(grp150) <= 150:
         if h not in grp150:
             grp150.add(h)
             front150.append(h)
-VAL150 = {1: frozenset(IMG150.values())}
-TWO150 = frozenset(perm_then(a, b) for a in IMG150.values() for b in IMG150.values())
-n150 = 1
-while len(grp150) == 150 and VAL150[n150] not in [VAL150[k] for k in VAL150 if k < n150]:
-    VAL150[n150 + 2] = frozenset(perm_then(v, t) for v in VAL150[n150] for t in TWO150)
-    n150 += 2
-stable150 = n150 > 1 and VAL150[n150] == VAL150[n150 - 2]
-every150 = frozenset().union(*VAL150.values())
-cube_one = all(len({perm_then(perm_then(u, u), u) for u in V}) == len(V) for V in VAL150.values())
-uau_one = all(len({perm_then(perm_then(u, a), u) for u in V}) == len(V) for V in VAL150.values() for a in every150)
 cyc150 = clauses_held(IMG150) == sorted([('z', 'x', 'y'), ('x', 'y', 'z'), ('y', 'z', 'x')])
-check('CYC', len(grp150) == 150 and cyc150 and stable150 and n150 - 2 == 9 and cube_one and uau_one,
+check('CYC', len(grp150) == 150 and cyc150,
       'the group of order %d on fifteen points beside the length: the cyclic triple z xxx, x yyy, y zzz alone of the '
-      'six clauses %s; the values of each odd length those of length %d from it on %s; the cube one to one at each '
-      'length %s, and u -> u a u at every value a %s: the join holds'
-      % (len(grp150), cyc150, n150 - 2, stable150, cube_one, uau_one))
+      'six clauses %s' % (len(grp150), cyc150))
 
 # the exponent three: the 27 words of three letters and the four maps at the load a
 apx = []

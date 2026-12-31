@@ -1,46 +1,88 @@
 \section{Open problems}\label{sec:target}
 
-The body points to these five problems, \cref{tab:premise} sums up the first two, and
+The body points to these seven problems, \cref{tab:premise} sums up the first two, and
 \cref{app:problemsdata} gives the data behind them and further questions.
 
 \begin{problem}[the collapse at a premise]\label{prob:collapse}
 At which pairs \(u\), \(v\) of equal length, apart in \(\mathrm{Q}_6\) and separated by \(\mathcal H_\infty\), does the
-prelude with the premise \(u\tie v\) derive \(x\tie y\) (\cref{tab:premise}): in particular (1) at the \(15\) open pairs
-of five letters, in the classes of \(xyxyz\tie zyzyx\), \(xyxzx\tie yxyzy\) and \(xyzyx\tie yxzxy\), and at the open
-classes of seven letters; (2) is every pair with no collapse refuted in a model finite modulo \(L\)
-(\cref{prop:finitecollapse}); and (3), across two lengths too, which of the \(49\) congruences of at most five letters that
-\(S_3\) keeps apart, with neither a collapse form nor a model known (the \(15\) of (1) and \(34\) across two lengths),
-collapse the letters?
+prelude with the premise \(u\tie v\) derive \(x\tie y\) (\cref{tab:premise})? (1) In particular, does it at the \(15\)
+open pairs of five letters, in the three classes of \(xyxyz\tie zyzyx\), \(xyxzx\tie yxyzy\) and \(xyzyx\tie yxzxy\),
+and at the open classes of seven letters? (2) Is every pair with no collapse refuted in a model finite modulo \(L\)
+(\cref{prop:finitecollapse})? (3) Which congruences of two words of two lengths give \(x\tie y\)? Those of at most five
+letters are decided (\cref{prop:carries}(5)). (4) For all finite sets of premises no procedure decides the collapse
+(\cref{prop:noprocedure}). Does one for a single premise?
 \end{problem}
 
 \begin{problem}[mirror cancellation, and the mirror at a premise]\label{prob:mirror}
-At which pairs beyond those carried by a written context (\cref{prop:mirrorfrag}(4)) is the mirror at a premise, at
-every pair of equal length the same statement as mirror cancellation (\cref{prop:copypremise}(3), \cref{prop:m882}(4)), derived, and across two lengths
-does \(u\tie v\) give \(\bar u\tie\bar v\)?
+At every pair of equal length, the mirror at a premise is the same statement as mirror cancellation
+(\cref{prop:copypremise}(3), \cref{prop:m882}(3)). At which pairs is it derived, beyond those carried by a written
+context (\cref{prop:mirrorfrag}(4))? At five letters only \(12\) pairs are left open, those in the classes of
+\(xyxyz\tie zyzyx\) and \(xyxzx\tie yxyzy\), and there it is the collapse of \cref{prob:collapse}. Across two lengths
+the mirror at a premise holds at every pair of at most five letters (\cref{prop:carries}(5)) and fails at some pairs, in
+the model whose \(L\) has order four (\cref{prop:copypremise}(5)). At which pairs of seven letters or more does it hold?
 \end{problem}
 
-\begin{problem}[the congruences of the prelude, without induction]\label{prob:leastmodel}\label{prob:groupreading}\label{prob:everylevel}\label{prob:native}
-Give, with no induction over words or derivations, (1) a proof that the eleven rules derive exactly the equalities of
-\(\mathrm{Q}_6\) (\cref{thm:presentations}(3)); (2) the derivation of every congruence that the group reading
-(\cref{hyp:group}) gives, at every pair at once; (3) derivations of the law at the level \((x^m,y^m,z^m)\) at every odd
-\(m\) by the one plan that gives trees of size linear in \(m\), written to \(m=21\) (\cref{prop:onestep}), and, with steps
-shared, of order \(\log m\) as at \(m=3^j\) and \(5^j\), with the number of lemmas they need; and (4) a native form, a chain or a derived rule, of each metatheorem that a congruence can state, or a
-proof that none exists.
+\begin{problem}[the congruences of the prelude, without induction]\label{prob:leastmodel}\label{prob:everylevel}\label{prob:native}
+Give the following with no induction over words or derivations. (1) A proof that the prelude derives exactly the
+equalities of \(\mathrm{Q}_6\) (\cref{thm:presentations}(3)). (2) Derivations of the law at the level \((x^m,y^m,z^m)\)
+at every odd \(m\), by the one plan that gives trees of size linear in \(m\), written to \(m=21\)
+(\cref{prop:onestep}(4)). (3) A chain or a derived rule for each metatheorem that a congruence can state, or a proof that none exists.
 \end{problem}
 
-\begin{problem}[the structures the article names and does not derive]\label{prob:withdrawn}\label{prob:assemblies}
-Prove from the prelude, or refute in a model, (1) that the TriStar is the one indivisible atom, of which the self-dual
-role at residue three is forced and the typing of the dual roles is not (\cref{prop:roles}(3), \cref{sec:core-act});
-(2) which layouts the rules give beyond \(T\), \(T/G_0'\) and \(K_{3,3}\), and whether a congruence on the loads of a
-layout is forced or a premise (\cref{prop:towerrules}, \cref{prop:closings}); (3) the law of the tetrahedral assembly
-from that of one TriStar, with its gluing, its placement of loads and its writing, by the cancellation at a load or the
-far clauses (\cref{prop:tetrafold}, \cref{prop:sixload}), and whether the prelude, deriving at word variables the six
-clauses of three terms one of which holds a variable, derives their congruence; and (4) a part of an assembly that the rules single out, carrying the families of types \(B\), \(D\) and \(E\), with one statement over the cycles of \(K_{3,3}\) that tells
-the closings apart (\cref{prop:stars}, \cref{prop:coxspoke}, \cref{prop:reflections}).
+\begin{problem}[the structures the article names and does not derive]\label{prob:assemblies}
+Prove the following from the prelude, or refute it in a model.
+\begin{enumerate}
+\item The TriStar is the one indivisible atom. This is an open claim, and to make it a statement to prove or refute is
+  part of the problem, since structure has no definition here. One reading of it is that every structure that the laws
+  force on a quotient graph is an assembly of whole TriStars (\cref{def:assembly}). That a congruence of two loads gives the third
+  is derived (\cref{rem:copiesgain}). The self-similarity of \cref{sec:selfsim}, which is proved for substitutions of the
+  letters, would then be one of the TriStar, its centre and its three legs. What is known of its roles is in
+  \cref{sec:core-act}.
+\item The rules give quotient graphs beyond \(T\), \(T/G_0'\) and \(K_{3,3}\). Which ones, and is a congruence on the
+  loads of a quotient graph forced or a premise (\cref{prop:towerrules}, \cref{prop:closings})?
+\item The law of the tetrahedral assembly, with its gluing, its placement of loads and its writing, follows from that of
+  one TriStar, by the cancellation at a load or by the far clauses (\cref{prop:tetrafold}, \cref{prop:sixload}).
+\item The rules single out a part of an assembly that carries the families of types \(B\), \(D\) and \(E\), and one
+  statement over the loops of \(K_{3,3}\) tells the finite quotients of \cref{tab:closings} apart (\cref{prop:stars},
+  \cref{prop:coxspoke}, \cref{prop:reflections}).
+\end{enumerate}
 \end{problem}
 
-\begin{problem}[a rule beyond the eleven]\label{prob:replace}
-Is a rule beyond the eleven forced by the prelude itself, not chosen to exclude a model such as \(E\) or those of
-\(882\) elements (\cref{prop:replacecc}(1)), and does it stand for the self-dual leg (\cref{rem:reversalshape}) or settle
-any problem above?
+\begin{problem}[a rule beyond the prelude]\label{prob:replace}
+Is a rule beyond the twelve forced by the prelude itself, not chosen to exclude a model such as \(E\) or those of
+\(882\) elements (\cref{prop:replacecc}(1))? Does it single out a shell type of \cref{tab:regimes}, or settle any
+problem above? And is there a list of laws that derives the same and that is forced with no condition put on it, while
+ours picks how symmetry and transitivity are written, the place of compatibility and of cancellation, and the side of
+the clauses (\cref{sec:signature})?
+\end{problem}
+
+\begin{problem}[what a shell is, and what makes one close]\label{prob:shells}
+(1) Is a finite connected subgraph of a quotient graph with a loop, made of TriStars on their hosts and of nothing else
+(\cref{def:shell}), all that a shell has to be? Another reading has no hosts: the legs of two TriStars are joined
+directly, so that a closed shell is a finite cubic graph with each edge made of two legs, as on the vertices and edges
+of a tetrahedron, a cube or a dodecahedron. Which words may stand on the two legs of such an edge, and does this reading
+follow from the laws or from a quotient? (2) The prelude makes no shell close. The \rturn\ quotient closes some, by
+putting back the one piece that was taken away (\cref{prop:shells}(4)). Which shells does a quotient close, does one
+bound the size of an open shell and leave an infinite outside, and which closed shells does one hold? (3) A shell has
+room for every finite group, and the prelude singles out none (\cref{prop:shellfamilies}): the joints, which are data,
+put the group in. What picks the joints of the strands, and does anything prefer the Coxeter groups? Does a finite
+assembly with one load on each host carry every Artin group, whose generators do not undo themselves? (4) The diagrams
+\(A_4\) and \(D_4\) occur in one closed shell type each, those of the \(A_4\) and the \(D_4\) closing
+(\cref{prop:regimebonds}(3), \cref{sec:regimebonds}). A diagram with five nodes or more has no realization by single
+hosts whose relations hold with the letters apart (\cref{prop:reflections}(6)). Every finite quotient graph of a
+quotient that keeps the letters apart, with added congruences of one length, is a closed shell (\cref{def:shelltype}),
+and the Coxeter types are one case among these. Is a Dynkin diagram a property of a shell type, of a class of shells, or
+of both, and is there one statement of which the known cases are instances? (5) The group \(G_0/N_0\) of a closed shell
+type is finite. Does a closed shell host a theory of its own, derived from the prelude with its closing, such as that of
+its reflection group in the Coxeter types, and how do the theories of two types stand when one lies under the other?
+\end{problem}
+
+\begin{problem}[regimes: the tree of the states that the laws generate]\label{prob:regimes}
+The levels split the states, the elements of \(\mathrm{Q}_6\), into one tree (\cref{prop:statetree}). (1) Derive it for every
+word: each written word reaches its class of the heap by a derivation of its own, and every word at once only by
+induction. The classes of models give no such tree (\cref{prop:quotientorder}). (2) The split into three occurs once, at the cubes, and does not repeat
+below them; nothing derived makes the length an outer centre. Is there a feature, not a level, that splits again, so
+that the tree is self-similar, of the TriStar's shape at every level? (3) No added congruence of \cref{tab:regimes} is a node of the tree:
+the rows are shell types (\cref{def:shelltype}). Does a shell, or its closing, follow from the prelude, and how do the
+shell types stand to the tree?
 \end{problem}

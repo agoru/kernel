@@ -3,7 +3,7 @@ module
 prelude
 public import Base6
 
-/-! The laws that the readings of `native/` over the prelude's lines (the files `Lines*.lean`, written by `gen_read.py`)
+/-! The laws that the readings of `native/` over the prelude's lines (the files `Lines*.lean`)
 pass beside those of `Base6`: the tie of two words tied to a third (`tie`), the congruence at the three places
 (`cong`), the pull in the middle place (`mid`), and the pull in front or behind of two ties to one word (`pmF`, `pmB`).
 Each a theorem over the letter-free lines it names, with no axiom. -/

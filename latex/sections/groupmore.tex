@@ -1,113 +1,157 @@
 \section{Further statements on the group modulo \texorpdfstring{\(L\)}{L}}\label{app:group}
 
-\standing{the group \(G\) of \(\mathrm{Q}_6\) and \(G_0=G/\langle L\rangle\) (\cref{lem:roots}), read by ordinary
-mathematics; a model or a theory is named.}
-
-These statements complete \cref{sec:groupmodl}, in its notation.
+These statements complete \cref{sec:groupmodl}, under its standing assumption and in its notation.
 
 \subsection{The swap, and the Euler characteristic}
 
 \begin{remark}[the swap]\label{rem:swap}
-\(\Sigma\) exchanges the TriStars and the hosts, the colours and the phases, and the turn and the step of a host's
-cycle; \(G_0\cap\Sigma(G_0)=G_0^+\), and only the orbit \(\{\Sigma,\varphi\Sigma\varphi\}\) is forced. In the names of
+\(\Sigma\) exchanges the TriStars and the hosts, the colours and the phases, and the turn and the step; \(G_0\cap\Sigma(G_0)=G_0^+\), and only the orbit \(\{\Sigma,\varphi\Sigma\varphi\}\) is forced. In the names of
 \cite{Goldschmidt1980,DjokovicMiller1980}, as listed in \cite[Section~2.1]{ConderPotocnik2025}, \(G_0^+\), \(G_0\) and
 \(\mathrm{Aut}(G_0)\) are \(G_1\), \(G_1^2\) and \(G_1^3\). On \(G_0^+/F_4\cong\Z_3^2\), basis \(t\), \(c\), the maps
 \(\tau\), \(\varphi\) and \(\bar s_3\) act as \(\mathrm{diag}(-1,1)\), \(\mathrm{diag}(1,-1)\) and \(\mathrm{diag}(1,0)\).
-The residues of a host go to its slots by \(m\mapsto g_h^{\pm m}e\), forced up to \(\varphi\); at a TriStar no such map
+The residues of a host go to its legs by \(m\mapsto g_h^{\pm m}e\), forced up to \(\varphi\); at a TriStar no such map
 exists, since \(\tau\) fixes every residue and exchanges two legs.
+
+If \(N_0\subseteq G_0^+\) for a quotient and \(\varphi\) keeps \(N_0\), then \(N_0\) is normal in \(\mathrm{Aut}(G_0)\),
+and \(\Sigma(N_0)\) is the \(N_0\) of its \emph{partner}, a quotient of the same index in which the colours and the
+phases, the turn and the step are exchanged. In \cref{tab:regimes} the \rgray\ and the \rbraid\ quotient are partners. The
+\rfree, \rsign, \rcrys, \rnil, \rpappus, \rheap\ and \rdfour\ quotients are their own partners, since \(\Sigma\) keeps
+\(G_0^+\) and \(F_4\) and carries \(h\) to a conjugate of \(h\) or \(h^{-1}\), and the \(N_0\) of the \rsign\ quotient is
+the intersection of two that it keeps (\cref{prop:regimes}(6)). The \rtwo\ quotient is not its own partner: \(h\)
+commutes in it with \(tht^{-1}\) and not with \(chc^{-1}\) (\cref{prop:regimes}(5)). The partner of the \rafour\ quotient
+says \((c\cdot tct^{-1})^2=1\), that is, \(xxyyxxyy\,w\tie x^6\,w\), which joins two lengths. The products \(t\cdot
+ctc^{-1}\) and \(c\cdot tct^{-1}\) have the orders \(6\) and \(2\) in it, against \(2\) and \(6\) in the \rafour\
+quotient, and both have index \(360\). The elements of length \(0\) modulo six in the \(N_0\) of this partner give a
+quotient of index \(1080\) whose congruences keep the length (\texttt{clauses.py}).
 \end{remark}
 
-\begin{metatheorem}[the Euler characteristic of the group and of its layouts]\label{prop:euler}
+\begin{metatheorem}[the Euler characteristic of the group and its quotient graphs]\label{prop:euler}
 \begin{enumerate}
-\item For \(\Gamma\le G_0\) of index \(n\), \(\chi(\Gamma)=-n/6\), so \(\chi(G_0^+)=-\tfrac13\), \(\chi(H)=-1\), \(\chi(F_4)=-3\); and \(\chi(G)=0\).
-\item \(\Gamma\) acts freely exactly when every TriStar of \(T/\Gamma\) keeps three legs and every host three slots;
-  with \(\Gamma\) normal these layouts are the finite cubic graphs with an edge-transitive group of type \(G_1^2\).
+\item By \cref{prop:shell}(2), \(\chi(G_0^+)=-\tfrac13\), \(\chi(H)=-1\) and \(\chi(F_4)=-3\); and \(\chi(G)=0\).
+\item \(\Gamma\) acts freely exactly when every TriStar and every host of \(T/\Gamma\) keeps three legs. With \(\Gamma\)
+  normal, these are the finite cubic graphs with an edge-transitive group of type \(G_1^2\).
 \item TriStars plus hosts minus legs equals minus the TriStars exactly when \(\Gamma\) is free; with each orbit weighted
   by the inverse order of its stabilizer, \(\chi(\Gamma)\) is minus the weighted number of TriStars.\looseness=-1
-\item On a free layout with a rotation system kept by \(G_0^+\) and \(F\) faces of mean length \(\bar\ell\),
+\item On a free quotient graph with a rotation system kept by \(G_0^+\) and \(F\) faces of mean length \(\bar\ell\),
   \(\chi=F(1-\bar\ell/6)\).
 \item The normal closure \(N_m\) in \(G_0\) of \((tc)^m\), which holds \((t^{-1}c)^m\), contains \(G_0''\) exactly when
-  \(m\le3\); \(N_1=N_2=G_0^+\), whose reading beside the length is \(G_0'\), and \(N_3=N_{54}\), and \((tc)^3\) is the
-  hexagon \(x^2y^2z^2\,w\tie L\,w\). The normal closure in \(G_0^+\) of \((tc)^m\) alone, without \((t^{-1}c)^m\), has
-  quotient the triangle group \(D(3,3,m)=\langle t,c\mid t^3,c^3,(tc)^m\rangle\), spherical at \(m\le2\), Euclidean at
-  \(m=3\), hyperbolic from \(m=4\), and is normal in \(G_0\) at no \(m\).
+  \(m\le3\); \(N_1=N_2=G_0^+\), modulo which all words of one length are congruent, and \(N_3=N_{54}\), and \((tc)^3\)
+  is the hexagon \(x^2y^2z^2\,w\tie L\,w\). The normal closure in \(G_0^+\) of \((tc)^m\) alone, without
+  \((t^{-1}c)^m\), has quotient the triangle group \(D(3,3,m)=\langle t,c\mid t^3,c^3,(tc)^m\rangle\), spherical at
+  \(m\le2\), Euclidean at \(m=3\), hyperbolic from \(m=4\), and is normal in \(G_0\) at no \(m\).
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch] (1) \(\chi\) is multiplicative in the index \cite[IX.7]{Brown1982}, and \(G\) has the normal
-subgroup \(\langle L\rangle\cong\Z\) with quotient \(G_0\). (2) Torsion fixes a TriStar or a host \cite{Serre1980}. (3),
-(4) With \(T_i\), \(H_i\) the TriStars and hosts keeping \(i\) legs or slots, \(S=3T_3+2T_2+T_1=3H_3+H_1\) slots and
-\(2S=F\bar\ell\). (5) \(tc\) has order nine in \(G_0^+/G_0''\cong\Z_3\wr\Z_3\). \(G_0'\) is the free product of the three
-\(\Z_3\) generated by the \(c^itc^{-i}\), whose product is \((tc)^3\), so \(G_0'/N_{3k}\) maps onto \(D(3,3,k)\), infinite
-from \(k=3\). For \(3\nmid m>2\), \(G_0^+/N_m\) maps onto \(\mathrm{PSL}(2,7)\) when \(4\mid m\), and otherwise onto
-\(G_0^+/N_p\), \(p\ge5\) prime, which is infinite at \(p=5\), maps onto \(\mathrm{PSL}(2,13)\) at \(p=7\) (computed by low-index enumeration), and
-from \(p=11\) on onto a non-trivial group of matrices in the characteristic of a primitive divisor of a Lehmer number of
-\((\sqrt5\pm\sqrt{-3})/2\) \cite{BiluHanrotVoutier2001}, checked at every \(p\le113\). \(\tau\) carries the closure of
-\((tc)^m\) in \(G_0^+\) to that of \((t^{-1}c)^m\), a different subgroup \cite{CoxeterMoser1980}.
+\begin{proof} (1) \(\chi\) is multiplicative in the index and in extensions \cite[IX.7]{Brown1982}, and \(G\) has the normal
+subgroup \(\langle L\rangle\cong\Z\), of characteristic \(0\), with quotient \(G_0\).
+
+(2) No element of \(G_0\) exchanges the ends of a leg, so \(\Gamma\) acts freely exactly when the stabilizer of each
+TriStar and each host in \(\Gamma\) is trivial. The \(S_3\) of a TriStar acts on its legs one to one. An element
+\(\ne1\) that fixes a host and its legs is the cube of a rotation, and it exchanges two legs at each neighbouring
+TriStar. So every stabilizer is trivial exactly when no leg is identified with another at its TriStar or its host. If
+\(\Gamma\) is normal and free, of finite index, \(G_0/\Gamma\) acts on the finite cubic graph \(T/\Gamma\) with the
+stabilizers \(S_3\), \(\Z_6\) and \(\Z_2\), which is the type \(G_1^2\), and every group of this type on a finite cubic
+graph is such a quotient \cite{Goldschmidt1980}.
+
+(3) Let \(T_i\) and \(H_i\) be the numbers of TriStars and of hosts that keep \(i\) legs. Then \(T/\Gamma\) has
+\(S=3T_3+2T_2+T_1=3H_3+H_1\) legs. Suppose that TriStars plus hosts minus legs is minus the TriStars, that is,
+\(S=2(T_1+T_2+T_3)+H_1+H_3\). With the second form of \(S\), the number of all TriStars is \(H_3\), so
+\(S\ge3(T_1+T_2+T_3)\), and by the first form \(T_1=T_2=0\). Then \(S=3T_3=3H_3\), so \(H_1=0\), and \(\Gamma\) is free
+by (2). The converse is \(S=3T_3=3H_3\). With the weights, the legs at one TriStar weigh three times as much as it does,
+since its stabilizer acts on its three legs, and so do those at one host. So the hosts weigh as much as the TriStars,
+and the legs three times as much. The weighted sum is \(\chi(\Gamma)\) \cite[IX.7]{Brown1982}.
+
+(4) There are as many hosts as TriStars, and three legs to each, so \(\chi=F-S/3\), and \(2S=F\bar\ell\).
+
+(5) \(\tau\) inverts \(t\) and fixes \(c\), so \(N_m\) holds \((t^{-1}c)^m\). At \(m=1\), \(tc=t^{-1}c=1\) gives
+\(t^2=1\), and so \(t=c=1\). At \(m=2\), \(G_0^+\) modulo \((tc)^2\) is \(A_4\), where \(t^{-1}c\) has order three, so
+\((t^{-1}c)^2=1\) again gives \(t=c=1\). \(N_3=N_{54}\) contains \(G_0''\) (\cref{prop:towerrules}(4)). At \(m\ge10\)
+the element \([t,ctc^{-1}]\) of \(G_0''\) is not in \(N_m\). Indeed, two of the strings \((tc)^m\), \((t^{-1}c)^m\) and
+their inverses, read as cycles, differ at every \(t\) or at every \(c\). So a common start of two different cyclic
+permutations of them has at most three syllables, where the first and the last may be parts of a syllable. This is less
+than a sixth of \(2m\), so an element of \(N_m\) other than \(1\) contains more than \(m\) syllables of one of them
+\cite[Thm.~IV]{Lyndon1966}, and this one has eight. At \(m=4\), \(5\), \(6\), \(7\), \(9\) and their multiples, a model
+in \(\mathrm{PGL}(2,q)\), \(q=7\), \(5\), \(11\), \(13\), \(19\), holds the clauses, closes \((tc)^m\) and keeps two
+elements of \(G_0'\) from commuting (\texttt{separations.py}).
+
+In \(G_0^+=\langle t\rangle*\langle c\rangle\) the closure of \((tc)^m\) alone has the quotient \(D(3,3,m)\) by its
+presentation \cite{CoxeterMoser1980}. \(\tau\) carries this closure to that of \((t^{-1}c)^m\). They are different,
+because \((t^{-1}c)^m\ne1\) in \(D(3,3,m)\). Indeed, matrices of determinant \(1\) over \(t\) and \(c\) can be taken
+with trace \(1\), and that over \(tc\) then has trace \(-2\cos(\pi/m)\). As
+\(\operatorname{tr}(AB)+\operatorname{tr}(A^{-1}B)=\operatorname{tr}A\,\operatorname{tr}B\), the matrix over \(t^{-1}c\)
+has trace \(1+2\cos(\pi/m)\). This is \(-1\) and \(1\) at \(m=1\), \(2\), where the order is three. At \(m\ge4\) it is
+more than \(2\), and the order is infinite. At \(m=3\), \(D(3,3,3)\) acts on the Euclidean plane, and \(t^{-1}c\) is a
+translation.
 \end{proof}
 
 \subsection{From the core to the prelude, and the layers}\label{sec:groupjoin}
 
 \subsubsection{The three roles}\label{sec:roles}
 
-Let \(\mathcal T_a\) be the core with the two exchanges at the pivot \(a\).
+Let \(\mathcal T_a\) be the core with the two cube clauses at the pivot \(a\).
 
 \begin{metatheorem}[the theories at one pivot]\label{prop:roles}\leavevmode
 \begin{enumerate}
-\item Each \(\mathcal T_a\) is weaker than the prelude, and any two give it: every non-cyclic triple of exchanges gives
-  the other three, as chains (\decl{RG.Any3.of\_*}). The meet of the three is the core on closed words to length \(15\);
-  that of two holds \(x^3z^3y^3\tie y^3z^3x^3\). The group of \(\mathcal T_a\) is \(\langle a,b\mid[a^6,b]\rangle\).
+\item Each \(\mathcal T_a\) is weaker than the prelude, and any two give it: every non-cyclic triple of clauses gives,
+  over \(\mathcal K_0\), the other three (\cref{thm:prelude}(2)), by \(54\) derivations in all. The meet of the three
+  is the core on closed words: two words with different strings
+  are apart over one of the three. The meet of two holds \(x^3z^3y^3\tie y^3z^3x^3\). The group of \(\mathcal T_a\) is
+  \(\langle a,b\mid[a^6,b]\rangle\).
 \item The pivots give the one pairing of the clauses that the twelve maps keep; \(S_3\) acts faithfully on the
   \(\mathcal T_a\), and \(\mathcal T_a\), the leg of colour \(a\), the host \(\langle g_a\rangle\) and \(g_a^3\) correspond.
-\item The self-dual role sits at residue three by necessity: \(a^kba^{-k}=c\) for the two other letters exactly when \(k\equiv3\pmod6\). The dual
-  roles are not bound to \(1\) and \(5\), since \(\tau_a\) exchanges the roles fixing the residues and \(\varphi\) the
-  residues fixing the roles, and at a level of \(\mathcal T_a\) the two exchanged letters carry one residue: a dual role
-  at \(1\) and the other at \(5\) is a typing.
-\item \(\tau_a\) keeps exactly four subgroups of order three, the cycle of \(\langle g_a\rangle\) and the turns at its
-  three TriStars; \(G_0\) has exactly two classes of them, the cycles of the hosts and the turns, told apart by the
+\item The self-dual role sits at residue three by necessity: \(a^kba^{-k}=c\) for the two other letters exactly when
+  \(k\equiv3\pmod6\). The dual roles are not bound to \(1\) and \(5\), since \(\tau_a\) exchanges the roles and fixes
+  the residues, and \(\varphi\) exchanges the residues and fixes the roles. At a level of \(\mathcal T_a\) the two
+  exchanged letters carry one residue. So a dual role at \(1\) and the other at \(5\) is a typing.
+\item \(\tau_a\) keeps exactly four subgroups of order three, the rotations of the host \(\langle g_a\rangle\) and the turns at its three TriStars; \(G_0\) has exactly two classes of them, the rotations of the hosts and the turns, told apart by the
   length.
-\item The fibres of \(T\to T/H\) over its three hosts are the hosts of the three colours;
-  \(H=\langle c_x\rangle*\langle c_y\rangle*\langle c_z\rangle\) and \(G_0^+=H\rtimes\langle t\rangle\); in \(T/H\),
+\item The fibres of \(T\to T/H\) over its three hosts are the hosts of the three colours; \(H=\langle
+  g_x^2\rangle*\langle g_y^2\rangle*\langle g_z^2\rangle\) and \(G_0^+=H\rtimes\langle t\rangle\); in \(T/H\),
   \(T/F_4\), \(T/N_{54}\), \(T/G_0''\) each colour has \(1\), \(1\), \(3\), \(9\) hosts, of \(1\), \(3\), \(3\), \(3\)
   TriStars each.
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-(1) The chains named give the first claim, and the meets are computed by Knuth--Bendix completion on closed words; in
-\(\mathcal T_a\), \(a^3\) conjugates \(b\) to the third letter. (2) The twelve maps fix one of the fifteen pairings. (3) \(g_a^k\) conjugates \(g_b\) to \(g_c\)
-exactly when it acts on the letters as \(\tau_a\), that is, \(k\equiv3\); \(\varphi\) fixes \(S_3\) pointwise and acts as
-\(-1\) on \(\lambda\). (4) An element of order three fixes one TriStar (a turn) or one host (a cycle); a turn has length
-\(0\) modulo six, and the step of a cycle has length \(2\). (5) \(H\) is the kernel of the colour \cite{Serre1980}; the
-counts are read on the coset tables of the four subgroups, found by coset enumeration.
+\begin{proof}
+(1) A cyclic triple has three pivots, so among the four clauses at two pivots any three are not cyclic. In \(\mathcal
+T_a\), \(c=a^{-3}b\,a^3\), and the other clause says that \(a^6\) commutes with \(b\).
+
+Let two words with different strings be congruent over all three theories. Cancel what the strings have in common in
+front, so that they begin with two different letters \(b\) and \(c\), and let \(a\) be the third letter. Let \(s\)
+exchange the two generators of the free group on \(b\), \(c\) and fix a generator \(\alpha\) of \(\Z_3\). Read the
+letters in the group \((\Z_3*\langle b,c\rangle)\rtimes\langle s\rangle\), beside the length: \(a\) as \(\alpha^{-1}s\),
+\(b\) and \(c\) as themselves. There \(a^3=s\), so the two clauses at \(a\) hold, and this is a model of \(\mathcal
+T_a\) (\cref{thm:presentations}(4)). The image of a string is \(s\) or \(1\) behind a product of factors
+\(\alpha^{-1}\), \(b\) and \(c\). No factor \(b\) or \(c\) cancels, so the reduced form of the product begins with \(b\)
+or \(c\) when the string does. So the two strings are apart over \(\mathcal T_a\). In particular no \(\mathcal T_a\) is
+the prelude, since by the relabellings all three would be. Over \(\mathcal T_x\) both sides of the congruence of two
+pivots are congruent to \(y^3x^3y^3\), and over \(\mathcal T_y\) to \(x^3y^3x^3\), by turns (C1).
+
+(2) The twelve maps fix one of the fifteen pairings (\texttt{separations.py}), and each relabelling moves the pivots as
+it moves the letters. (3) Let \(g_a^k\) conjugate \(g_b\) to \(g_c\). Its image in \(S_3\) carries \(b\) to \(c\), so
+\(k\) is odd. As \(g_a^3\) does so too, \(g_a^{k-3}\) commutes with \(g_b\), so it fixes the one host that \(g_b\)
+fixes. But a rotation \(\ne1\) of the host \(\langle g_a\rangle\) fixes no other host. So \(g_a^{k-3}=1\). \(\varphi\)
+fixes \(S_3\) pointwise and acts as \(-1\) on \(\lambda\). (4) An element of order three fixes one vertex of \(T\), a
+TriStar (a turn) or a host (a rotation of that host), and each stabilizer has one subgroup of order three. If \(\tau_a\)
+keeps such a subgroup, it fixes that vertex, and it fixes the host \(\langle g_a\rangle\) and the three TriStars there
+(proof of \cref{lem:roots}(2)). A turn has length \(0\) modulo six, and a step has length \(2\) or \(4\). (5) \(H\) is
+the kernel of the colour. \(T/H\) is a tree, with three hosts whose stabilizers in \(H\) are the \(\langle
+g_a^2\rangle\), and \(H\) acts freely on the TriStars and the legs, so \(H\) is the free product \cite{Serre1980}. The
+counts are read on the coset tables of the four subgroups, of \(6\), \(18\), \(54\) and \(162\) rows.
 \end{proof}
 
-\subsubsection{The tower of layouts}\label{sec:tower}
-
-\begin{table}[ht]
-\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llllll@{}}
-\toprule
-subgroup & index & normal closure of & layout & congruence & given by\\
-\midrule
-\(G_0'\) & \(6\) & & \(T/G_0'\) & & \\
-\(F_4\) & \(18\) & \([t,c]\) & \(K_{3,3}\) & (P18) \(x^2R\,w\tie R\,x^2\,w\) & \(y\,x\,w\tie x\,z\,w\); \(x\,x\,w\tie y\,y\,w\)\\
-\(N_{54}\) & \(54\) & \((tc)^3\) & Pappus & (P54) \(x^2y^2z^2\,w\tie L\,w\) & \(xyx\tie zzz\)\\
-\(G_0''\) & \(162\) & \([t,ctc^{-1}]\) & Gray & (P162) \(R\,x^2R\,x^4\,w\tie x^2R\,x^4R\,w\) & \(xxyxx\tie y^5\)\\
-\(H'\) & \(162\) & \([c,tct^{-1}]\) & Gray, dual & (G\(^*\)) \(x^2y^2\,w\tie y^2x^2\,w\) & \(xyx\tie yxy\)\\
-\bottomrule
-\end{tabular}
-\caption{The tower of layouts (\cref{prop:towerrules}).}\label{tab:tower}
-\end{table}
+\subsubsection{The tower of quotient graphs}\label{sec:tower}
 
 \begin{metatheorem}[the layers and their congruences]\label{prop:towerrules}\leavevmode
 \begin{enumerate}
-\item The subgroups of \cref{tab:tower} are characteristic, with the normal closures, indices and layouts listed; \(F_4\)
-  and \(N_{54}\) are the only normal subgroups of their index, and the only two of index \(162\) are exchanged by
-  \(\Sigma\).
-\item The congruences of \cref{tab:tower}, the four normal closures read as congruences, are shadows (\cref{def:shadow}). Over the eleven rules (P18) gives (P54), which
-  gives (P162) and (G\(^*\)), neither giving the other; the last column gives each, read in the group
-  (\cref{hyp:group}).
+\item The subgroups of \cref{tab:subgroups} are characteristic, with the normal closures, indices and quotient graphs
+  listed; \(F_4\) and \(N_{54}\) are the only normal subgroups of their index, and the only two of index \(162\) are
+  exchanged by \(\Sigma\).
+\item The two sides of each congruence of \cref{tab:subgroups} are a shadow (\cref{def:shadow}). Over the prelude (P18) gives (P54),
+  which gives (P162) and (G\(^*\)), neither giving the other. Read in the group (\cref{hyp:group}), (P18) is also given by
+  \(y\,x\,w\tie x\,z\,w\) and by \(x\,x\,w\tie y\,y\,w\), and (P162) by \(xxyxx\tie y^5\). None is derived, each being apart in \(\mathrm{Q}_6\). With
+  the length, \(G_0'\) and \(F_4\) are forced (the kernel of a constant level, and \(F_4=H\cap G_0'\) with \(H\) the kernel
+  of the cube level), while \(N_{54}\), \(G_0''\), \(H'\) and \([F_4,F_4]\) are canonical.
 \item \(G_0=W\rtimes\langle c\rangle\), with \(W\), the normal closure of \(\tau\), the Coxeter group of a star of three
   edges labelled \(3\), outer pairs \(\infty\); \(\mathrm{Aut}(G_0)=W\rtimes S_3\). Making the outer generators commute
   gives \(W(D_4)\rtimes\Z_3\), of order \(576\), centre \(\Z_2\).
@@ -119,67 +163,121 @@ subgroup & index & normal closure of & layout & congruence & given by\\
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-(1) and (4) are computed by low-index enumeration. (2) Each congruence reads its relator at one length, and
-\cref{hyp:group}, coset enumeration and finite quotients give the implications and their failures. (3) \(W\) is generated by \(\tau_x\) and \(c^j\tau_yc^{-j}\), whose products have the
-orders of the graph (\texttt{w343.py}). (5) \(c\) acts by \(\omega\) on one factor, as a computation on \(M/3M\) shows.
-\end{proof}
+\begin{proof}
+(1) The normal closures have the indices listed, by coset enumeration, and the quotient graphs of the indices \(54\) and
+\(162\) are compared with the Pappus and the Gray graph, leg by leg, on the tables (\texttt{separations.py}). Each
+subgroup is kept by \(\varphi\), which fixes \(t\) and inverts \(c\), so it is characteristic (\cref{thm:autend}(1)).
 
-\noindent None of these congruences is derived, each being apart in \(\mathrm{Q}_6\); with the length, \(G_0'\) and
-\(F_4\) are forced (the kernel of a constant level, and \(F_4=H\cap G_0'\) with \(H\) the kernel of the cube level), the
-others canonical, and neither \(H'\) nor
-\(\gamma_4\) is a model.\looseness=-1
+(4), and the rest of (1). The normal subgroups of \(G_0\) between \(\gamma_4\) and \(F_4\) are the five of
+\cref{prop:commuting}(4) without the last. Let \(N\ge\gamma_4\) be normal and not in \(F_4\). If \(N\le G_0^+\), the
+commutators of an element of \(N\) outside \(F_4\) with \(t\) and \(c\) give one of class \(\pm h\) modulo \(N_{54}\),
+whose normal closure is \(F_4\) by \cref{prop:commuting}(3), so \(F_4\le N\). And \(\tau\), which inverts \(t\) and
+fixes \(c\) in \(G_0^+/F_4\cong\Z_3^2\), keeps two of its four lines. That gives three groups. Otherwise \(G_0/N\) is a
+\(3\)-group with a cyclic abelianization, so it is \(1\) or \(\Z_3\). That makes ten in all (they are also counted on
+the table of \(486\) rows, \texttt{separations.py}). Now let \(N\) be any normal subgroup of \(G_0\) of index \(18\),
+\(54\) or \(162\). In \(G_0/N\) a Sylow \(3\)-subgroup has index two, and \(G_0\) has one map onto \(\Z_2\), so \(N\le
+G_0^+\), and \(G_0^+/N\) has order \(9\), \(27\) or \(81\), hence class at most three, and \(\gamma_4\le N\). So \(N\)
+is \(F_4\), \(N_{54}\), \(G_0''\) or \(H'\), and \(\Sigma\), which exchanges \(t\) and \(c\), exchanges the last two.
+
+(2) Each congruence reads its relator at one length, and
+the implications are derived rules. Their failures are read in finite quotients, models of order \(162\)
+(\texttt{separations.py}; computed).
+
+(3) Modulo \(\tau\), the factor \(S_3\) of \(G_0\) becomes \(1\) and \(\langle g_x\rangle\) becomes \(\langle
+c\rangle\), of order three. So \(W\) is the kernel of the length modulo three, and \(G_0=W\rtimes\langle c\rangle\).
+\(W\) has three orbits of TriStars and one of hosts, and three of legs, with the stabilizers \(c^jS_3c^{-j}\),
+\(\langle\tau\rangle\) and \(\langle\tau\rangle\). So it is the amalgam of the three groups \(c^jS_3c^{-j}\) over
+\(\langle\tau\rangle\) \cite{Serre1980}. Each of them is generated by \(\tau\) and \(c^j\tau_yc^{-j}\), with product of
+order three, and this is the presentation of the Coxeter group of the star. \(\varphi\) fixes \(\tau\) and \(\tau_y\)
+and inverts \(c\), so \(\mathrm{Aut}(G_0)=G_0\rtimes\langle\varphi\rangle\) (\cref{thm:autend}(1)) is \(W\rtimes\langle
+c,\varphi\rangle\), with \(\langle c,\varphi\rangle\cong S_3\). If the outer generators commute, \(W\) becomes the
+Coxeter group of type \(D_4\), of order \(192\), with centre \(\Z_2\). An element \(w\,c^j\) with \(c^j\ne1\) is not
+central, since conjugation by \(w\) would then turn the three arms of \(D_4\), which no inner automorphism does
+(\texttt{w343.py}). (5) \(1-\omega\) carries \(h\), which generates \(F_4\) modulo \(N_{54}\), to a class that generates
+\(N_{54}\) modulo \(G_0''\) (\cref{prop:commuting}(3,4)).
+\end{proof}
 
 \begin{metatheorem}[the four lines of \(G_0^+/F_4\)]\label{prop:engine}\leavevmode
 \begin{enumerate}
 \item The four lines of \(G_0^+/F_4\cong\Z_3^2\) fall into the forced orbits \(\{\langle t\rangle\}\),
   \(\{\langle c\rangle\}\), \(\{\langle tc\rangle,\langle t^{-1}c\rangle\}\): the cube level kills exactly the \(c\)-line, a
   constant level exactly the \(t\)-line, and \(s_5\) exchanges the diagonals, which diagonal is which being a choice.
-\item The rotation \(t\mapsto c\mapsto(tc)^{-1}\) acts on \(G_0^+/N\) exactly when \((tc)^3\in N\) and \(N\) is kept
-  (the honeycomb, \(K_{3,3}\), Pappus; not Gray), on no model of \(G_0\). With \(\iota\) inverting \(t\) and \(c\),
-  \(G_0^+\rtimes\langle\iota\rangle\) is \((3,3,\infty)\), and \(\tilde A_2\) is no quotient of \(G_0\).
-\item \(s=c\,t\) has \(s^3=x^2y^2z^2\) modulo \(L\), one step on each cycle of hosts.
-\item \(\varphi\) types \(t\) as self-dual, \(\tau\) types \(c\), \(\Sigma\) exchanges them and \(\tau\varphi\) types
-  neither: the pair \((\varphi,\tau)\) is forced, which line is self-dual is a reading.
+\item The map \(t\mapsto c\mapsto(tc)^{-1}\), of order three, acts on \(G_0^+/N\) exactly when \((tc)^3\in N\) and \(N\)
+  is kept (the honeycomb, \(K_{3,3}\), Pappus; not Gray), and it extends to no \(G_0/N\) with \(N\le F_4\). The
+  automorphism \(\tau\varphi\) inverts \(t\) and \(c\), \(G_0^+\rtimes\langle\tau\varphi\rangle\) is the triangle group
+  \((3,3,\infty)\), and \(\tilde A_2\) is no quotient of \(G_0\).
+\item \(s=c\,t\) has \(s^3=x^2y^2z^2\) modulo \(L\), one step of the cycle of each letter.
+\item \(\varphi\) fixes \(t\) and inverts \(c\), \(\tau\) fixes \(c\) and inverts \(t\), \(\tau\varphi\) inverts both,
+  and \(\Sigma\) exchanges \(\varphi\) and \(\tau\). So the pair \(\{\varphi,\tau\}\) is forced, and nothing forces
+  which of the two lines is called self-dual.
 \item Levels and automorphisms act diagonally in the basis \(t\), \(c\), and \(\Sigma\) antidiagonally, so no composite of
   levels acts as \(\Sigma\); \(\Sigma\) exchanges the two forced projections \(\bar s_3\) and a constant level, which add
   to the identity.
-\item At a leg the maps \(m\mapsto g_h^m e\) and \(m\mapsto R^m e\) carry the residues to its two ends, each forced up to
-  sense, intertwining \(\tau\varphi\); no forced map joins the ends along \(V\), and no involution both acts at the two
-  ends and exchanges the diagonals.
+\item The legs at the two ends of the leg \(e\) are the \(c^me\) and the \(t^me\), \(m\) modulo three, and
+  \(\tau\varphi\) fixes \(e\) and carries \(c^me\) to \(c^{-m}e\) and \(t^me\) to \(t^{-m}e\).
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-Each claim is read on the matrices of \cref{rem:swap}, where a constant level is \(\mathrm{diag}(0,\pm1)\) and \(\Sigma\)
-is the exchange. The rotation keeps \(t^3\), \(c^3\) exactly when \((tc)^3=1\), and on the Gray graph \(tc\) has order nine (computed on its \(162\) cosets). (3) is computed on the
-normal forms of \(G_0\).
+\begin{proof}
+All congruences are modulo \(L\). \(G_0^+/F_4\) is the abelianization of \(G_0^+\), and \(a^2\) is there the class of
+\(c\) at each letter \(a\) (computed in \(G_0/F_4\), of order \(18\), \texttt{separations.py}).
+
+(1), (5) \(\bar s_n\) sends \(c\) to \(c^n\), and \(t=x^3y^3\) to \(t\) at an odd \(n\) and to \(1\) at an even one. A
+constant level \(a\mapsto b^k\) sends \(t\) to \(1\) and \(c\) to \(c^k\). \(\varphi\) and the conjugation
+by \(\tau\) are as in (4), and the conjugations by elements of \(G_0^+\) act as the identity. So all these are diagonal
+in the basis \(t\), \(c\): \(\bar s_3\) is \(\mathrm{diag}(1,0)\), the constant level at \(k=1\) is
+\(\mathrm{diag}(0,1)\), and \(\bar s_5=\mathrm{diag}(1,-1)\) exchanges the diagonals. \(\Sigma\) exchanges \(t\) and
+\(c\).
+
+(2) The map sends \(c^3\) to \((tc)^{-3}\), and its third power fixes \(t\) and \(c\). \(tc\) has order nine on the Gray
+graph (computed on its \(162\) cosets, \texttt{separations.py}). The other three subgroups are kept: the closure of
+\((tc)^3\) in \(G_0^+\), since \((tc)^3\) goes to \(t^{-3}\), and \(F_4\) and \(N_{54}\), whose quotients of \(G_0^+\)
+are the largest abelian one and the largest one of exponent three, of order \(27\). An automorphism of \(G_0/N\) keeps
+the images of \(G_0^+\), of its commutator subgroup \(F_4\) and of \(G_0'\), so when \(N\le F_4\) it keeps the line
+\(\langle t\rangle\) of \(G_0^+/F_4\), which the map moves. With \(\sigma=\tau\varphi\), the involutions \(t\sigma\),
+\(\sigma\) and \(\sigma c\) have the products \(t\), \(c\) and \(tc\), of orders \(3\), \(3\) and \(\infty\), and no
+other relation, since \(G_0^+=\langle t\rangle*\langle c\rangle\). The affine group \(\tilde A_2\) has no element of
+order six, and its elements of order three lie in the kernel of its one map onto \(\Z_2\). So if \(G_0\) goes onto it,
+\(g_x\) goes to an involution, \(c\) goes to \(1\), and the image is one of \(S_3\), which is finite.
+
+(3) \(t\) conjugates \(x\) to \(y\) and \(y\) to \(z\), and \(t^3=1\), so \((ct)^3=c\cdot tct^{-1}\cdot
+t^2ct^{-2}=x^2y^2z^2\). (4) \(\varphi\) fixes each \(\tau_a\) and inverts \(\lambda\) and \(c\), and \(\tau=g_x^3\)
+commutes with \(c=g_x^2\) and inverts \(\tau_x\tau_y\). (6) The stabilizers of the two ends of \(e\) are \(S_3\) and
+\(\langle g_x\rangle\), and \(\langle t\rangle\) and \(\langle c\rangle\) permute their three legs. \(\tau\varphi\)
+fixes \(e\), and (4) gives the rest.
 \end{proof}
 
-\begin{remark}[reading backwards on the rules]\label{rem:reversalshape}
-Reading backwards fixes compatibility and the Euclidean rule, exchanges the two cancellations
-(\decl{MetaMirror.carry\_m}, \decl{MetaMirror.pullF\_m}, \decl{MetaMirror.pullB\_m}), carries associativity to the second
-link of the nesting (\decl{MetaMirror.nest\_m}) and each cube clause to the clause with \(p\), \(r\) exchanged behind the
-pivot (\decl{MetaMirror.eBTF\_m} to \decl{MetaMirror.eFBT\_m}), as internal theorems: a symmetry of what the prelude
-derives, not of the rules one by one (\cref{sec:core-posits}), and no derived rule from \(u\tie v\) to \(\bar u\tie\bar
-v\) (\cref{prop:m882}). On \cref{fig:tristar} the cancellations are the dual legs and compatibility the centre; no rule
-fixed by reading backwards stands for the self-dual leg. The orbits are forced, the roles are not (\cref{prob:replace}).
+\begin{remark}[colour and length along a diagonal]\label{rem:diagonal}
+Along \(s=ct\) of \cref{prop:engine}(3), with the lengths kept, the colour returns and the length does not. The colour
+of \(s\) is a rotation of \(S_3\), since \(c\) has no colour and that of \(t\) is a rotation, and \(s^3=x^2y^2z^2\,L^3\),
+by (3) and the lengths. The string \(x^2y^2z^2\) has no colour, commutes with \(s\), and has infinite order modulo
+\(L\), since \(ct\) has infinite order in \(G_0^+=\langle t\rangle*\langle c\rangle\). So
+\(s^n=(x^2y^2z^2)^k\,L^{3k}\,s^r\) at \(n=3k+r\), \(r\) one of \(1\), \(2\), \(3\): the colour of \(s^n\) gives \(r\),
+and its length, \(8n\), gives \(n\) and with it \(k\). So the number of turns \(k\) is no count beside the length. The
+same split, \(n=mk+r\), holds along every string \(w\) whose colour has order \(m\), with \(w^m\) in place of \(s^3\);
+along \(s\) that power is, up to \(L^3\), one step of the cycle of each letter. Two limits follow. The split is of the
+number of steps, not of the states, so it is no regime (\cref{def:partition}). And a step carries a congruence at \(V\)
+to one at \(s\,V\) only as a rule with the first as its premise, so a congruence at every number of steps is a schema:
+its written members are chains, and the family is not one (\cref{prob:leastmodel}). The steps along \(s\) stand in for
+no induction.
 \end{remark}
 
-\begin{metatheorem}[the levels on the models over the heap]\label{prop:levelstriple} On \(X=G_0/N\), \(N\le F_4\) normal,
-\(s_1\) is the identity, \(s_5\) carries \(X\) to \(\varphi X\), and \(s_3\) projects onto the heap; the triple
-\((X,\varphi X,\text{heap})\) has distinct members exactly when \(\varphi(N)\ne N\), as at \(882\)
-(\cref{prop:m882}(1)). \(E\), \(E_p=G_0/[F_4,F_4]F_4^p\) with \(p\) an odd prime, \(G_0/G_0''\), \(G_0/N_{54}\) and the heap are each carried to
-themselves, and \(\Theta\to E\to G_0/G_0''\to G_0/N_{54}\to G_0/F_4\).
-\end{metatheorem}
+\begin{remark}[reading backwards on the rules]\label{rem:reversalshape}
+On the core, reading backwards exchanges associativity and its second link, each read from right to left, and it fixes
+the four other laws. Among the rules that the core derives it fixes the Euclidean rule and exchanges left and right
+cancellation. It carries each cube clause to the clause with \(p\), \(r\) exchanged behind the
+pivot. The mirrors of associativity and of
+the clauses are internal theorems, and those of compatibility and of the two cancellations are derived rules. So this is
+a symmetry of what the prelude derives, not of the rules one by one (\cref{sec:mirrorpremise}), and it is no derived rule
+from \(u\tie v\) to \(\bar u\tie\bar v\) (\cref{prop:m882}). On \cref{fig:tristar} one may read left and right
+cancellation as the two dual legs, cancellation in the middle place, which reading backwards fixes, as the self-dual
+leg, and compatibility as the centre. The orbits are forced, the roles are not (\cref{prob:assemblies}(1)).
+\end{remark}
 
-\begin{proof}[Sketch]
-\(\varphi\) is an automorphism (\cref{thm:autend}); the subgroups are characteristic and nest (\cref{prop:ecover}(1)).
-\end{proof}
-
-\begin{remark}[the tetrahedral layout]\label{rem:crystal}
-The tetrahedral layout of \cref{sec:tetra} is the layout of no model: none of the \(4096\) actions of \(G_0\) with the cube
-graph as quotient (\(186\) classes) has a normal \(\Gamma\), and \((x^3y^3x^2)^2\tie x^{12}\) imposes \((tc)^2=1\).
+\begin{remark}[the tetrahedral graph]\label{rem:crystal}
+The tetrahedral graph of \cref{sec:tetra} is the quotient graph of no model: none of the \(4096\) actions of \(G_0\)
+with the cube graph as quotient (\(186\) classes) has a normal \(\Gamma\), and \((x^3y^3x^2)^2\tie x^{12}\) imposes
+\((tc)^2=1\).
 \end{remark}
 
 \subsection{The two halves at a leg}\label{sec:groupspoke}
@@ -188,25 +286,35 @@ graph as quotient (\(186\) classes) has a normal \(\Gamma\), and \((x^3y^3x^2)^2
 
 \begin{metatheorem}[the halves of the tree and the closed stars]\label{prop:stars}\leavevmode
 \begin{enumerate}
-\item No proper part of \(T\) is kept by \(G_0\) or \(F_4\); a finite connected part with \(p\) TriStars and \(q\) hosts
-  has \(p+q+2\) legs out, and the two infinite halves at a leg are its one division into two connected parts.
-\item Under the forced layouts \(T/G_0'\) and \(K_{3,3}=T/F_4\) exactly two stars close: a host's onto \(T/G_0'\), and a
-  leg's onto \(K_{3,3}\), the four pairings of its outer legs a free basis of \(F_4\). A TriStar's closes onto \(T/H\)
-  only modulo \(L\), which needs \(L\,w\tie w\), not derived, and no part of radius two or more closes under a forced
-  layout.
+\item No proper subtree of \(T\) is kept by \(G_0\) or by \(F_4\); a finite connected part with \(p\) TriStars and \(q\)
+  hosts has \(p+q+2\) legs out, and the two infinite halves at a leg are its one division into two connected parts.
+\item The \emph{star} of a vertex of \(T\) is the vertex with its three neighbours, and the star of a leg is its two
+  ends with their neighbours. The star of a host goes one to one onto \(T/G_0'\). The star of a leg goes one to one onto
+  a spanning tree of \(K_{3,3}=T/F_4\), and the four elements of \(G_0\) that pair its eight outer legs are a free basis
+  of \(F_4\). The star of a TriStar goes one to one onto \(T/H\); no congruences of words of one length give \(H\),
+  which contains \(g_x^2\). No ball of radius two goes one to one into one of these three quotient graphs.
 \item A step goes from a TriStar to the next on one of its hosts: six per TriStar, in two \(S_3\)-orbits of three, while
-  the exchanges form one free orbit of six; the pair of senses is forced, \(\varphi\) exchanging them, and nothing in
-  \(\mathrm{Aut}(G_0)\) reverses a leg.
+  the cube clauses form one free orbit of six. The pair of senses is forced, and \(\varphi\) exchanges the two. Nothing
+  in \(\mathrm{Aut}(G_0)\) reverses a leg.
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-(1) follows from transitivity (\cref{lem:roots}(5)) by counting ends. (2) is read off the Schreier graph of \(F_4\),
-computed by coset enumeration. (3) follows from \cref{prop:shell}(4), and the orbits are computed by letting \(S_3\) act
-on the six steps.
+\begin{proof}
+(1) Let \(F_4\) keep a subtree \(T'\). It acts freely, so \(T'/F_4\) is a connected subgraph of \(T/F_4=K_{3,3}\) with
+the same fundamental group. So what is left out is a union of trees that hang on it, and \(K_{3,3}\) has no vertex of
+degree one. Hence \(T'=T\), and \(F_4\le G_0\). A connected part with \(p+q\) vertices has \(p+q-1\) legs inside, and
+its vertices have \(3(p+q)\) ends of legs. If the vertices of \(T\) are divided into two connected parts, one leg joins
+the parts, since \(T\) is connected and has no loop, and they are the halves at this leg. (2) \(T/G_0'\) and \(T/H\) are
+the stars of a host and of a TriStar (\cref{prop:treelevels}(6)). The three TriStars in the star of a leg have the three
+phases, and its three hosts the three colours, so the star meets each vertex of \(K_{3,3}\) once. It leaves out four
+legs of \(K_{3,3}\), and two of its outer legs lie over each of these. The four elements that pair them are a free basis
+of \(F_4\) \cite{Serre1980}. A ball of radius two has ten vertices, and these graphs have at most six. (3) \(G_0\) keeps
+the cyclic orders at the hosts (\cref{prop:shell}(4)), so the steps in one sense are one orbit of the TriStar's \(S_3\),
+which permutes its three hosts, and it permutes the six clauses as it permutes the letters. The two ends of a leg are of
+two kinds.
 \end{proof}
 
-\subsubsection{The Coxeter diagram at a leg, and its closings}\label{sec:coxspoke}
+\subsubsection{The Coxeter diagram at a leg, and its finite quotients}\label{sec:coxspoke}
 
 The \emph{involutions of the tree} are the conjugates of \(\tau\), each fixing the closed star of a host, and of
 \(\varphi\), each fixing that of a TriStar.\looseness=-1
@@ -217,13 +325,13 @@ The \emph{involutions of the tree} are the conjugates of \(\tau\), each fixing t
 \toprule
 \(m\) & \(W[3,m,3]\) & order & image of \(G_0\) & given by\\
 \midrule
-\(2\) & \(A_2\times A_2\) & \(36\) & \(G_0/F_4\), layout \(K_{3,3}\) & \(xx\,w\tie zz\,w\)\\
+\(2\) & \(A_2\times A_2\) & \(36\) & \(G_0/F_4\), graph \(K_{3,3}\) & \(xx\,w\tie zz\,w\)\\
 \(3\) & \(A_4\cong S_5\) & \(120\) & \(S_5\) & no congruences of equal length\\
 \(4\) & \([3,4,3]\) & \(1152\) & \(G_0[2]\), order \(576\) & \(xx\,zzzz\,xx\,w\tie zz\,xxxxxx\,w\)\\
 \(\ge5\) & infinite & & & \\
 \bottomrule
 \end{tabular}
-\caption{The closings of the bond \(\infty\) (\cref{prop:coxspoke}(4)).}\label{tab:closings}
+\caption{The label \(\infty\) replaced by a finite \(m\) (\cref{prop:coxspoke}(4)).}\label{tab:closings}
 \end{table}
 
 \begin{metatheorem}[the Coxeter diagram at a leg]\label{prop:coxspoke}\leavevmode
@@ -233,65 +341,318 @@ The \emph{involutions of the tree} are the conjugates of \(\tau\), each fixing t
   \(G_0\) is the part of even length in \(r_3\), \(r_4\), and the stabilizers of a TriStar, a host and a leg are
   \(\langle r_1,r_2,r_4\rangle\cong A_2\times A_1\), \(\langle r_1,r_3,r_4\rangle\cong A_1\times A_2\),
   \(\langle r_1,r_4\rangle\cong A_1\times A_1\).
-\item Two distinct involutions of the tree have product of order two when they fix a host and a TriStar next to it, three when
-  they fix vertices of one kind at distance two, and infinite otherwise: the finite groups they generate are of types
-  \(A_1\), \(A_2\), \(A_1\times A_1\), \(A_2\times A_1\).
+\item Two distinct involutions of the tree have product of order two when they fix a host and a TriStar next to it,
+  three when they fix vertices of one kind at distance two, and infinite otherwise. So the finite groups they generate
+  are of types \(A_1\), \(A_2\), \(A_1\times A_1\), \(A_2\times A_1\).
 \item The flip \(r_1\leftrightarrow r_4\), \(r_2\leftrightarrow r_3\) is \(\Sigma\) (\cref{thm:autend}(6)), exchanging
   the hosts with the TriStars and the conjugates of \(\tau\) with those of \(\varphi\).
-\item Closing the bond \(\infty\) at \(m\) gives \cref{tab:closings}; \((r_2r_3)^2=g_z^{-2}g_x^2\).
-\item On a layout \(T/\Gamma\) with \(G_0^+/\Gamma\) a quotient of \(\Delta(3,3,m)=D(3,3,m)\) (\cref{prop:euler}(5)), read over the eleven rules, the group
-  of words holds \(B_3\) at one layout with \(m=4\) and \(S_5\) at \(m=5\), on the bipartite double of the dodecahedron,
-  the \(S_5\) of (4); a layout keeping the colours has \(3\mid m\), so none is spherical.
+\item Replacing the label \(\infty\) by \(m\) gives \cref{tab:closings}; \((r_2r_3)^2=g_z^{-2}g_x^2\).
+\item Let \(\Gamma\) be normal in \(G_0^+\) with \(G_0^+/\Gamma\) a quotient of the triangle group \(D(3,3,m)\)
+  (\cref{prop:euler}(5)), \(tc\) of order \(m\) there, and take the group of permutations that the letters generate on
+  the cosets of \(\Gamma\) in \(G_0\). At \(m=4\) and \(G_0^+/\Gamma=\mathrm{PSL}(2,7)\) with \(t^{-1}c\) of order seven
+  it has order \(56448\), and three of its reflections generate a Coxeter group of type \(B_3\). At \(m=5\) and
+  \(G_0^+/\Gamma=A_5\) it is the \(S_5\) of (4), and the quotient graph is the bipartite double of the dodecahedron. If
+  the quotient graph keeps the colours, then \(3\mid m\).
 \item At the host \(\langle g_x\rangle\) let \(b=g_x^3\) and the \emph{arms} \(a_j=g_x^{2j}g_y^3g_x^{-2j}\), turned by
-  \(c=g_x^2\); \(b\) has bond \(3\) with each arm, and two arms none, \(a_0a_1\) having infinite order.
-  \(G_0[m]=G_0/\langle\!\langle(a_0a_1)^m\rangle\!\rangle\) has \(G_0[m]\rtimes\langle\varphi\rangle=W[3,2m,3]\), so it is
-  infinite at \(m\ge3\). \(G_0[2]\), of order \(576\), is the group of \cref{prop:towerrules}(3) and of \(m=4\) in
-  \cref{tab:closings}; the letters are apart in it, and \(b\) with the arms generates \(W(D_4)\), of order \(192\), \(b\)
-  the centre node; \(b\), \(a_0\), \(c\varphi\), \(\varphi\) are Coxeter generators of \(W[3,4,3]\). Among the irreducible
-  finite Coxeter groups of rank two to four, only \(A_2\), \(A_4\), \(D_4\) are generated by reflections that are the
-  images of \(b\) and the three arms, with \((b\,a_j)^3=1\) and an automorphism that fixes \(b\) and turns the arms; they
-  come from \(G_0/F_4\), \(\Z_3\times S_5\) (\cref{prop:reflections}(6)) and \(G_0[2]\). At \(m\ge3\) the Coxeter diagram
-  of \(b\) and the arms, bond \(m\) between two arms, has signature \((3,1)\); at \(m=\infty\), \(b\) and the arms generate \(W(Y_\infty)\), the \(W\) of
+  \(c=g_x^2\); \(b\) has label \(3\) with each arm, and two arms none, \(a_0a_1\) having infinite order. The quotient
+  \(G_0[m]\) of \(G_0\) by the normal closure of \((a_0a_1)^m\) (\cref{sec:reflections}) has
+  \(G_0[m]\rtimes\langle\varphi\rangle=W[3,2m,3]\), so it is infinite at \(m\ge3\). \(G_0[2]\), of order \(576\), is the
+  group of \cref{prop:towerrules}(3) and of \(m=4\) in \cref{tab:closings}; the letters are apart in it, and \(b\) with
+  the arms generates \(W(D_4)\), of order \(192\), \(b\) the centre node; \(b\), \(a_0\), \(c\varphi\), \(\varphi\) are
+  Coxeter generators of \(W[3,4,3]\). Among the irreducible finite Coxeter groups of rank two to four, only \(A_2\),
+  \(A_4\), \(D_4\) are generated by reflections that are the images of \(b\) and the three arms, with \((b\,a_j)^3=1\)
+  and an automorphism that fixes \(b\) and turns the arms. They come from \(G_0/F_4\), \(\Z_3\times S_5\)
+  (\cref{prop:reflections}(6)) and \(G_0[2]\). At \(m\ge3\) the Coxeter diagram of \(b\) and the arms, label \(m\)
+  between two arms, has signature \((3,1)\); at \(m=\infty\), \(b\) and the arms generate \(W(Y_\infty)\), the \(W\) of
   \cref{prop:towerrules}(3).
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-(1) The amalgam of \cref{thm:autend}(1); the inverse map \(g_x\mapsto r_3r_4r_1\), \(g_y\mapsto r_1r_2r_3r_4r_1r_2r_1\),
-\(g_z\mapsto r_2r_3r_4r_1r_2\), \(\varphi\mapsto r_4\) is checked on the matrices of the Tits representation. (2) Involutions
-with disjoint fixed stars have a product translating an axis of \(T\); the rest is read on the stars and checked at the
-\(66\) involutions of a ball of radius eight, and the Tits form is rational, so no product has order four, five or six. (3) \(r_1r_2=t\), \(r_4r_3=c\). (4) The Gram
-determinant \(9/16-\cos^2(\pi/m)\) is negative from \(m=5\). A congruence of words of one length has its relator in
-\(G_0'\), and at odd \(m\) the kernel of \(G_0\to W[3,m,3]\) is not in \(G_0'\); the images are computed in \texttt{w343.py}. (5) The groups of words, their Coxeter subgroups and the colours are computed by coset enumeration, as is the one class of the
-\(120\) maps of \(G_0\) onto \(S_5\). (6) \(a_0a_1=r_4(r_2r_3)^2r_4\), so the normal closure of \((r_2r_3)^{2m}\) in
-\(\mathrm{Aut}(G_0)\) is that of \((a_0a_1)^m\) in \(G_0\), and the image of \(G_0\) in \(W[3,2m,3]\), the part of even
-length in \(r_3\), \(r_4\), is \(G_0[m]\); at \(m=2\) the image is a quotient of \(G_0[2]\) and both have order \(576\) (\texttt{w343.py}), so they are equal. The relation \((a_0\,c\varphi)^4=1\), the type \(D_4\), and the separation of the letters
-are computed in \(W[3,4,3]\) (\texttt{w343.py}), the types of rank three and four are checked one by one, and in \(I_2(m)\) the reflections whose product with \(b\) has order three lie with \(b\) in a dihedral group of order six. The Gram form splits into the plane of \(b\)
-and \(a_0+a_1+a_2\), of determinant \(\tfrac34-6k\), \(k=\cos(\pi/m)\), and the sums \(\sum c_ja_j\), \(\sum c_j=0\), where
-it is \((1+k)\sum c_j^2\). The kernel of the length modulo three is the amalgam of the \(\langle b,a_j\rangle\) over
-\(\langle b\rangle\) \cite{Serre1980}.
+\begin{proof}
+(1) We read the Coxeter presentation off the two sides of an amalgam. By \cref{thm:autend}(1), \(\mathrm{Aut}(G_0)\) is
+the amalgam of \(P=S_3\times\langle\varphi\rangle\) and \(Q=\langle g_x\rangle\rtimes\langle\varphi\rangle\) over
+\(V=\langle\tau,\varphi\rangle\). \(P\) has the Coxeter presentation of type \(A_2\times A_1\) on \(r_1\), \(r_2\),
+\(r_4\). In \(Q\), \(r_3r_4=g_x^4\) has order three and \(r_1=g_x^3\) commutes with \(r_3\) and \(r_4\), so \(Q\) has
+that of type \(A_1\times A_2\) on \(r_1\), \(r_3\), \(r_4\). Both give \(V\) on \(r_1\), \(r_4\). The amalgam has the
+relations of both and no relation between \(r_2\) and \(r_3\), which is the presentation of \(W[3,\infty,3]\). The leg
+between \(S_3\) and \(\langle g_x\rangle\) is a fundamental domain, since \(\mathrm{Aut}(G_0)\) has one orbit of legs
+and exchanges the ends of none. It remains to find \(G_0\). Consider the map to \(\Z_2\) that counts \(r_3\) and
+\(r_4\). It is \(0\) at \(g_x=r_3r_4r_1\) and at \(S_3\), so its kernel contains \(G_0\). Both have index two, so they
+are equal.
+
+(2) We compare the parts of the tree that the two involutions fix. They are the closed stars of two vertices \(v\ne v'\)
+of \(T\). One involution is the conjugate of \(\tau\) or \(\varphi\) that belongs to \(v\), and the other is that of
+\(v'\). If the stars are disjoint, the product translates an axis of \(T\) \cite[Ch.~I, Section~6.5,
+Proposition~26]{Serre1980}. The stars meet exactly when \(v\) and \(v'\) are at distance one or two. At distance one, a
+host and a TriStar next to it, both involutions lie in the stabilizer of the leg between them, a conjugate of \(V\), and
+they commute. At distance two, both lie in the stabilizer of the vertex between them. They are two transpositions of its
+\(S_3\) if it is a TriStar, and two elements of \(\langle g_x\rangle\varphi\) that differ by a rotation \(c^{\pm1}\) if
+it is a host, so the product has order three. A finite subgroup fixes a vertex, and by (1) its stabilizer is of type
+\(A_2\times A_1\); the involutions of the tree in it are its reflections.
+
+(3) The flip carries \(t=r_1r_2\) to \(r_4r_3=c\) and exchanges \(\tau=r_1\) and \(\varphi=r_4\), as \(\Sigma\) does
+(proof of \cref{thm:autend}(6)).
+
+(4) The group is infinite when its Gram form is not positive definite, and the Gram determinant \(9/16-\cos^2(\pi/m)\)
+is negative from \(m=5\) on. Next, a congruence of words of one length has its relator in \(G_0'\), and at odd \(m\) the
+kernel of \(G_0\to W[3,m,3]\) is not in \(G_0'\). The orders in the table are coset enumerations, of the Coxeter
+presentation of \(W[3,m,3]\), of \(G_0\rtimes\langle\varphi\rangle\) modulo \((r_2r_3)^m\) and of the image of \(G_0\)
+(\texttt{w343.py}), and at \(m=2\), \(4\) the letters have three values there.
+
+(5) These are computations, but for the last claim. The two groups, the reflections and the dodecahedron are read on
+permutations of \(14\) and of \(10\) points, two copies of the \(7\) and of the \(5\) points of \(G_0^+/\Gamma\); as on
+the cosets of \(\Gamma\), the kernel is \(\Gamma\cap\tau\Gamma\tau^{-1}\). The \(120\) maps of \(G_0\) onto \(S_5\) are
+one class (\texttt{reflections.py}). For the last claim, let the quotient graph keep the colours. Then \(\Gamma\subset
+H\). Now \((tc)^m\) lies in \(\Gamma\), and \(tc\) acts on the colours as \(t\) does, by a three-cycle, so \(3\mid m\).
+
+(6) First, \(G_0[m]\) is found inside a Coxeter group. Since \(a_0a_1=r_4(r_2r_3)^2r_4\), the normal closure of
+\((r_2r_3)^{2m}\) in \(\mathrm{Aut}(G_0)\) is that of \((a_0a_1)^m\) in \(G_0\). So the image of \(G_0\) in
+\(W[3,2m,3]\), the part of even length in \(r_3\), \(r_4\), is \(G_0[m]\). At \(m=2\) the image is a quotient of
+\(G_0[2]\) and both have order \(576\) (\texttt{w343.py}), so they are equal. Second, the relation
+\((a_0\,c\varphi)^4=1\), the type \(D_4\), and the separation of the letters are checked on the coset table of
+\(W[3,4,3]\), of \(1152\) rows (\texttt{w343.py}). The types of rank three and four are checked one by one. In
+\(I_2(m)\) the reflections whose product with \(b\) has order three lie with \(b\) in a dihedral group of order six.
+Third, for the signature, the Gram form of \(b\) and the arms splits into the plane of \(b\) and \(a_0+a_1+a_2\), of
+determinant \(\tfrac34-6k\), \(k=\cos(\pi/m)\), and the sums \(\sum c_ja_j\), \(\sum c_j=0\), where it is \((1+k)\sum
+c_j^2\). The kernel of the length modulo three is the amalgam of the \(\langle b,a_j\rangle\) over \(\langle b\rangle\)
+\cite{Serre1980}. That \(G_0[m]\) is infinite at the multiples of \(3\), \(4\), \(5\) and \(7\) is read in the models of
+the labels, four permutation models with a count at each point (\texttt{separations.py}).
+\end{proof}
+
+\begin{metatheorem}[the Coxeter diagram of a table]\label{prop:coxtables}
+Let \(k\ge3\) be odd. For the table of a finite involutory quandle \(A\) (\cref{thm:quandlemonoids}(4)) let
+\(\Gamma_0=\Gamma/\langle L\rangle\), and let \(\varphi\) be its automorphism that inverts every letter.
+\begin{enumerate}
+\item Let \(A\) be the \(p\) reflections of a polygon with \(p\) sides, \(p\ge3\) odd: \(a\rhd b=2a-b\) modulo \(p\). With
+  \(r_1=a^k\) and \(r_2=b^k\) at \(a=0\) and \(b=1\), \(r_3=a^{k+1}\varphi\) and \(r_4=\varphi\),
+  \(\Gamma_0\rtimes\langle\varphi\rangle\) is the Coxeter group \(W[p,\infty,k]\) of
+  \(r_1\overset{p}{-}r_2\overset{\infty}{-}r_3\overset{k}{-}r_4\), and \(\Gamma_0\) is its part of even length in \(r_3\),
+  \(r_4\). So the two threes of \cref{prop:coxspoke}(1) are the number of letters and the exponent.
+\item The flip of the diagram exchanges the table of \(p\) letters at \(k\) with the table of \(k\) letters at \(p\). These
+  are two subgroups of index two of one group. They meet in \(\langle t\rangle*\langle c\rangle\), where \(t=r_1r_2\) has
+  order \(p\) and \(c=r_4r_3\) has order \(k\). A subgroup of \(\langle t\rangle*\langle c\rangle\) that is normal in one table and
+  kept by its \(\varphi\) is so in the other. At \(p=k\) the two are copies of one table, and the flip is an automorphism of the whole group that
+  exchanges them; at three it is \(\Sigma\).
+\item Let \(A\) be the transpositions of \(S_n\), \(n\ge3\), and let \(s_i\) be the \(k\)-th power of the letter
+  \((i\ i{+}1)\). Then \(\Gamma_0\rtimes\langle\varphi\rangle\) is the Coxeter group of the path
+  \(s_1\overset{3}{-}s_2\overset{3}{-}\cdots\overset{3}{-}s_{n-1}\) with the tail
+  \(s_2\overset{\infty}{-}r_3\overset{k}{-}r_4\), where \(r_3=(1\ 2)^{k+1}\varphi\) and \(r_4=\varphi\).
+\item Replace the label \(\infty\) by some \(m\ge3\). The letters stay apart. In (1) the group is finite exactly at
+  \([p,m,k]=[3,3,3]\), \([3,4,3]\), \([3,3,5]\) and \([5,3,3]\), of the types \(A_4\), \(F_4\), \(H_4\) and \(H_4\). In (3), at
+  \(n\ge4\), it is finite exactly at \(k=m=3\) and \(n=4\), \(5\), \(6\), \(7\), of the types \(D_5\), \(E_6\), \(E_7\) and
+  \(E_8\); at \(n=8\) it is the affine group of type \(E_8\). At odd \(m\) it is a quotient of \(\Gamma_0\) alone.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+In \(\Gamma_0\), \(a^{-k}=a^k\). So the inverses of the letters satisfy the clauses as well, \(\varphi\) is an automorphism,
+and it fixes \(W\).
+
+(1) \(W\) is generated by \(t_0\) and \(t_1t_0\). Since \(t_{a+1}t_at_{a+1}=t_{a+2}\), every \(t_{a+1}t_a\) is \(t_1t_0\),
+and the product of all \(p\) of them round the polygon is \(1\). So \(W\) is dihedral of order \(2p\), and the stabilizer
+of the letter \(a\) is \(\langle t_a\rangle\). By \cref{thm:quandlemonoids}(3), \(\Gamma_0\) is the amalgam of \(W\) and
+\(\langle a\rangle\) over \(\langle a^k\rangle\). \(\varphi\) keeps both factors, so \(\Gamma_0\rtimes\langle\varphi\rangle\) is the amalgam of
+\(W\times\langle\varphi\rangle\) and \(\langle a\rangle\rtimes\langle\varphi\rangle\) over \(\langle a^k,\varphi\rangle\).
+The first has the Coxeter presentation on \(r_1\), \(r_2\), \(r_4\). In the second, \(r_1\) commutes with \(r_3\) and
+\(r_4\), and \(r_3r_4=a^{k+1}\) has order \(k\), so it has the Coxeter presentation on \(r_1\), \(r_3\), \(r_4\). No
+relation of the amalgam joins \(r_2\) and \(r_3\). The letter \(a\) is \(r_3r_4r_1\).
+
+(2) The flip exchanges the parts of even length in \(r_3\), \(r_4\) and in \(r_1\), \(r_2\). By (1) at \((k,p)\), the second is
+the table of \(k\) letters at \(p\), with \(r_1\) as its \(\varphi\) and \(r_2r_1r_4\) as one letter. The meet is the kernel of
+\(\Gamma_0\to\Z_2\), \(t\mapsto0\), \(r_1\mapsto1\), so it is \(\langle t\rangle*\langle c\rangle\). A subgroup of it that is normal in
+\(\Gamma_0\) and kept by \(\varphi\) is normal in the whole group.
+
+(3) \(W=S_n\) and \(X=A\), and the stabilizer \(S\) of the letter \((1\ 2)\) is \(\langle s_1\rangle\times\langle
+s_3,\dots,s_{n-1}\rangle\). By \cref{thm:quandlemonoids}(3), as in (1), the group is the amalgam of
+\(S_n\times\langle\varphi\rangle\) and \(S\times\langle r_3,r_4\rangle\) over \(S\times\langle\varphi\rangle\), where
+\(\langle r_3,r_4\rangle\) is dihedral of order \(2k\). These have the Coxeter presentations on the nodes other than
+\(r_3\) and other than \(s_2\), and no relation joins \(s_2\) and \(r_3\).
+
+(4) The nodes of \(W\) generate the same group in the quotient by \((r_2r_3)^m\), so the letters stay apart. The finite Coxeter
+groups with a linear diagram of four nodes, and all labels at least three, are \([3,3,3]\), \([3,4,3]\), \([3,3,5]\) and
+\([3,3,4]\), in both directions, and the last has an even label at one end. At \(n\ge4\) the node \(s_2\) has three
+neighbours. Such a diagram is that of a finite group only when all labels are three and it is of type \(D\) or \(E\)
+\cite[Chapters~2 and~6]{Humphreys1990}. Here the arms at \(s_2\) have \(1\), \(2\) and \(n-3\) nodes, which gives the
+list, and at \(n=8\) the affine diagram, whose form has the determinant \(0\). At odd \(m\), the relator \((r_2r_3)^m\) is not in \(\Gamma_0\), so \(\Gamma_0\)
+maps onto the quotient. The orders of the four groups at (1), and those of \(D_5\), \(E_6\) and \(E_7\), are also
+computed from the tables, and the letters of (3) are written in \(A_4\) to \(E_8\) as matrices (\texttt{clauses.py}).
 \end{proof}
 
 \subsubsection{The trefoil inside the group}\label{sec:trefoilglobal}
 
 \begin{metatheorem}[the braid group of three strands inside \(G\)]\label{prop:braidglobal}\leavevmode
 \begin{enumerate}
-\item \(\mu\) carries \(\Bthree\) one to one into \(G\), with \(\mu(\Delta^2)=L^3\), \(\mu(\delta)=t^{-1}\), and
+\item \(\mu\) carries \(\Bthree\) one to one into \(G\), with \(\mu(\lap)=L^3\) and \(\mu(\cen)=t^{-1}L^2\), \(t\) read as \(x^3y^3\), and
   \(\mathrm{PSL}(2,\Z)\) into \(G_0\) with infinite index: a turn and a half twist carried by a step.
-\item \(\mu\) is one of a pair exchanged by the symmetries, neither forced; letter by letter \(s_3\mu=s_9\kappa\).
+\item \(\mu\) is one of a pair exchanged by the symmetries, neither forced; letter by letter \(s_3\mu=s_9\rho\), with
+  \(\rho\) the rotation \(x\mapsto z\mapsto y\mapsto x\).
 \item No substitution realizes \(\Sigma\) on \(G_0^+\); modulo \(L\) the turn and a half twist generate the \(S_3\) of a
   TriStar.
-\item Modulo \(L\), \(s_3\mu\) maps \(\Bthree\) onto \(W(A_2)\) with the pure braids as kernel; in \(E\) the image is
-  \(p31m\), the extended affine Weyl group of \(A_2\): translations in \(M\), point group the \(S_3\) of the colour map,
-  reflections the conjugates of \(\mu(\Delta)\), and \(\mu(\delta)\) a rotation about an alcove.
+\item Modulo \(L\), \(s_3\mu\) maps \(\Bthree\) onto \(W(A_2)\) with the pure braids as kernel. In \(E\) the image is
+  \(p31m\), the extended affine Weyl group of \(A_2\). Its translations lie in \(M\), its point group is the \(S_3\) of
+  the colour map, its reflections are the conjugates of \(\mu(x\cen)\), and \(\mu(\cen)\) is a rotation about an alcove.
 \item No spherical Artin group of rank three or more lies one to one in \(G\), and no Artin group of rank two or more
-  that is not free abelian in a model finite modulo \(L\); free abelian ones of rank up to four lie in the layer of \(E\).
+  in a model finite modulo \(L\); free abelian ones of rank up to four lie in the layer of \(E\).
 \end{enumerate}
 \end{metatheorem}
 
-\begin{proof}[Sketch]
-(1) \Cref{thm:mergeinj}; \(\chi(G_0)=\chi(\mathrm{PSL}(2,\Z))\) and the inclusion is proper, so a finite index would
-multiply \(\chi\). (2) The relabellings carry \(\mu\) to the other member, as the normal forms of \(G_0\) show. (3) \(\Sigma(t)=c\) changes the
-length modulo six. (4) \(s_3(xxz)=L\,z^3\); in \(E\) the translations, computed as vectors of \(M\), have Smith form \((1,3)\). (5) Abelian subgroups of \(G\) are virtually \(\Z^2\)
-(\cref{prop:ecover}(4)).
+\begin{proof}
+(1) \(\mu\) is one to one on \(\M\) (\cref{thm:mergeinj}), and every element of \(\Bthree\) is one of \(\M\) times a
+power of \(\lap\), which goes to \(L^3\). An element with image in \(\langle L\rangle\) is central in \(\Bthree\), so it
+is a power of \(\lap\), and \(\Bthree/\langle\lap\rangle\cong\mathrm{PSL}(2,\Z)\) goes one to one into \(G_0\). The
+image is not \(G_0\), because every finite subgroup of \(\mathrm{PSL}(2,\Z)\) is cyclic. As
+\(\chi(\mathrm{PSL}(2,\Z))=\tfrac12+\tfrac13-1=-\tfrac16=\chi(G_0)\) and \(\chi\) is multiplicative in the index, the
+index is not finite. (2) A transposition of the letters carries \(\mu\) to \(a\mapsto aa\,\rho^{-1}(a)\), which is a
+different map, since \(\rho(a)\ne\rho^{-1}(a)\) are apart. Letter by letter, \((aa\,\rho(a))\) goes under \(s_3\) to
+\(L\,\rho(a)^3=\rho(a)^9\). (3) A substitution multiplies the length by its load length, so it carries \(t\), of length
+\(0\) modulo six, to an element of length \(0\), while \(\Sigma(t)=c\) has length \(2\). Modulo \(L\), \(t\) and a half
+twist are a rotation and a transposition of the TriStar (\cref{prop:helices}). (4) \(s_3(xxz)=L\,z^3\). Modulo \(L\),
+\(\mu(x\cen)\) is the reflection \(A=c\,\tau_y\,c^{-1}\), and \(A\) and \(t\) generate the image. In \(E\), an element
+of length \(0\) whose colour is a \(3\)-cycle has cube \(1\), since \(1+\omega+\omega^2=0\) on \(M\). So \(A\) and
+\(tAt^{-1}\) generate a group that the colour carries one to one onto \(S_3\). The elements of trivial colour are
+generated by the conjugates of \((At)^2\). In \(M\), this is \(e_x+e_y-2e_z\) up to sign and a relabelling, with \(e_a\)
+the path of two legs from one TriStar of \(K_{3,3}\) to another through the host of colour \(a\). Its permutations span
+a copy of the weight lattice of \(A_2\), on which \(S_3\) acts as \(W(A_2)\). (5) A spherical Artin group of rank \(n\)
+contains \(\Z^n\), and the abelian subgroups of \(G\) are virtually cyclic or virtually \(\Z^2\)
+(\cref{prop:ecover}(4)). In a model finite modulo \(L\) the group is virtually cyclic, and two standard generators of an
+Artin group generate one of rank two, which contains \(\Z^2\) or is free of rank two. The layer of \(E\) is \(\Z^4\).
 \end{proof}
+
+\subsection{The counts at which congruences hold}\label{sec:counts}
+
+\Cref{prop:walls} is about one congruence at all words. Here words are sought at which finitely many congruences hold
+together. A \emph{system} \(\mathcal S\) is a finite set of pairs of terms, strings in the letters, in variables
+\(V_1,\dots,V_k\) for strings, and in powers \(u^{n_j}\) of written strings \(u\). The exponents \(n_1,\dots,n_r\) are
+the \emph{counts}, and one count may stand at several powers. \(\mathcal S\) \emph{holds at the counts}
+\(n=(n_1,\dots,n_r)\) when some strings in place of the variables give the two terms of each pair one length and one
+image in \(G_0\), so that they are congruent (\cref{lem:roots}(1)).
+
+\begin{metatheorem}[no system says a product of two counts]\label{prop:counts}\leavevmode
+\begin{enumerate}
+\item For each system \(\mathcal S\) there is a number \(N\) such that, if \(\mathcal S\) holds at \(n\), there are
+  integers \(d_1,\dots,d_r\ge0\), with \(d_j\ge1\) at every \(j\) with \(n_j>N\), such that \(\mathcal S\) holds at
+  \(n+m\,d\) for every \(m\ge1\).
+\item So no system, and no finite number of systems taken as alternatives, holds at the counts \((a,b,c)\) exactly when
+  \(c=ab\). Nor does one hold exactly when \(c\ge ab\), when \(c=a^2\) or when \(c=2^a\).
+\item With written congruences added, one pair can say the product. Finitely many of them, with sides of equal length,
+  give a quotient whose group modulo \(L\) is \(G_0/\gamma_3(F_4)\). There let \(u\), \(v\) be strings whose images are two
+  elements of a basis of \(F_4\), and \(q\) a string with the image \([u,v]=u^{-1}v^{-1}uv\), of length \(6k\). Then
+  \(u^a\,v^b\,L^{kc}\) and \(v^b\,u^a\,q^c\) are congruent exactly when \(c=ab\). In the \rcrys\
+  quotient, and in every quotient whose group modulo \(L\) is finite, no system says it.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+(1) The proof takes the strings at one solution, lengthens the powers in them, and shows that whatever each power needs
+in the other strings can be given to it. First the images are read as reduced words, then the long periodic parts of
+these words are followed through the products, which gives finitely many linear systems. Last the lengths are brought
+back into agreement by factors \(L\).
+
+\emph{Strings as lists.} In \(G_0=H\rtimes S_3\) a letter \(a\) is \(\zeta_a^{-1}\tau_a\) (\cref{lem:roots}(1)). Moving
+the transpositions to the right turns a string into a list of names \(x\), \(y\), \(z\): its image is the product of the
+\(\zeta_i^{-1}\) along the list, times the product of the \(\tau_i\) along the list, taken backwards. Every list occurs,
+for exactly one string. Three equal neighbours cancel, and deleting such triples until none is left leaves the reduced
+word in \(H=\langle\zeta_x\rangle*\langle\zeta_y\rangle*\langle\zeta_z\rangle\). Each of its \emph{syllables},
+\(\zeta_i^{-1}\) or \(\zeta_i^{-2}\), is one entry or two. No deleted triple has an entry that is left between its
+members. So a list with the product \(1\) in \(S_3\), put in after an entry that is left, multiplies the reduced word at
+that place and changes nothing else.
+
+\emph{Runs.} Let \(u\) be one of the strings with a count, its image of infinite order. Up to two ends of bounded length,
+the reduced words of its powers are segments of one periodic word without ends. This word, its relabellings by \(S_3\) and
+their inverses are the \emph{lines} of \(u\). Let \(p\) be a common period, in syllables, of all lines, so that \(p\)
+neighbouring syllables fix the line they lie on, and let \(M\ge6p\). A \emph{run} of a reduced word is a segment of at least
+\(M\) syllables that lies on a line and is no part of another such segment. Two runs of one word share fewer than \(p\) syllables, and
+neither lies in the other. So at each end of a run at most one other run shares syllables with it, and at least \(4p\) of
+its syllables are in no other run. To \emph{lengthen} a run by a multiple of \(p\) is to put that many syllables of its
+period in among these. The place does not matter, since the run is periodic, and the word stays reduced. The other runs
+stay as they are, and no new one appears, because a segment on a line that shares \(p\) syllables with the lengthened
+run lies on the same line, and so in that run.
+
+\emph{One product.} With the partial products as further words, \(\mathcal S\) becomes a number of equations
+\(g_1g_2=g_3\) in \(H\), fixed by \(\mathcal S\), whose factors are relabelled by \(S_3\). A word and its relabellings have the same runs.
+As reduced words, \(g_1=A\,s_1C\), \(g_2=C^{-1}s_2B\) and \(g_3=A\,s_3B\), where \(C\) is what cancels, and \(s_1\),
+\(s_2\), \(s_3\) are one syllable each, of one factor, or all absent. A run of \(g_1\) that ends before the last syllable of
+\(A\) is a run of \(g_3\) at the same place. The same holds for \(B\) in \(g_2\) and \(g_3\), and for \(C\) in \(g_1\) and,
+turned round, in \(g_2\). Every other run of the three words meets the middle, the place of \(s_i\) and its two neighbours. If the last \(M\)
+syllables of \(A\) lie on a line, let \(\alpha\) be the length of the whole segment on that line that ends there; let
+\(\beta\) and \(\gamma\) be the same for \(B\) and \(C\), read towards the middle. A run that meets the middle and has
+\(M\) syllables or more in \(A\) has exactly \(\alpha\) there, in \(g_1\) as in \(g_3\). So its length is the sum of
+those of \(\alpha\), \(\beta\), \(\gamma\) that it holds and a constant less than \(2M\).
+
+\emph{A linear system.} Two runs are in one \emph{class} when equalities of the first kind, or the equality of the last
+products of a pair, lead from one to the other. The unknowns are the lengths of the classes that have a run meeting a
+middle or in a written string or a power, the numbers \(\alpha\), \(\beta\), \(\gamma\), and the counts. Their number is
+bounded. The equations are as follows. A class is the sum of some of \(\alpha\), \(\beta\), \(\gamma\) and a constant. A
+power \(u^{n_j}\) has one run whose length is not bounded. Its length is \(q_u\,n_j\) and a constant, for each residue
+of \(n_j\) modulo \(6\), and where this run is too short to be one, \(n_j\) is a constant. A power of a string whose
+image has finite order puts no equation, and its count enters the lengths alone. Every other run of a power or a written
+string is constant. All constants are bounded, and every other coefficient is \(0\), \(1\) or a \(q_u\). The relabellings, the
+residues of the counts and the ways in which runs meet the middles are finitely many too. So finitely many systems occur. To read the powers in a solution of a
+word equation as the unknowns of a linear system is a known method \cite{KoscielskiPacholski1996}.
+
+\emph{Lengthening.} Let \(D\ge0\) solve the homogeneous system, all entries multiples of \(6p\). Lengthen every run by
+the entry of its class, and the runs of the other classes not at all. The parts \(A\), \(B\), \(C\) then change alike in
+the two words that hold them, and a run that meets the middle grows by the entries of those of \(\alpha\), \(\beta\),
+\(\gamma\) that it holds, which is the entry of its class. One entry serves every run of a class, in all the equations at
+once, and the other runs of each word are unchanged. So all products stay equal. The power \(u^{n_j}\) becomes \(u^{n_j+D_j}\), also where the
+image of \(u\) has finite order, which divides \(6\). Every string in place of a variable becomes one with the new
+image, by the first paragraph, since a list gone through six times has the product \(1\) in \(S_3\). The string is
+longer by the entries put into its runs. A part turned round has other entries, so these are counted run by run.
+
+So the images agree after the lengthening. The lengths need not, and a string can be made longer by factors \(L\) and not
+shorter. What remains is a \(D\) at which only factors \(L\) are missing.
+
+\emph{Lengths.} Write \(|V|\) for the vector of the lengths of the strings in place of the variables. The pairs have sides
+of equal length when \(P\,|V|=e(n)\), with a matrix \(P\) of integers and \(e\) affine. The solutions of the
+finitely many systems, with each length of a run taken less \(5p\), are \(\nu_0+\sum_ix_ih_i\), where \(\nu_0\ge0\) is one of
+finitely many, the integers \(x_i\) are \(\ge0\), and finitely many solutions \(h_i\) of the homogeneous system give all
+others as sums \cite[Section~16.4]{Schrijver1986}. Let \(e_0(x)\) be the change of \(e\) along \(\sum_ix_ih_i\), and \(m(x)\) the
+vector of the numbers of entries that it puts into the runs of each variable's string, taken in the mean over a period. By
+Farkas's lemma \cite{Schrijver1986}, \(P\ell=z\) has a solution \(\ell\ge0\) exactly when \(y\cdot z\ge0\) for finitely many rows \(y\) of
+integers, with \(yP\ge0\). Let \(R\) be the matrix of the forms \(x\mapsto y\cdot e_0(x)-yP\cdot m(x)\).
+\begin{enumerate}
+\item[(a)] The entries of \(R\) are bounded above by a constant that \(\mathcal S\) fixes, because \(yP\ge0\) and
+  \(m\ge0\). Their denominators divide \(p\), because the \(y\), \(P\), \(e_0\) and the \(h_i\) are integral and \(p\)
+  neighbouring syllables of a line have a whole number of entries. They are not bounded below, since one class can have any number of runs in one
+  string.
+\item[(b)] The \(x\) of a solution has \(R\,x\ge-K\), with \(K\) fixed by \(\mathcal S\). Indeed \(|V|\ge m(x)\): a string has at
+  least the entries of its reduced word. A run of \(\lambda\) syllables shares fewer than \(2p\) of them, and all but
+  fewer than \(p\) of the others make up whole periods. So without those it shares it has at least the
+  entries that \(\lambda-5p\) syllables have in the mean. Now apply \(y\) to \(P\,|V|=e(n)\).
+\item[(c)] If \(x\ge0\) is rational and \(R\,x\ge0\), then \(P\ell=e_0(x)-P\,m(x)\) for some \(\ell\ge0\). Take a common
+  multiple of \(x\) and \(\ell\) at which all entries are multiples of \(6p\) and those of \(\ell\) of \(6\). For
+  every \(m\ge1\), lengthen the runs by it \(m\) times over and add powers of \(L\) to the
+  variables' strings by \(\ell\). All images and all lengths agree again, so \(\mathcal S\) holds at \(n+m\,d\), where \(d\) is
+  the part of the multiple of \(\sum_ix_ih_i\) at the counts.
+\end{enumerate}
+Let \(f(x)\ge0\) be the part of \(\sum_ix_ih_i\) at the count \(n_j\). Suppose that \(f(x)=0\) for all \(x\ge0\) with \(R\,x\ge0\). By
+Farkas's lemma some row \(y'\ge0\) has \(f+y'R\le0\) at every column, so \(f(x)\le K\sum y'\) for the \(x\) of every solution, by (b). The same
+\(y'\) serves for every matrix with smaller entries. By (a) and Dickson's lemma finitely many of the matrices \(R\) with
+this property have all others below them, entry by entry, so one constant bounds \(n_j\) in all these cases. Take \(N\) above it, for every
+\(j\). Then, if \(n_j>N\), some \(x\ge0\) has \(R\,x\ge0\) and \(f(x)>0\). The sum of these \(x\) over all \(j\) with \(n_j>N\),
+in (c), gives \(d\).
+
+(2) Take \(a\) and \(b\) above the numbers \(N\) of all the alternatives, and one that holds at \((a,b,ab)\). By (1) it holds at
+\((a+md_1,b+md_2,ab+md_3)\) for every \(m\), with \(d_1,d_2\ge1\). But \((a+md_1)(b+md_2)>ab+md_3\) once \(m\) is large. In the
+same way \((a+md_1)^2\) and \(2^{a+md_1}\) outgrow every line.
+
+(3) \(\gamma_3(F_4)\) is the normal closure in \(F_4\) of the elements \([[g,h],k]\), with \(g\), \(h\), \(k\) in a
+basis. Each of them is the image of a string of a length \(6m\), so it is added by the congruence of this string and
+\(L^m\) in front of a word. In \(F_4/\gamma_3(F_4)\) the image of \([u,v]\) is central and of infinite order
+\cite[Ch.~5]{MKS1966}, so \(u^av^b=v^bu^a[u,v]^{ab}\), and the two strings have one length. In the \rcrys\ quotient, and
+where the group modulo \(L\) is finite, a normal abelian subgroup \(A\cong\Z^s\) has finite index. A string is a walk
+through the finite graph of the cosets of \(A\), and its image and its length are, by the coset where it ends, sums over
+one of finitely many walks and any number of closed ones. So the images and lengths of all strings, and those of the
+powers of one string, are given by finitely many linear conditions on whole numbers. With the cosets fixed, so are the
+equalities of images and of lengths. So the counts at which a system holds are given by a formula of Presburger
+arithmetic, and they form a semilinear set \cite{GinsburgSpanier1966}. The counts \((a,a,a^2)\) do not, since a
+semilinear set of numbers is periodic from some number on. The lengthening of (1), at given solutions, and the
+congruence of (3), at \(a\) and \(b\) to six, are carried out in \texttt{counts.py}.
+\end{proof}
+
+The reason for (1) is \(L\). A congruence bounds the length of a string from above and never from below, because a
+string takes in as many factors \(L\) as the lengths ask for; so what holds at large counts goes on along a line. In (3)
+it is the group that changes, and its layer \(F_4/\gamma_3(F_4)\) multiplies. (1) speaks of written strings with
+finitely many counts, and not of one word that lists all of \(u\), \(u^2\), \dots, \(u^a\). It does not exclude that a system
+says \(c\le ab\), or that \(a\) divides \(c\), and which sets of counts the systems give is open. The construction of the proof is
+carried out on given solutions, and (3) computed for small counts, in \texttt{counts.py}.

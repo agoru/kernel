@@ -3,7 +3,7 @@ module
 prelude
 public import Base6
 
-/-! Written by `results/src/count/gen_split.py`. The count split's collapse form over the eleven lines: a tie
+/-! The count split's collapse form over the eleven lines: a tie
 of two one-letter words of different counts, `K a^n a^(n+d)`, makes `a^d` a neutral in front and behind, at every word
 `w`. `a` and `w` are
 word variables, so each statement holds at every word `a`, a letter among them. A word `x1 x2 ... xk` is written as

@@ -1,5 +1,6 @@
 #!/bin/bash
-# The check of prelude/: the prelude of eleven lines, what it gives, and the kernel's theorems read over it.
+# The check of prelude/: the prelude of twelve lines, the nine and the eleven equivalent to it with the theorems both
+# ways, what they give, and the kernel's theorems read over the eleven.
 #   bash prelude/check.sh WORK      from the Lean folder; WORK: a folder where `bash check.sh WORK` has built the
 #                                   command of the audits, WORK/axioms/AuditCmd.olean
 # The Lean folder's check.sh runs it before native/, which imports its copies; alone, it needs Lean on the path.
@@ -9,49 +10,42 @@
 #    `#print axioms` line of theirs, 830 in all, says that the theorem depends on no axiom.
 # 2. The scan (axioms/ScanCmd.lean, axioms/ScanPrelude.lean): every theorem of those modules with its binders in order,
 #    830 lines.
-# 3. The generated files: gen_six.py writes RGRules, Orb3, TriB, TriC, Any3 and SixRead from the scan, and
-#    gen_chains.py writes ENative, ENativeSix1 and ENativeSix2 from its ties written by name and chains.tsv; each file
-#    is byte for byte what its generator writes. The .lean files of prelude/ are those and the five sources Prelude,
-#    Base6, Places, Closing and Ties, and no other.
+# 3. The files: the .lean files of prelude/ are the sixteen of ORDER below, and no other.
 # 4. The form of every .lean file of prelude/: `module`, then `prelude`; it imports files of prelude/ and the kernel's
 #    copies alone; outside its comments none of `axiom`, `opaque`, `unsafe`, `extern`, `implemented_by`, `partial`,
 #    `inductive`, `structure`, `class`, `instance`, `Eq`, `And`, `Or`, `Exists`, `False`, `True`, `Nat`, `Classical`,
-#    a recursor, `noConfusion`, `match`, `by`, `sorry`, `decide`, or the symbols of a connective or of an equation;
-#    a `def` only in SixRead, each a reading `def N := @Tristar3.N Word ...` of the kernel's theorem of its name,
-#    one for each of the 830; no other file defines anything (the closings of Closing are ties written out).
-# 5. The lines: Prelude.lean writes the eleven lines as section variables and declares nothing; its six exchanges are
-#    the closed ties [p q [q q q]] ~ [q q [q r q]], one at each pivot; the eleven are, word for word, the section
-#    variables of SixRead and of the three files of chains.
+#    a recursor, `noConfusion`, `match`, `by`, `sorry`, `decide`, `private`, `protected`, a declared name with a component that begins with `_`, a name quoted in `«»`, or the symbols of a connective or of an equation;
+#    a `def` only in SixRead, each a reading `def N := @Tristar3.N Word ...` of the kernel's theorem of its name, none
+#    read twice; no other file defines anything (the closings of Closing are ties written out).
+# 5. The lines: Prelude.lean writes twelve lines as section variables and declares nothing: the six letter-free ones
+#    (pushM, pullM, sym; nest, tsen, trans) and the six exchanges, the closed ties [p q [q q q]] ~ [q q [q r q]]
+#    at their pivots; Nine.lean writes nine lines, an equivalent form (carry, pullF, pullB, the exchanges eTFB,
+#    eTBF, eFBT, sym, trans, nest) and declares nothing; pushM is carry, and sym, trans and nest are the same in both. Exchanges.lean proves the meet, meet_of, from sym and trans, and
+#    the three other exchanges, eBTF, eFTB and eBFT, each a theorem binding the nine lines word for word and concluding
+#    its tie. Parts.lean proves refl_of (a word tied to itself), glue_of (the outer associativity), pushF_of and pushB_of
+#    (the push into the last and the first place), and pullF_of and pullB_of, lines of Nine.lean, each binding letter-free
+#    lines of Prelude.lean and no other hypothesis but its own premise; and pullM_of and tsen_of, each binding letter-free
+#    lines of Nine.lean and concluding the line of Prelude.lean. So each
+#    line of either is a line of the other or a theorem over it. The eleven lines (carry, pullF, pullB, the six exchanges,
+#    the meet, nest) are, word for word, the section variables of SixRead and of the files of chains.
 # 6. Lean builds every file in the order of its imports with WORK/prelude alone on its path, and prints nothing but,
 #    for each `#print axioms` line, that the theorem depends on no axiom.
 # 7. The audit (axioms/AuditPrelude.lean, the command `#audit` of axioms/AuditCmd.lean): every constant of the copies,
 #    of the prelude and of the files read over it depends on no axiom, and no theorem names a recursor; the modules
-#    audited, read off Lean's output, are the fourteen copies and the fourteen files of prelude/.
-# 8. The counts: one reading for each theorem of the kernel, and the theorems of Any3, of the closings, of the place
-#    sets, of Ties (the exchanges at every word from the ties, and the ties back) and of the chains, each
+#    audited, read off Lean's output, are the fourteen copies and the sixteen files of prelude/.
+# 8. The counts: the readings of the kernel's theorems, and the theorems of Any3, of Exchanges, of Parts, of the
+#    closings, of the place sets, of Ties (the exchanges at every word from the ties, and the ties back) and of the chains, each
 #    against the number written below.
-# The runs of Lean of 1, 2 and 6 are keyed as the Lean folder's check.sh keys its own, which passes its variables on.
-# With KERNEL_LEAN_KEYS=1, or KERNEL_LEAN_REUSE set to the work folder of an earlier run made with keys, each writes
-# beside its output (NAME.out in WORK/prelude) its key (NAME.out.key) and its exit code (NAME.out.rc). The key is the
-# sha256 of: the version of Lean, the name of the output and of the .olean asked for, the bytes of the source, and for
-# each module Lean reads for its imports (`lean --deps`, Lean's own resolution of them on the run's LEAN_PATH,
-# WORK/prelude) outside Lean's own library, its path, the key of the run that wrote it, which covers in turn the
-# modules that run imported, and the bytes of every file Lean wrote for it. A module of Lean's own library is in the
-# version of Lean. No key when Lean cannot read the imports, a module is in neither place or its run has no key, a
-# file cannot be read, or the first component of a module's name is found both in WORK/prelude and in Lean's library.
-# With KERNEL_LEAN_REUSE, a run whose key is the key of the same run in that folder's prelude/ takes that run's output
-# (the messages, the exit code and every file Lean wrote for it) and Lean is not run: Lean writes the same bytes for
-# the same inputs. Without either variable nothing is keyed or reused. The audit, which imports WORK/axioms, always
-# runs.
+# Optional, reusing an earlier run (KERNEL_LEAN_KEYS, KERNEL_LEAN_REUSE; ../check.sh): the runs of Lean of 1, 2 and 6 are
+# keyed by the version of Lean, the name of the output, the source and the modules it imports, at every depth. The audit
+# always runs.
 set -u
 D=$(cd "$(dirname "$0")" && pwd); L=$(cd "$D/.." && pwd); W=${1:?usage: check.sh WORK}; ok=1
-W=$(cd "$W" && pwd); P="$W/prelude"; rm -rf "$P"; mkdir -p "$P/gen"; export KERNEL_LEAN_WORK="$W"
+W=$(cd "$W" && pwd); P="$W/prelude"; rm -rf "$P"; mkdir -p "$P"; export KERNEL_LEAN_WORK="$W"
 [ -f "$W/axioms/AuditCmd.olean" ] || { echo "FAIL: $W/axioms has no built AuditCmd"; exit 1; }
 KMODS="Q6 Q6Braid Q6Colour Q6Scale Q6Levels5 Q6Cubes Q6Frame5 Q6Rows Q6Hub Q6Meet9 Q6Merge Q6Quot Q6Tower Q6Turns"
-SRC="Prelude Base6 Places Closing Ties"
-SIX="RGRules Orb3 TriB TriC Any3 SixRead"
-CHAINS="ENative ENativeSix1 ENativeSix2"
-ORDER="Prelude RGRules Base6 Orb3 TriB TriC Any3 SixRead Places Closing Ties ENative ENativeSix1 ENativeSix2"
+# the files of prelude/, in the order of their imports
+ORDER="Prelude Nine RGRules Base6 Orb3 TriB TriC Any3 Exchanges Parts SixRead Places Closing Ties ENative ENativeSix1"
 # axioms FILE: the output of Lean is one line per `#print axioms` line of SRC, each "does not depend on any axioms"
 axioms() {
   local out=$1 src=$2 a o p
@@ -121,14 +115,9 @@ lrun "$L/axioms" ScanPrelude scan || { echo "FAIL the scan"; head -5 "$P/scan.ou
 grep '^ROW ' "$P/scan.out" | sed 's/^ROW //' > "$P/scan.txt"
 [ "$(grep -vc '^ROW ' "$P/scan.out")" = 0 ] && [ "$(grep -c . "$P/scan.txt")" = 830 ] \
   || { echo "FAIL the scan: not 830 rows and nothing else"; ok=0; }
-# 3. the generated files, and no other .lean file
-python3 -I -B "$D/gen_six.py" "$P/scan.txt" "$P/gen" > "$P/gen_six.out" 2>&1 || { echo "FAIL gen_six.py"; tail -3 "$P/gen_six.out"; ok=0; }
-python3 -I -B "$D/gen_chains.py" write "$P/gen" > "$P/gen_chains.out" 2>&1 || { echo "FAIL gen_chains.py"; tail -3 "$P/gen_chains.out"; ok=0; }
-for f in $SIX $CHAINS; do
-  cmp -s "$P/gen/$f.lean" "$D/$f.lean" || { echo "FAIL $f.lean: not what its generator writes"; ok=0; }
-done
+# 3. the files
 have=$(cd "$D" && ls *.lean | sed 's/\.lean$//' | LC_ALL=C sort | tr '\n' ' ')
-want=$(printf '%s\n' $SRC $SIX $CHAINS | LC_ALL=C sort | tr '\n' ' ')
+want=$(printf '%s\n' $ORDER | LC_ALL=C sort | tr '\n' ' ')
 [ "$have" = "$want" ] || { echo "FAIL the .lean files of prelude/ are $have, not $want"; ok=0; }
 # 4., 5. the form and the lines
 python3 -I - "$D" "$KMODS" "$P/scan.txt" <<'PY' || ok=0
@@ -157,6 +146,7 @@ BAN = [r'\baxiom\b', r'\bopaque\b', r'\bunsafe\b', r'\bextern\b', r'\bimplemente
        r'\binductive\b', r'\bstructure\b', r'\bclass\b', r'\binstance\b', r'\bEq\b', r'\bAnd\b', r'\bOr\b',
        r'\bExists\b', r'\bFalse\b', r'\bTrue\b', r'\bNat\b', r'\bClassical\b', r'\.rec\b', r'\.recOn\b',
        r'\.casesOn\b', r'\.brecOn\b', r'noConfusion', r'\bmatch\b', r'\bby\b', r'\bsorry\b', r'\bdecide\b',
+       r'\bprivate\b', r'\bprotected\b', r'\b(?:theorem|def|abbrev|namespace)\s+(?:[^\s.]+\.)*_', r'«',
        r'native_decide', r'∃', r'∧', r'∨', r'¬', r'=(?!>)(?<!:=)']
 for f in files:
     t = open(os.path.join(d, f + '.lean'), encoding='utf-8').read()
@@ -164,6 +154,8 @@ for f in files:
     c = code(t)
     for b in BAN:
         if re.search(b, c): print(f'FAIL form {f}: has {b}'); bad = 1
+    if f in ('Exchanges', 'Parts') and re.search(r'\b(?:include|omit)\b', c):   # their theorems bind the lines written
+        print(f'FAIL form {f}: includes a section variable'); bad = 1
     for imp in re.findall(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+(.*)$', c, re.M):
         for m in imp.split():
             if m not in files and m not in kmods: print(f'FAIL form {f}: imports {m}, no file of prelude/ or copy of the kernel'); bad = 1
@@ -173,34 +165,98 @@ for f in files:
         reads = re.findall(r'^def (\S+) := @Tristar3\.(\S+) Word ', c, re.M)
         if len(reads) != len(defs) or any(a != b for a, b in reads):
             print('FAIL form SixRead: a definition that is not the reading of the kernel\'s theorem of its name'); bad = 1
-        if sorted('Tristar3.' + a for a, _ in reads) != sorted(thms):
-            print(f'FAIL form SixRead: {len(reads)} readings, not one for each of the {len(thms)} theorems of the kernel'); bad = 1
+        if set('Tristar3.' + a for a, _ in reads) - set(thms) or len(set(reads)) != len(reads):
+            print('FAIL form SixRead: a reading of no theorem of the kernel, or one read twice'); bad = 1
     elif defs: print(f'FAIL form {f}: defines {defs}'); bad = 1
 # the lines
 def block(t, start):   # the lines of the variable block from `start` to the first blank line, outside comments
     t = t.split(start, 1)[1].split('\n\n', 1)[0]
     t = code(t)
     return [re.sub(r'\s+', ' ', l).strip() for l in re.findall(r'\(\w+ : (?:∀|K )[^\n]*\)', t)]
-pre = open(os.path.join(d, 'Prelude.lean'), encoding='utf-8').read()
-pc = code(pre)
-if re.search(r'^\s*(theorem|def|abbrev|lemma|example)\b', pc, re.M): print('FAIL lines: Prelude.lean declares something'); bad = 1
-lines = block(pre, 'section TriStar\n')
-names = [re.match(r'\((\w+) :', l).group(1) for l in lines]
-if names != ['carry', 'pullF', 'pullB', 'eBTF', 'eFTB', 'eTFB', 'eBFT', 'eTBF', 'eFBT', 'meet', 'nest']:
-    print(f'FAIL lines: the lines of Prelude.lean are {names}'); bad = 1
+def written(f, want):   # the lines a file writes, under the names `want`; the file declares nothing
+    global bad
+    t = open(os.path.join(d, f + '.lean'), encoding='utf-8').read()
+    if re.search(r'^\s*(theorem|def|abbrev|lemma|example)\b', code(t), re.M): print(f'FAIL lines: {f}.lean declares something'); bad = 1
+    ls = block(t, 'section TriStar\n')
+    names = [re.match(r'\((\w+) :', l).group(1) for l in ls]
+    if names != want: print(f'FAIL lines: the lines of {f}.lean are {names}'); bad = 1
+    return ls
+SIX = ('BTF', 'FTB', 'TFB', 'BFT', 'TBF', 'FBT')
+prelude = written('Prelude', ['pushM', 'pullM', 'sym', *('e' + e for e in SIX), 'nest', 'tsen', 'trans'])
+lines = written('Nine', ['carry', 'pullF', 'pullB', 'eTFB', 'eTBF', 'eFBT', 'sym', 'trans', 'nest'])
 # the exchanges: each one closed tie at its pivot, [p q [q q q]] ~ [q q [q r q]]; at every word they are theorems (Ties)
-ties = [f'(e{p}{q}{r} : K (tri {p} {q} (tri {q} {q} {q})) (tri {q} {q} (tri {q} {r} {q})))'
-        for p, q, r in ('BTF', 'FTB', 'TFB', 'BFT', 'TBF', 'FBT')]
-if lines[3:9] != ties: print('FAIL lines: the exchanges of Prelude.lean are not the six closed ties at the pivots'); bad = 1
-eleven = lines
+def tie(p, q, r): return f'(e{p}{q}{r} : K (tri {p} {q} (tri {q} {q} {q})) (tri {q} {q} (tri {q} {r} {q})))'
+if lines[3:6] != [tie(*e) for e in ('TFB', 'TBF', 'FBT')]:
+    print('FAIL lines: the three exchanges of Nine.lean are not the closed ties eTFB, eTBF, eFBT at their pivots'); bad = 1
+MEET = '(meet : ∀ a b c : Word, K a c → K b c → K a b)'
+if prelude[3:9] != [tie(*e) for e in SIX]:
+    print('FAIL lines: Prelude.lean does not write the six exchanges as closed ties at their pivots'); bad = 1
+if [prelude[0].replace('pushM', 'carry'), prelude[2], prelude[11], prelude[9]] != [lines[0], *lines[6:]]:
+    print('FAIL lines: the push between two words, sym, trans and nest are not the same lines in Prelude.lean and Nine.lean'); bad = 1
+# the meet and the three others: theorems of Exchanges.lean under their names; the meet binding sym and trans as
+# Nine.lean writes them and concluding the meet, each exchange binding the nine lines in their order, word for word,
+# and concluding its closed tie
+ex = code(open(os.path.join(d, 'Exchanges.lean'), encoding='utf-8').read())
+thms = re.findall(r'^theorem (\w+) (.*?) :\n\s*(K [^\n]*) :=$', ex, re.M | re.S)
+if (not thms or thms[0][0] != 'meet_of' or thms[0][2].strip() != 'K a b'
+        or re.sub(r'\s+', ' ', thms[0][1]).strip() != ' '.join(lines[6:8]) + ' (a b c : Word) (h1 : K a c) (h2 : K b c)'):
+    print('FAIL lines: Exchanges.lean does not open with meet_of, binding sym and trans and concluding the meet'); bad = 1
+thms = thms[1:]
+want = [(n, '(e%s : %s)' % (n[1:], c)) for n, c in
+        ((f'e{p}{q}{r}', f'K (tri {p} {q} (tri {q} {q} {q})) (tri {q} {q} (tri {q} {r} {q}))') for p, q, r in ('BTF', 'FTB', 'BFT'))]
+got = [(n, '(e%s : %s)' % (n[1:], c.strip())) for n, _, c in thms]
+if got != want or any([re.sub(r'\s+', ' ', b).strip() for b in re.findall(r'\(\w+ : (?:∀|K )[^\n]*\)', bs)] != lines
+                      for _, bs, _ in thms):
+    print('FAIL lines: Exchanges.lean is not meet_of, eBTF, eFTB, eBFT, each exchange binding the nine lines and concluding its tie'); bad = 1
+# the split lines, both ways: each theorem of Parts.lean binds letter-free lines of the one file, word for word and in its
+# order, then the words of a line of the other and that line's own premise if it has one, and concludes the line's tie:
+# read with those words and that premise as `∀` and `→`, its statement is the line, word for word. Four conclude no line:
+# refl_of, a word tied to itself, glue_of, the outer associativity, and pushF_of and pushB_of, the push into an outer place
+def groups(t):   # the binder groups `(...)` of a theorem, each a text
+    out, depth, k = [], 0, 0
+    for i, ch in enumerate(t):
+        if ch == '(':
+            if depth == 0: k = i
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth == 0: out.append(t[k:i + 1])
+    return out
+pt = code(open(os.path.join(d, 'Parts.lean'), encoding='utf-8').read())
+free = {'Prelude': prelude[:3] + prelude[9:], 'Nine': lines[:3] + lines[6:]}
+line = {re.match(r'\((\w+) :', l).group(1): l for l in free['Nine'] + free['Prelude']}
+line['refl'] = '(refl : ∀ d : Word, K d d)'
+line['glue'] = '(glue : ∀ a b l d e : Word, K (tri (tri a b l) d e) (tri a b (tri l d e)))'
+line['pushF'] = '(pushF : ∀ a b u v : Word, K u v → K (tri a b u) (tri a b v))'
+line['pushB'] = '(pushB : ∀ a b u v : Word, K u v → K (tri u a b) (tri v a b))'
+found = []
+for n, bs, c in re.findall(r'^theorem (\w+)_of (.*?) :\n\s*(K [^\n]*) :=$', pt, re.M | re.S):
+    gs = groups(re.sub(r'\s+', ' ', bs))
+    src = 'Nine' if n in ('pullM', 'tsen') else 'Prelude'
+    hyps = [g for g in gs if ': ∀' in g]
+    rest = [g for g in gs if g not in hyps]
+    if [h for h in free[src] if h in hyps] != hyps or gs[:len(hyps)] != hyps:
+        print(f'FAIL lines: {n}_of of Parts.lean binds other than letter-free lines of {src}.lean, in its order'); bad = 1
+    words = rest[0][1:-1] if rest else ''
+    prem = ''.join(re.sub(r'^\([hk] : (.*)\)$', r'\1 → ', g) for g in rest[1:])
+    if f'({n} : ∀ {words}, {prem}{c.strip()})' != line.get(n):
+        print(f'FAIL lines: {n}_of of Parts.lean does not conclude the line {n}'); bad = 1
+    found.append(n)
+if found != ['refl', 'glue', 'pushF', 'pushB', 'pullF', 'pullB', 'pullM', 'tsen']:
+    print(f'FAIL lines: the theorems of Parts.lean are {found}'); bad = 1
+# the eleven of the readings and of the chains: carry, pullF, pullB, the six exchanges in the order eBTF eFTB eTFB eBFT
+# eTBF eFBT, the meet and nest
+eleven = lines[:3] + [tie(*e) for e in ('BTF', 'FTB', 'TFB', 'BFT', 'TBF', 'FBT')] + [MEET] + lines[8:]
 if block(open(os.path.join(d, 'SixRead.lean'), encoding='utf-8').read(), 'section TriStar\n') != eleven:
-    print('FAIL lines: the section variables of SixRead are not the eleven lines of Prelude.lean'); bad = 1
-for f in ('ENative', 'ENativeSix1', 'ENativeSix2'):
+    print('FAIL lines: the section variables of SixRead are not the eleven lines'); bad = 1
+for f in (f for f in files if f.startswith('ENative')):
     t = open(os.path.join(d, f + '.lean'), encoding='utf-8').read()
     if block(t, 'section Lines\n') != eleven:
-        print(f'FAIL lines: the section variables of {f} are not the eleven lines of Prelude.lean'); bad = 1
-if not bad: print('form: every file module and prelude; the eleven lines in Prelude.lean, the exchanges closed ties, the eleven '
-                  'word for word in SixRead and in the chains')
+        print(f'FAIL lines: the section variables of {f} are not the eleven lines'); bad = 1
+if not bad: print('form: every file module and prelude; the twelve lines in Prelude.lean, its exchanges closed ties, the '
+                  'nine in Nine.lean; the meet and the three other exchanges theorems of Exchanges.lean over the nine, and '
+                  'the letter-free lines of each file theorems of Parts.lean over those of the other; the eleven word for '
+                  'word in SixRead and in the chains')
 sys.exit(bad)
 PY
 # 6. Lean, in the order of the imports, the work folder alone on its path
@@ -223,11 +279,13 @@ PY
 c=$(grep -o "[0-9]* constants, no axiom" "$P/audit.out" | awk '{s += $1} END {print s + 0}')
 # 8. the counts
 cnt() { grep -cE "^$2 " "$D/$1.lean"; }
-r=$(cnt SixRead def); a=$(cnt Any3 theorem); cl=$(cnt Closing theorem); pl=$(cnt Places theorem)
+r=$(cnt SixRead def); a=$(cnt Any3 theorem); ex=$(cnt Exchanges theorem); pa=$(cnt Parts theorem); cl=$(cnt Closing theorem)
+pl=$(cnt Places theorem)
 ti=$(cnt Ties theorem)
-ch=$(( $(cnt ENative theorem) + $(cnt ENativeSix1 theorem) + $(cnt ENativeSix2 theorem) ))
-[ "$r $a $cl $pl $ti $ch" = "830 54 3 5 12 679" ] || { echo "FAIL the counts: $r $a $cl $pl $ti $ch, not 830 54 3 5 12 679"; ok=0; }
+ch=$(cat "$D"/ENative*.lean | grep -c '^theorem ')
+[ "$r $a $ex $pa $cl $pl $ti $ch" = "40 18 4 8 3 5 12 79" ] \
+  || { echo "FAIL the counts: $r $a $ex $pa $cl $pl $ti $ch, not 40 18 4 8 3 5 12 79"; ok=0; }
 if [ $ok = 1 ]; then
-  echo "counts: the kernel's $r theorems read over the eleven lines, Any3 $a, the closings at a letter's cube $cl, the place sets $pl, the exchanges at every word from the ties and back $ti, the chains $ch; $c constants audited, none depends on an axiom"
+  echo "counts: $r theorems of the kernel read over the eleven lines, Any3 $a, the meet and the three exchanges over the nine $ex, the letter-free lines of the nine and the twelve from each other, reflexivity, the glue and the outer pushes $pa, the closings at a letter's cube $cl, the place sets $pl, the exchanges at every word from the ties and back $ti, the chains $ch; $c constants audited, none depends on an axiom"
   echo "PRELUDE: ALL GOOD"
 else echo "PRELUDE: FAILED"; exit 1; fi

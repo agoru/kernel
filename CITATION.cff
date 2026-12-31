@@ -2,14 +2,17 @@ cff-version: 1.2.0
 message: "If you use these sources, please cite the article by the DOI 10.5281/zenodo.25063756, which covers all its versions."
 type: software
 title: "Sources of \"A self-similar ternary kernel: the laws of three letters under one ternary product\""
-abstract: "The article in LaTeX, its formalization in Lean 4, in which no proof depends on an axiom, its Palomar entry, and the exact computations that the article cites."
+abstract: "The article in LaTeX, its formalization in Lean 4, in which no proof depends on an axiom, and the exact computations that go with the article."
 repository-code: "https://github.com/agoru/kernel"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25063756"
     description: "The DOI of all versions of the article, which resolves to the latest one"
-version: "4.0.0"
-date-released: "2026-12-25"
+  - type: doi
+    value: "10.5281/zenodo.25635441"
+    description: "The DOI of all versions of the code, the archive of the GitHub repository"
+version: "5.1.0"
+date-released: "2026-12-30"
 authors:
   - family-names: Russo
     given-names: Agostino

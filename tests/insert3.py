@@ -11,7 +11,7 @@ Checks, exact over all strings of 1..L generators:
  (5) ins(a, .) is injective on normal forms of each length (read as left cancellation by a load once the values are
      the elements, as in (4)).
 It does not check that each string is tied to its normal form's string: that the normal form is one per class is
-checked by union-find in classes.py K11, to 12 letters."""
+checked by union-find in classes.py K9, to 12 letters."""
 import itertools, sys
 L = int(sys.argv[1]) if len(sys.argv) > 1 else 11
 W = {('y','x'), ('x','z'), ('z','y')}
